@@ -1,5 +1,5 @@
 {% extends "admin/index.html" %}
-{% load admin_dashboard %}
+{% load admin_dashboard site_tags %}
 
 {% block extrastyle %}{{ block.super }}
 <style>
@@ -26,10 +26,103 @@
   .dash-page footer { padding: 10px 14px; display: flex; gap: 8px; flex-wrap: wrap;
                       border-top: 1px solid var(--hairline-color, #eee); }
   .dash-page footer a { font-size: 12px; }
+  /* ---- bookings at a glance ---- */
+  .bk-dash { margin: 0 0 34px; }
+  .bk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .bk-card { display: block; border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; padding: 14px 16px;
+             background: var(--body-bg, #fff); border-top: 4px solid #9B0E07; text-decoration: none !important; }
+  .bk-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+  .bk-card .k { font-size: 12px; color: var(--body-quiet-color, #777); text-transform: uppercase; letter-spacing: .4px; }
+  .bk-card .v { font-size: 26px; font-weight: 700; color: var(--body-fg, #222); margin: 4px 0 2px; line-height: 1.1; }
+  .bk-card .s { font-size: 12px; color: var(--body-quiet-color, #888); }
+  .bk-card.green { border-top-color: #1e7e34; } .bk-card.gold { border-top-color: #EBC27A; }
+  .bk-card.orange { border-top-color: #d98200; } .bk-card.grey { border-top-color: #999; }
+  .bk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .bk-box { border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; background: var(--body-bg, #fff); overflow: hidden; }
+  .bk-box h3 { margin: 0; padding: 11px 14px; font-size: 15px; background: var(--darkened-bg, #f6f6f6); }
+  .bk-box table { width: 100%; border-collapse: collapse; }
+  .bk-box td, .bk-box th { padding: 7px 12px; font-size: 13px; border-bottom: 1px solid var(--hairline-color, #eee); text-align: left; }
+  .bk-box th { font-weight: 600; color: var(--body-quiet-color, #777); font-size: 12px; background: none; }
+  .bk-box td.r, .bk-box th.r { text-align: right; white-space: nowrap; }
+  .bk-box .empty { padding: 14px; color: var(--body-quiet-color, #888); font-size: 13px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .pill.paid { background: #e3f4e7; color: #1e7e34; } .pill.pending { background: #fff4d6; color: #8a5a00; }
+  .pill.failed { background: #fde5e4; color: #9B0E07; } .pill.refunded { background: #eee; color: #555; }
+  .bar { height: 8px; border-radius: 4px; background: #9B0E07; min-width: 2px; }
+  .bar-cell { width: 40%; }
 </style>
 {% endblock %}
 
 {% block content %}
+{% booking_stats as st %}
+{% url 'admin:bookings_booking_changelist' as bk %}
+<div class="bk-dash">
+  <h2 class="dash-title" style="font-size:20px;margin:0 0 4px">Bookings at a glance</h2>
+  <p class="dash-sub" style="margin:0 0 14px;color:var(--body-quiet-color,#666)">Click any box to open those bookings. Money is counted from paid bookings only.</p>
+  <div class="bk-cards">
+    <a class="bk-card" href="{{ bk }}"><div class="k">Total bookings</div><div class="v">{{ st.total }}</div><div class="s">{{ st.today }} today</div></a>
+    <a class="bk-card green" href="{{ bk }}?payment_status__exact=paid"><div class="k">Paid</div><div class="v">{{ st.paid }}</div><div class="s">{{ st.today_paid }} paid today</div></a>
+    <a class="bk-card orange" href="{{ bk }}?payment_status__exact=pending"><div class="k">Awaiting payment</div><div class="v">{{ st.pending }}</div><div class="s">started, not paid yet</div></a>
+    <a class="bk-card grey" href="{{ bk }}?payment_status__exact=failed"><div class="k">Failed payments</div><div class="v">{{ st.failed }}</div><div class="s">{% if st.refunded %}{{ st.refunded }} refunded{% else %}customer can retry{% endif %}</div></a>
+    <a class="bk-card gold" href="{{ bk }}?payment_status__exact=paid"><div class="k">Total received</div><div class="v">₹{{ st.revenue|inr }}</div><div class="s">all time</div></a>
+    <a class="bk-card gold" href="{{ bk }}?payment_status__exact=paid&created_at__gte={{ st.month_start|urlencode }}"><div class="k">This month</div><div class="v">₹{{ st.month_revenue|inr }}</div><div class="s">{{ st.month_paid }} paid booking{{ st.month_paid|pluralize }}</div></a>
+    <a class="bk-card" href="{{ bk }}?payment_status__exact=paid&status__exact=confirmed"><div class="k">To schedule</div><div class="v">{{ st.to_schedule }}</div><div class="s">paid, priest not fixed yet</div></a>
+    <a class="bk-card" href="{% url 'admin:core_contactenquiry_changelist' %}?status__exact=new"><div class="k">New enquiries</div><div class="v">{{ st.new_enquiries }}</div><div class="s">from Contact page</div></a>
+  </div>
+
+  <div class="bk-grid">
+    <div class="bk-box">
+      <h3>Latest bookings</h3>
+      {% if st.recent %}<table>
+        <tr><th>Booking</th><th>Name</th><th class="r">Amount</th><th class="r">Payment</th></tr>
+        {% for b in st.recent %}<tr>
+          <td><a href="{% url 'admin:bookings_booking_change' b.pk %}">{{ b.booking_id }}</a><br><small style="color:#888">{{ b.created_at|date:"d M, h:i a" }}</small></td>
+          <td>{{ b.full_name|truncatechars:22 }}</td>
+          <td class="r">₹{{ b.total|inr }}</td>
+          <td class="r"><span class="pill {{ b.payment_status }}">{{ b.get_payment_status_display }}</span></td>
+        </tr>{% endfor %}
+      </table>{% else %}<div class="empty">No bookings yet.</div>{% endif %}
+    </div>
+
+    <div class="bk-box">
+      <h3>Upcoming poojas (paid)</h3>
+      {% if st.upcoming %}<table>
+        <tr><th>Date</th><th>Booking</th><th>Mode</th><th class="r">Status</th></tr>
+        {% for b in st.upcoming %}<tr>
+          <td><b>{{ b.preferred_date|date:"d M Y" }}</b></td>
+          <td><a href="{% url 'admin:bookings_booking_change' b.pk %}">{{ b.booking_id }}</a><br><small style="color:#888">{{ b.full_name|truncatechars:22 }}</small></td>
+          <td>{{ b.get_mode_display }}</td>
+          <td class="r">{{ b.get_status_display }}</td>
+        </tr>{% endfor %}
+      </table>{% else %}<div class="empty">No upcoming paid poojas.</div>{% endif %}
+    </div>
+
+    <div class="bk-box">
+      <h3>Last 6 months (paid)</h3>
+      <table>
+        <tr><th>Month</th><th class="r">Bookings</th><th class="r">Paid</th><th class="bar-cell"></th><th class="r">Received</th></tr>
+        {% for m in st.months %}<tr>
+          <td>{{ m.label }}</td><td class="r">{{ m.bookings }}</td><td class="r">{{ m.paid }}</td>
+          <td class="bar-cell">{% if m.pct %}<div class="bar" style="width:{{ m.pct }}%"></div>{% endif %}</td>
+          <td class="r">₹{{ m.revenue|inr }}</td>
+        </tr>{% endfor %}
+      </table>
+    </div>
+
+    <div class="bk-box">
+      <h3>Most booked services (paid)</h3>
+      {% if st.top_services %}<table>
+        <tr><th>Service</th><th class="r">Times</th><th class="r">Received</th></tr>
+        {% for s in st.top_services %}<tr><td>{{ s.service_name|truncatechars:40 }}</td><td class="r">{{ s.n }}</td><td class="r">₹{{ s.amount|inr }}</td></tr>{% endfor %}
+      </table>{% else %}<div class="empty">No paid bookings yet.</div>{% endif %}
+      <h3 style="border-top:1px solid var(--hairline-color,#eee)">Paid bookings by location &amp; mode</h3>
+      <table>
+        {% for l in st.top_locations %}<tr><td>{{ l.chosen_location }}</td><td class="r">{{ l.n }}</td></tr>{% endfor %}
+        <tr><td>Online / Offline</td><td class="r">{{ st.online }} / {{ st.offline }}</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
 <div class="site-dash">
   <h2 class="dash-title">Edit your website</h2>
   <p class="dash-sub">Pick a page to change its banner, or click a section to change its text and images. Sections are listed top to bottom, as on the website.</p>
