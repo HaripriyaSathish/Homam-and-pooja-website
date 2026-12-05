@@ -189,6 +189,11 @@
 .pay-card { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 40px 30px; text-align: center; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
 .pay-card .btn { margin: 6px; }
 .test-badge { display: inline-flex; align-items: center; gap: 6px; background: #fff4d6; color: #8a5a00; border: 1px dashed #e0a800; padding: 6px 14px; border-radius: 30px; font-size: .8rem; margin-bottom: 18px; }
+.test-help { margin-top: 22px; text-align: left; background: #fffaf0; border: 1px dashed #e0a800; border-radius: 12px; padding: 14px 18px; font-size: .86rem; color: #5a4200; }
+.test-help strong { display: flex; align-items: center; gap: 6px; color: #8a5a00; margin-bottom: 6px; }
+.test-help ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.test-help code { background: #fff; border: 1px solid #f0d58a; border-radius: 5px; padding: 1px 5px; font-size: .82rem; white-space: nowrap; }
+.test-help small { color: #8a6a2a; }
 .pay-icon { width: 76px; height: 76px; border-radius: 50%; background: var(--cream-2); color: var(--red); display: grid; place-items: center; margin: 0 auto 12px; animation: floatY 3s ease-in-out infinite; }
 .pay-icon .ms { font-size: 38px; }
 .pay-amount { font-size: 2.6rem; font-weight: 700; color: var(--red); margin: 6px 0 18px; }

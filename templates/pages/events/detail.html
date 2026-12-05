@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}{{ event.title }} | {{ site.site_name }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.7">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.8">{% endblock %}
 {% block content %}
   {% url 'core:events' as events_url %}
   {% include "includes/page_banner.html" with title=event.title subtitle=event.event_type crumbs=None %}

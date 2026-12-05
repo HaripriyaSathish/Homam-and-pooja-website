@@ -65,9 +65,14 @@ class CheckoutForm(forms.ModelForm):
         data = super().clean()
         phone = data.get("phone")
         if phone and not phone.startswith("+"):
-            _, code = phone_codes.BY_ISO.get(data.get("phone_code") or "IN", ("India", "+91"))
-            data["phone"] = f"{code} {phone}"
-            self.instance.phone = data["phone"]
+            iso = data.get("phone_code") or "IN"
+            _, code = phone_codes.BY_ISO.get(iso, ("India", "+91"))
+            problem = phone_codes.length_error(iso, phone)
+            if problem:
+                self.add_error("phone", problem)
+            else:
+                data["phone"] = f"{code} {phone}"
+                self.instance.phone = data["phone"]
         if self.allowed_modes is not None and not self.allowed_modes:
             raise forms.ValidationError("Your cart has an online-only service and an in-person-only service. "
                                         "Please book them separately.")

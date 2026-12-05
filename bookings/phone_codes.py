@@ -41,6 +41,26 @@ COUNTRIES = [
     ("FJ", "Fiji", "+679", []),
 ]
 
+# how many digits the mobile number has (without the country code): (fewest, most)
+LENGTHS = {
+    "IN": (10, 10), "US": (10, 10), "CA": (10, 10), "GB": (10, 10), "AU": (9, 9), "NZ": (8, 10),
+    "SG": (8, 8), "MY": (9, 10), "AE": (9, 9), "SA": (9, 9), "QA": (8, 8), "KW": (8, 8), "OM": (8, 8),
+    "BH": (8, 8), "LK": (9, 9), "NP": (10, 10), "MU": (8, 8), "ZA": (9, 9), "KE": (9, 9), "DE": (10, 11),
+    "FR": (9, 9), "NL": (9, 9), "CH": (9, 9), "IE": (9, 9), "IT": (9, 10), "SE": (7, 9), "NO": (8, 8),
+    "DK": (8, 8), "JP": (10, 10), "HK": (8, 8), "ID": (9, 12), "TH": (9, 9), "FJ": (7, 7),
+}
+
+
+def length_error(iso, digits):
+    """None if the number has the right length for that country, else a message for the customer."""
+    lo, hi = LENGTHS.get(iso, (6, 13))
+    if lo <= len(digits) <= hi:
+        return None
+    name, code = BY_ISO.get(iso, ("this country", ""))
+    need = f"{lo}" if lo == hi else f"{lo} to {hi}"
+    return f"{name} ({code}) mobile numbers have {need} digits – you entered {len(digits)}. Please check the number or the country code."
+
+
 BY_ISO = {iso: (name, code) for iso, name, code, _ in COUNTRIES}
 
 CHOICES = [(iso, f"{code}  {name}") for iso, name, code, _ in COUNTRIES]   # code first: it stays visible in the narrow box

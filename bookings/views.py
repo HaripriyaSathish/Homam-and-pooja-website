@@ -2,6 +2,7 @@ import json
 import logging
 
 from django.conf import settings
+from django.urls import reverse
 from django.contrib import messages
 from django.db import transaction
 from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
@@ -190,15 +191,35 @@ def payment(request, booking_id):
         "page": get_page("cart", "Cart"), "booking": booking, "site": site,
         "razorpay_key": settings.RAZORPAY_KEY_ID, "currency": settings.PAYMENT_CURRENCY,
         "test_mode": payments.is_test_mode(),
+        "callback_url": request.build_absolute_uri(reverse("bookings:payment_verify")),
         "logo_url": request.build_absolute_uri(site.logo.url) if site.logo else "",
     })
 
 
+def _failed_attempt_order(request):
+    """Redirect mode: on a failed attempt Razorpay posts error[...] fields; the order id is inside error[metadata]."""
+    try:
+        meta = json.loads(request.POST.get("error[metadata]") or "{}")
+    except ValueError:
+        meta = {}
+    return meta.get("order_id", "")
+
+
+@csrf_exempt   # Razorpay posts here from its own page (redirect mode); the payment signature is the proof
 @require_POST
 def payment_verify(request):
     order_id = request.POST.get("razorpay_order_id", "")
     payment_id = request.POST.get("razorpay_payment_id", "")
     signature = request.POST.get("razorpay_signature", "")
+    if not order_id and request.POST.get("error[code]"):
+        booking = Booking.objects.filter(razorpay_order_id=_failed_attempt_order(request)).first()
+        if not booking:
+            return redirect("core:home")
+        log.info("Razorpay payment failed for %s: %s", booking.booking_id, request.POST.get("error[description]", ""))
+        if booking.payment_status == "pending":
+            booking.payment_status = "failed"
+            booking.save(update_fields=["payment_status", "updated_at"])
+        return redirect("bookings:failed", booking_id=booking.booking_id)
     booking = Booking.objects.filter(razorpay_order_id=order_id).first()
     if not booking or not (order_id and payment_id and signature):
         return HttpResponseBadRequest("Invalid payment response")
@@ -216,8 +237,11 @@ def payment_verify(request):
     except Exception:
         log.exception("Razorpay capture check failed for %s", booking.booking_id)
     booking = mark_paid(booking.pk, payment_id, signature, request)
-    Cart(request).clear()
-    request.session["last_booking"] = booking.booking_id
+    # coming back from Razorpay's page the browser does not send our session cookie on this POST, so don't
+    # touch the session here (it would start an empty one); the success page clears the cart
+    if settings.SESSION_COOKIE_NAME in request.COOKIES:
+        Cart(request).clear()
+        request.session["last_booking"] = booking.booking_id
     return redirect("bookings:success", booking_id=booking.booking_id)
 
 
@@ -269,6 +293,8 @@ def success(request, booking_id):
     booking = get_object_or_404(Booking, booking_id=booking_id)
     if not _owns(request, booking):
         return redirect("core:home")
+    if booking.payment_status == "paid":
+        Cart(request).clear()
     return render(request, "pages/cart/success.html", {"page": get_page("cart", "Cart"), "booking": booking})
 
 

@@ -2,7 +2,7 @@
 {# PAYMENT – opens Razorpay Checkout automatically #}
 {% load static site_tags %}
 {% block title %}Payment | {{ site.site_name }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.7">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.8">{% endblock %}
 {% block content %}
   <section class="cart-hero"><div class="container text-center"><h1>Complete Your Payment</h1><div class="ornament"><span class="ms">spa</span></div>
     <div class="steps"><span class="done"><span class="ms">shopping_cart</span>Cart</span><i></i><span class="done"><span class="ms">edit_note</span>Details</span><i></i><span class="now"><span class="ms">payments</span>Payment</span></div></div></section>
@@ -17,6 +17,17 @@
         <button id="payBtn" class="btn btn-red"><span class="ms">lock</span>Pay ₹{{ booking.total|inr }} Securely</button>
         <p class="secure-note"><span class="ms">verified_user</span>UPI · Cards · Net Banking · Wallets</p>
         <a href="{% url 'bookings:checkout' %}" class="link-btn"><span class="ms">chevron_left</span>Edit details</a>
+        {% if test_mode %}
+        <div class="test-help">
+          <strong><span class="ms">info</span>How to pay in TEST mode</strong>
+          <ul>
+            <li><b>UPI (easiest):</b> choose UPI ID and enter <code>success@razorpay</code> (<code>failure@razorpay</code> to test a failed payment).</li>
+            <li><b>Card:</b> use an <b>Indian</b> test card – Visa <code>4100 2800 0000 1007</code> or Mastercard <code>5555 5100 0008 1006</code>, any future expiry, any CVV. On the bank page enter any 4–10 digit OTP and press Submit / Success.<br>
+              <small>Cards like 4111 1111 1111 1111 or 4012 8888 8888 1881 are <b>international</b> and are refused – this account accepts Indian cards only.</small></li>
+            <li><b>Net Banking:</b> pick any bank; a test bank window opens – press <b>Success</b>. If nothing opens, allow pop-ups for this site and try again.</li>
+          </ul>
+        </div>
+        {% endif %}
       </div>
       <form id="verifyForm" method="post" action="{% url 'bookings:payment_verify' %}" class="hide">
         {% csrf_token %}
@@ -41,6 +52,13 @@
     notes: { booking_id: "{{ booking.booking_id }}" },
     theme: { color: "#9B0E07" },
     retry: { enabled: true },
+    /* always use the phone + email from the checkout form, not a number Razorpay remembered on this device */
+    readonly: { contact: true, email: true },
+    remember_customer: false,
+    /* open the bank / OTP page in this same tab instead of a pop-up window (pop-up blockers left
+       the payment stuck on "Sending OTP…"); Razorpay then posts the result back to our verify page */
+    redirect: true,
+    callback_url: "{{ callback_url }}",
     modal: {
       /* customer closed the Razorpay window: after a failed attempt show the "not completed" page,
          otherwise stay here so they can press Pay again */
