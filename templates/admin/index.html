@@ -3,6 +3,8 @@
 
 {% block extrastyle %}{{ block.super }}
 <style>
+  /* Django keeps the admin home 600px wide – use the whole screen instead */
+  .dashboard #content { width: auto; max-width: 1700px; }
   .site-dash { margin: 0 0 30px; }
   .site-dash h2.dash-title { font-size: 20px; margin: 0 0 4px; }
   .site-dash p.dash-sub { margin: 0 0 16px; color: var(--body-quiet-color, #666); }
@@ -28,7 +30,7 @@
   .dash-page footer a { font-size: 12px; }
   /* ---- bookings at a glance ---- */
   .bk-dash { margin: 0 0 34px; }
-  .bk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .bk-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
   .bk-card { display: block; border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; padding: 14px 16px;
              background: var(--body-bg, #fff); border-top: 4px solid #9B0E07; text-decoration: none !important; }
   .bk-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); }
@@ -37,7 +39,9 @@
   .bk-card .s { font-size: 12px; color: var(--body-quiet-color, #888); }
   .bk-card.green { border-top-color: #1e7e34; } .bk-card.gold { border-top-color: #EBC27A; }
   .bk-card.orange { border-top-color: #d98200; } .bk-card.grey { border-top-color: #999; }
-  .bk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .bk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .bk-grid { grid-template-columns: 1fr; } .bk-cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .bk-cards { grid-template-columns: 1fr; } }
   .bk-box { border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; background: var(--body-bg, #fff); overflow: hidden; }
   .bk-box h3 { margin: 0; padding: 11px 14px; font-size: 15px; background: var(--darkened-bg, #f6f6f6); }
   .bk-box table { width: 100%; border-collapse: collapse; }
@@ -76,6 +80,7 @@
 {% endblock %}
 
 {% block content %}
+{% if not app_label %}{# bookings stats only on the main admin home, not on each section page #}
 {% booking_stats as st %}
 {% url 'admin:bookings_booking_changelist' as bk %}
 <div class="bk-dash">
@@ -152,6 +157,7 @@
     </div>
   </div>
 </div>
+{% endif %}
 <div class="site-dash">
   <h2 class="dash-title">Edit your website</h2>
   <p class="dash-sub">Pick a page to change its banner, or click a section to change its text and images. Sections are listed top to bottom, as on the website.</p>
@@ -196,6 +202,7 @@
 {{ block.super }}
 <script>
 (function () {
+  if (!document.getElementById("bkChartData")) return;
   var data = JSON.parse(document.getElementById("bkChartData").textContent);
   var svg = document.getElementById("bkChart"), tip = document.getElementById("bkTip");
   if (!svg) return;
