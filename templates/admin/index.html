@@ -6,28 +6,29 @@
   /* Django keeps the admin home 600px wide – use the whole screen instead */
   .dashboard #content { width: auto; max-width: 1700px; }
   .site-dash { margin: 0 0 30px; }
-  .site-dash h2.dash-title { font-size: 20px; margin: 0 0 4px; }
-  .site-dash p.dash-sub { margin: 0 0 16px; color: var(--body-quiet-color, #666); }
-  .dash-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .dash-quick a.button { padding: 8px 14px; }
-  .dash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .site-dash h2.dash-title { font-size: 28px; margin: 0 0 6px; }
+  .site-dash p.dash-sub { margin: 0 0 18px; font-size: 16px; color: var(--body-quiet-color, #666); }
+  .dash-quick { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .dash-quick a.button { padding: 11px 18px; font-size: 15px; }
+  .dash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 20px; }
   .dash-page { border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; overflow: hidden;
                background: var(--body-bg, #fff); display: flex; flex-direction: column; }
-  .dash-page header { padding: 12px 14px; background: var(--darkened-bg, #f6f6f6); display: flex;
+  .dash-page header { padding: 14px 18px; background: var(--darkened-bg, #f6f6f6); display: flex;
                       justify-content: space-between; align-items: center; gap: 8px; }
-  .dash-page header h3 { margin: 0; font-size: 16px; }
-  .dash-page header h3 small { font-weight: normal; color: var(--body-quiet-color, #888); font-size: 12px; }
-  .dash-page header .tag-off { color: #b35900; font-size: 12px; font-weight: 600; }
+  .dash-page header h3 { margin: 0; font-size: 19px; }
+  .dash-page header h3 small { font-weight: normal; color: var(--body-quiet-color, #888); font-size: 14px; }
+  .dash-page header .tag-off { color: #b35900; font-size: 14px; font-weight: 600; }
   .dash-page ol { margin: 0; padding: 6px 0; list-style: none; flex: 1; }
-  .dash-page li { padding: 6px 14px; display: flex; justify-content: space-between; gap: 10px; align-items: center;
-                  border-bottom: 1px solid var(--hairline-color, #eee); font-size: 13px; }
+  .dash-page li { padding: 9px 18px; display: flex; justify-content: space-between; gap: 10px; align-items: center;
+                  border-bottom: 1px solid var(--hairline-color, #eee); font-size: 16px; }
   .dash-page li:last-child { border-bottom: 0; }
-  .dash-page li .num { color: var(--body-quiet-color, #999); min-width: 18px; display: inline-block; }
+  .dash-page li .num { color: var(--body-quiet-color, #999); min-width: 24px; display: inline-block; }
   .dash-page li .hidden { opacity: .5; text-decoration: line-through; }
-  .dash-page li em { color: var(--body-quiet-color, #888); font-style: normal; font-size: 11px; }
-  .dash-page footer { padding: 10px 14px; display: flex; gap: 8px; flex-wrap: wrap;
+  .dash-page li em { color: var(--body-quiet-color, #888); font-style: normal; font-size: 13px; white-space: nowrap; }
+  .dash-page footer { padding: 12px 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
                       border-top: 1px solid var(--hairline-color, #eee); }
-  .dash-page footer a { font-size: 12px; }
+  .dash-page footer a { font-size: 15px; }
+  .dash-page footer a.button { padding: 8px 14px; }
   /* ---- bookings at a glance ---- */
   .bk-dash { margin: 0 0 34px; }
   .bk-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
