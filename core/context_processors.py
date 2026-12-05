@@ -7,7 +7,7 @@ from .models import Country, Page, SiteSettings
 
 
 def site_context(request):
-    if request.path.startswith("/admin"):
+    if request.path.startswith("/admin/"):   # "/admin" alone still gets the site context (its 404 → redirect)
         return {}
     pages = list(Page.objects.filter(is_active=True))
     page_slugs = {p.slug for p in pages}
