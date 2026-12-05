@@ -414,6 +414,15 @@ class Video(models.Model):
         return f"https://www.youtube.com/embed/{self.youtube_id}" if self.youtube_id else ""
 
 
+class VideoSection(Section):
+    """Same rows as Website Sections, limited to the video blocks – gives the admin one simple
+    “Show on website” switch for the Home and Gallery video sections."""
+    class Meta:
+        proxy = True
+        verbose_name = "Video section"
+        verbose_name_plural = "Videos – Show / hide sections"
+
+
 class GalleryImage(models.Model):
     title = models.CharField("Caption", max_length=150, blank=True)
     image = models.ImageField("Photo", upload_to="gallery/")

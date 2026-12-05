@@ -1,6 +1,7 @@
 {% load site_tags %}
 {# Videos (admin → Videos). Home shows “Show on Home” videos; Gallery shows “Show on Gallery”. #}
 {% get_videos page.slug as videos %}
+{% if videos %}{# no videos ticked for this page → no empty heading #}
 <section class="section videos-section">
   <div class="container">
     {% include "includes/section_title.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading extra_class="orn-mid" %}
@@ -26,3 +27,4 @@
     {% if section.button_text %}<div class="text-center mt-30" data-anim="fade-up"><a href="{{ site.youtube_url|default:section.button_link|default:'#' }}" target="_blank" rel="noopener" class="btn btn-gold">{{ section.button_text }} <span class="ms">arrow_forward</span></a></div>{% endif %}
   </div>
 </section>
+{% endif %}

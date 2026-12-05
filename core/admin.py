@@ -7,7 +7,7 @@ from django.urls import path, reverse
 from django.utils.html import format_html
 
 from .models import (City, ContactEnquiry, Country, Event, GalleryImage, HeroSlide, Mantra, Page, Section,
-                     SectionItem, SiteSettings, Testimonial, Video)
+                     SectionItem, SiteSettings, Testimonial, Video, VideoSection)
 
 
 def thumb(image, size=60):
@@ -19,7 +19,7 @@ def thumb(image, size=60):
 # --------------------------------------------------------------- Menu order on the admin home page
 MODEL_ORDER = [
     # 1. Website content
-    "SiteSettings", "Page", "Section", "HeroSlide", "Testimonial", "Video", "GalleryImage", "Event", "Mantra",
+    "SiteSettings", "Page", "Section", "HeroSlide", "Testimonial", "VideoSection", "Video", "GalleryImage", "Event", "Mantra",
     "Country", "City", "ContactEnquiry",
     # 2. Services
     "ServiceCategory", "Service",
@@ -385,13 +385,55 @@ class TestimonialAdmin(admin.ModelAdmin):
         return (obj.review[:80] + "…") if len(obj.review) > 80 else obj.review
 
 
+@admin.register(VideoSection)
+class VideoSectionAdmin(admin.ModelAdmin):
+    """On / off switch for the whole video block on the Home page and on the Gallery page."""
+    list_display = ("page_name", "heading", "video_count", "is_active")
+    list_display_links = ("heading",)
+    list_editable = ("is_active",)
+    fields = ("page_name", "tag_line", "heading", "sub_heading", "is_active")
+    readonly_fields = ("page_name",)
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).filter(layout="videos").select_related("page")
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if db_field.name == "is_active" and field:
+            field.label = "Show on website"
+        return field
+
+    @admin.display(description="Page", ordering="page__order")
+    def page_name(self, obj):
+        return obj.page.title
+
+    @admin.display(description="Videos in it")
+    def video_count(self, obj):
+        qs = Video.objects.filter(is_active=True)
+        qs = qs.filter(show_on_gallery=True) if obj.page.slug == "gallery" else qs.filter(show_on_home=True)
+        url = reverse("admin:core_video_changelist")
+        return format_html('<a href="{}">{} video(s)</a>', url, qs.count())
+
+    def changelist_view(self, request, extra_context=None):
+        extra_context = {**(extra_context or {}), "title": "Video sections – tick “Visible” to show on the website, untick to hide"}
+        return super().changelist_view(request, extra_context)
+
+
 @admin.register(Video)
 class VideoAdmin(admin.ModelAdmin):
     list_display = ("title", "image_thumb", "youtube_url", "show_on_home", "show_on_gallery", "order", "is_active")
     list_editable = ("show_on_home", "show_on_gallery", "order", "is_active")
     fieldsets = (
         ("Video", {"fields": ("title", "label", "youtube_url", "video_file", "thumbnail")}),
-        ("Where to show", {"fields": ("show_on_home", "show_on_gallery", "order", "is_active")}),
+        ("Where to show", {"fields": ("show_on_home", "show_on_gallery", "order", "is_active"),
+                           "description": "To hide the whole video section on Home or Gallery, use "
+                                          "“Videos – Show / hide sections” in the admin menu."}),
     )
 
     @admin.display(description="Cover")
