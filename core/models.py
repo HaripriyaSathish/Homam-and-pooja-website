@@ -529,6 +529,11 @@ class Country(models.Model):
     code = models.CharField("Short code", max_length=5, blank=True, help_text="e.g. USA, IN, UK")
     order = models.PositiveIntegerField("Position", default=0)
     is_active = models.BooleanField("Visible", default=True)
+    services = models.ManyToManyField("services.Service", blank=True, related_name="countries",
+                                      verbose_name="Services available in this country",
+                                      help_text="Leave empty to show ALL services in every city of this country. "
+                                                "Tick services only to limit this country to them. "
+                                                "A city with its own ticked services uses the city's list instead.")
 
     class Meta:
         ordering = ["order", "name"]
@@ -551,7 +556,7 @@ class City(TimeStamped):
     content = models.TextField("More details", blank=True)
     services = models.ManyToManyField("services.Service", blank=True, related_name="cities",
                                       verbose_name="Services available here",
-                                      help_text="Leave empty to show ALL services in this city. Tick services only to limit this city to them.")
+                                      help_text="Leave empty to use the country's services (or ALL services if the country has none ticked). Tick services only to limit this city to them.")
     order = models.PositiveIntegerField("Position", default=0)
     is_active = models.BooleanField("Visible", default=True)
 
@@ -574,6 +579,15 @@ class City(TimeStamped):
     @property
     def display_heading(self):
         return self.heading or f"Homam & Pooja Services in {self.name}"
+
+    def available_services(self):
+        """City's own ticked services, else the country's ticked services, else every active service."""
+        from services.models import Service
+        for chosen in (self.services, self.country.services):
+            qs = chosen.filter(is_active=True)
+            if qs.exists():
+                return qs
+        return Service.objects.filter(is_active=True)
 
 
 # ---------------------------------------------------------------- Enquiries

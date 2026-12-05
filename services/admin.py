@@ -1,4 +1,6 @@
+from django import forms
 from django.contrib import admin
+from django.contrib.admin.widgets import FilteredSelectMultiple
 
 from core.admin import thumb
 
@@ -43,11 +45,33 @@ class ServiceImageInline(admin.TabularInline):
     fields = ("image", "order")
 
 
+class ServiceAdminForm(forms.ModelForm):
+    """Adds a Countries picker to the service page (it edits Country.services from this side)."""
+    countries = forms.ModelMultipleChoiceField(
+        queryset=None, required=False, label="Show in countries",
+        widget=FilteredSelectMultiple("countries", is_stacked=False),
+        help_text="Countries that list this service. A country with NO services ticked shows every service, "
+                  "so leaving this empty does not hide the service there.",
+    )
+
+    class Meta:
+        model = Service
+        fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from core.models import Country
+        self.fields["countries"].queryset = Country.objects.all()
+        if self.instance.pk:
+            self.fields["countries"].initial = self.instance.countries.all()
+
+
 @admin.register(Service)
 class ServiceAdmin(admin.ModelAdmin):
+    form = ServiceAdminForm
     list_display = ("name", "image_thumb", "category", "price_display", "online_enabled", "offline_enabled", "is_featured", "order", "is_active")
     list_editable = ("online_enabled", "offline_enabled", "is_featured", "order", "is_active")
-    list_filter = ("category", "online_enabled", "offline_enabled", "is_featured", "is_active")
+    list_filter = ("category", "countries", "online_enabled", "offline_enabled", "is_featured", "is_active")
     actions = ["turn_online_on", "turn_online_off", "turn_offline_on", "turn_offline_off"]
     search_fields = ("name", "short_description")
     prepopulated_fields = {"slug": ("name",)}
@@ -62,10 +86,16 @@ class ServiceAdmin(admin.ModelAdmin):
         ("Service mode", {"fields": (("online_enabled", "offline_enabled"),),
                           "description": "Switch Online and / or Offline on for this service. Keep at least one on."}),
         ("Display", {"fields": (("is_featured", "is_active", "order"), "show_on_services")}),
+        ("Countries", {"fields": ("countries",)}),
         ("Online Pooja page", {"fields": ("online_image", "online_order"),
                                "description": "Used when “Online / Offline” is Online or Both."}),
         ("SEO (Google search)", {"fields": ("meta_title", "meta_description", "meta_keywords"), "classes": ("collapse",)}),
     )
+
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        if "countries" in form.cleaned_data:
+            form.instance.countries.set(form.cleaned_data["countries"])
 
     @admin.display(description="Image")
     def image_thumb(self, obj):

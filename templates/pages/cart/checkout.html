@@ -2,7 +2,7 @@
 {# CHECKOUT – saves a Booking, then opens Razorpay #}
 {% load static site_tags %}
 {% block title %}Checkout | {{ site.site_name }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.5">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.7">{% endblock %}
 {% block content %}
   <section class="cart-hero"><div class="container text-center"><h1 data-anim="fade-up">Checkout</h1><div class="ornament" data-anim="zoom-in"><span class="ms">spa</span></div>
     <div class="steps" data-anim="fade-up"><span class="done"><span class="ms">shopping_cart</span>Cart</span><i></i><span class="now"><span class="ms">edit_note</span>Details</span><i></i><span><span class="ms">payments</span>Payment</span></div></div></section>
@@ -14,10 +14,13 @@
         <div class="checkout-body">
           {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}
           <div class="form-grid">
-            {% for field in form %}{% if field.name != 'agree' %}
-            <div class="field {% if field.name in 'address participant_names notes' %}full{% endif %} {% if field.errors %}has-error{% endif %}">
+            {% for field in form %}{% if field.name != 'agree' and field.name != 'phone_code' %}
+            <div class="field {% if field.name in 'address participant_names notes' %}full{% endif %} {% if field.errors or field.name == 'phone' and form.phone_code.errors %}has-error{% endif %}">
               <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="req">*</span>{% endif %}</label>
-              {{ field }}{% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}{{ field.errors }}
+              {% if field.name == 'phone' %}
+                {# country code picked from the chosen location / typed country – the customer can change it #}
+                <div class="phone-input">{{ form.phone_code }}{{ field }}</div>{{ form.phone_code.errors }}
+              {% else %}{{ field }}{% endif %}{% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}{{ field.errors }}
             </div>
             {% endif %}{% endfor %}
             <div class="field full check {% if form.agree.errors %}has-error{% endif %}"><label><input type="checkbox" name="agree" {% if form.agree.value %}checked{% endif %}> {{ form.agree.label }}</label>{{ form.agree.errors }}</div>
@@ -38,4 +41,21 @@
       </aside>
     </form>
   </section>
+{% endblock %}
+{% block extra_js %}
+{{ phone_lookup|json_script:"phoneLookup" }}
+<script>
+/* typing a country (USA, United Kingdom, Dubai…) selects its phone code, until the customer picks one themselves */
+(function () {
+  var map = JSON.parse(document.getElementById("phoneLookup").textContent);
+  var country = document.querySelector("[name=country]"), code = document.querySelector("[name=phone_code]");
+  if (!country || !code) return;
+  var touched = false;
+  code.addEventListener("change", function () { touched = true; });
+  country.addEventListener("input", function () {
+    var iso = map[country.value.trim().toLowerCase().replace(/\.$/, "")];
+    if (iso && !touched) code.value = iso;
+  });
+})();
+</script>
 {% endblock %}

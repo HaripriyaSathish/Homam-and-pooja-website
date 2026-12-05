@@ -487,3 +487,10 @@
 .sum-location b { color: var(--red); font-size: .95rem; }
 .sum-item small.sum-loc { color: var(--red); display: flex; align-items: center; gap: 2px; }
 .sum-item small.sum-loc .ms { font-size: 1em; }
+
+/* checkout phone: country code + number in one box */
+.phone-input { display: flex; border: 1px solid var(--border); border-radius: 10px; background: #fff; overflow: hidden; }
+.phone-input:focus-within { border-color: var(--gold, #EBC27A); box-shadow: 0 0 0 3px rgba(235, 194, 122, .25); }
+.phone-input select { flex: 0 0 132px; width: 132px; max-width: 45%; text-overflow: ellipsis; border: 0 !important; border-right: 1px solid var(--border) !important;
+  border-radius: 0 !important; background: #FFF7EA; padding: 0 8px; font-size: .9rem; box-shadow: none !important; }
+.phone-input input { flex: 1 1 auto; min-width: 0; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }

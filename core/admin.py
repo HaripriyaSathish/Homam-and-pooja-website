@@ -456,13 +456,28 @@ class CityInline(admin.TabularInline):
 
 @admin.register(Country)
 class CountryAdmin(admin.ModelAdmin):
-    list_display = ("name", "code", "city_count", "order", "is_active")
+    list_display = ("name", "code", "city_count", "service_count", "order", "is_active")
     list_editable = ("order", "is_active")
     inlines = [CityInline]
+    filter_horizontal = ("services",)
+    fieldsets = (
+        ("Country", {"fields": ("name", "code", ("order", "is_active"))}),
+        ("Services available in this country", {
+            "fields": ("services",),
+            "description": "Move services to the right box to show only those in this country. "
+                           "Leave the right box empty to show ALL services. "
+                           "You can also choose countries on each service's own edit page.",
+        }),
+    )
 
     @admin.display(description="Cities")
     def city_count(self, obj):
         return obj.cities.count()
+
+    @admin.display(description="Services")
+    def service_count(self, obj):
+        n = obj.services.count()
+        return n if n else "All"
 
 
 @admin.register(City)

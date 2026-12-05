@@ -15,6 +15,7 @@ from core.views import get_page
 from services.models import Service, ServicePackage
 
 from . import payments
+from . import phone_codes
 from .cart import Cart, chosen_location
 from .emails import send_booking_emails
 from .forms import CheckoutForm
@@ -114,6 +115,7 @@ def checkout(request):
     return render(request, "pages/cart/checkout.html", {
         "page": get_page("cart", "Cart"), "form": form, "lines": lines,
         "subtotal": subtotal, "additional": extra, "total": total, "chosen_location": loc,
+        "phone_lookup": phone_codes.js_lookup(),
     })
 
 

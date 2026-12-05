@@ -75,9 +75,7 @@ def location_detail(request, slug):
     from bookings.cart import set_location
     set_location(request, city)   # services added to the cart from here are booked for this city
     # nothing ticked under "Services available here" = every active service; tick some to limit this city
-    services = city.services.filter(is_active=True)
-    if not services.exists():
-        services = Service.objects.filter(is_active=True)
+    services = city.available_services()
     return service_listing(request, services, page=get_page("locations", "Locations"), extra={
         "city": city,
         "banner_title": city.heading or f"Services in {city.name}",
