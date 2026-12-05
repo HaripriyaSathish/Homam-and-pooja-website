@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static site_tags %}
+{% block title %}Booking Confirmed | {{ site.site_name }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.4">{% endblock %}
+{% block content %}
+  <section class="section result-section">
+    <div class="container narrow">
+      <div class="pay-card success" data-anim="zoom-in">
+        <div class="success-burst"><span class="ms">check</span></div>
+        <h2>Booking Confirmed!</h2>
+        <p>Thank you, {{ booking.full_name }}. Your payment was successful.</p>
+        <div class="receipt">
+          <div><span>Booking No.</span><b>{{ booking.booking_id }}</b></div>
+          {% if booking.invoice_number %}<div><span>Invoice No.</span><b>{{ booking.invoice_number }}</b></div>{% endif %}
+          <div><span>Payment ID</span><b>{{ booking.razorpay_payment_id|default:"—" }}</b></div>
+          <div><span>Amount Paid</span><b>₹{{ booking.total|inr }}</b></div>
+          {% if booking.preferred_date %}<div><span>Preferred Date</span><b>{{ booking.preferred_date|date:"d M Y" }}</b></div>{% endif %}
+          {% for item in booking.items.all %}<div><span>{{ item.service_name }}{% if item.package_name %} ({{ item.package_name }}){% endif %}</span><b>× {{ item.quantity }}</b></div>{% endfor %}
+        </div>
+        <p class="secure-note"><span class="ms">mail</span>A confirmation email with your invoice has been sent to {{ booking.email }}. Our team will contact you with the schedule.</p>
+        <div class="success-actions" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a href="{% url 'bookings:invoice' booking.booking_id %}?download=1" class="btn btn-outline"><span class="ms">download</span> Download Invoice</a>
+          <a href="{% url 'core:home' %}" class="btn btn-red">Back to Home <span class="ms">arrow_forward</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

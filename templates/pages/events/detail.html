@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ event.title }} | {{ site.site_name }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.4">{% endblock %}
+{% block content %}
+  {% url 'core:events' as events_url %}
+  {% include "includes/page_banner.html" with title=event.title subtitle=event.event_type crumbs=None %}
+  <section class="section">
+    <div class="container detail-grid">
+      <div class="detail-media" data-anim="fade-left"><img src="{{ event.image.url }}" alt="{{ event.title }}"></div>
+      <div class="detail-text" data-anim="fade-right">
+        <div class="event-meta">
+          {% if event.start_date %}<span><span class="ms">calendar_month</span>{{ event.start_date|date:"d M Y" }}{% if event.end_date %} – {{ event.end_date|date:"d M Y" }}{% endif %}</span>{% endif %}
+          {% if event.venue %}<span><span class="ms">location_on</span>{{ event.venue }}</span>{% endif %}
+        </div>
+        {% for p in event.description.splitlines %}{% if p %}<p>{{ p }}</p>{% endif %}{% endfor %}
+        <a href="{{ event.book_url }}" class="btn btn-red">{{ event.button_text }} <span class="ms">arrow_forward</span></a>
+        <a href="{% url 'core:events' %}" class="btn btn-outline">All Events</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "admin/change_form.html" %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  .page-sections h2 { font-size: 15px; }
+  .page-sections td { vertical-align: middle; }
+  .page-sections td.field-order input { width: 4em; }
+  .page-sections td.original p { display: none; }
+  .page-sections td.field-edit_link a.button { white-space: nowrap; padding: 7px 14px; }
+  .page-sections td.field-heading_text p { font-weight: 600; }
+  .add-section-bar { margin: -10px 0 30px; padding: 14px 16px; border: 2px dashed var(--hairline-color, #ccc);
+                     border-radius: 8px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .add-section-bar .button { font-size: 14px; padding: 9px 16px; }
+  .add-section-bar span { color: var(--body-quiet-color, #666); }
+</style>
+{% endblock %}
+
+{% block object-tools-items %}
+  {% if original %}
+    <li><a href="{{ original.get_absolute_url }}" target="_blank">View page on website ↗</a></li>
+    <li><a href="{% url 'admin:core_section_add' %}?page={{ original.pk }}">＋ Add a section</a></li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
+
+{% block after_related_objects %}
+  {{ block.super }}
+  {% if original %}
+    <div class="add-section-bar" id="add-section">
+      <a class="button default" href="{% url 'admin:core_section_add' %}?page={{ original.pk }}">＋ Add a new section to “{{ original.title }}”</a>
+      <span>Change the numbers in “Position on page” to reorder, untick “Visible” to hide a section, then press Save.
+        Click “Edit section” to change a section's text, images and cards.</span>
+    </div>
+  {% else %}
+    <p class="help">Save the page first, then you can add sections to it.</p>
+  {% endif %}
+{% endblock %}
+
+{% block admin_change_form_document_ready %}{{ block.super }}
+<script>
+  // Put the section list (the part people edit most) right below the page name, above banner/menu/SEO.
+  document.addEventListener("DOMContentLoaded", function () {
+    var group = document.querySelector(".inline-group .page-sections") && document.querySelector(".inline-group .page-sections").closest(".inline-group");
+    var bar = document.getElementById("add-section");
+    var first = document.querySelector("fieldset.module");
+    if (group && first) { first.after(group); if (bar) group.after(bar); }
+  });
+</script>
+{% endblock %}

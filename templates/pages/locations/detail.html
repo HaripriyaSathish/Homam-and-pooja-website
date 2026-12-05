@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{# LOCATION (CITY) PAGE – content: admin → Locations – Cities & States. Uses the LOGO IMAGE from Website Settings. #}
+{% load static site_tags %}
+{% block title %}{{ city.display_heading }} | {{ site.site_name }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.4">{% endblock %}
+{% block content %}
+  <section class="location-hero" {% if city.banner_image %}style="--banner:url('{{ city.banner_image.url }}')"{% endif %}>
+    <div class="container location-hero-inner">
+      <div class="location-logo" data-anim="zoom-in">
+        {% if site.footer_logo_image %}<img src="{{ site.footer_logo_image.url }}" alt="{{ site.site_name }}">{% endif %}
+      </div>
+      <nav class="crumbs" data-anim="fade-up"><a href="{% url 'core:home' %}"><span class="ms">home</span>Home</a><span>/</span><a href="{% url 'core:locations' %}">Locations</a><span>/</span><b>{{ city.name }}</b></nav>
+      <h1 data-anim="fade-up" data-delay="100">{{ city.display_heading }}</h1>
+      <p class="location-country" data-anim="fade-up" data-delay="150"><span class="ms">location_on</span>{{ city.name }}, {{ city.country.name }}</p>
+      <div class="ornament light" data-anim="zoom-in"><span class="ms">spa</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow text-center">
+      {% for p in city.intro|paragraphs %}<p class="lead" data-anim="fade-up">{{ p }}</p>{% endfor %}
+      {% for p in city.content|paragraphs %}<p data-anim="fade-up" data-delay="100">{{ p }}</p>{% endfor %}
+      <div class="chips center" data-anim="fade-up">
+        <span class="chip"><span class="ms">smart_display</span>Live online participation</span>
+        <span class="chip"><span class="ms">groups</span>Experienced priests</span>
+        <span class="chip"><span class="ms">local_shipping</span>Prasadam courier</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      {% include "includes/section_title.html" with heading="Services in "|add:city.name sub="Book online – performed with your name, gotram and nakshatram" %}
+      <div class="service-grid">
+        {% for service in services %}{% include "includes/service_card.html" with delay=forloop.counter0 %}{% endfor %}
+      </div>
+      <div class="text-center mt-30"><a href="{% url 'services:list' %}" class="btn btn-gold">View All Services <span class="ms">arrow_forward</span></a></div>
+    </div>
+  </section>
+
+  {% if nearby %}
+  <section class="section">
+    <div class="container">
+      {% include "includes/section_title.html" with heading="Other locations in "|add:city.country.name %}
+      <div class="city-grid">
+        {% for c in nearby %}<a href="{{ c.get_absolute_url }}" class="city-card" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 60 %}"><span class="city-badge">{{ c.code|default:c.name|slice:':2'|upper }}</span><b>{{ c.name }}</b><span class="ms arrow">arrow_forward</span></a>{% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+{% endblock %}

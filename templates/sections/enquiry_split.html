@@ -1,0 +1,25 @@
+{% load site_tags %}
+{# SHARED – red heading box + enquiry form (Figma: Planning a Kumbabhishekam Ceremony?). Strict checks: core/forms.py + main.js #}
+<section class="tp tp-enquiry" id="enquiry">
+  <div class="tp-enquiry-grid">
+    <div class="tp-enquiry-box" data-anim="fade-right">
+      <span class="ms tp-flower">spa</span>
+      <h2>{{ section.heading }}{% if section.highlight %}<br>{{ section.highlight }}{% endif %}</h2>
+      {% for p in section.paragraphs %}<p>{{ p }}</p>{% endfor %}
+    </div>
+    <form method="post" action="{{ request.path }}#enquiry" class="tp-form js-validate" novalidate data-anim="fade-left">
+      {% csrf_token %}
+      {% with f=contact_form %}
+      <div class="field with-icon {% if f.name.errors %}has-error{% endif %}"><span class="ms field-icon">person</span>{{ f.name }}<small class="field-error">{{ f.name.errors.0 }}</small></div>
+      <div class="field with-icon {% if f.phone.errors %}has-error{% endif %}"><span class="ms field-icon">call</span>{{ f.phone }}<small class="field-error">{{ f.phone.errors.0 }}</small></div>
+      <div class="field with-icon {% if f.email.errors %}has-error{% endif %}"><span class="ms field-icon">mail</span>{{ f.email }}<small class="field-error">{{ f.email.errors.0 }}</small></div>
+      <div class="field with-icon {% if f.pooja_name.errors %}has-error{% endif %}"><span class="ms field-icon">local_fire_department</span>{{ f.pooja_name }}<small class="field-error">{{ f.pooja_name.errors.0 }}</small></div>
+      <div class="tp-form-left">
+        <div class="field with-icon {% if f.preferred_date.errors %}has-error{% endif %}"><span class="ms field-icon">calendar_month</span>{{ f.preferred_date }}<small class="field-error">{{ f.preferred_date.errors.0 }}</small></div>
+        <button class="tp-btn" type="submit">{{ section.button_text|default:"Submit Enquiry" }} <span class="ms">arrow_forward</span></button>
+      </div>
+      <div class="field with-icon textarea {% if f.message.errors %}has-error{% endif %}"><span class="ms field-icon">chat_bubble</span>{{ f.message }}<small class="field-error">{{ f.message.errors.0 }}</small></div>
+      {% endwith %}
+    </form>
+  </div>
+</section>

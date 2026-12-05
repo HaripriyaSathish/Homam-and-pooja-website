@@ -1,0 +1,11 @@
+{% include "emails/_layout_top.html" %}
+<h2 style="font-family:Georgia,serif;color:#9B0E07;margin:0 0 8px">New website enquiry</h2>
+<table width="100%" cellpadding="6" cellspacing="0" style="font-size:14px">
+<tr><td><b>Name</b></td><td>{{ enquiry.name }}</td></tr>
+<tr><td><b>Phone</b></td><td>{{ enquiry.phone }}</td></tr>
+<tr><td><b>Email</b></td><td>{{ enquiry.email }}</td></tr>
+<tr><td><b>Pooja</b></td><td>{{ enquiry.pooja_name|default:"-" }}</td></tr>
+<tr><td><b>Preferred date</b></td><td>{{ enquiry.preferred_date|date:"d M Y"|default:"-" }}</td></tr>
+<tr><td><b>Message</b></td><td>{{ enquiry.message|linebreaksbr|default:"-" }}</td></tr>
+</table>
+{% include "emails/_layout_bottom.html" %}

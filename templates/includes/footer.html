@@ -1,0 +1,48 @@
+{% load static %}
+{# FOOTER – texts, phones, email, social links & logo: admin → Site Settings. Footer links: admin → Website Pages (“Show in footer”). #}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand" data-anim="fade-up">
+      <a href="{% url 'core:home' %}" class="footer-logo">
+        {% if site.footer_logo_image %}<img src="{{ site.footer_logo_image.url }}" alt="{{ site.site_name }}">{% else %}<span>{{ site.site_name }}</span>{% endif %}
+      </a>
+      {% if site.tagline %}<p class="footer-tagline">{{ site.tagline }}</p>{% endif %}
+    </div>
+
+    <div data-anim="fade-up" data-delay="100">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        {% for p in footer_pages %}{% if forloop.counter <= 3 %}<li><a href="{{ p.get_absolute_url }}">{{ p.menu_title|default:p.title }}</a></li>{% endif %}{% endfor %}
+        <li><a href="{% url 'online_pooja' %}">Online Pooja</a></li>
+      </ul>
+    </div>
+
+    <div data-anim="fade-up" data-delay="200">
+      <h4>More Links</h4>
+      <ul class="footer-links">
+        {% for p in footer_pages %}{% if forloop.counter > 3 %}<li><a href="{{ p.get_absolute_url }}">{{ p.menu_title|default:p.title }}</a></li>{% endif %}{% endfor %}
+      </ul>
+    </div>
+
+    <div data-anim="fade-up" data-delay="300">
+      <h4>Contact Us</h4>
+      <ul class="footer-contact">
+        {% if site.phone_primary %}<li><span class="ms">call</span><a href="tel:{{ site.phone_primary|cut:' ' }}">{{ site.phone_primary }}</a></li>{% endif %}
+        {% if site.phone_secondary %}<li><span class="ms">call</span><a href="tel:{{ site.phone_secondary|cut:' ' }}">{{ site.phone_secondary }}</a></li>{% endif %}
+        {% if site.email %}<li><span class="ms">mail</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+      </ul>
+      <div class="social-row">
+        <a href="{% firstof site.youtube_url '#' %}" {% if site.youtube_url %}target="_blank" rel="noopener"{% endif %} aria-label="YouTube"><span class="ms">smart_display</span></a>
+        <a href="{% firstof site.facebook_url '#' %}" {% if site.facebook_url %}target="_blank" rel="noopener"{% endif %} aria-label="Website"><span class="ms">language</span></a>
+        <a href="{% firstof site.instagram_url '#' %}" {% if site.instagram_url %}target="_blank" rel="noopener"{% endif %} aria-label="Instagram"><span class="ms">photo_camera</span></a>
+      </div>
+    </div>
+  </div>
+  <img class="footer-deepam" src="{% static 'img/footer-deepam.webp' %}" alt="" aria-hidden="true" loading="lazy">
+  <div class="footer-bottom">
+    <div class="container">
+      <span>{{ site.copyright_text|default:"© 2026 Homam & Pooja Services. All Rights Reserved." }}</span>
+      {% if site.footer_credit %}<span class="sep">|</span><span>{{ site.footer_credit }}</span>{% endif %}
+    </div>
+  </div>
+</footer>

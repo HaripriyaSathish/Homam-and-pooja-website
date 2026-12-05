@@ -1,0 +1,15 @@
+{% load site_tags %}
+<article class="service-card" data-anim="fade-up" data-delay="{% widthratio delay|default:0 1 80 %}">
+  <a href="{{ service.get_absolute_url }}" class="service-img">
+    <img src="{{ service.image.url }}" alt="{{ service.name }}" loading="lazy">
+    {% if service.mode == 'online' %}<span class="mode-badge">Online</span>{% elif service.mode == 'offline' %}<span class="mode-badge offline">In person</span>{% endif %}
+  </a>
+  <div class="service-body">
+    <h3><a href="{{ service.get_absolute_url }}">{{ service.name }}</a></h3>
+    <div class="price">₹{{ service.min_price|inr }}{% if service.has_range %} – ₹{{ service.top_price|inr }}{% endif %}</div>
+    <form method="post" action="{% url 'bookings:cart_add' service.id %}" class="js-add-cart">
+      {% csrf_token %}
+      <button type="submit" class="btn-cart">Add to Cart</button>
+    </form>
+  </div>
+</article>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% comment %}
+  HOME PAGE
+  - Banner slider  → admin: Home Banner Slides
+  - All sections   → admin: Page Sections (filter page = Home). Each section's design file is in pages/home/sections/
+{% endcomment %}
+{% load static %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+  {% include "pages/home/hero_slider.html" %}
+  {% include "includes/sections_loop.html" %}
+{% endblock %}

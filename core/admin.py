@@ -1,0 +1,497 @@
+import types
+
+from django import forms
+from django.contrib import admin, messages
+from django.shortcuts import redirect
+from django.urls import path, reverse
+from django.utils.html import format_html
+
+from .models import (City, ContactEnquiry, Country, Event, GalleryImage, HeroSlide, Mantra, Page, Section,
+                     SectionItem, SiteSettings, Testimonial, Video)
+
+
+def thumb(image, size=60):
+    if image:
+        return format_html('<img src="{}" style="height:{}px;width:auto;border-radius:6px;object-fit:cover">', image.url, size)
+    return "—"
+
+
+# --------------------------------------------------------------- Menu order on the admin home page
+MODEL_ORDER = [
+    # 1. Website content
+    "SiteSettings", "Page", "Section", "HeroSlide", "Testimonial", "Video", "GalleryImage", "Event", "Mantra",
+    "Country", "City", "ContactEnquiry",
+    # 2. Services
+    "ServiceCategory", "Service",
+    # 3. Bookings
+    "Booking",
+]
+_original_get_app_list = admin.AdminSite.get_app_list
+
+
+def _ordered_app_list(self, request, app_label=None):
+    apps = _original_get_app_list(self, request, app_label)
+    for app in apps:
+        app["models"].sort(key=lambda m: MODEL_ORDER.index(m["object_name"]) if m["object_name"] in MODEL_ORDER else 99)
+    return apps
+
+
+admin.site.get_app_list = types.MethodType(_ordered_app_list, admin.site)
+
+
+# --------------------------------------------------------------- Website settings (single record)
+class SiteSettingsForm(forms.ModelForm):
+    # The saved password is never shown again; leaving the box empty keeps it.
+    smtp_password = forms.CharField(
+        label="SMTP password", required=False, strip=False,
+        widget=forms.PasswordInput(render_value=False, attrs={"autocomplete": "new-password"}),
+        help_text="For Gmail use a 16-letter App Password (Google Account → Security → App passwords). "
+                  "Leave empty to keep the saved password.")
+    clear_smtp_password = forms.BooleanField(label="Remove saved SMTP password", required=False)
+
+    class Meta:
+        model = SiteSettings
+        fields = "__all__"
+
+    def clean(self):
+        data = super().clean()
+        if data.get("clear_smtp_password"):
+            data["smtp_password"] = ""
+        elif not data.get("smtp_password") and self.instance.pk:
+            data["smtp_password"] = self.instance.smtp_password
+        return data
+
+
+@admin.register(SiteSettings)
+class SiteSettingsAdmin(admin.ModelAdmin):
+    form = SiteSettingsForm
+    fieldsets = (
+        ("Logo & Name", {"fields": ("site_name", "tagline", "logo", "logo_preview", "footer_logo", "footer_logo_preview")}),
+        ("Contact Details", {"fields": ("phone_primary", "phone_secondary", "whatsapp_number", "email", "address",
+                                        "map_embed_url", "directions_url")}),
+        ("Social Media Links", {"fields": ("facebook_url", "instagram_url", "youtube_url", "twitter_url")}),
+        ("Footer", {"fields": ("footer_about", "copyright_text", "footer_credit")}),
+        ("Google Reviews Badge", {"fields": ("google_rating_label", "google_review_count", "google_reviews_url")}),
+        ("Booking & Payment", {"fields": ("booking_notification_email", "additional_charges",
+                                          "invoice_prefix", "invoice_business_name", ("gstin", "pan"), "invoice_terms"),
+                               "description": "Razorpay keys are kept safely in the .env file on the server."}),
+        ("Email (SMTP) Settings", {
+            "fields": ("smtp_host", ("smtp_port", "smtp_security"), "smtp_username", "smtp_password",
+                       "clear_smtp_password", "smtp_from_email", "smtp_status", "test_email_button"),
+            "description": "Booking confirmations and enquiry alerts are sent through this mail account. "
+                           "Save first, then use “Send test email” to check it works."}),
+        ("SEO (Google search) & Favicon", {
+            "fields": ("meta_title", "meta_description", "meta_keywords", "favicon", "favicon_preview"),
+            "description": "Defaults for the whole website. Each page and service can override these in its own SEO section."}),
+    )
+    readonly_fields = ("logo_preview", "footer_logo_preview", "favicon_preview", "smtp_status", "test_email_button")
+
+    @admin.display(description="Favicon preview")
+    def favicon_preview(self, obj):
+        return thumb(obj.favicon, 32)
+
+    @admin.display(description="Status")
+    def smtp_status(self, obj):
+        if obj.smtp_host and obj.smtp_username:
+            pw = "password saved" if obj.smtp_password else "no password saved"
+            return format_html('<b style="color:#1a7f37">Active</b> – sending through {} as {} ({})',
+                               obj.smtp_host, obj.smtp_username, pw)
+        return format_html('<b style="color:#b35900">Not set up</b> – emails are only printed in the server terminal.')
+
+    @admin.display(description="Test")
+    def test_email_button(self, obj):
+        return format_html('<a class="button" href="{}">Send test email</a> '
+                           '<span style="color:#666">to {}</span>',
+                           reverse("admin:core_sitesettings_test_email"),
+                           obj.alert_email or "your admin account email")
+
+    def get_urls(self):
+        return [path("test-email/", self.admin_site.admin_view(self.test_email_view),
+                     name="core_sitesettings_test_email")] + super().get_urls()
+
+    def test_email_view(self, request):
+        from bookings.emails import send_test_email
+
+        site = SiteSettings.load()
+        to = site.alert_email or request.user.email
+        back = redirect(reverse("admin:core_sitesettings_change", args=[site.pk]))
+        if not self.has_change_permission(request, site):
+            return back
+        if not to:
+            messages.error(request, "Add a “Send new-booking alerts to” address (or an email on your admin user) first.")
+            return back
+        try:
+            send_test_email(to, site)
+        except Exception as exc:
+            messages.error(request, f"Test email failed: {exc}")
+        else:
+            if site.smtp_host and site.smtp_username:
+                messages.success(request, f"Test email sent to {to}. Check the inbox (and spam folder).")
+            else:
+                messages.warning(request, "SMTP is not set up, so the test email was only printed in the server terminal.")
+        return back
+
+    @admin.display(description="Header logo preview")
+    def logo_preview(self, obj):
+        return thumb(obj.logo, 70)
+
+    @admin.display(description="Footer logo preview")
+    def footer_logo_preview(self, obj):
+        return thumb(obj.footer_logo_image, 70)
+
+    def has_add_permission(self, request):
+        return not SiteSettings.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        obj = SiteSettings.load()
+        return redirect(reverse("admin:core_sitesettings_change", args=[obj.pk]))
+
+
+# --------------------------------------------------------------- Pages & sections
+# Which boxes each section design actually uses (the rest are hidden on the section form).
+SECTION_FIELDS = {
+    "intro_split": ["tag_line", "heading", "highlight", "description", "image", "image_position", "button_text", "button_link"],
+    "card_grid": ["tag_line", "heading", "sub_heading"],
+    "info_cards": ["tag_line", "heading", "sub_heading"],
+    "banner_cta": ["heading", "highlight", "description", "background_image", "button_text", "button_link"],
+    "stats": ["heading", "background_image"],
+    "feature_boxes": ["tag_line", "heading", "sub_heading"],
+    "pricing_split": ["tag_line", "heading", "highlight", "description", "extra_text", "image", "image_2",
+                      "button_text", "button_link"],
+    "videos": ["tag_line", "heading", "sub_heading", "button_text", "button_link"],
+    "reviews": ["heading", "sub_heading"],
+    "cta_banner": ["heading", "description", "image", "background_image", "button_text", "button_link"],
+    "simple_cta": ["heading", "description", "button_text", "button_link"],
+    "who_we_are": ["heading", "description"],
+    "checklist_split": ["heading", "description", "image", "image_position", "button_text", "button_link"],
+    "gallery_grid": ["tag_line", "heading", "sub_heading"],
+    "contact_cards": [],
+    "contact_form": ["heading", "highlight", "description", "image", "button_text"],
+    "map": ["heading", "button_text"],
+    "featured_services": ["tag_line", "heading", "sub_heading", "button_text", "button_link", "service_category", "item_limit"],
+    "rich_text": ["tag_line", "heading", "sub_heading", "description", "image", "button_text", "button_link"],
+    "page_intro": ["heading", "highlight", "description", "image", "image_position", "button_text", "button_link"],
+    "topic_split": ["heading", "description", "image", "image_position"],
+    "topic_list": ["heading", "description", "image", "image_position"],
+    "occasion_banner": ["heading", "description", "image"],
+    "type_cards": ["heading", "description"],
+    "red_split": ["heading", "description", "image", "image_position"],
+    "process_steps": ["heading", "description"],
+    "enquiry_split": ["heading", "highlight", "description", "extra_text", "button_text"],
+}
+# What the "items" list means for designs that have one.
+SECTION_ITEM_HINTS = {
+    "intro_split": "Icon features beside the text: icon + title + short text.",
+    "card_grid": "One item per card: image, title, short text, button text + link.",
+    "info_cards": "One item per card: image, icon, title, short text.",
+    "banner_cta": "Small chips on the banner: title only (icon optional).",
+    "stats": "One item per counter: number in “Number / value”, label in “Title”.",
+    "feature_boxes": "One item per red box: icon, title, short text.",
+    "pricing_split": "Tick points in the price panel: title only.",
+    "checklist_split": "One item per tick-list line: title (short text optional).",
+    "topic_split": "One item per box: icon + title (e.g. “Naming ceremony (Namakaranam pooja)”). Two boxes per row.",
+    "topic_list": "One item per bullet line: title only.",
+    "occasion_banner": "One item per small tile: icon + title (e.g. Navaratri Pooja). Add a link to open a page.",
+    "type_cards": "One item per card: image, title (e.g. “1. Aavarthana Kumbabhishekam”), short text, link for More Info.",
+    "process_steps": "One item per step, in order: image + title. Steps are numbered automatically.",
+}
+SECTION_CONTENT_NOTES = {
+    "contact_cards": "This design shows the address, phone and email from Website Settings → Contact Details.",
+    "reviews": "Reviews come from “Google Reviews / Testimonials”.",
+    "videos": "Videos come from the “Videos” menu.",
+    "gallery_grid": "Photos come from the “Gallery Photos” menu.",
+    "map": "The map comes from Website Settings → Contact Details → Google Map embed link.",
+    "page_intro": "Wrap words in **double stars** to show them bold red, e.g. **Pooja service Online**. "
+                  "“Highlighted heading words” go on a second line.",
+    "enquiry_split": "The enquiry form is added automatically. “Extra text” pre-fills the Pooja Name box (e.g. Kumbabhishekam).",
+    "featured_services": "Services come from the Services menu (choose a category below, or leave empty for featured ones).",
+}
+
+
+class SectionLinkInline(admin.TabularInline):
+    model = Section
+    extra = 0
+    fields = ("order", "preview", "design", "heading_text", "is_active", "edit_link")
+    readonly_fields = ("preview", "design", "heading_text", "edit_link")
+    show_change_link = False
+    verbose_name = "Section"
+    verbose_name_plural = "Sections on this page – top to bottom"
+    classes = ("page-sections",)
+
+    def has_add_permission(self, request, obj=None):
+        return False  # new sections are added with the “Add a section” button, which opens the full form
+
+    @admin.display(description="Image")
+    def preview(self, obj):
+        return thumb(obj.image or obj.background_image, 40)
+
+    @admin.display(description="Design")
+    def design(self, obj):
+        return obj.get_layout_display().split(" (")[0]
+
+    @admin.display(description="Heading")
+    def heading_text(self, obj):
+        text = " ".join(t for t in (obj.heading, obj.highlight) if t) or obj.admin_label or "(no heading)"
+        return text if len(text) < 70 else text[:68] + "…"
+
+    @admin.display(description="")
+    def edit_link(self, obj):
+        return format_html('<a class="button" href="{}">Edit section</a>', reverse("admin:core_section_change", args=[obj.pk]))
+
+
+@admin.register(Page)
+class PageAdmin(admin.ModelAdmin):
+    list_display = ("title", "banner_thumb", "web_link", "edit_sections", "show_in_menu", "menu_order", "is_active")
+    list_display_links = ("title",)
+    list_editable = ("show_in_menu", "menu_order", "is_active")
+    search_fields = ("title", "slug")
+    prepopulated_fields = {"slug": ("title",)}
+    inlines = [SectionLinkInline]
+    save_on_top = True
+    fieldsets = (
+        ("Page", {"fields": ("title", "slug", "is_active")}),
+        ("Top Banner", {"fields": ("banner_tag", "banner_title", "banner_highlight", "banner_subtitle",
+                                   ("banner_image", "banner_preview"))}),
+        ("Menu", {"fields": ("menu_title", "show_in_menu", "show_in_footer", "menu_order"), "classes": ("collapse",)}),
+        ("SEO (Google search)", {"fields": ("meta_title", "meta_description", "meta_keywords"), "classes": ("collapse",)}),
+    )
+    readonly_fields = ("banner_preview",)
+
+    def get_prepopulated_fields(self, request, obj=None):
+        return {} if obj and obj.is_system else self.prepopulated_fields
+
+    def get_readonly_fields(self, request, obj=None):
+        # Built-in pages must keep their web address, or their link breaks.
+        return self.readonly_fields + (("slug",) if obj and obj.is_system else ())
+
+    @admin.display(description="Banner")
+    def banner_thumb(self, obj):
+        return thumb(obj.banner_image, 40)
+
+    @admin.display(description="Current banner")
+    def banner_preview(self, obj):
+        return thumb(obj.banner_image, 70)
+
+    @admin.display(description="Open page")
+    def web_link(self, obj):
+        url = obj.get_absolute_url()
+        return format_html('<a href="{}" target="_blank">{} ↗</a>', url, url)
+
+    @admin.display(description="Sections")
+    def edit_sections(self, obj):
+        return format_html('<a class="button" href="{}">✎ Edit page & {} sections</a>',
+                           reverse("admin:core_page_change", args=[obj.pk]), obj.sections.count())
+
+
+class SectionItemInline(admin.StackedInline):
+    model = SectionItem
+    extra = 0
+    fields = (("title", "value"), "description", ("icon", "image"), ("button_text", "link"), ("order", "is_active"))
+    classes = ("section-items",)
+
+
+@admin.register(Section)
+class SectionAdmin(admin.ModelAdmin):
+    list_display = ("__str__", "page", "layout_name", "image_thumb", "order", "is_active")
+    list_display_links = ("__str__",)
+    list_editable = ("order", "is_active")
+    list_filter = ("page", "layout", "is_active")
+    list_select_related = ("page",)
+    search_fields = ("heading", "admin_label", "description")
+    ordering = ("page__menu_order", "page", "order", "id")
+    inlines = [SectionItemInline]
+    save_on_top = True
+    fieldsets = (
+        ("Where is this section shown?", {"fields": ("page", "layout", ("order", "is_active"), "admin_label")}),
+        ("Headings & Text", {"fields": ("tag_line", "heading", "highlight", "sub_heading", "description", "extra_text")}),
+        ("Images", {"fields": (("image", "image_preview"), "image_2", "background_image", "image_position")}),
+        ("Button", {"fields": (("button_text", "button_link"),)}),
+        ("Services list options", {"fields": ("service_category", "item_limit")}),
+    )
+    readonly_fields = ("image_preview",)
+
+    def render_change_form(self, request, context, *args, **kwargs):
+        context.update({"section_fields": SECTION_FIELDS, "section_item_hints": SECTION_ITEM_HINTS,
+                        "section_content_notes": SECTION_CONTENT_NOTES})
+        obj = kwargs.get("obj")
+        page_id = obj.page_id if obj else request.GET.get("page")
+        context["back_page"] = Page.objects.filter(pk=page_id).first() if page_id else None
+        return super().render_change_form(request, context, *args, **kwargs)
+
+    def get_changeform_initial_data(self, request):
+        data = super().get_changeform_initial_data(request)
+        page_id = request.GET.get("page")
+        if page_id:
+            last = Section.objects.filter(page_id=page_id).order_by("-order").first()
+            data["order"] = (last.order + 1) if last else 1
+        return data
+
+    def _back_to_page(self, request, obj, default):
+        # “Save” returns to the page's section list; “Save and continue / add another” behave as usual.
+        if any(k in request.POST for k in ("_continue", "_addanother", "_saveasnew")) or "_popup" in request.POST:
+            return default
+        return redirect(reverse("admin:core_page_change", args=[obj.page_id]))
+
+    def response_add(self, request, obj, post_url_continue=None):
+        return self._back_to_page(request, obj, super().response_add(request, obj, post_url_continue))
+
+    def response_change(self, request, obj):
+        return self._back_to_page(request, obj, super().response_change(request, obj))
+
+    def delete_model(self, request, obj):
+        request._section_page_id = obj.page_id
+        super().delete_model(request, obj)
+
+    def response_delete(self, request, obj_display, obj_id):
+        page_id = getattr(request, "_section_page_id", None)
+        if page_id:
+            return redirect(reverse("admin:core_page_change", args=[page_id]))
+        return super().response_delete(request, obj_display, obj_id)
+
+    @admin.display(description="Design")
+    def layout_name(self, obj):
+        return obj.get_layout_display().split(" (")[0]
+
+    @admin.display(description="Image")
+    def image_thumb(self, obj):
+        return thumb(obj.image or obj.background_image, 40)
+
+    @admin.display(description="Current image")
+    def image_preview(self, obj):
+        return thumb(obj.image, 90)
+
+
+# --------------------------------------------------------------- Home slider & collections
+@admin.register(HeroSlide)
+class HeroSlideAdmin(admin.ModelAdmin):
+    list_display = ("title", "image_thumb", "layout", "button_text", "order", "is_active")
+    list_editable = ("order", "is_active")
+
+    @admin.display(description="Image")
+    def image_thumb(self, obj):
+        return thumb(obj.image)
+
+
+@admin.register(Testimonial)
+class TestimonialAdmin(admin.ModelAdmin):
+    list_display = ("name", "rating", "short_review", "time_label", "order", "is_active")
+    list_editable = ("order", "is_active")
+
+    @admin.display(description="Review")
+    def short_review(self, obj):
+        return (obj.review[:80] + "…") if len(obj.review) > 80 else obj.review
+
+
+@admin.register(Video)
+class VideoAdmin(admin.ModelAdmin):
+    list_display = ("title", "image_thumb", "youtube_url", "show_on_home", "show_on_gallery", "order", "is_active")
+    list_editable = ("show_on_home", "show_on_gallery", "order", "is_active")
+    fieldsets = (
+        ("Video", {"fields": ("title", "label", "youtube_url", "video_file", "thumbnail")}),
+        ("Where to show", {"fields": ("show_on_home", "show_on_gallery", "order", "is_active")}),
+    )
+
+    @admin.display(description="Cover")
+    def image_thumb(self, obj):
+        return thumb(obj.thumbnail)
+
+
+@admin.register(GalleryImage)
+class GalleryImageAdmin(admin.ModelAdmin):
+    list_display = ("__str__", "image_thumb", "is_large", "order", "is_active")
+    list_editable = ("is_large", "order", "is_active")
+
+    @admin.display(description="Photo")
+    def image_thumb(self, obj):
+        return thumb(obj.image)
+
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+    list_display = ("title", "image_thumb", "event_type", "start_date", "end_date", "order", "is_active")
+    list_editable = ("order", "is_active")
+    prepopulated_fields = {"slug": ("title",)}
+    autocomplete_fields = ("service",)
+    fieldsets = (
+        ("Event", {"fields": ("title", "slug", "event_type", "image", "description")}),
+        ("Dates & Venue", {"fields": (("start_date", "end_date"), "venue")}),
+        ("Booking button", {"fields": ("service", "button_text")}),
+        ("Display", {"fields": ("order", "is_active")}),
+    )
+
+    @admin.display(description="Image")
+    def image_thumb(self, obj):
+        return thumb(obj.image)
+
+
+@admin.register(Mantra)
+class MantraAdmin(admin.ModelAdmin):
+    list_display = ("name", "image_thumb", "deity", "order", "is_active")
+    list_editable = ("order", "is_active")
+    prepopulated_fields = {"slug": ("name",)}
+    fieldsets = (
+        ("Mantra card", {"fields": ("name", "slug", "deity", "image", "short_description")}),
+        ("About box (top of the mantra page)", {"fields": ("about_heading", "meaning")}),
+        ("Mantra verses – English / Tamil / Hindi tabs", {
+            "description": "Type the verses in English, one per line, and save. Tamil and Hindi are created automatically.",
+            "fields": ("content", "auto_translate", "content_tamil", "content_hindi", "audio_file")}),
+        ("Display", {"fields": ("order", "is_active")}),
+    )
+
+    @admin.display(description="Image")
+    def image_thumb(self, obj):
+        return thumb(obj.image)
+
+
+# --------------------------------------------------------------- Locations
+class CityInline(admin.TabularInline):
+    model = City
+    extra = 0
+    fields = ("name", "code", "order", "is_active")
+    show_change_link = True
+
+
+@admin.register(Country)
+class CountryAdmin(admin.ModelAdmin):
+    list_display = ("name", "code", "city_count", "order", "is_active")
+    list_editable = ("order", "is_active")
+    inlines = [CityInline]
+
+    @admin.display(description="Cities")
+    def city_count(self, obj):
+        return obj.cities.count()
+
+
+@admin.register(City)
+class CityAdmin(admin.ModelAdmin):
+    list_display = ("name", "country", "code", "order", "is_active")
+    list_editable = ("order", "is_active")
+    list_filter = ("country",)
+    search_fields = ("name",)
+    prepopulated_fields = {"slug": ("name",)}
+    filter_horizontal = ("services",)
+    fieldsets = (
+        ("Location", {"fields": ("country", "name", "code", "slug", ("order", "is_active"))}),
+        ("Location page content", {"fields": ("banner_image", "heading", "intro", "content")}),
+        ("Services shown on this location page", {"fields": ("services",)}),
+    )
+
+
+# --------------------------------------------------------------- Enquiries
+@admin.register(ContactEnquiry)
+class ContactEnquiryAdmin(admin.ModelAdmin):
+    list_display = ("name", "phone", "email", "pooja_name", "preferred_date", "status", "created_at")
+    list_editable = ("status",)
+    list_filter = ("status", "created_at")
+    search_fields = ("name", "phone", "email", "pooja_name")
+    readonly_fields = ("name", "phone", "email", "pooja_name", "preferred_date", "message", "created_at")
+    fieldsets = (
+        ("Enquiry from website", {"fields": ("name", "phone", "email", "pooja_name", "preferred_date", "message", "created_at")}),
+        ("Follow-up", {"fields": ("status", "admin_notes")}),
+    )
+
+    def has_add_permission(self, request):
+        return False

@@ -1,0 +1,18 @@
+{% include "emails/_layout_top.html" %}
+<h2 style="font-family:Georgia,serif;color:#9B0E07;margin:0 0 8px">🙏 Your booking is confirmed</h2>
+<p>Namaste {{ booking.full_name }},</p>
+<p>Thank you for booking with {{ site.site_name }}. We have received your payment and your sacred service is confirmed. Our team will contact you shortly with the schedule{% if booking.mode == 'online' %} and the live video link{% endif %}.</p>
+<table width="100%" cellpadding="6" cellspacing="0" style="background:#FFF7EA;border-radius:10px;font-size:14px">
+<tr><td><b>Booking No.</b></td><td>{{ booking.booking_id }}</td></tr>
+{% if booking.invoice_number %}<tr><td><b>Invoice No.</b></td><td>{{ booking.invoice_number }}</td></tr>{% endif %}
+<tr><td><b>Payment ID</b></td><td>{{ booking.razorpay_payment_id }}</td></tr>
+<tr><td><b>Paid on</b></td><td>{{ booking.paid_at|date:"d M Y, h:i A" }}</td></tr>
+<tr><td><b>Mode</b></td><td>{{ booking.get_mode_display }}</td></tr>
+{% if booking.preferred_date %}<tr><td><b>Preferred date</b></td><td>{{ booking.preferred_date|date:"d M Y" }}</td></tr>{% endif %}
+{% if booking.gotra or booking.nakshatra %}<tr><td><b>Gotram / Nakshatram</b></td><td>{{ booking.gotra|default:"-" }} / {{ booking.nakshatra|default:"-" }}</td></tr>{% endif %}
+</table>
+{% include "emails/_items.html" %}
+{% if has_invoice %}<p style="background:#FFF7EA;border-left:4px solid #9B0E07;padding:10px 14px;border-radius:6px">📄 Your invoice <b>{{ booking.invoice_number }}</b> is attached to this email as a PDF.</p>{% endif %}
+<p>If you have any questions, simply reply to this email{% if site.phone_primary %} or call us on {{ site.phone_primary }}{% endif %}.</p>
+<p style="margin-top:20px">May the divine blessings be with you and your family.<br><b>{{ site.site_name }}</b></p>
+{% include "emails/_layout_bottom.html" %}

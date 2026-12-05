@@ -1,0 +1,43 @@
+{# HOME – “Our Spiritual Purpose”: image + text + 4 icon features #}
+<section class="section intro-split img-{{ section.image_position }}">
+  <div class="container intro-grid">
+    {% if section.image %}
+    <div class="intro-media" data-anim="{% if section.image_position == 'right' %}fade-right{% else %}fade-left{% endif %}">
+      {% if section.image_position == 'right' %}
+      <div class="arch-frame"><img src="{{ section.image.url }}" alt="{{ section.heading }}" loading="lazy"></div>
+      {% else %}
+      {# Figma frame: stepped double arch at the top-right, gold edge growing from the top into the right side #}
+      <svg class="arch-svg" viewBox="0 0 1016 1020" role="img" aria-label="{{ section.heading }}">
+        <defs>
+          <clipPath id="introArch"><path d="M0 0H726A214 214 0 0 1 913 110A87 114 0 0 1 1000 224V1020H0Z"/></clipPath>
+          <linearGradient id="introGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBC158"/><stop offset="1" stop-color="#f3ad3f"/></linearGradient>
+        </defs>
+        <path class="arch-gold" fill="url(#introGold)" transform="translate(16 0)" d="M0 0H726A214 214 0 0 1 913 110A87 114 0 0 1 1000 224V1020H0Z"/>
+        <g clip-path="url(#introArch)"><image class="arch-img" href="{{ section.image.url }}" x="0" y="0" width="1000" height="1020" preserveAspectRatio="xMidYMid slice"/></g>
+      </svg>
+      {% endif %}
+      <span class="frame-glow"></span>
+    </div>
+    {% endif %}
+    <div class="intro-text">
+      <div class="text-center">
+        <span class="ms leaf-top" data-anim="zoom-in">spa</span>
+        {% if section.tag_line %}<div class="ribbon-tag" data-anim="fade-up"><span><b>{{ section.tag_line }}</b></span></div>{% endif %}
+        <h2 data-anim="fade-up" data-delay="100">{{ section.heading }}{% if section.highlight %}<br>{{ section.highlight }}{% endif %}</h2>
+        <div class="intro-orn" data-anim="zoom-in" data-delay="150"><i></i><span class="ms">temple_hindu</span><i></i></div>
+        {% for p in section.paragraphs %}<p data-anim="fade-up" data-delay="200">{{ p }}</p>{% endfor %}
+      </div>
+      {% if section.active_items %}
+      <div class="feature-icons">
+        {% for item in section.active_items %}
+          <div class="feature-icon hover-lift" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 100 %}">
+            <span class="icon-circle"><span class="ms">{{ item.icon|default:'spa' }}</span></span>
+            <span>{{ item.title }}</span>
+          </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if section.button_text %}<div class="text-center" data-anim="fade-up"><a href="{{ section.button_link|default:'#' }}" class="btn btn-gold">{{ section.button_text }} <span class="ms">arrow_forward</span></a></div>{% endif %}
+    </div>
+  </div>
+</section>

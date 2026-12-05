@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{# PAYMENT – opens Razorpay Checkout automatically #}
+{% load static site_tags %}
+{% block title %}Payment | {{ site.site_name }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.4">{% endblock %}
+{% block content %}
+  <section class="cart-hero"><div class="container text-center"><h1>Complete Your Payment</h1><div class="ornament"><span class="ms">spa</span></div>
+    <div class="steps"><span class="done"><span class="ms">shopping_cart</span>Cart</span><i></i><span class="done"><span class="ms">edit_note</span>Details</span><i></i><span class="now"><span class="ms">payments</span>Payment</span></div></div></section>
+  <section class="section">
+    <div class="container narrow">
+      <div class="pay-card" data-anim="zoom-in">
+        {% if test_mode %}<div class="test-badge"><span class="ms">science</span>Razorpay TEST mode – no real money is charged</div>{% endif %}
+        <span class="pay-icon"><span class="ms">account_balance_wallet</span></span>
+        <h2>Booking #{{ booking.booking_id }}</h2>
+        <p>{{ booking.full_name }} · {{ booking.email }}</p>
+        <div class="pay-amount">₹{{ booking.total|inr }}</div>
+        <button id="payBtn" class="btn btn-red"><span class="ms">lock</span>Pay ₹{{ booking.total|inr }} Securely</button>
+        <p class="secure-note"><span class="ms">verified_user</span>UPI · Cards · Net Banking · Wallets</p>
+        <a href="{% url 'bookings:checkout' %}" class="link-btn"><span class="ms">chevron_left</span>Edit details</a>
+      </div>
+      <form id="verifyForm" method="post" action="{% url 'bookings:payment_verify' %}" class="hide">
+        {% csrf_token %}
+        <input type="hidden" name="razorpay_order_id"><input type="hidden" name="razorpay_payment_id"><input type="hidden" name="razorpay_signature">
+      </form>
+    </div>
+  </section>
+{% endblock %}
+{% block extra_js %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function () {
+  var options = {
+    key: "{{ razorpay_key }}",
+    amount: "{{ booking.amount_paise }}",
+    currency: "{{ currency }}",
+    name: "{{ site.site_name|escapejs }}",
+    description: "Booking {{ booking.booking_id }}",
+    {% if logo_url %}image: "{{ logo_url }}",{% endif %}
+    order_id: "{{ booking.razorpay_order_id }}",
+    prefill: { name: "{{ booking.full_name|escapejs }}", email: "{{ booking.email|escapejs }}", contact: "{{ booking.phone|escapejs }}" },
+    notes: { booking_id: "{{ booking.booking_id }}" },
+    theme: { color: "#9B0E07" },
+    retry: { enabled: true },
+    modal: {
+      /* customer closed the Razorpay window: after a failed attempt show the "not completed" page,
+         otherwise stay here so they can press Pay again */
+      ondismiss: function () { if (failed) window.location = "{% url 'bookings:failed' booking.booking_id %}"; }
+    },
+    handler: function (res) {
+      failed = false;
+      var f = document.getElementById("verifyForm");
+      f.razorpay_order_id.value = res.razorpay_order_id;
+      f.razorpay_payment_id.value = res.razorpay_payment_id;
+      f.razorpay_signature.value = res.razorpay_signature;
+      document.getElementById("payBtn").innerHTML = "Confirming your booking…";
+      f.submit();
+    }
+  };
+  var failed = false;
+  var rzp = new Razorpay(options);
+  /* a failed attempt (card declined, UPI timeout…) – Razorpay lets the customer retry in the same window */
+  rzp.on("payment.failed", function () {
+    if (failed) return;
+    failed = true;
+    var data = new FormData();
+    data.append("razorpay_order_id", "{{ booking.razorpay_order_id }}");
+    data.append("csrfmiddlewaretoken", "{{ csrf_token }}");
+    fetch("{% url 'bookings:payment_failed_report' %}", { method: "POST", body: data });
+  });
+  document.getElementById("payBtn").addEventListener("click", function (e) { e.preventDefault(); rzp.open(); });
+  setTimeout(function () { rzp.open(); }, 600);
+})();
+</script>
+{% endblock %}

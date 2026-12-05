@@ -1,0 +1,16 @@
+{% load site_tags %}
+{# CONTACT – full-width banner (admin → Website Pages → Contact Us) with the scalloped gold curve at the bottom #}
+<section class="contact-hero" {% if page.banner_image %}style="background-image:url('{{ page.banner_image.url }}')"{% endif %}>
+  <div class="contact-hero-text">
+    {% if page.banner_tag %}<div class="ch-tag" data-anim="fade-down"><i></i><span>{{ page.banner_tag }}</span><i></i></div>{% endif %}
+    <h1 data-anim="fade-up">{{ page.banner_title|fancy_amp }}{% if page.banner_highlight %} <span class="hl">{{ page.banner_highlight }}</span>{% endif %}</h1>
+    <div class="ch-orn" data-anim="zoom-in"><i></i><span class="ms">spa</span><i></i></div>
+    {% if page.banner_subtitle %}<p data-anim="fade-up" data-delay="120">{{ page.banner_subtitle }}</p>{% endif %}
+  </div>
+  <svg class="ch-curve" viewBox="0 0 1800 110" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="chFade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs>
+    <path d="M0,60 Q330,-46 655,58 Q915,-30 1175,58 Q1490,-34 1800,60 L1800,110 L0,110 Z" fill="url(#chFade)"/>
+    <path d="M0,60 Q330,-46 655,58 Q915,-30 1175,58 Q1490,-34 1800,60" fill="none" stroke="#E5AE4E" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  </svg>
+</section>

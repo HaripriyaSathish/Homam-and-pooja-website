@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load static site_tags %}
+{# Pages created in admin (Website Pages → Add). Any section design can be used.
+   A page whose web name matches a service category (homam, ceremonies, kumbabhishekam…) opens from Locations → Select Services. #}
+{% block body_class %}page-topic{% endblock %}
+{% block content %}
+  {% if page.banner_title or page.banner_image or not sections %}{% include "includes/page_banner.html" %}{% endif %}
+  {% include "includes/sections_loop.html" %}
+  {% if not sections and category %}
+    {% category_services category.slug as services %}
+    <section class="section featured-services-section">
+      <div class="container">
+        {% if category.description %}<p class="text-center topic-cat-desc">{{ category.description }}</p>{% endif %}
+        {% if services %}
+          <div class="service-grid">{% for service in services %}{% include "includes/service_card.html" with delay=forloop.counter0 %}{% endfor %}</div>
+        {% else %}
+          <p class="text-center">Details for {{ category.name }} will be added soon. <a href="{% url 'core:contact' %}">Contact us</a> to book.</p>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

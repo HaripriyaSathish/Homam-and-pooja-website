@@ -1,0 +1,16 @@
+{# HOME – “Tradition, Devotion & Trust”: red feature boxes #}
+<section class="section feature-boxes-section">
+  <div class="container">
+    {% include "includes/section_title.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="feature-boxes">
+      {% for item in section.active_items %}
+      <div class="feature-box" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
+        <span class="fb-icon"><span class="ms">{{ item.icon|default:'spa' }}</span></span>
+        <h3>{{ item.title }}</h3>
+        <span class="fb-divider"><i></i><span class="diamond"></span><i></i></span>
+        <p>{{ item.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

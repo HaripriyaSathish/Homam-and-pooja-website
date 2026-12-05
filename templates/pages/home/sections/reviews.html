@@ -1,0 +1,32 @@
+{% load site_tags %}
+{# HOME – Google reviews slider (admin → Google Reviews) #}
+<section class="section reviews-section">
+  <div class="container">
+    {% include "includes/section_title.html" with heading=section.heading sub=section.sub_heading extra_class="no-orn" %}
+    <div class="google-badge" data-anim="fade-up">
+      <span class="g-logo">G</span>
+      <div class="g-rating"><b>{{ site.google_rating_label|default:"EXCELLENT" }}</b><span class="stars">★★★★★</span></div>
+      <span class="g-count">Based on <b>{{ site.google_review_count }}</b> reviews</span>
+    </div>
+    <div class="ornament" data-anim="zoom-in"><span class="ms">spa</span></div>
+    <div class="review-slider" data-anim="fade-up">
+      <button class="rs-arrow prev" aria-label="Previous"><span class="ms">chevron_left</span></button>
+      <div class="review-track">
+        {% get_reviews as reviews %}{% for r in reviews %}
+        <article class="review-card">
+          <header>
+            {% if r.photo %}<img src="{{ r.photo.url }}" alt="{{ r.name }}" class="avatar">{% else %}<span class="avatar c{{ forloop.counter|divisibleby:2|yesno:'2,1' }}">{{ r.initials }}</span>{% endif %}
+            <div><b>{{ r.name }}</b><small>{{ r.time_label }}</small></div>
+            <span class="g-mini">G</span>
+          </header>
+          <div class="stars">{% for s in r.stars %}★{% endfor %}</div>
+          <p>{{ r.review }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      <button class="rs-arrow next" aria-label="Next"><span class="ms">chevron_right</span></button>
+    </div>
+    <div class="ornament"><span class="ms">spa</span></div>
+    {% if site.google_reviews_url %}<div class="text-center"><a href="{{ site.google_reviews_url }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Read all reviews <span class="ms">open_in_new</span></a></div>{% endif %}
+  </div>
+</section>

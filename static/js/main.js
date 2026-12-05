@@ -1,0 +1,326 @@
+/* Homam & Pooja Services – site interactions & animations */
+(function () {
+  "use strict";
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------- Page loader ---------- */
+  function hideLoader() { var l = $("#pageLoader"); if (l) l.classList.add("done"); }
+  if (document.readyState !== "loading") setTimeout(hideLoader, 250);
+  else document.addEventListener("DOMContentLoaded", function () { setTimeout(hideLoader, 250); });
+  setTimeout(hideLoader, 1200);
+
+  /* ---------- Header shadow, progress bar, back-to-top ---------- */
+  var header = $("#siteHeader"), progress = $("#scrollProgress"), toTop = $("#backToTop");
+  function onScroll() {
+    var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+    if (header) header.classList.toggle("scrolled", y > 20);
+    if (progress) progress.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+    if (toTop) toTop.classList.toggle("show", y > 500);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (toTop) toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = $("#navToggle"), nav = $("#mainNav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () { toggle.classList.toggle("open"); nav.classList.toggle("open"); });
+    $$(".has-drop > .nav-link, .has-mega > .nav-link", nav).forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        /* desktop: Services opens its page (its list shows on hover); Locations opens its menu on click */
+        if (window.innerWidth > 991 && a.parentElement.classList.contains("has-drop")) return;
+        e.preventDefault();
+        if (window.innerWidth <= 991) { a.parentElement.classList.toggle("sub-open"); return; }
+        var li = a.parentElement, was = li.classList.contains("mega-open");
+        $$(".mega-open", nav).forEach(function (o) { o.classList.remove("mega-open"); });
+        if (!was) li.classList.add("mega-open");
+      });
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".has-mega, .has-drop")) $$(".mega-open").forEach(function (o) { o.classList.remove("mega-open"); });
+  });
+
+  /* ---------- Mega menu: country accordion ---------- */
+  $$(".country-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      /* Figma: only the chosen country and its cities show. Clicking it lists all countries; picking one shows its cities. */
+      var tab = btn.parentElement, box = tab.closest(".mega-locations");
+      if (tab.classList.contains("open") && !box.classList.contains("choosing")) { box.classList.add("choosing"); return; }
+      $$(".country-tab").forEach(function (t) { t.classList.remove("open"); });
+      tab.classList.add("open");
+      box.classList.remove("choosing");
+    });
+  });
+
+  /* ---------- Scroll reveal (every [data-anim] on every page) ---------- */
+  var animated = $$("[data-anim]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, d = Math.min(parseInt(el.getAttribute("data-delay") || "0", 10), 600);
+        el.style.transitionDelay = d + "ms";
+        el.classList.add("in");
+        setTimeout(function () { el.style.transitionDelay = ""; }, d + 1000);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    animated.forEach(function (el) { io.observe(el); });
+  } else {
+    animated.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- Counters: count up from 0 every time the stats come into view ---------- */
+  function runCounter(el) {
+    if (el._running) return;
+    el._running = true;
+    var target = parseInt(String(el.getAttribute("data-target")).replace(/[^\d]/g, ""), 10) || 0;
+    var start = null, dur = 2600;
+    el.classList.remove("counted");
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1), eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.floor(target * eased).toLocaleString("en-IN");
+      if (p < 1) requestAnimationFrame(step);
+      else { el.textContent = target.toLocaleString("en-IN"); el.classList.add("counted"); el._running = false; }
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = $$(".counter");
+  if (counters.length && "IntersectionObserver" in window) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) runCounter(en.target);
+        else if (!en.target._running) { en.target.textContent = "0"; en.target.classList.remove("counted"); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (c) { co.observe(c); });
+  } else counters.forEach(runCounter);
+
+  /* ---------- Hero slider ---------- */
+  var hero = $("#heroSlider");
+  if (hero) {
+    var slides = $$(".hero-slide", hero), dots = $$(".hero-dots button", hero), idx = 0, timer;
+    /* slow crossfade: the old slide stays underneath and fades away while the new one fades in on top */
+    function go(n) {
+      n = (n + slides.length) % slides.length;
+      if (n === idx) return;
+      var old = slides[idx];
+      slides.forEach(function (s) { s.classList.remove("leaving"); });
+      old.classList.remove("active"); old.classList.add("leaving");
+      if (dots[idx]) dots[idx].classList.remove("active");
+      idx = n;
+      slides[idx].classList.add("active"); if (dots[idx]) dots[idx].classList.add("active");
+      clearTimeout(old._leaveTimer);
+      old._leaveTimer = setTimeout(function () { old.classList.remove("leaving"); }, 1900);
+    }
+    function auto() { clearInterval(timer); if (slides.length > 1) timer = setInterval(function () { go(idx + 1); }, 6000); }
+    var prev = $(".hero-arrow.prev", hero), next = $(".hero-arrow.next", hero);
+    if (prev) prev.addEventListener("click", function () { go(idx - 1); auto(); });
+    if (next) next.addEventListener("click", function () { go(idx + 1); auto(); });
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { go(i); auto(); }); });
+    var sx = null;
+    hero.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener("touchend", function (e) {
+      if (sx === null) return; var dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) { go(idx + (dx < 0 ? 1 : -1)); auto(); } sx = null;
+    });
+    auto();
+  }
+
+  /* ---------- Reviews slider ---------- */
+  $$(".review-slider").forEach(function (s) {
+    var track = $(".review-track", s);
+    function by(dir) { var card = $(".review-card", track); track.scrollBy({ left: dir * ((card ? card.offsetWidth : 300) + 22), behavior: "smooth" }); }
+    var p = $(".rs-arrow.prev", s), n = $(".rs-arrow.next", s);
+    if (p) p.addEventListener("click", function () { by(-1); });
+    if (n) n.addEventListener("click", function () { by(1); });
+    setInterval(function () {
+      if (track.matches(":hover")) return;
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 5) track.scrollTo({ left: 0, behavior: "smooth" }); else by(1);
+    }, 4000);
+  });
+
+  /* ---------- Videos: play inline ---------- */
+  $$(".video-frame.playable").forEach(function (f) {
+    var btn = $(".play-btn", f);
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (f.dataset.embed) f.innerHTML = '<iframe src="' + f.dataset.embed + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      else if (f.dataset.file) f.innerHTML = '<video src="' + f.dataset.file + '" controls autoplay playsinline></video>';
+    });
+  });
+
+  /* ---------- Gallery lightbox ---------- */
+  var lb = $("#lightbox");
+  if (lb) {
+    var items = $$(".gallery-item"), img = $("img", lb), cur = 0;
+    function show(i) { cur = (i + items.length) % items.length; img.src = items[cur].getAttribute("href"); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+    function close() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+    items.forEach(function (a, i) { a.addEventListener("click", function (e) { e.preventDefault(); show(i); }); });
+    $(".lb-close", lb).addEventListener("click", close);
+    $(".lb-prev", lb).addEventListener("click", function () { show(cur - 1); });
+    $(".lb-next", lb).addEventListener("click", function () { show(cur + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1);
+    });
+  }
+
+  /* ---------- Toasts ---------- */
+  function toast(msg, type) {
+    var stack = $("#toastStack"); if (!stack) return;
+    var t = document.createElement("div");
+    t.className = "toast toast-" + (type || "success");
+    t.innerHTML = '<span class="ms">' + (type === "error" ? "error" : "check_circle") + "</span>" + msg;
+    stack.appendChild(t);
+    setTimeout(function () { t.remove(); }, 5200);
+  }
+  setTimeout(function () { $$(".toast").forEach(function (t) { t.remove(); }); }, 5500);
+
+  /* ---------- Add to cart (AJAX on cards) ---------- */
+  $$("form.js-add-cart").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = $("button", form), html = btn.innerHTML;
+      btn.disabled = true; btn.innerHTML = '<span class="ms">hourglass_top</span>Adding…';
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { "X-Requested-With": "XMLHttpRequest" } })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var badge = $("#cartBadge");
+          if (badge) { badge.textContent = d.count; badge.classList.remove("hide"); badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump"); }
+          btn.innerHTML = '<span class="ms">check</span>Added';
+          toast(d.message + ' – <a href="/cart/" style="color:#9B0E07;font-weight:600">View cart</a>');
+          setTimeout(function () { btn.innerHTML = html; btn.disabled = false; }, 1800);
+        })
+        .catch(function () { form.submit(); });
+    });
+  });
+
+  /* ---------- Service filters ---------- */
+  var range = $("#priceRange"), out = $("#priceOut");
+  if (range && out) range.addEventListener("input", function () { out.textContent = Number(range.value).toLocaleString("en-IN"); });
+  $$(".mode-toggle label").forEach(function (l) {
+    /* one click = select; clicking the selected mode again clears it. We set the radio ourselves
+       (the browser's own label→radio click used to run this twice and undo the choice). */
+    l.addEventListener("click", function (e) {
+      e.preventDefault();
+      var input = $("input", l), wasOn = input.checked;
+      $$(".mode-toggle label").forEach(function (x) { x.classList.remove("on"); $("input", x).checked = false; });
+      if (!wasOn) { input.checked = true; l.classList.add("on"); }
+    });
+  });
+
+  /* ---------- Service detail: packages & thumbnails ---------- */
+  $$(".package input").forEach(function (inp) {
+    inp.addEventListener("change", function () {
+      $$(".package").forEach(function (p) { p.classList.remove("on"); });
+      inp.parentElement.classList.add("on");
+      var price = $("#productPrice"); if (price) { price.textContent = "₹" + inp.dataset.price; price.animate([{ transform: "scale(1.15)" }, { transform: "scale(1)" }], 300); }
+    });
+  });
+  $$(".product-thumbs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$(".product-thumbs button").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active"); var m = $("#productMainImg"); if (m) m.src = b.dataset.src;
+    });
+  });
+
+  /* ---------- Subtle 3D tilt on cards (desktop only) ---------- */
+  if (window.matchMedia("(hover: hover) and (min-width: 1081px)").matches) {
+    $$(".arch-card, .info-card, .mantra-card, .principle-card, .feature-box, .contact-card").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = "translateY(-10px) perspective(900px) rotateX(" + (-y * 6) + "deg) rotateY(" + (x * 6) + "deg)";
+      });
+      card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    });
+  }
+})();
+
+/* Services: collapsible filter on small screens */
+(function () {
+  var head = document.getElementById("filterHead");
+  if (head) head.addEventListener("click", function () { head.closest(".filters").classList.toggle("open"); });
+})();
+
+/* Enquiry forms (form.js-validate): strict checks that mirror core/forms.py.
+   Name accepts letters & spaces only, Phone accepts digits only – other keys are blocked while typing. */
+(function () {
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var RULES = {
+    name: function (v) {
+      if (!v) return "Please enter your name.";
+      if (!/^[A-Za-z]+( [A-Za-z]+)*$/.test(v)) return "Name can contain only letters (A–Z) and spaces.";
+      if (v.replace(/ /g, "").length < 2) return "Name must be at least 2 letters.";
+    },
+    phone: function (v) {
+      if (!v) return "Please enter your phone number.";
+      if (!/^[0-9]+$/.test(v)) return "Phone number can contain only digits (0–9).";
+      if (v.length < 10 || v.length > 15) return "Phone number must be 10 to 15 digits.";
+    },
+    email: function (v) {
+      if (!v) return "Please enter your email address.";
+      if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v)) return "Enter a valid email address, e.g. name@example.com.";
+    },
+    pooja: function (v) {
+      if (!v) return "Please enter the pooja / homam name.";
+      if (v.length < 3 || !/^[A-Za-z][A-Za-z &()'\-]*$/.test(v)) return "Enter a pooja name using letters (at least 3).";
+    },
+    date: function (v) {
+      if (!v) return "Please choose a preferred date.";
+      var d = new Date(v + "T00:00:00");
+      if (isNaN(d)) return "Choose a valid date.";
+      if (d < today) return "Preferred date cannot be in the past.";
+    },
+    message: function (v) {
+      if (!v) return "Please type your message.";
+      if (v.length < 10) return "Message must be at least 10 characters.";
+    }
+  };
+  // Characters each field may contain while typing
+  var FILTERS = { name: /[^A-Za-z ]/g, phone: /[^0-9]/g, pooja: /[^A-Za-z &()'\-]/g };
+
+  function check(input) {
+    var rule = input.dataset.rule, field = input.closest(".field");
+    if (!rule || !RULES[rule]) return true;
+    var value = input.value.trim().replace(/\s+/g, " ");
+    var error = RULES[rule](value) || "";
+    var box = field && field.querySelector(".field-error");
+    if (field) field.classList.toggle("has-error", !!error);
+    if (box) box.textContent = error;
+    input.setAttribute("aria-invalid", error ? "true" : "false");
+    return !error;
+  }
+
+  document.querySelectorAll("form.js-validate").forEach(function (form) {
+    var inputs = form.querySelectorAll("[data-rule]");
+    inputs.forEach(function (input) {
+      var filter = FILTERS[input.dataset.rule];
+      if (filter) {
+        input.addEventListener("input", function () {
+          var clean = input.value.replace(filter, "");
+          if (input.dataset.rule !== "phone") clean = clean.replace(/^ +/, "").replace(/ {2,}/g, " ");
+          if (clean !== input.value) input.value = clean;
+          if (input.closest(".field.has-error")) check(input);
+        });
+        input.addEventListener("keypress", function (e) {   // block the key before it appears
+          if (e.key.length === 1 && e.key.replace(filter, "") === "") e.preventDefault();
+        });
+      } else {
+        input.addEventListener("input", function () { if (input.closest(".field.has-error")) check(input); });
+      }
+      input.addEventListener("blur", function () { if (input.value) check(input); });
+    });
+    form.addEventListener("submit", function (e) {
+      var firstBad = null;
+      inputs.forEach(function (input) { if (!check(input) && !firstBad) firstBad = input; });
+      if (firstBad) { e.preventDefault(); firstBad.focus(); }
+    });
+  });
+})();

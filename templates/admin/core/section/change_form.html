@@ -1,0 +1,89 @@
+{% extends "admin/change_form.html" %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  .section-help { margin: 0 0 18px; padding: 12px 16px; border-radius: 8px; background: var(--darkened-bg, #f4f4f4);
+                  border-left: 4px solid var(--primary, #79aec8); line-height: 1.6; }
+  .section-help label { font-weight: normal; cursor: pointer; }
+  .section-help .note { display: block; }
+  .section-back { font-size: 14px; margin: 0 0 14px; }
+  .is-hidden-by-design { display: none !important; }
+</style>
+{% endblock %}
+
+{% block object-tools-items %}
+  {% if back_page %}
+    <li><a href="{% url 'admin:core_page_change' back_page.pk %}">← Back to “{{ back_page.title }}” sections</a></li>
+    <li><a href="{{ back_page.get_absolute_url }}" target="_blank">View page on website ↗</a></li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
+
+{% block form_top %}
+  <div class="section-help">
+    <span id="design-note" class="note"></span>
+    <span id="items-note" class="note"></span>
+    <label><input type="checkbox" id="show-all-fields"> Show all boxes (normally only the boxes used by the chosen design are shown)</label>
+  </div>
+{% endblock %}
+
+{% block admin_change_form_document_ready %}{{ block.super }}
+{{ section_fields|json_script:"section-fields" }}
+{{ section_item_hints|json_script:"section-item-hints" }}
+{{ section_content_notes|json_script:"section-content-notes" }}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var FIELDS = JSON.parse(document.getElementById("section-fields").textContent);
+  var HINTS = JSON.parse(document.getElementById("section-item-hints").textContent);
+  var NOTES = JSON.parse(document.getElementById("section-content-notes").textContent);
+  var OPTIONAL = ["tag_line", "heading", "highlight", "sub_heading", "description", "extra_text", "image", "image_2",
+                  "background_image", "image_position", "button_text", "button_link", "service_category", "item_limit"];
+  var layout = document.getElementById("id_layout");
+  var showAll = document.getElementById("show-all-fields");
+  var items = document.querySelector(".section-items") && document.querySelector(".section-items").closest(".inline-group");
+
+  function boxFor(name) {
+    var el = document.querySelector(".fieldBox.field-" + name) || document.querySelector(".form-row.field-" + name);
+    return el;
+  }
+  function apply() {
+    var design = layout.value;
+    var used = FIELDS[design];
+    var all = showAll.checked || !design || !used;
+    OPTIONAL.forEach(function (name) {
+      var box = boxFor(name);
+      if (!box) return;
+      box.classList.toggle("is-hidden-by-design", !all && used.indexOf(name) === -1);
+      if (name === "image") {  // keep the preview next to the image box in step
+        var prev = document.querySelector(".fieldBox.field-image_preview");
+        if (prev) prev.classList.toggle("is-hidden-by-design", box.classList.contains("is-hidden-by-design"));
+      }
+    });
+    // Hide a whole group (and its row) when nothing in it is used.
+    document.querySelectorAll("fieldset.module").forEach(function (fs) {
+      if (fs.closest(".inline-group")) return;
+      fs.querySelectorAll(".form-row").forEach(function (row) {
+        var boxes = row.querySelectorAll(".fieldBox");
+        if (boxes.length) {
+          var visible = Array.prototype.some.call(boxes, function (b) { return !b.classList.contains("is-hidden-by-design"); });
+          row.classList.toggle("is-hidden-by-design", !visible);
+        }
+      });
+      var rows = fs.querySelectorAll(".form-row");
+      var anyVisible = Array.prototype.some.call(rows, function (r) { return !r.classList.contains("is-hidden-by-design"); });
+      fs.classList.toggle("is-hidden-by-design", rows.length > 0 && !anyVisible);
+    });
+    var hasItems = design in HINTS;
+    if (items) items.classList.toggle("is-hidden-by-design", !all && !hasItems && !!design);
+    var label = layout.options[layout.selectedIndex] ? layout.options[layout.selectedIndex].text : "";
+    document.getElementById("design-note").textContent = design
+      ? "Design: " + label + ". " + (NOTES[design] || "")
+      : "Choose a section design first – the form then shows only the boxes that design uses.";
+    document.getElementById("items-note").textContent = hasItems ? "Items at the bottom: " + HINTS[design] : "";
+  }
+  layout.addEventListener("change", apply);
+  showAll.addEventListener("change", apply);
+  apply();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% load site_tags %}
+{# SHARED – red box with photo, heading, text and small icon tiles (Figma: Special Occasion Ceremonies) #}
+<section class="tp tp-occasion">
+  <div class="tp-occasion-box" data-anim="fade-up">
+    {% if section.image %}<img class="tp-occasion-img" src="{{ section.image.url }}" alt="{{ section.heading }}" loading="lazy">{% endif %}
+    <div class="tp-occasion-text">
+      <h2>{{ section.heading }}</h2>
+      {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
+    </div>
+    <div class="tp-tiles">{% for item in section.active_items %}
+      {% if item.link %}<a href="{{ item.link }}" class="tp-tile">{% else %}<div class="tp-tile">{% endif %}<span class="ms">{{ item.icon|default:'spa' }}</span><span>{{ item.title }}</span>{% if item.link %}</a>{% else %}</div>{% endif %}
+    {% endfor %}</div>
+  </div>
+</section>

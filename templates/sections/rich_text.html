@@ -1,0 +1,9 @@
+{# SHARED – plain heading + paragraphs (+ optional image) #}
+<section class="section rich-text-section">
+  <div class="container narrow">
+    {% if section.heading %}{% include "includes/section_title.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}{% endif %}
+    {% if section.image %}<img class="rt-image" src="{{ section.image.url }}" alt="" data-anim="zoom-in" loading="lazy">{% endif %}
+    <div class="rt-body" data-anim="fade-up">{% for p in section.paragraphs %}<p>{{ p|linebreaksbr }}</p>{% endfor %}</div>
+    {% if section.button_text %}<div class="text-center" data-anim="fade-up"><a href="{{ section.button_link|default:'#' }}" class="btn btn-red">{{ section.button_text }} <span class="ms">arrow_forward</span></a></div>{% endif %}
+  </div>
+</section>

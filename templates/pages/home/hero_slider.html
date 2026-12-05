@@ -1,0 +1,46 @@
+{# HOME – banner slider (admin → Home Banner Slides) #}
+{% load static %}
+{% if slides %}
+<section class="hero" id="heroSlider">
+  {% for s in slides %}
+  <div class="hero-slide hero-slide--{{ s.layout }}{% if s.layout == "art" %} hero-slide--panel{% endif %} {% if forloop.first %}active{% endif %}">
+    <div class="hero-bg" style="background-image:url('{{ s.image.url }}')"></div>
+    <div class="hero-overlay"></div>
+    {% if s.layout == "panel" %}
+    <div class="hero-deco" aria-hidden="true">
+      <img class="hero-mandala" src="{% static 'img/stats-mandala.webp' %}" alt="">
+      <svg class="hero-lotus-art" viewBox="0 0 420 130" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M120 112 C112 84 112 58 120 30 C128 58 128 84 120 112Z"/>
+        <path d="M118 112 C98 92 90 70 92 48 C106 64 116 86 120 112"/>
+        <path d="M122 112 C142 92 150 70 148 48 C134 64 124 86 120 112"/>
+        <path d="M116 113 C88 104 70 88 62 68 C82 74 104 92 118 112"/>
+        <path d="M124 113 C152 104 170 88 178 68 C158 74 136 92 122 112"/>
+        <path d="M114 114 C86 116 60 108 42 94 C64 92 92 100 116 113"/>
+        <path d="M126 114 C154 116 180 108 198 94 C176 92 148 100 124 113"/>
+        <path d="M120 44 V100 M106 70 C110 84 114 96 118 106 M134 70 C130 84 126 96 122 106" stroke-width=".9" opacity=".7"/>
+        <path d="M8 120 H232 C262 120 276 104 296 104 C316 104 318 124 302 124 C290 124 292 110 304 112 M232 120 C300 122 360 118 412 110" stroke-width="1.2"/>
+        <path d="M30 120 C24 108 10 106 4 112 C0 118 8 124 14 120" stroke-width="1.2"/>
+        <circle cx="120" cy="22" r="2.4" fill="currentColor" stroke="none"/>
+        <circle cx="86" cy="40" r="1.6" fill="currentColor" stroke="none"/>
+        <circle cx="154" cy="40" r="1.6" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    {% endif %}
+    <div class="container hero-content">
+      {% if s.layout != "left" %}<span class="hero-lotus ms">spa</span>{% endif %}
+      {% if s.small_title %}<p class="hero-small">{% if s.layout != "left" %}<i></i>{% endif %}<span>{{ s.small_title }}</span>{% if s.layout != "left" %}<i></i>{% endif %}</p>{% endif %}
+      <h1>{{ s.title }}</h1>
+      {% if s.layout != "left" %}<span class="hero-mini-orn"><i></i><span class="ms">spa</span><i></i></span>{% endif %}
+      {% if s.description %}<p class="hero-text">{{ s.description }}</p>{% endif %}
+      {% if s.button_text %}<a href="{{ s.button_link }}" class="btn btn-gold">{{ s.button_text }} <span class="ms">arrow_forward</span></a>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+  <div class="hero-sparks" aria-hidden="true">{% for i in "123456789012" %}<i></i>{% endfor %}</div>
+  {% if slides|length > 1 %}
+    <button class="hero-arrow prev" aria-label="Previous slide"><span class="ms">chevron_left</span></button>
+    <button class="hero-arrow next" aria-label="Next slide"><span class="ms">chevron_right</span></button>
+    <div class="hero-dots">{% for s in slides %}<button class="{% if forloop.first %}active{% endif %}" aria-label="Slide {{ forloop.counter }}"></button>{% endfor %}</div>
+  {% endif %}
+</section>
+{% endif %}

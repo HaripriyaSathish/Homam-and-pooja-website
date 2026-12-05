@@ -1,0 +1,75 @@
+{% extends "admin/index.html" %}
+{% load admin_dashboard %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  .site-dash { margin: 0 0 30px; }
+  .site-dash h2.dash-title { font-size: 20px; margin: 0 0 4px; }
+  .site-dash p.dash-sub { margin: 0 0 16px; color: var(--body-quiet-color, #666); }
+  .dash-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .dash-quick a.button { padding: 8px 14px; }
+  .dash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .dash-page { border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; overflow: hidden;
+               background: var(--body-bg, #fff); display: flex; flex-direction: column; }
+  .dash-page header { padding: 12px 14px; background: var(--darkened-bg, #f6f6f6); display: flex;
+                      justify-content: space-between; align-items: center; gap: 8px; }
+  .dash-page header h3 { margin: 0; font-size: 16px; }
+  .dash-page header h3 small { font-weight: normal; color: var(--body-quiet-color, #888); font-size: 12px; }
+  .dash-page header .tag-off { color: #b35900; font-size: 12px; font-weight: 600; }
+  .dash-page ol { margin: 0; padding: 6px 0; list-style: none; flex: 1; }
+  .dash-page li { padding: 6px 14px; display: flex; justify-content: space-between; gap: 10px; align-items: center;
+                  border-bottom: 1px solid var(--hairline-color, #eee); font-size: 13px; }
+  .dash-page li:last-child { border-bottom: 0; }
+  .dash-page li .num { color: var(--body-quiet-color, #999); min-width: 18px; display: inline-block; }
+  .dash-page li .hidden { opacity: .5; text-decoration: line-through; }
+  .dash-page li em { color: var(--body-quiet-color, #888); font-style: normal; font-size: 11px; }
+  .dash-page footer { padding: 10px 14px; display: flex; gap: 8px; flex-wrap: wrap;
+                      border-top: 1px solid var(--hairline-color, #eee); }
+  .dash-page footer a { font-size: 12px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="site-dash">
+  <h2 class="dash-title">Edit your website</h2>
+  <p class="dash-sub">Pick a page to change its banner, or click a section to change its text and images. Sections are listed top to bottom, as on the website.</p>
+  <div class="dash-quick">
+    <a class="button" href="{% url 'admin:core_sitesettings_changelist' %}">⚙ Logo, contact, footer, SEO & email</a>
+    <a class="button" href="{% url 'admin:core_heroslide_changelist' %}">Home slider</a>
+    <a class="button" href="{% url 'admin:services_service_changelist' %}">Services & prices</a>
+    <a class="button" href="{% url 'admin:bookings_booking_changelist' %}">Bookings</a>
+    <a class="button" href="{% url 'admin:core_contactenquiry_changelist' %}">Enquiries</a>
+    <a class="button" href="{% url 'admin:core_page_add' %}">＋ New page</a>
+  </div>
+  {% website_pages as pages %}
+  <div class="dash-grid">
+    {% for page in pages %}
+      <div class="dash-page">
+        <header>
+          <h3>{{ page.title }} <small>{{ page.get_absolute_url }}</small></h3>
+          {% if not page.is_active %}<span class="tag-off">Not published</span>{% endif %}
+        </header>
+        <ol>
+          {% for s in page.sections.all %}
+            <li>
+              <a href="{% url 'admin:core_section_change' s.pk %}" class="{% if not s.is_active %}hidden{% endif %}">
+                <span class="num">{{ forloop.counter }}.</span>
+                {{ s.heading|default:s.admin_label|default:"(no heading)"|truncatechars:42 }}
+              </a>
+              <em>{{ s.design_name|truncatechars:26 }}</em>
+            </li>
+          {% empty %}
+            <li><em>No sections yet</em></li>
+          {% endfor %}
+        </ol>
+        <footer>
+          <a class="button" href="{% url 'admin:core_page_change' page.pk %}">✎ Edit page</a>
+          <a href="{% url 'admin:core_section_add' %}?page={{ page.pk }}">＋ Add section</a>
+          <a href="{{ page.get_absolute_url }}" target="_blank">View ↗</a>
+        </footer>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{{ block.super }}
+{% endblock %}

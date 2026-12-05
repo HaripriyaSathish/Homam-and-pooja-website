@@ -1,0 +1,25 @@
+{# Inner-page banner. Text & image come from admin → Website Pages. #}
+<section class="page-banner {% if page.banner_image %}has-image{% endif %}" {% if page.banner_image %}style="--banner:url('{{ page.banner_image.url }}')"{% endif %}>
+  <div class="page-banner-bg"></div>
+  <div class="container container-wide page-banner-inner">
+    {% if show_crumbs %}
+    <nav class="crumbs" data-anim="fade-up" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}"><span class="ms">home</span>Home</a>
+      {% if crumbs %}
+        {% for label, link in crumbs %}<span class="ms sep">chevron_right</span>{% if link %}<a href="{{ link }}">{{ label }}</a>{% else %}<b>{{ label }}</b>{% endif %}{% endfor %}
+      {% else %}
+        <span class="ms sep">chevron_right</span><b>{% firstof crumb page.menu_title page.title title %}</b>
+      {% endif %}
+    </nav>
+    {% endif %}
+    {% if page.banner_tag %}<span class="pill-tag" data-anim="fade-down">{{ page.banner_tag }}</span>{% endif %}
+    <h1 data-anim="fade-up">{{ title|default:page.banner_title|default:page.title }}{% if page.banner_highlight and not title %} <span class="hl">{{ page.banner_highlight }}</span>{% endif %}</h1>
+    {% if show_crumbs %}
+      {% if subtitle or page.banner_subtitle %}<p data-anim="fade-up" data-delay="150">{{ subtitle|default:page.banner_subtitle }}</p>{% endif %}
+      <div class="banner-om" data-anim="zoom-in" data-delay="250"><i></i><span>ॐ</span><i></i></div>
+    {% else %}
+      <div class="banner-om" data-anim="zoom-in" data-delay="150"><i></i><span>ॐ</span><i></i></div>
+      {% if subtitle or page.banner_subtitle %}<p class="banner-sub-italic" data-anim="fade-up" data-delay="250">{{ subtitle|default:page.banner_subtitle }}</p>{% endif %}
+    {% endif %}
+  </div>
+</section>

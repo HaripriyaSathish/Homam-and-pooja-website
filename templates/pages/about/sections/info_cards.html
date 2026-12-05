@@ -1,0 +1,20 @@
+{# ABOUT – “Our Vedic Principles”: 4 photo cards with title band #}
+<section class="section principles-section">
+  <div class="container container-wide">
+    <div class="principles-title" data-anim="fade-up">
+      <div class="leaf-line leaf-center"><i></i><span class="ms">spa</span><i></i></div>
+      <h2>{{ section.heading }}</h2>
+      {% if section.sub_heading %}<p>{{ section.sub_heading }}</p>{% endif %}
+    </div>
+    <div class="principles">
+      {% for item in section.active_items %}
+      <article class="principle-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
+        <div class="principle-img">{% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}</div>
+        <div class="principle-body">
+          <h3>{{ item.title }}</h3>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+{% load static %}
+{# SHARED – red temple strip with heading & button (Stay Connected / Need Assistance / We're Here to Help) #}
+<section class="simple-cta">
+  <img class="sc-gopuram left" src="{% static 'img/gopuram-temple.webp' %}" alt="" aria-hidden="true" width="900" height="626">
+  <img class="sc-gopuram right" src="{% static 'img/gopuram-temple.webp' %}" alt="" aria-hidden="true" width="900" height="626">
+  <div class="container sc-inner">
+    <div class="ornament light" data-anim="fade-down"><span class="ms">spa</span></div>
+    <h2 data-anim="fade-up">{{ section.heading }}</h2>
+    {% if section.description %}<p data-anim="fade-up" data-delay="100">{{ section.description }}</p>{% endif %}
+    {% if section.button_text %}<div class="sc-btn-row" data-anim="zoom-in" data-delay="200"><i></i><a href="{{ section.button_link|default:'#' }}" class="btn btn-gold">{{ section.button_text }} <span class="ms">arrow_forward</span></a><i></i></div>{% endif %}
+  </div>
+</section>

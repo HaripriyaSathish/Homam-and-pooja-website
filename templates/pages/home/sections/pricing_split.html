@@ -1,0 +1,28 @@
+{# HOME – “Begin Your Homam Journey” (left, red) + first item (right, cream) #}
+<section class="section pricing-split-section">
+  <div class="container">
+    <div class="pricing-split" data-anim="zoom-in">
+      <span class="ps-frame" aria-hidden="true"></span>
+      <div class="ps-left">
+        {% if section.image %}<img class="ps-deepam" src="{{ section.image.url }}" alt="" loading="lazy">{% endif %}
+        <div class="ps-left-text">
+          {% if section.tag_line %}<span class="ps-tag" data-anim="fade-up"><span class="ms">spa</span>{{ section.tag_line }}</span>{% endif %}
+          <h2 data-anim="fade-up" data-delay="80">{{ section.heading }}{% if section.highlight %}<br><span class="gold">{{ section.highlight }}</span>{% endif %}</h2>
+          {% if section.description %}<p data-anim="fade-up" data-delay="120">{{ section.description }}</p>{% endif %}
+          {% if section.extra_text %}<div class="price-box" data-anim="zoom-in" data-delay="160"><span>STARTING FROM</span><strong>{{ section.extra_text }}</strong></div>{% endif %}
+          {% if section.button_text %}<a href="{{ section.button_link|default:'#' }}" class="btn btn-gold" data-anim="fade-up" data-delay="200">{{ section.button_text }} <span class="ms">arrow_forward</span></a>{% endif %}
+        </div>
+      </div>
+      {% with right=section.active_items.0 %}
+      <div class="ps-right" {% if section.image_2 %}style="--img:url('{{ section.image_2.url }}')"{% endif %}>
+        {% if right %}
+          {% if right.value %}<span class="ps-tag dark" data-anim="fade-up"><span class="ms">{{ right.icon|default:'menu_book' }}</span>{{ right.value }}</span>{% endif %}
+          <h3 data-anim="fade-up" data-delay="80">{{ right.title }}</h3>
+          <div class="ps-orn"><i></i><span class="ms">spa</span><i></i></div>
+          <p data-anim="fade-up" data-delay="120">{{ right.description }}</p>
+        {% endif %}
+      </div>
+      {% endwith %}
+    </div>
+  </div>
+</section>

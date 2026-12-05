@@ -1,0 +1,12 @@
+{# Mantra card (Figma): photo, red notched ribbon with the name, short text, ॐ line, View Details #}
+<article class="mantra-card" data-anim="fade-up" data-delay="{% widthratio delay|default:0 1 100 %}">
+  <div class="mantra-img">
+    <img src="{{ m.image.url }}" alt="{{ m.name }}" loading="lazy">
+    <span class="mantra-ribbon"><svg viewBox="0 0 330 55" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rb{{ m.pk }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9160D"/><stop offset="1" stop-color="#7A0A04"/></linearGradient></defs><path d="M22,3 H308 C318,3 322,8 327,14 L317,27.5 L327,41 C322,47 318,52 308,52 H22 C12,52 8,47 3,41 L13,27.5 L3,14 C8,8 12,3 22,3 Z" fill="url(#rb{{ m.pk }})" stroke="#E5AE4E" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg><b>{{ m.name }}</b></span>
+  </div>
+  <div class="mantra-body">
+    <p>{% if short %}{{ m.short_description|truncatewords:22 }}{% else %}{{ m.short_description }}{% endif %}</p>
+    <div class="om-line om-line-center"><i></i><span>ॐ</span><i></i></div>
+    <a href="{{ m.get_absolute_url }}" class="btn btn-red btn-sm"><span class="ms">visibility</span>View Details <span class="ms">chevron_right</span></a>
+  </div>
+</article>

@@ -1,0 +1,16 @@
+{% load site_tags %}
+{# GALLERY – “Captured Moments” masonry grid with lightbox #}
+{% get_gallery as photos %}
+<section class="section gallery-section">
+  <div class="container container-wide">
+    {% include "includes/section_title.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="gallery-grid">
+      {% for photo in photos %}
+      <a href="{{ photo.image.url }}" class="gallery-item {% if photo.is_large %}large{% endif %}" data-anim="zoom-in">
+        <img src="{{ photo.image.url }}" alt="{{ photo.title }}" loading="lazy">
+        <span class="gi-overlay"><span class="ms">zoom_in</span>{% if photo.title %}<small>{{ photo.title }}</small>{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

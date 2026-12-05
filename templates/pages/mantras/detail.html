@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static site_tags %}
+{% block title %}{{ mantra.name }} | {{ site.site_name }}{% endblock %}
+{% block body_class %}page-mantras page-mantra-detail{% endblock %}
+{% block meta_description %}{{ mantra.short_description|truncatechars:160 }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.4"><link rel="stylesheet" href="{% static 'css/pages/mantras.css' %}?v=1">{% endblock %}
+{% block content %}
+  {% include "includes/page_banner.html" with title=mantra.name %}
+
+  <section class="section mantra-view">
+    <div class="container">
+      {# About box – text & image from admin → Mantras #}
+      <div class="mantra-about" data-anim="fade-up">
+        <div class="mantra-about-text">
+          <div class="om-line"><i></i><span>ॐ</span><i></i></div>
+          <h2>{{ mantra.about_title }}</h2>
+          {% for p in mantra.meaning|default:mantra.short_description|paragraphs %}<p>{{ p }}</p>{% endfor %}
+          {% if mantra.audio_file %}<audio controls src="{{ mantra.audio_file.url }}" class="mantra-audio"></audio>{% endif %}
+        </div>
+        <div class="mantra-about-img"><img src="{{ mantra.image.url }}" alt="{{ mantra.name }}"></div>
+      </div>
+
+      {# Verses with English / Tamil / Hindi tabs #}
+      {% with tabs=mantra.verse_tabs %}
+      {% if tabs %}
+      <div class="verse-box" data-anim="fade-up">
+        <div class="verse-title"><i></i><h2>{{ mantra.name }}</h2><i></i></div>
+        <div class="verse-tabs" role="tablist">
+          {% for key, label, icon, lines in tabs %}
+            <button type="button" class="verse-tab {% if forloop.first %}active{% endif %}" role="tab" data-lang="{{ key }}"
+                    aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+              {% if key == "hindi" %}<span class="tab-om">ॐ</span>{% else %}<span class="ms">{{ icon }}</span>{% endif %}{{ label }}
+            </button>
+          {% endfor %}
+        </div>
+        {% for key, label, icon, lines in tabs %}
+          <div class="verse-panel {% if forloop.first %}active{% endif %} lang-{{ key }}" data-lang="{{ key }}" role="tabpanel">
+            {% for line in lines %}<p>{{ line }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+        <div class="om-line om-line-center"><i></i><span>ॐ</span><i></i></div>
+      </div>
+      {% endif %}
+      {% endwith %}
+    </div>
+  </section>
+
+  {% if others %}
+  <section class="section section-cream">
+    <div class="container">
+      {% include "includes/section_title.html" with heading="More Mantras" %}
+      <div class="mantra-grid">
+        {% for m in others %}{% include "includes/mantra_card.html" with delay=forloop.counter0 short=True %}{% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.querySelectorAll(".verse-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var box = tab.closest(".verse-box");
+      box.querySelectorAll(".verse-tab").forEach(function (t) { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", t === tab); });
+      box.querySelectorAll(".verse-panel").forEach(function (p) { p.classList.toggle("active", p.dataset.lang === tab.dataset.lang); p.scrollTop = 0; });
+    });
+  });
+</script>
+{% endblock %}

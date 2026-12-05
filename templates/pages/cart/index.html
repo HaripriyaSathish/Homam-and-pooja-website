@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{# CART PAGE #}
+{% load static site_tags %}
+{% block body_class %}page-cart{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.4">{% endblock %}
+{% block content %}
+  <section class="cart-hero">
+    <div class="container text-center">
+      <h1 data-anim="fade-up">{{ page.banner_title|default:"Your Cart" }}</h1>
+      <div class="ornament" data-anim="zoom-in"><span class="ms">spa</span></div>
+      <nav class="crumbs center" data-anim="fade-up"><a href="{% url 'core:home' %}"><span class="ms">home</span>Home</a><span>/</span><b>Cart</b></nav>
+    </div>
+  </section>
+  <section class="section cart-section">
+    <div class="cart-layout">
+      <div class="cart-box" data-anim="fade-left">
+        <div class="box-head"><span class="ms">shopping_cart</span>Cart Items</div>
+        {% if lines %}
+        <form method="post" action="{% url 'bookings:cart_update' %}" id="cartForm">{% csrf_token %}</form>
+        {% for l in lines %}
+        <div class="cart-row" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 80 %}">
+          <a href="{{ l.service.get_absolute_url }}" class="cart-thumb"><img src="{{ l.service.image.url }}" alt=""></a>
+          <div class="cart-info">
+            <h3><a href="{{ l.service.get_absolute_url }}">{{ l.service.name }}</a></h3>
+            <p>{{ l.service.short_description|truncatewords:12 }}</p>
+            <small>{% if l.package %}<span class="ms">sell</span>{{ l.package.name }} &nbsp;{% endif %}<span class="ms">location_on</span>{{ l.service.location_label }}</small>
+          </div>
+          <input type="hidden" name="qty_{{ l.key }}" value="{{ l.quantity }}" form="cartForm">
+          <div class="cart-price">₹{{ l.line_total|inr }}{% if l.quantity > 1 %}<small>× {{ l.quantity }}</small>{% endif %}</div>
+          <form method="post" action="{% url 'bookings:cart_remove' l.key %}">{% csrf_token %}<button class="remove-btn" type="submit"><span class="ms">delete</span>Remove</button></form>
+        </div>
+        {% endfor %}
+        <div class="cart-foot">
+          <button type="submit" form="cartForm" class="link-btn"><span class="ms">sync</span>Update Cart</button>
+          <a href="{% url 'services:list' %}" class="link-btn"><span class="ms">chevron_left</span>Continue Shopping</a>
+        </div>
+        {% else %}
+        <div class="empty-state"><span class="ms">remove_shopping_cart</span><h3>Your cart is empty</h3><p>Explore our sacred Homam and Pooja services.</p><a href="{% url 'services:list' %}" class="btn btn-red">Explore Services <span class="ms">arrow_forward</span></a></div>
+        {% endif %}
+      </div>
+      {% if lines %}
+      <aside class="summary-box" data-anim="fade-right">
+        <div class="box-head"><span class="ms">spa</span>Order Summary</div>
+        <div class="summary-body">
+          <div class="sum-row"><span>Subtotal ({{ count }} Service{{ count|pluralize }})</span><b>₹{{ subtotal|inr }}</b></div>
+          <div class="sum-row"><span>Additional Charges</span><b>₹{{ additional|inr }}</b></div>
+          <div class="sum-total"><span>Total Amount</span><b>₹{{ total|inr }}</b></div>
+          <a href="{% url 'bookings:checkout' %}" class="btn btn-red btn-block"><span class="ms">temple_hindu</span>Proceed to Checkout <span class="ms">arrow_forward</span></a>
+        </div>
+      </aside>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

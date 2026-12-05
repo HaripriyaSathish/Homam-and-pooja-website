@@ -1,0 +1,28 @@
+{% load site_tags %}
+{# Videos (admin → Videos). Home shows “Show on Home” videos; Gallery shows “Show on Gallery”. #}
+{% get_videos page.slug as videos %}
+<section class="section videos-section">
+  <div class="container">
+    {% include "includes/section_title.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading extra_class="orn-mid" %}
+    <div class="video-grid">
+      {% for v in videos %}
+      <article class="video-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
+        <div class="video-frame {% if v.embed_url or v.video_file %}playable{% endif %}" {% if v.embed_url %}data-embed="{{ v.embed_url }}"{% elif v.video_file %}data-file="{{ v.video_file.url }}"{% endif %}>
+          {% if v.thumbnail %}<img src="{{ v.thumbnail.url }}" alt="{{ v.title }}" loading="lazy">{% endif %}
+          {% if v.label %}<span class="video-label">{{ v.label }}</span>{% endif %}
+          {% if v.embed_url or v.video_file %}
+            <button class="play-btn" aria-label="Play video"><span class="ms">play_arrow</span></button>
+          {% else %}
+            <a class="play-btn" href="{{ site.youtube_url|default:'#' }}" target="_blank" rel="noopener" aria-label="Watch on YouTube"><span class="ms">play_arrow</span></a>
+          {% endif %}
+        </div>
+        {% if page.slug != 'gallery' %}
+        <div class="video-body"><h3>{{ v.title }}</h3><div class="ornament small"><span class="ms">spa</span></div></div>
+        {% endif %}
+      </article>
+      {% empty %}<p class="text-center">Videos coming soon.</p>
+      {% endfor %}
+    </div>
+    {% if section.button_text %}<div class="text-center mt-30" data-anim="fade-up"><a href="{{ site.youtube_url|default:section.button_link|default:'#' }}" target="_blank" rel="noopener" class="btn btn-gold">{{ section.button_text }} <span class="ms">arrow_forward</span></a></div>{% endif %}
+  </div>
+</section>

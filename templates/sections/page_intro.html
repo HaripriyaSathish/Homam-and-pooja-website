@@ -1,0 +1,13 @@
+{% load site_tags %}
+{# SHARED – big title + text + button + framed photo (Figma: Ceremonies / Kumbabhishekam top). **words** = bold red. #}
+<section class="tp tp-intro {% if section.image_position == 'left' %}img-left{% endif %}">
+  <div class="tp-intro-grid">
+    <div class="tp-intro-text" data-anim="fade-right">
+      {% if not section.highlight %}<div class="tp-orn"><i></i><span class="ms">spa</span><i></i></div>{% endif %}
+      <h1 class="tp-intro-title {% if section.highlight %}two-line{% endif %}">{{ section.heading }}{% if section.highlight %}<br>{{ section.highlight }}{% endif %}</h1>
+      {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
+      {% if section.button_text %}<a href="{{ section.button_link|default:'/contact/' }}" class="tp-btn">{{ section.button_text }} <span class="ms">arrow_forward</span></a>{% endif %}
+    </div>
+    {% if section.image %}<div class="tp-intro-img tp-frame" data-anim="fade-left"><img src="{{ section.image.url }}" alt="{{ section.heading }}"></div>{% endif %}
+  </div>
+</section>

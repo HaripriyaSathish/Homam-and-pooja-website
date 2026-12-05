@@ -1,0 +1,597 @@
+from django.db import models
+from django.urls import reverse
+from django.utils.text import slugify
+
+
+class TimeStamped(models.Model):
+    created_at = models.DateTimeField("Created on", auto_now_add=True)
+    updated_at = models.DateTimeField("Last updated", auto_now=True)
+
+    class Meta:
+        abstract = True
+
+
+ICON_CHOICES = [
+    # Google Material Symbols (same icon set as the Figma design)
+    ("local_fire_department", "Fire / Homam"),
+    ("temple_buddhist", "Pooja shrine"),
+    ("temple_hindu", "Hindu temple / Gopuram"),
+    ("spa", "Lotus / Vedic practice"),
+    ("groups", "Priests / Group"),
+    ("person", "Priest / Person"),
+    ("storefront", "Online services"),
+    ("public", "Worldwide / Globe"),
+    ("language", "Online access"),
+    ("support_agent", "Devotee support"),
+    ("smart_display", "Online pooja / Video"),
+    ("play_circle", "Play video"),
+    ("self_improvement", "Meditation / Devotion"),
+    ("volunteer_activism", "Care / Offering"),
+    ("menu_book", "Scriptures"),
+    ("auto_stories", "Sacred texts"),
+    ("verified", "Verified / Trusted"),
+    ("workspace_premium", "Premium / Authentic"),
+    ("favorite", "Devotion / Heart"),
+    ("star", "Star"),
+    ("wb_sunny", "Sun"),
+    ("dark_mode", "Moon"),
+    ("brightness_7", "Navagraha / Planets"),
+    ("auto_awesome", "Sparkle / Blessings"),
+    ("diamond", "Prosperity"),
+    ("event_available", "Calendar / Booking"),
+    ("schedule", "Time"),
+    ("check_circle", "Tick"),
+    ("location_on", "Location"),
+    ("call", "Phone"),
+    ("mail", "Email"),
+    ("payments", "Payment"),
+    ("currency_rupee", "Rupee"),
+    ("notifications", "Bell"),
+    ("celebration", "Celebration / Ceremony"),
+    ("family_restroom", "Family"),
+    ("home", "Home / Griha"),
+    ("psychology_alt", "Astrology / Guidance"),
+    ("water_drop", "Abhishekam"),
+    ("pregnant_woman", "Pregnancy / Child"),
+    ("child_care", "Baby / Child"),
+    ("face", "Child face / Naming"),
+    ("import_contacts", "Education / Book"),
+    ("diversity_3", "Wedding / Couple"),
+    ("cottage", "House"),
+    ("landscape", "Land / Bhoomi"),
+    ("restaurant", "Hotel / Food"),
+    ("calendar_month", "Calendar / Monthly"),
+    ("edit_calendar", "Monthly schedule"),
+    ("account_balance", "Temple pillars / Kumbabhishekam"),
+    ("emoji_objects", "Lamp / Pooja"),
+    ("synagogue", "Shrine / Japam"),
+    ("local_florist", "Flower / Navaratri"),
+]
+
+
+# ---------------------------------------------------------------- Site settings
+class SiteSettings(models.Model):
+    """One row only: logo, contact details, social links, footer text."""
+
+    site_name = models.CharField("Website name", max_length=120, default="Homam & Pooja Services")
+    tagline = models.CharField("Tagline", max_length=200, blank=True, default="Vedic Wisdom… Divine Blessings…")
+    logo = models.ImageField("Header logo", upload_to="site/", blank=True,
+                             help_text="Shown in the top menu bar. Wide PNG/WebP works best (about 600×200).")
+    footer_logo = models.ImageField("Footer logo", upload_to="site/", blank=True,
+                                    help_text="Shown in the footer and on location pages. Leave empty to reuse the header logo.")
+    favicon = models.ImageField("Browser tab icon (favicon)", upload_to="site/", blank=True)
+
+    phone_primary = models.CharField("Main phone number", max_length=30, blank=True)
+    phone_secondary = models.CharField("Second phone number", max_length=30, blank=True)
+    whatsapp_number = models.CharField("WhatsApp number", max_length=30, blank=True,
+                                       help_text="With country code, digits only, e.g. 918825758721. Shows a floating WhatsApp button.")
+    email = models.EmailField("Public email address", blank=True)
+    address = models.TextField("Office address", blank=True)
+    map_embed_url = models.URLField("Google Map embed link", max_length=1000, blank=True,
+                                    help_text="Google Maps → Share → Embed a map → copy only the src=\"…\" link.")
+    directions_url = models.URLField("“Get Directions” link", max_length=500, blank=True)
+
+    facebook_url = models.URLField("Facebook page", blank=True)
+    instagram_url = models.URLField("Instagram page", blank=True)
+    youtube_url = models.URLField("YouTube channel", blank=True)
+    twitter_url = models.URLField("X / Twitter page", blank=True)
+
+    footer_about = models.TextField("Footer short text", blank=True)
+    copyright_text = models.CharField("Copyright line", max_length=200, blank=True,
+                                      default="© 2026 Homam & Pooja Services. All Rights Reserved.")
+    footer_credit = models.CharField("Footer right-side text", max_length=200, blank=True, default="Powered by Devotion & Tradition")
+
+    google_rating_label = models.CharField("Google rating label", max_length=40, blank=True, default="EXCELLENT")
+    google_review_count = models.PositiveIntegerField("Number of Google reviews", default=0)
+    google_reviews_url = models.URLField("Google reviews page link", blank=True)
+
+    booking_notification_email = models.EmailField(
+        "Send new-booking alerts to", blank=True,
+        help_text="Every paid booking and every enquiry is emailed here. Leave empty to use the public email address.")
+    additional_charges = models.DecimalField("Additional charges on every order (₹)", max_digits=10, decimal_places=2, default=0)
+    # Invoice (PDF emailed to the customer after payment)
+    invoice_prefix = models.CharField("Invoice number starts with", max_length=10, default="INV",
+                                      help_text="Invoices are numbered INV-2026-0001, INV-2026-0002 … in order.")
+    invoice_business_name = models.CharField("Business name on invoice", max_length=150, blank=True,
+                                             help_text="Leave empty to use the website name.")
+    gstin = models.CharField("GSTIN (optional)", max_length=20, blank=True,
+                             help_text="Printed on the invoice only if you fill it in.")
+    pan = models.CharField("PAN (optional)", max_length=15, blank=True, help_text="Printed on the invoice only if filled in.")
+    invoice_terms = models.TextField("Note at the bottom of the invoice", blank=True,
+                                     default="Thank you for your booking. For any questions about this invoice, please contact us.")
+
+    SMTP_SECURITY_CHOICES = [
+        ("tls", "TLS / STARTTLS (usually port 587)"),
+        ("ssl", "SSL (usually port 465)"),
+        ("none", "None (usually port 25)"),
+    ]
+    smtp_host = models.CharField("SMTP server", max_length=200, blank=True,
+                                 help_text="e.g. smtp.gmail.com. Leave empty and emails are only printed in the server terminal.")
+    smtp_port = models.PositiveIntegerField("SMTP port", default=587)
+    smtp_security = models.CharField("Encryption", max_length=4, choices=SMTP_SECURITY_CHOICES, default="tls")
+    smtp_username = models.CharField("SMTP username / login email", max_length=200, blank=True)
+    smtp_password = models.CharField("SMTP password", max_length=200, blank=True,
+                                     help_text="For Gmail use a 16-letter App Password (Google Account → Security → App passwords).")
+    smtp_from_email = models.CharField("“From” address", max_length=200, blank=True,
+                                       help_text="e.g. Homam & Pooja Services <no-reply@homampooja.com>. "
+                                                 "Leave empty to use the SMTP username.")
+
+    meta_title = models.CharField("Default SEO title", max_length=200, blank=True,
+                                  help_text="Browser tab / Google title for the home page and any page without its own. "
+                                            "Leave empty to use the website name.")
+    meta_description = models.CharField("Default SEO description", max_length=300, blank=True,
+                                        help_text="Short summary shown under the title in Google (about 150–160 characters).")
+    meta_keywords = models.CharField("Default SEO keywords", max_length=500, blank=True,
+                                     help_text="Comma separated, e.g. homam, pooja, online homam, vedic priests.")
+
+    class Meta:
+        verbose_name = "Website Settings (Logo, Contact & Footer)"
+        verbose_name_plural = "Website Settings (Logo, Contact & Footer)"
+
+    def __str__(self):
+        return "Website Settings"
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def load(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+    @property
+    def footer_logo_image(self):
+        return self.footer_logo or self.logo
+
+    @property
+    def alert_email(self):
+        return self.booking_notification_email or self.email
+
+
+# ---------------------------------------------------------------- Pages & sections
+class Page(TimeStamped):
+    SYSTEM_PAGES = {
+        "home": "core:home", "events": "core:events", "services": "services:list",
+        "locations": "core:locations", "mantras": "core:mantras", "gallery": "core:gallery",
+        "about": "core:about", "contact": "core:contact", "cart": "bookings:cart", "online-pooja": "online_pooja",
+    }
+
+    title = models.CharField("Page name", max_length=120)
+    slug = models.SlugField("Web address name", max_length=120, unique=True,
+                            help_text="Used in the link. Built-in pages: home, events, services, locations, online-pooja, mantras, gallery, about, contact, cart. "
+                                      "Any other name creates a new page at /page/<name>/.")
+    menu_title = models.CharField("Name in top menu", max_length=60, blank=True)
+    show_in_menu = models.BooleanField("Show in top menu", default=True)
+    show_in_footer = models.BooleanField("Show in footer links", default=True)
+    menu_order = models.PositiveIntegerField("Menu position", default=0)
+
+    banner_tag = models.CharField("Banner small label", max_length=120, blank=True, help_text="Small pill above the banner heading, e.g. “VISUAL JOURNEY”.")
+    banner_title = models.CharField("Banner heading", max_length=200, blank=True)
+    banner_highlight = models.CharField("Banner highlighted words", max_length=120, blank=True,
+                                        help_text="Optional words shown in a different colour after the heading.")
+    banner_subtitle = models.TextField("Banner sub-text", blank=True)
+    banner_image = models.ImageField("Banner background image", upload_to="banners/", blank=True)
+
+    meta_title = models.CharField("SEO title", max_length=200, blank=True)
+    meta_description = models.CharField("SEO description", max_length=300, blank=True)
+    meta_keywords = models.CharField("SEO keywords", max_length=500, blank=True,
+                                     help_text="Comma separated. Leave empty to use the website's default keywords.")
+    is_active = models.BooleanField("Published", default=True)
+
+    class Meta:
+        ordering = ["menu_order", "id"]
+        verbose_name = "Website Page"
+        verbose_name_plural = "Website Pages (Banners & Menu)"
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        if self.slug in self.SYSTEM_PAGES:
+            return reverse(self.SYSTEM_PAGES[self.slug])
+        return reverse("core:custom_page", args=[self.slug])
+
+    @property
+    def is_system(self):
+        return self.slug in self.SYSTEM_PAGES
+
+    @property
+    def active_sections(self):
+        return self.sections.filter(is_active=True).prefetch_related("items")
+
+
+class Section(TimeStamped):
+    LAYOUTS = [
+        ("intro_split", "Image + Text with icon features (e.g. Our Spiritual Purpose)"),
+        ("card_grid", "Cards with image, title, text & button (e.g. Our Services)"),
+        ("info_cards", "Cards with image, icon & text, no button (e.g. Our Devotional Approach / Vedic Principles)"),
+        ("banner_cta", "Big banner with heading, chips & button (e.g. Online Pooja Worldwide)"),
+        ("stats", "Counter numbers strip (e.g. 2,585 Homam)"),
+        ("feature_boxes", "Red feature boxes with icons (e.g. Tradition, Devotion & Trust)"),
+        ("pricing_split", "Two-panel price banner (e.g. Begin Your Homam Journey)"),
+        ("videos", "YouTube / uploaded videos"),
+        ("reviews", "Google reviews slider"),
+        ("cta_banner", "Red call-to-action with image (e.g. Need Help With Homam?)"),
+        ("simple_cta", "Red temple strip with heading & button (e.g. Need Assistance?)"),
+        ("who_we_are", "Red heading box + white text box (e.g. Who We Are)"),
+        ("checklist_split", "Text with tick-list + image (e.g. Our Commitment / Our Purpose)"),
+        ("gallery_grid", "Photo gallery"),
+        ("contact_cards", "Address / Phone / Email cards"),
+        ("contact_form", "Enquiry form (Schedule a Free Consultation)"),
+        ("map", "Google map with address"),
+        ("featured_services", "Services from the catalogue (choose category below)"),
+        ("rich_text", "Plain heading + paragraph text"),
+        ("page_intro", "Big title + text + button with framed photo (e.g. Ceremonies / Kumbabhishekam top)"),
+        ("topic_split", "Photo + flower heading + text with boxed points (e.g. Birth & Child Ceremonies)"),
+        ("topic_list", "Photo + flower heading + text with flower bullet list (e.g. Spiritual & Ancestral)"),
+        ("occasion_banner", "Red box: photo, heading, text & small icon tiles (e.g. Special Occasion Ceremonies)"),
+        ("type_cards", "Centred heading + 2-column cards with photo, text & More Info (e.g. Types of Kumbabhishekam)"),
+        ("red_split", "Red box with photo + flower heading + text (e.g. Prana Pradishtai)"),
+        ("process_steps", "Centred heading + numbered step cards with photos (e.g. Basic Process)"),
+        ("enquiry_split", "Red heading box + enquiry form (e.g. Planning a Kumbabhishekam Ceremony?)"),
+    ]
+    IMAGE_POSITIONS = [("left", "Image on the left"), ("right", "Image on the right")]
+
+    page = models.ForeignKey(Page, on_delete=models.CASCADE, related_name="sections", verbose_name="Shown on page")
+    layout = models.CharField("Section design", max_length=40, choices=LAYOUTS)
+    admin_label = models.CharField("Internal name (only you see this)", max_length=120, blank=True,
+                                   help_text="e.g. “Home – Our Services”. Helps you find the section later.")
+
+    tag_line = models.CharField("Small label above heading", max_length=120, blank=True, help_text="e.g. “OUR SPIRITUAL PURPOSE”")
+    heading = models.CharField("Main heading", max_length=200, blank=True)
+    highlight = models.CharField("Highlighted heading words", max_length=200, blank=True,
+                                 help_text="Shown on a new line / in accent colour, e.g. “Closer to Every Home”.")
+    sub_heading = models.CharField("Sub heading", max_length=300, blank=True)
+    description = models.TextField("Paragraph text", blank=True, help_text="Press Enter twice for a new paragraph.")
+    extra_text = models.CharField("Extra text (price / note)", max_length=120, blank=True,
+                                  help_text="Used by some designs, e.g. “₹11,000” in the price banner.")
+
+    image = models.ImageField("Main image", upload_to="sections/", blank=True)
+    image_2 = models.ImageField("Second image", upload_to="sections/", blank=True,
+                                help_text="Used by the two-panel price banner and some decorations.")
+    background_image = models.ImageField("Background image", upload_to="sections/", blank=True)
+    image_position = models.CharField("Image position", max_length=10, choices=IMAGE_POSITIONS, default="left")
+
+    button_text = models.CharField("Button text", max_length=60, blank=True)
+    button_link = models.CharField("Button link", max_length=300, blank=True, help_text="e.g. /services/ or /contact/ or a full https:// link")
+
+    service_category = models.ForeignKey("services.ServiceCategory", on_delete=models.SET_NULL, null=True, blank=True,
+                                         verbose_name="Services category to show",
+                                         help_text="Only for “Services from the catalogue”. Empty = featured services.")
+    item_limit = models.PositiveIntegerField("Maximum items to show", default=0, help_text="0 = show all")
+
+    order = models.PositiveIntegerField("Position on page", default=0, help_text="Smaller numbers appear first.")
+    is_active = models.BooleanField("Visible", default=True)
+
+    class Meta:
+        ordering = ["page", "order", "id"]
+        verbose_name = "Page Section"
+        verbose_name_plural = "Page Sections (Headings, Text & Images)"
+
+    def __str__(self):
+        return self.admin_label or f"{self.page} – {self.heading or self.get_layout_display()}"
+
+    @property
+    def design_name(self):
+        return self.get_layout_display().split(" (")[0]
+
+    @property
+    def template(self):
+        return f"sections/{self.layout}.html"
+
+    @property
+    def paragraphs(self):
+        return [p.strip() for p in self.description.split("\n\n") if p.strip()]
+
+    @property
+    def active_items(self):
+        return [i for i in self.items.all() if i.is_active]
+
+
+class SectionItem(models.Model):
+    section = models.ForeignKey(Section, on_delete=models.CASCADE, related_name="items")
+    title = models.CharField("Title", max_length=150, blank=True)
+    description = models.TextField("Short text", blank=True)
+    icon = models.CharField("Icon", max_length=60, choices=ICON_CHOICES, blank=True)
+    image = models.ImageField("Image", upload_to="sections/items/", blank=True)
+    value = models.CharField("Number / value", max_length=40, blank=True, help_text="For counters, e.g. 2585")
+    button_text = models.CharField("Button text", max_length=60, blank=True)
+    link = models.CharField("Link", max_length=300, blank=True)
+    order = models.PositiveIntegerField("Position", default=0)
+    is_active = models.BooleanField("Visible", default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Item (card / feature / counter)"
+        verbose_name_plural = "Items inside this section (cards, features, counters, chips)"
+
+    def __str__(self):
+        return self.title or f"Item {self.pk}"
+
+
+# ---------------------------------------------------------------- Home slider
+class HeroSlide(models.Model):
+    small_title = models.CharField("Small line above title", max_length=150, blank=True, default="|| Om Sri Ganeshaya Namaha ||")
+    title = models.CharField("Slide title", max_length=150)
+    description = models.TextField("Slide text", blank=True)
+    image = models.ImageField("Slide image", upload_to="slides/", help_text="Wide image, at least 1600×900.")
+    button_text = models.CharField("Button text", max_length=60, blank=True, default="Book Homam")
+    button_link = models.CharField("Button link", max_length=300, blank=True, default="/services/")
+    LAYOUTS = [("left", "Photo – text on the left"),
+               ("panel", "Red panel – text centred on a red panel at the left (for banner images with a design on the left)"),
+               ("art", "Designed banner – text only on the image's own empty left side (no extra decoration)")]
+    layout = models.CharField("Slide design", max_length=10, choices=LAYOUTS, default="left")
+    order = models.PositiveIntegerField("Position", default=0)
+    is_active = models.BooleanField("Visible", default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Home Banner Slide"
+        verbose_name_plural = "Home Banner Slides"
+
+    def __str__(self):
+        return self.title
+
+
+# ---------------------------------------------------------------- Content collections
+class Testimonial(models.Model):
+    name = models.CharField("Reviewer name", max_length=100)
+    photo = models.ImageField("Photo (optional)", upload_to="reviews/", blank=True)
+    rating = models.PositiveSmallIntegerField("Stars (1–5)", default=5)
+    review = models.TextField("Review text")
+    time_label = models.CharField("When", max_length=50, blank=True, default="2 years ago")
+    order = models.PositiveIntegerField("Position", default=0)
+    is_active = models.BooleanField("Visible", default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Google Review"
+        verbose_name_plural = "Google Reviews / Testimonials"
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def initials(self):
+        parts = self.name.split()
+        return "".join(p[0] for p in parts[:2]).upper()
+
+    @property
+    def stars(self):
+        return range(min(self.rating, 5))
+
+
+class Video(models.Model):
+    title = models.CharField("Video title", max_length=200)
+    label = models.CharField("Small label on video", max_length=80, blank=True, help_text="e.g. “Vedic Agni Homam Ceremony”")
+    youtube_url = models.URLField("YouTube link", blank=True, help_text="Paste a normal YouTube link. Leave empty if uploading a file.")
+    video_file = models.FileField("Or upload a video file (MP4)", upload_to="videos/", blank=True)
+    thumbnail = models.ImageField("Cover image", upload_to="videos/thumbs/", blank=True)
+    show_on_home = models.BooleanField("Show on Home page", default=True)
+    show_on_gallery = models.BooleanField("Show on Gallery page", default=True)
+    order = models.PositiveIntegerField("Position", default=0)
+    is_active = models.BooleanField("Visible", default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Video"
+        verbose_name_plural = "Videos (YouTube & Uploads)"
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def youtube_id(self):
+        url = self.youtube_url or ""
+        for marker in ("v=", "youtu.be/", "embed/", "shorts/"):
+            if marker in url:
+                return url.split(marker, 1)[1].split("&")[0].split("?")[0].split("/")[0]
+        return ""
+
+    @property
+    def embed_url(self):
+        return f"https://www.youtube.com/embed/{self.youtube_id}" if self.youtube_id else ""
+
+
+class GalleryImage(models.Model):
+    title = models.CharField("Caption", max_length=150, blank=True)
+    image = models.ImageField("Photo", upload_to="gallery/")
+    is_large = models.BooleanField("Show as a big tile", default=False)
+    order = models.PositiveIntegerField("Position", default=0)
+    is_active = models.BooleanField("Visible", default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Gallery Photo"
+        verbose_name_plural = "Gallery Photos"
+
+    def __str__(self):
+        return self.title or f"Photo {self.pk}"
+
+
+class Mantra(TimeStamped):
+    name = models.CharField("Mantra name", max_length=150)
+    slug = models.SlugField("Web address name", max_length=160, unique=True, blank=True)
+    deity = models.CharField("Deity", max_length=100, blank=True)
+    image = models.ImageField("Image", upload_to="mantras/")
+    short_description = models.TextField("Short description (on card)")
+    content = models.TextField("Mantra verses – English", blank=True,
+                               help_text="One verse per line. Shown in the English tab.")
+    content_tamil = models.TextField("Mantra verses – Tamil", blank=True,
+                                     help_text="Filled in automatically from the English verses when you save. You can correct it here.")
+    content_hindi = models.TextField("Mantra verses – Hindi", blank=True,
+                                     help_text="Filled in automatically from the English verses when you save. You can correct it here.")
+    auto_translate = models.BooleanField("Create Tamil & Hindi automatically", default=True,
+                                         help_text="When the English verses change, the Tamil and Hindi verses are re-created on save. "
+                                                   "Untick this if you have corrected them by hand.")
+    about_heading = models.CharField("About box heading", max_length=150, blank=True,
+                                     help_text="e.g. About Goddess Varahi. Leave empty to use “About <Deity>”.")
+    meaning = models.TextField("About text / meaning & benefits", blank=True)
+    audio_file = models.FileField("Audio (optional MP3)", upload_to="mantras/audio/", blank=True)
+    order = models.PositiveIntegerField("Position", default=0)
+    is_active = models.BooleanField("Visible", default=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Mantra"
+        verbose_name_plural = "Mantras"
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)[:160]
+        if self.auto_translate and self.content.strip():
+            old = Mantra.objects.filter(pk=self.pk).values_list("content", flat=True).first() if self.pk else None
+            changed = old is None or old != self.content
+            from .translit import transliterate
+            if changed or not self.content_tamil.strip():
+                self.content_tamil = transliterate(self.content, "tamil")
+            if changed or not self.content_hindi.strip():
+                self.content_hindi = transliterate(self.content, "hindi")
+        super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse("core:mantra_detail", args=[self.slug])
+
+    @property
+    def about_title(self):
+        return self.about_heading or (f"About {self.deity}" if self.deity else f"About {self.name}")
+
+    @property
+    def verse_tabs(self):
+        """(key, label, icon, lines) for the language tabs on the mantra page."""
+        tabs = [("english", "English", "menu_book", self.content),
+                ("tamil", "Tamil", "translate", self.content_tamil),
+                ("hindi", "Hindi", "self_improvement", self.content_hindi)]
+        return [(k, label, icon, [ln for ln in text.splitlines() if ln.strip()]) for k, label, icon, text in tabs if text.strip()]
+
+
+class Event(TimeStamped):
+    title = models.CharField("Event title", max_length=200)
+    slug = models.SlugField("Web address name", max_length=210, unique=True, blank=True)
+    event_type = models.CharField("Event type label", max_length=80, blank=True, default="Online Pooja Event")
+    image = models.ImageField("Event image", upload_to="events/")
+    description = models.TextField("Description")
+    start_date = models.DateField("Starts on", null=True, blank=True)
+    end_date = models.DateField("Ends on", null=True, blank=True)
+    venue = models.CharField("Venue / mode", max_length=200, blank=True)
+    service = models.ForeignKey("services.Service", on_delete=models.SET_NULL, null=True, blank=True,
+                                verbose_name="Book this service when “Book Now” is clicked",
+                                help_text="Customers go to this service to pay. Empty = Contact page.")
+    button_text = models.CharField("Button text", max_length=40, default="Book Now")
+    order = models.PositiveIntegerField("Position", default=0)
+    is_active = models.BooleanField("Visible", default=True)
+
+    class Meta:
+        ordering = ["order", "-start_date", "id"]
+        verbose_name = "Event"
+        verbose_name_plural = "Upcoming Events"
+
+    def __str__(self):
+        return self.title
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)[:200]
+        super().save(*args, **kwargs)
+
+    @property
+    def book_url(self):
+        return self.service.get_absolute_url() if self.service else reverse("core:contact")
+
+
+# ---------------------------------------------------------------- Locations
+class Country(models.Model):
+    name = models.CharField("Country", max_length=100)
+    code = models.CharField("Short code", max_length=5, blank=True, help_text="e.g. USA, IN, UK")
+    order = models.PositiveIntegerField("Position", default=0)
+    is_active = models.BooleanField("Visible", default=True)
+
+    class Meta:
+        ordering = ["order", "name"]
+        verbose_name = "Country"
+        verbose_name_plural = "Locations – Countries"
+
+    def __str__(self):
+        return self.name
+
+
+class City(TimeStamped):
+    country = models.ForeignKey(Country, on_delete=models.CASCADE, related_name="cities", verbose_name="Country")
+    name = models.CharField("City / State", max_length=100)
+    code = models.CharField("Short code (badge)", max_length=5, blank=True, help_text="e.g. AZ, CA, NY")
+    slug = models.SlugField("Web address name", max_length=120, unique=True, blank=True)
+    banner_image = models.ImageField("Banner image", upload_to="locations/", blank=True)
+    heading = models.CharField("Page heading", max_length=200, blank=True,
+                               help_text="Empty = “Homam & Pooja Services in <city>”")
+    intro = models.TextField("Introduction text", blank=True)
+    content = models.TextField("More details", blank=True)
+    services = models.ManyToManyField("services.Service", blank=True, related_name="cities",
+                                      verbose_name="Services available here", help_text="Empty = show all featured services.")
+    order = models.PositiveIntegerField("Position", default=0)
+    is_active = models.BooleanField("Visible", default=True)
+
+    class Meta:
+        ordering = ["country__order", "order", "name"]
+        verbose_name = "City / State"
+        verbose_name_plural = "Locations – Cities & States"
+
+    def __str__(self):
+        return f"{self.name}, {self.country}"
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(f"{self.name}-{self.country.name}")[:120]
+        super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse("core:location_detail", args=[self.slug])
+
+    @property
+    def display_heading(self):
+        return self.heading or f"Homam & Pooja Services in {self.name}"
+
+
+# ---------------------------------------------------------------- Enquiries
+class ContactEnquiry(models.Model):
+    STATUS = [("new", "New"), ("contacted", "Contacted"), ("closed", "Closed")]
+    name = models.CharField("Name", max_length=120)
+    phone = models.CharField("Phone", max_length=30)
+    email = models.EmailField("Email")
+    pooja_name = models.CharField("Pooja / Homam wanted", max_length=150, blank=True)
+    preferred_date = models.DateField("Preferred date", null=True, blank=True)
+    message = models.TextField("Message", blank=True)
+    status = models.CharField("Status", max_length=20, choices=STATUS, default="new")
+    admin_notes = models.TextField("Your notes", blank=True)
+    created_at = models.DateTimeField("Received on", auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Contact Enquiry"
+        verbose_name_plural = "Contact Enquiries (from website form)"
+
+    def __str__(self):
+        return f"{self.name} – {self.pooja_name or 'Enquiry'}"

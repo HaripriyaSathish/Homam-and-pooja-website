@@ -1,0 +1,77 @@
+/* MANTRAS list + detail – Figma frame 1800 wide; sizes are Figma px × --s (loaded after inner.css) */
+.page-mantras { --s: clamp(.62px, calc(100vw / 1800), 1.15px); --ink: #3B2520; }
+
+/* ---------- banner: 289px tall, 60px title, Playfair sub-text (same as Online Pooja) ---------- */
+.page-mantras .page-banner { min-height: calc(289 * var(--s)); padding: 0; display: flex; align-items: center; }
+.page-mantras .page-banner-inner { width: 100%; max-width: none; padding: calc(30 * var(--s)) 0 calc(30 * var(--s)) calc(70 * var(--s)); }
+.page-mantras .page-banner h1 { font-size: calc(60 * var(--s)); font-weight: 700; letter-spacing: .02em; line-height: 1.27; margin: 0 0 calc(18 * var(--s)); max-width: calc(640 * var(--s)); }
+.page-mantras .page-banner .banner-om { margin-top: 0; }
+.page-mantras .page-banner p.banner-sub-italic { font-family: var(--head); font-style: normal; font-weight: 600; font-size: calc(22 * var(--s)); line-height: 1.5;
+  letter-spacing: .03em; max-width: calc(700 * var(--s)); margin-top: calc(28 * var(--s)); }
+.page-mantra-detail .page-banner p.banner-sub-italic { display: none; }
+
+/* ---------- cards ---------- */
+.page-mantras .mantras-section { padding: calc(58 * var(--s)) 0 calc(80 * var(--s)); }
+.page-mantras .mantra-grid { max-width: none; width: calc(1540 * var(--s)); gap: calc(40 * var(--s)) calc(28 * var(--s)); }
+.page-mantras .mantra-grid > .mantra-card { flex: 0 0 calc(494 * var(--s)); }
+.page-mantras .mantra-card { background: #FFF8EE; border: 2px solid #F3D9A6; border-radius: calc(24 * var(--s)); overflow: visible; }
+.page-mantras .mantra-img { aspect-ratio: auto; height: calc(263 * var(--s)); overflow: visible; border-bottom: 0; margin: 0 0 calc(46 * var(--s));
+  border-radius: calc(22 * var(--s)) calc(22 * var(--s)) 0 0; }
+.page-mantras .mantra-img > img { border-radius: calc(22 * var(--s)) calc(22 * var(--s)) 0 0; object-position: center 25%; }
+.page-mantras .mantra-card:hover .mantra-img > img { transform: none; filter: brightness(1.05); }
+/* red ribbon with notched ends and gold edge, half over the photo */
+.page-mantras .mantra-ribbon { bottom: calc(-27 * var(--s)); width: calc(330 * var(--s)); height: calc(55 * var(--s)); padding: 0; border: 0; border-radius: 0;
+  background: none; box-shadow: none; display: grid; place-items: center; font-family: var(--head); font-weight: 600; font-size: calc(20 * var(--s));
+  letter-spacing: .04em; color: #fff; isolation: isolate; filter: drop-shadow(0 calc(4 * var(--s)) calc(6 * var(--s)) rgba(80, 6, 2, .35)); }
+.page-mantras .mantra-ribbon svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.page-mantras .mantra-ribbon b { font-weight: 600; white-space: nowrap; padding: 0 calc(28 * var(--s)); }
+.page-mantras .mantra-body { padding: 0 calc(40 * var(--s)) calc(31 * var(--s)); }
+.page-mantras .mantra-body p { font-size: calc(19 * var(--s)); line-height: calc(27.5 * var(--s)); color: var(--ink); margin: 0; }
+.page-mantras .mantra-body .om-line { max-width: calc(200 * var(--s)); gap: calc(12 * var(--s)); margin: calc(30 * var(--s)) auto calc(22 * var(--s)); }
+.page-mantras .om-line span { color: var(--red); font-size: calc(22 * var(--s)); }
+.page-mantras .mantra-body .btn { height: calc(52 * var(--s)); min-height: 40px; padding: 0 calc(32 * var(--s)); font-size: calc(19 * var(--s)); font-weight: 600;
+  gap: calc(12 * var(--s)); border-radius: 40px; }
+.page-mantras .mantra-body .btn .ms { font-size: calc(22 * var(--s)); }
+
+/* ---------- detail: about box ---------- */
+.page-mantra-detail .mantra-view { padding: calc(92 * var(--s)) 0 calc(60 * var(--s)); }
+.page-mantra-detail .mantra-view > .container { max-width: none; width: calc(1490 * var(--s)); padding: 0; }
+.page-mantra-detail .mantra-about { max-width: none; grid-template-columns: 1fr calc(683 * var(--s)); gap: calc(60 * var(--s)); align-items: center;
+  background: #FFF8EE; border: 1.5px solid #EBC27A; border-radius: calc(28 * var(--s)); padding: calc(16 * var(--s)) calc(40 * var(--s)) calc(16 * var(--s)) calc(40 * var(--s));
+  margin-bottom: calc(60 * var(--s)); }
+.page-mantra-detail .mantra-about-text .om-line { max-width: calc(280 * var(--s)); gap: calc(16 * var(--s)); margin-bottom: calc(28 * var(--s)); }
+.page-mantra-detail .mantra-about-text h2 { font-size: calc(34 * var(--s)); font-weight: 600; letter-spacing: .03em; color: #8A1A10; margin: 0 0 calc(30 * var(--s)); }
+.page-mantra-detail .mantra-about-text p { font-size: calc(19 * var(--s)); line-height: calc(27.5 * var(--s)); color: var(--ink); margin: 0 0 calc(14 * var(--s)); max-width: calc(630 * var(--s)); }
+.page-mantra-detail .mantra-about-img { aspect-ratio: 683 / 520; border-radius: calc(16 * var(--s)); border: 2px solid #EBC27A; }
+
+/* ---------- detail: verses with English / Tamil / Hindi tabs ---------- */
+.page-mantra-detail .verse-box { max-width: none; border: 1.5px solid #EBC27A; border-radius: calc(28 * var(--s)); padding: calc(40 * var(--s)) calc(40 * var(--s)) calc(30 * var(--s)); }
+.page-mantra-detail .verse-title { gap: calc(24 * var(--s)); margin-bottom: calc(36 * var(--s)); }
+.page-mantra-detail .verse-title i { max-width: none; height: 1.5px; background: #EBC27A; }
+.page-mantra-detail .verse-title h2 { font-size: calc(34 * var(--s)); font-weight: 600; letter-spacing: .03em; }
+.page-mantra-detail .verse-tabs { gap: calc(10 * var(--s)); }
+.page-mantra-detail .verse-tab { min-width: 0; width: calc(274 * var(--s)); height: calc(64 * var(--s)); min-height: 44px; padding: 0; gap: calc(12 * var(--s));
+  font-size: calc(21 * var(--s)); font-weight: 600; border: 1.5px solid #EBC27A; border-bottom: 0; border-radius: calc(16 * var(--s)) calc(16 * var(--s)) 0 0; background: #FFF5E8; }
+.page-mantra-detail .verse-tab .ms, .page-mantra-detail .verse-tab .tab-om { font-size: calc(24 * var(--s)); }
+.page-mantra-detail .verse-tab.active { background: var(--red); border-color: var(--red); }
+.page-mantra-detail .verse-panel { height: calc(480 * var(--s)); min-height: 300px; border: 1.5px solid #EBC27A; border-radius: calc(16 * var(--s));
+  padding: calc(40 * var(--s)) calc(75 * var(--s)); background: #FFF8EE; }
+.page-mantra-detail .verse-panel p { font-size: calc(19 * var(--s)); line-height: calc(27.5 * var(--s)); }
+.page-mantra-detail .verse-panel.lang-tamil p, .page-mantra-detail .verse-panel.lang-hindi p { font-size: calc(20 * var(--s)); line-height: calc(30 * var(--s)); }
+.page-mantra-detail .verse-box > .om-line { max-width: calc(360 * var(--s)); margin: calc(40 * var(--s)) auto calc(10 * var(--s)); gap: calc(16 * var(--s)); }
+
+@media (max-width: 1100px) {
+  .page-mantras .mantra-grid > .mantra-card { flex-basis: calc((100% - 28 * var(--s)) / 2); }
+}
+@media (max-width: 900px) {
+  .page-mantras { --s: .8px; }
+  .page-mantras .mantra-grid, .page-mantra-detail .mantra-view > .container { width: 92%; }
+  .page-mantra-detail .mantra-about { grid-template-columns: 1fr; padding: 18px; }
+  .page-mantra-detail .mantra-about-img { order: -1; }
+  .page-mantra-detail .verse-box { padding: 20px 12px 8px; }
+  .page-mantra-detail .verse-tab { flex: 1; width: auto; font-size: 15px; }
+  .page-mantra-detail .verse-panel { padding: 18px 20px; }
+}
+@media (max-width: 600px) {
+  .page-mantras .mantra-grid > .mantra-card { flex-basis: 100%; }
+}

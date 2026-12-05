@@ -1,0 +1,18 @@
+{% load site_tags %}
+{# SHARED – photo + flower heading + text + boxed points (Figma: Ceremonies → Birth & Child / Marriage / House) #}
+<section class="tp tp-topic {% if section.image_position == 'right' %}img-right{% endif %}">
+  <div class="tp-topic-grid">
+    {% if section.image %}<div class="tp-topic-img tp-frame" data-anim="{% if section.image_position == 'right' %}fade-left{% else %}fade-right{% endif %}"><img src="{{ section.image.url }}" alt="{{ section.heading }}" loading="lazy"></div>{% endif %}
+    <div class="tp-topic-text" data-anim="fade-up">
+      <h2 class="tp-h2"><span class="ms tp-flower">spa</span>{{ section.heading }}</h2>
+      {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
+      {% if section.layout == "topic_list" %}
+        <ul class="tp-list">{% for item in section.active_items %}<li><span class="ms">{{ item.icon|default:'local_florist' }}</span>{{ item.title }}</li>{% endfor %}</ul>
+      {% else %}
+        <div class="tp-chips">{% for item in section.active_items %}
+          {% if item.link %}<a href="{{ item.link }}" class="tp-chip">{% else %}<div class="tp-chip">{% endif %}<span class="ms">{{ item.icon|default:'spa' }}</span><span>{{ item.title }}</span>{% if item.link %}</a>{% else %}</div>{% endif %}
+        {% endfor %}</div>
+      {% endif %}
+    </div>
+  </div>
+</section>

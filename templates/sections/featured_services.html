@@ -1,0 +1,12 @@
+{% load site_tags %}
+{# SHARED – services from the catalogue (choose category in admin) #}
+{% get_services section as services %}
+<section class="section featured-services-section">
+  <div class="container">
+    {% include "includes/section_title.html" with tag=section.tag_line heading=section.heading|default:"Our Services" sub=section.sub_heading %}
+    <div class="service-grid">
+      {% for service in services %}{% include "includes/service_card.html" with delay=forloop.counter0 %}{% endfor %}
+    </div>
+    {% if section.button_text %}<div class="text-center mt-30"><a href="{{ section.button_link|default:'/services/' }}" class="btn btn-gold">{{ section.button_text }} <span class="ms">arrow_forward</span></a></div>{% endif %}
+  </div>
+</section>

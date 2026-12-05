@@ -1,0 +1,18 @@
+{% include "emails/_layout_top.html" %}
+<h2 style="font-family:Georgia,serif;color:#9B0E07;margin:0 0 8px">New paid booking – {{ booking.booking_id }}</h2>
+<table width="100%" cellpadding="6" cellspacing="0" style="font-size:14px">
+<tr><td><b>Name</b></td><td>{{ booking.full_name }}</td></tr>
+<tr><td><b>Phone</b></td><td>{{ booking.phone }}</td></tr>
+<tr><td><b>Email</b></td><td>{{ booking.email }}</td></tr>
+<tr><td><b>Location</b></td><td>{{ booking.city }} {{ booking.country }}</td></tr>
+<tr><td><b>Address</b></td><td>{{ booking.address|linebreaksbr }}</td></tr>
+<tr><td><b>Mode</b></td><td>{{ booking.get_mode_display }}</td></tr>
+<tr><td><b>Preferred date</b></td><td>{{ booking.preferred_date|date:"d M Y"|default:"-" }}</td></tr>
+<tr><td><b>Gotram / Star / Rasi</b></td><td>{{ booking.gotra|default:"-" }} / {{ booking.nakshatra|default:"-" }} / {{ booking.rashi|default:"-" }}</td></tr>
+<tr><td><b>Sankalpam names</b></td><td>{{ booking.participant_names|linebreaksbr|default:"-" }}</td></tr>
+<tr><td><b>Notes</b></td><td>{{ booking.notes|linebreaksbr|default:"-" }}</td></tr>
+<tr><td><b>Razorpay payment</b></td><td>{{ booking.razorpay_payment_id }}</td></tr>
+</table>
+{% include "emails/_items.html" %}
+{% if base_url %}<p><a href="{{ base_url }}/admin/bookings/booking/" style="background:#9B0E07;color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none">Open in admin</a></p>{% endif %}
+{% include "emails/_layout_bottom.html" %}

@@ -1,0 +1,18 @@
+{% load site_tags %}
+{# SHARED – centred heading + 2-column cards with photo, text & More Info (Figma: Types of Kumbabhishekam) #}
+<section class="tp tp-types">
+  <div class="tp-center-head" data-anim="fade-up">
+    <h2 class="tp-h2"><span class="ms tp-flower">spa</span>{{ section.heading }}</h2>
+    {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
+  </div>
+  <div class="tp-type-grid">{% for item in section.active_items %}
+    <article class="tp-type-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 80 %}">
+      {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}
+      <div>
+        <h3>{{ item.title }}</h3>
+        {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+        {% if item.link %}<a href="{{ item.link }}" class="tp-more">{{ item.button_text|default:"More Info" }} <span class="ms">arrow_forward</span></a>{% endif %}
+      </div>
+    </article>
+  {% endfor %}</div>
+</section>

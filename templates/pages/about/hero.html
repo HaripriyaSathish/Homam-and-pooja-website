@@ -1,0 +1,12 @@
+{% load site_tags %}{# ABOUT – split hero: text on cream left, banner image right #}
+<section class="about-hero">
+  <div class="about-hero-img" {% if page.banner_image %}style="background-image:url('{{ page.banner_image.url }}')"{% endif %}></div>
+  <div class="container about-hero-inner">
+    <div class="about-hero-text">
+      {% if page.banner_tag %}<div class="hero-tag-row" data-anim="fade-down"><i></i><b class="dia"></b><span class="hero-tag">{{ page.banner_tag }}</span><b class="dia"></b><i></i></div>{% endif %}
+      <h1 data-anim="fade-up">{{ page.banner_title|fancy_amp }}{% if page.banner_highlight %} <span class="hl">{{ page.banner_highlight }}</span>{% endif %}</h1>
+      <div class="leaf-line leaf-center" data-anim="zoom-in"><i></i><b class="dia"></b>{% if page.slug == "gallery" %}<span class="om-mark">ॐ</span>{% else %}<span class="ms">spa</span>{% endif %}<b class="dia"></b><i></i></div>
+      {% if page.banner_subtitle %}<p data-anim="fade-up" data-delay="120">{{ page.banner_subtitle }}</p>{% endif %}
+    </div>
+  </div>
+</section>

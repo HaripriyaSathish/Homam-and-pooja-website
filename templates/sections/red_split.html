@@ -1,0 +1,11 @@
+{% load site_tags %}
+{# SHARED – red box with photo + flower heading + text (Figma: Prana Pradishtai by Shastrigal) #}
+<section class="tp tp-red {% if section.image_position == 'right' %}img-right{% endif %}">
+  <div class="tp-red-box" data-anim="fade-up">
+    {% if section.image %}<div class="tp-red-img tp-frame"><img src="{{ section.image.url }}" alt="{{ section.heading }}" loading="lazy"></div>{% endif %}
+    <div class="tp-red-text">
+      <h2 class="tp-h2"><span class="ms tp-flower">spa</span>{{ section.heading }}</h2>
+      {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
+    </div>
+  </div>
+</section>

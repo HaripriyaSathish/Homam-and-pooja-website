@@ -1,0 +1,30 @@
+{# CONTACT – “Schedule a Free Consultation” form (strict checks: core/forms.py + static/js/main.js) #}
+<section class="section consult-section" id="enquiry">
+  <div class="container">
+    <div class="consult-box" data-anim="fade-up">
+      <div class="consult-left">
+        {% if section.image %}<img src="{{ section.image.url }}" alt="" class="consult-img" loading="lazy">{% endif %}
+        <div class="consult-left-text">
+          <h2><span class="c-small">{{ section.heading }}</span>{% if section.highlight %}{% with words=section.highlight.split %}<span class="c-big">{{ words.0 }}</span>{% if words|length > 1 %}<span class="c-mid">{{ section.highlight|cut:words.0|cut:" " }}</span>{% endif %}{% endwith %}{% endif %}</h2>
+          <div class="c-orn"><i></i><span class="ms">spa</span><i></i></div>
+          {% if section.description %}<p>{{ section.description }}</p>{% endif %}
+        </div>
+      </div>
+      <form method="post" action="{% url 'core:contact' %}#enquiry" class="consult-form js-validate" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <div class="form-grid">
+          {% with f=contact_form %}
+          <div class="field with-icon {% if f.name.errors %}has-error{% endif %}"><span class="ms field-icon">person</span>{{ f.name }}<small class="field-error">{{ f.name.errors.0 }}</small></div>
+          <div class="field with-icon {% if f.phone.errors %}has-error{% endif %}"><span class="ms field-icon">call</span>{{ f.phone }}<small class="field-error">{{ f.phone.errors.0 }}</small></div>
+          <div class="field with-icon {% if f.email.errors %}has-error{% endif %}"><span class="ms field-icon">mail</span>{{ f.email }}<small class="field-error">{{ f.email.errors.0 }}</small></div>
+          <div class="field with-icon {% if f.pooja_name.errors %}has-error{% endif %}"><span class="ms field-icon">star</span>{{ f.pooja_name }}<small class="field-error">{{ f.pooja_name.errors.0 }}</small></div>
+          <div class="field with-icon full {% if f.preferred_date.errors %}has-error{% endif %}"><span class="ms field-icon">calendar_month</span>{{ f.preferred_date }}<small class="field-error">{{ f.preferred_date.errors.0 }}</small></div>
+          <div class="field with-icon textarea full {% if f.message.errors %}has-error{% endif %}"><span class="ms field-icon">chat_bubble</span>{{ f.message }}<small class="field-error">{{ f.message.errors.0 }}</small></div>
+          {% endwith %}
+          <div class="full"><button class="btn btn-red btn-block consult-submit" type="submit">{{ section.button_text|default:"Submit Enquiry" }} <span class="ms">arrow_forward</span></button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

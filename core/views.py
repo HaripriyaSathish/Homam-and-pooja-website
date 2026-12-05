@@ -1,0 +1,124 @@
+from django.urls import reverse
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+
+from bookings.emails import send_enquiry_email
+from services.models import Service
+
+from .forms import ContactForm
+from .models import City, Country, Event, GalleryImage, HeroSlide, Mantra, Page
+
+
+def get_page(slug, title=None):
+    """Fetch a page record; built-in pages are created on first visit so the site never 404s."""
+    page = Page.objects.filter(slug=slug).first()
+    if page is None and slug in Page.SYSTEM_PAGES:
+        page = Page.objects.create(slug=slug, title=title or slug.title(), menu_title=title or slug.title())
+    return page
+
+
+def render_page(request, template, slug, title, extra=None):
+    page = get_page(slug, title)
+    ctx = {"page": page, "sections": page.active_sections if page else [], "contact_form": ContactForm()}
+    ctx.update(extra or {})
+    return render(request, template, ctx)
+
+
+def home(request):
+    return render_page(request, "pages/home/index.html", "home", "Home", {
+        "slides": HeroSlide.objects.filter(is_active=True),
+    })
+
+
+def about(request):
+    return render_page(request, "pages/about/index.html", "about", "About Us")
+
+
+def events(request):
+    today = timezone.localdate()
+    qs = Event.objects.filter(is_active=True).select_related("service")
+    upcoming = [e for e in qs if not e.end_date or e.end_date >= today]
+    return render_page(request, "pages/events/index.html", "events", "Events", {"events": upcoming})
+
+
+def event_detail(request, slug):
+    event = get_object_or_404(Event, slug=slug, is_active=True)
+    return render_page(request, "pages/events/detail.html", "events", "Events", {"event": event})
+
+
+def mantras(request):
+    return render_page(request, "pages/mantras/index.html", "mantras", "Mantras",
+                       {"mantras": Mantra.objects.filter(is_active=True)})
+
+
+def mantra_detail(request, slug):
+    mantra = get_object_or_404(Mantra, slug=slug, is_active=True)
+    others = Mantra.objects.filter(is_active=True).exclude(pk=mantra.pk)[:3]
+    return render_page(request, "pages/mantras/detail.html", "mantras", "Mantras", {"mantra": mantra, "others": others})
+
+
+def gallery(request):
+    return render_page(request, "pages/gallery/index.html", "gallery", "Gallery",
+                       {"photos": GalleryImage.objects.filter(is_active=True)})
+
+
+def locations(request):
+    countries = Country.objects.filter(is_active=True).prefetch_related("cities")
+    return render_page(request, "pages/locations/index.html", "locations", "Locations", {"countries": countries})
+
+
+def location_detail(request, slug):
+    """City page – Figma shows it as the services shop (filters + grid) for that city."""
+    from services.views import service_listing
+    city = get_object_or_404(City.objects.select_related("country"), slug=slug, is_active=True)
+    services = city.services.filter(is_active=True)
+    if not services.exists():
+        services = Service.objects.filter(is_active=True, show_on_services=True)
+    return service_listing(request, services, page=get_page("locations", "Locations"), extra={
+        "city": city,
+        "banner_title": city.heading or f"Services in {city.name}",
+        "banner_crumbs": [("Locations", reverse("core:locations")), (city.name, "")],
+    })
+
+
+def contact(request):
+    form = ContactForm(request.POST or None)
+    if request.method == "POST":
+        if form.is_valid():
+            enquiry = form.save()
+            send_enquiry_email(enquiry)
+            messages.success(request, "Thank you! Your enquiry has been received. Our team will contact you shortly.")
+            return redirect(request.POST.get("next") or "core:contact")
+        messages.error(request, "Please correct the highlighted fields.")
+    return render_page(request, "pages/contact/index.html", "contact", "Contact Us", {"contact_form": form})
+
+
+def custom_page(request, slug):
+    """Pages made in admin – also the pages behind Locations menu → Select Services (page name = category web name)."""
+    from services.models import ServiceCategory
+
+    page = get_object_or_404(Page, slug=slug, is_active=True)
+    if page.is_system:
+        return redirect(page.get_absolute_url())
+    sections = list(page.active_sections)
+    form = ContactForm(request.POST or None)
+    if request.method == "POST":
+        if form.is_valid():
+            send_enquiry_email(form.save())
+            messages.success(request, "Thank you! Your enquiry has been received. Our team will contact you shortly.")
+            return redirect(request.path)
+        messages.error(request, "Please correct the highlighted fields.")
+    else:
+        prefill = next((s.extra_text for s in sections if s.layout == "enquiry_split" and s.extra_text), "")
+        if prefill:
+            form = ContactForm(initial={"pooja_name": prefill})
+    category = ServiceCategory.objects.filter(slug=slug, is_active=True).first()
+    return render(request, "pages/custom/index.html", {
+        "page": page, "sections": sections, "contact_form": form, "category": category,
+        "nav_active": "locations" if category else "",
+    })
+
+
+def page_not_found(request, exception=None):
+    return render(request, "404.html", status=404)

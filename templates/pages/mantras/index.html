@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{# MANTRAS PAGE – mantras: admin → Mantras #}
+{% load static %}
+{% block body_class %}page-mantras{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.4"><link rel="stylesheet" href="{% static 'css/pages/mantras.css' %}?v=1">{% endblock %}
+{% block content %}
+  {% include "includes/page_banner.html" %}
+  <section class="section mantras-section">
+    <div class="container mantra-grid">
+      {% for m in mantras %}{% include "includes/mantra_card.html" with delay=forloop.counter0 %}{% endfor %}
+    </div>
+  </section>
+  {% include "includes/sections_loop.html" %}
+{% endblock %}

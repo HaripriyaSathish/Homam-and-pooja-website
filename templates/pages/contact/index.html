@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{# CONTACT PAGE – sections: pages/contact/sections/ ; enquiries saved in admin → Contact Enquiries #}
+{% block body_class %}page-contact{% endblock %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/contact.css' %}?v=5">{% endblock %}
+{% block content %}
+  {% include "pages/contact/hero.html" %}
+  {% include "includes/sections_loop.html" %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% load site_tags %}
+{# SHARED – centred heading + numbered step cards (Figma: Basic Process of Kumbabhishekam) #}
+<section class="tp tp-steps">
+  <div class="tp-center-head" data-anim="fade-up">
+    <h2 class="tp-h2"><span class="ms tp-flower">spa</span>{{ section.heading }}</h2>
+    {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
+  </div>
+  <ol class="tp-step-grid">{% for item in section.active_items %}
+    <li class="tp-step" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 70 %}">
+      <b class="tp-step-no">{{ forloop.counter }}</b>
+      {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}
+      <span>{{ item.title }}</span>
+    </li>
+  {% endfor %}</ol>
+</section>

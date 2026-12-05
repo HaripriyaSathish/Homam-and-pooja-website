@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.env
+# media/ is deployed with the code so the Render test site has every image
+staticfiles/
+.env.*
+!.env.example
+# original source pictures (167 MB) – the site uses the optimised copies in media/
+seed_assets/
+.claude/

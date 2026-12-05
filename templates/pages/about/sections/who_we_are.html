@@ -1,0 +1,15 @@
+{# ABOUT – “Who We Are”: red box with heading + white text box #}
+<section class="section who-section">
+  <div class="container container-wide">
+    <div class="who-box" data-anim="zoom-in">
+      <div class="who-left">
+        <span class="ms who-icon">spa</span>
+        <h2>{{ section.heading }}</h2>
+        <div class="who-orn"><i></i><span></span><i></i></div>
+      </div>
+      <div class="who-right" data-anim="fade-right" data-delay="150">
+        {% for p in section.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

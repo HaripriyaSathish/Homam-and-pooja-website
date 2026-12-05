@@ -1,0 +1,23 @@
+{% load static %}
+{% comment %} HOME – counters strip. Background: admin → section “Home – Counters”. The mandala (rotating) and the two
+   hanging lamps (glowing) are separate images in static/img so they can animate. {% endcomment %}
+<section class="stats-section" {% if section.background_image %}style="--bg:url('{{ section.background_image.url }}')"{% endif %}>
+  <img class="stats-mandala" src="{% static 'img/stats-mandala.webp' %}" alt="" aria-hidden="true">
+  <img class="stats-lamp left" src="{% static 'img/lamp-hang-left.webp' %}" alt="" aria-hidden="true">
+  <img class="stats-lamp right" src="{% static 'img/lamp-hang-right.webp' %}" alt="" aria-hidden="true">
+  <img class="stats-corner left" src="{% static 'img/mandala-corner-left.webp' %}" alt="" aria-hidden="true">
+  <img class="stats-corner right" src="{% static 'img/mandala-corner-right.webp' %}" alt="" aria-hidden="true">
+  <div class="stats-container">
+    {% if section.heading %}<h2 class="stats-heading" data-anim="fade-up">{{ section.heading }}</h2>{% endif %}
+    <div class="stats-grid">
+      {% for item in section.active_items %}
+      <div class="stat" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
+        <span class="stat-icon"><span class="ms">{{ item.icon|default:'star' }}</span></span>
+        <strong class="counter" data-target="{{ item.value }}">0</strong>
+        <span class="stat-label">{{ item.title }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="stats-orn" data-anim="zoom-in"><i></i><span class="ms">spa</span><i></i></div>
+  </div>
+</section>

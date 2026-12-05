@@ -1,0 +1,61 @@
+{% load static %}
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="{% url 'core:home' %}" class="brand" aria-label="{{ site.site_name }}">
+      {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.site_name }}">{% else %}<span class="brand-text">{{ site.site_name }}</span>{% endif %}
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        {% for p in menu_pages %}
+          {% with url=p.get_absolute_url %}
+          {% if p.slug == "locations" %}
+            <li class="has-mega {% if request.path|slice:':11' == '/locations/' or nav_active == 'locations' or request.GET.nav == 'locations' %}active{% endif %}">
+              <a href="{{ url }}" class="nav-link">{{ p.menu_title|default:p.title }} <span class="ms caret">expand_more</span></a>
+              <div class="mega-menu">
+                <div class="mega-col mega-locations">
+                  <h4><span class="ms">location_on</span> Choose Locations</h4>
+                  <div class="country-tabs">
+                    {% for country in menu_countries %}
+                      <div class="country-tab {% if forloop.first %}open{% endif %}">
+                        <button type="button" class="country-btn"><span class="country-code">{{ country.code|default:country.name|slice:':2'|upper }}</span><b>{{ country.name }}</b><span class="ms caret">chevron_right</span></button>
+                        <ul class="city-list">
+                          {% for city in country.cities.all %}{% if city.is_active %}
+                            <li><a href="{{ city.get_absolute_url }}"><span class="city-code">{{ city.code|default:city.name|slice:':2'|upper }}</span>{{ city.name }}</a></li>
+                          {% endif %}{% endfor %}
+                        </ul>
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+                <div class="mega-col mega-services">
+                  <h4><span class="ms">temple_hindu</span> Select Services</h4>
+                  <ul class="mega-cats">
+                    {% for cat in menu_categories %}
+                      <li><a href="{{ cat.menu_url }}"><span class="ms icon-dot">{{ cat.icon|default:'local_fire_department' }}</span>{{ cat.name }}</a></li>
+                    {% endfor %}
+                  </ul>
+                  <div class="mega-ornament"><i></i><span class="ms">spa</span><i></i></div>
+                </div>
+              </div>
+            </li>
+          {% elif p.slug == "services" %}
+            <li class="{% if request.path|slice:':10' == '/services/' and request.GET.nav != 'locations' %}active{% endif %}">
+              <a href="{{ url }}" class="nav-link">{{ p.menu_title|default:p.title }}</a>
+            </li>
+          {% else %}
+            <li class="{% if url == '/' and request.path == '/' %}active{% elif url != '/' and url in request.path %}active{% endif %}">
+              <a href="{{ url }}" class="nav-link">{{ p.menu_title|default:p.title }}</a>
+            </li>
+          {% endif %}
+          {% endwith %}
+        {% endfor %}
+        <li class="{% if '/cart/' in request.path or '/checkout/' in request.path %}active{% endif %}">
+          <a href="{% url 'bookings:cart' %}" class="nav-link cart-link"><span class="ms">shopping_cart</span>Cart<span class="cart-badge {% if not cart_count %}hide{% endif %}" id="cartBadge">{{ cart_count }}</span></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,141 @@
+/* =====================================================================
+   CONTACT US page – sized from the Figma frame (1800px wide).
+   --s is "one Figma pixel" (same idea as css/pages/about.css).
+   ===================================================================== */
+@property --cc-gold { syntax: "<color>"; inherits: true; initial-value: #E9A83F; }
+
+.page-contact { --s: clamp(.62px, calc(100vw / 1800), 1.15px); --ink: #3B2520; --red: #9B0E07; }
+
+/* ---------------- Hero with scalloped gold curve ---------------- */
+.contact-hero { position: relative; min-height: calc(558 * var(--s)); background: #fbefd9 center top / cover no-repeat; overflow: hidden; }
+.contact-hero-text { position: relative; z-index: 2; width: calc(880 * var(--s)); margin-left: calc(107 * var(--s));
+  padding-top: calc(110 * var(--s)); text-align: center; }
+.ch-tag { display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--s)); margin-bottom: calc(26 * var(--s)); }
+.ch-tag i { width: calc(85 * var(--s)); height: 1.5px; background: #C99A45; }
+.ch-tag span { font-size: calc(15 * var(--s)); font-weight: 600; letter-spacing: calc(3 * var(--s)); color: #A8742A; }
+.contact-hero h1 { font-size: calc(62 * var(--s)); font-weight: 700; line-height: 1.2; color: var(--ink); white-space: nowrap; margin: 0 0 calc(22 * var(--s)); }
+.contact-hero h1 .hl { color: var(--red); }
+.ch-orn { display: flex; align-items: center; justify-content: center; gap: calc(26 * var(--s)); margin-bottom: calc(20 * var(--s)); color: #C99A45; }
+.ch-orn i { width: calc(133 * var(--s)); height: 1.5px; background: #C99A45; }
+.ch-orn .ms { font-size: calc(26 * var(--s)); }
+.contact-hero p { font-size: calc(21 * var(--s)); color: var(--ink); margin: 0; }
+.ch-curve { position: absolute; left: 0; bottom: 0; z-index: 1; width: 100%; height: calc(110 * var(--s)); display: block; }
+
+/* ---------------- Arched cards: exact Figma outline (400 × 318), gold band glows on / off ---------------- */
+.page-contact .contact-cards-section { position: relative; z-index: 3; padding: 0; margin-top: calc(-50 * var(--s)); }
+.page-contact .contact-cards { width: calc(1388 * var(--s)); max-width: none; display: grid; grid-template-columns: repeat(3, calc(400 * var(--s)));
+  justify-content: center; gap: calc(94 * var(--s)); }
+.page-contact .contact-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: calc(400 * var(--s)); aspect-ratio: 400 / 318; min-height: 0; margin: 0; padding: calc(70 * var(--s)) calc(26 * var(--s)) calc(14 * var(--s));
+  background: none; border: 0; border-radius: 0; color: #FBEFE6; text-align: center; filter: drop-shadow(0 10px 18px rgba(110,9,4,.18)); }
+.page-contact .contact-card:hover { transform: translateY(-8px); }
+.page-contact .contact-card::before { content: none; }
+.page-contact .cc-shape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; }
+.page-contact .cc-fill { fill: #9B0E07; stroke: #7A0B05; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.page-contact .cc-gold { fill: none; stroke: #E6A24A; stroke-width: calc(5 * var(--s)); stroke-linejoin: round;
+  animation: ccGoldBlink 2.4s ease-in-out infinite; }
+@keyframes ccGoldBlink {
+  0%, 100% { stroke: #7E2A10; filter: none; }                                                     /* off */
+  35%, 65% { stroke: #FFCF6E; filter: drop-shadow(0 0 3px #FFD27A) drop-shadow(0 0 9px rgba(255,190,70,.85)); }   /* on, glowing */
+}
+@media (prefers-reduced-motion: reduce) { .page-contact .cc-gold { animation: none; stroke: #E6A24A; } }
+.page-contact .contact-card > :not(svg) { position: relative; z-index: 2; }
+.page-contact .cc-icon { display: grid; place-items: center; width: calc(46 * var(--s)); height: calc(46 * var(--s)); margin: 0 auto calc(19 * var(--s));
+  border-radius: 50%; background: #8B2A2C; border: 1px solid rgba(232,160,120,.65); color: #FBEFE6; box-shadow: none; }
+.page-contact .cc-icon .ms { font-size: calc(22 * var(--s)); }
+.page-contact .contact-card h3 { font-size: calc(26 * var(--s)); font-weight: 600; letter-spacing: calc(.5 * var(--s)); line-height: 1.25; color: #F6DFC0; margin: 0 0 calc(19 * var(--s)); }
+.page-contact .contact-card p { font-size: calc(19 * var(--s)); line-height: calc(27.5 * var(--s)); margin: 0; color: #FBEFE6; }
+.page-contact .contact-card .big, .page-contact .contact-card .big.email { font-size: calc(34 * var(--s)); font-weight: 700; line-height: 1.38; color: #fff; }
+
+/* ---------------- Free consultation form (sharp image, no overlay) ---------------- */
+.page-contact .consult-section { padding: calc(50 * var(--s)) 0 0; }
+.page-contact .consult-section .container { width: calc(1740 * var(--s)); max-width: none; }
+.page-contact .consult-box { position: relative; grid-template-columns: calc(775 * var(--s)) 1fr; min-height: calc(515 * var(--s));
+  background: var(--red); border: 2px solid #E9B04F; border-radius: calc(36 * var(--s)); box-shadow: 0 16px 40px rgba(155,14,7,.18); overflow: hidden; }
+.page-contact .consult-left { display: block; min-height: 0; }
+.page-contact .consult-img { position: absolute; inset: auto; left: calc(3 * var(--s)); bottom: calc(22 * var(--s)); width: calc(467 * var(--s)); height: auto;
+  object-fit: contain; opacity: 1; filter: none; }
+.page-contact .consult-left-text { position: absolute; left: calc(395 * var(--s)); top: 50%; transform: translateY(-50%); width: calc(320 * var(--s));
+  padding: 0; background: none; text-align: center; }
+.page-contact .consult-left-text h2 { margin: 0 0 calc(16 * var(--s)); line-height: 1.15; font-weight: 700; }
+.page-contact .consult-left-text h2 span { display: block; }
+.page-contact .consult-left-text .c-small { font-size: calc(44 * var(--s)); color: #fff; }
+.page-contact .consult-left-text .c-big { font-size: calc(70 * var(--s)); color: #F5B748; line-height: 1.1; }
+.page-contact .consult-left-text .c-mid { font-size: calc(50 * var(--s)); color: #F5B748; }
+.page-contact .c-orn { display: flex; align-items: center; justify-content: center; gap: calc(22 * var(--s)); margin-bottom: calc(22 * var(--s)); color: #F5B748; }
+.page-contact .c-orn i { width: calc(95 * var(--s)); height: 1.5px; background: #E9B04F; }
+.page-contact .c-orn .ms { font-size: calc(22 * var(--s)); }
+.page-contact .consult-left-text p { font-size: calc(19 * var(--s)); line-height: calc(27.5 * var(--s)); color: #fff; margin: 0; }
+
+.page-contact .consult-form { margin: calc(22 * var(--s)) calc(33 * var(--s)) calc(20 * var(--s)) calc(30 * var(--s)); padding: calc(25 * var(--s)) calc(40 * var(--s)) calc(24 * var(--s));
+  background: #fff; border-radius: calc(30 * var(--s)); align-self: center; }
+.page-contact .form-grid { column-gap: calc(22 * var(--s)); row-gap: calc(20 * var(--s)); }
+.page-contact .field input, .page-contact .field textarea { height: calc(55 * var(--s)); min-height: 44px; padding: 0 calc(20 * var(--s)) 0 calc(56 * var(--s));
+  border: 1px solid #E3C7AB; border-radius: 8px; background: #FFF9F4; font-size: calc(19 * var(--s)); color: var(--ink); }
+.page-contact .field textarea { height: calc(108 * var(--s)); padding-top: calc(14 * var(--s)); resize: vertical; }
+.page-contact .field input::placeholder, .page-contact .field textarea::placeholder { color: #6d5650; }
+.page-contact .field .ms.field-icon { left: calc(22 * var(--s)); top: max(22px, calc(27.5 * var(--s))); font-size: calc(22 * var(--s)); }
+.page-contact .field.textarea .ms.field-icon { top: max(22px, calc(27 * var(--s))); }
+.page-contact .field input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .6; }
+.page-contact .field-error { display: block; min-height: 0; margin-top: 4px; font-size: calc(14 * var(--s)); font-weight: 500; color: #C41C12; }
+.page-contact .field-error:empty { display: none; }
+.page-contact .field.has-error input, .page-contact .field.has-error textarea { border-color: #C41C12; background: #FFF4F2; }
+.page-contact .consult-submit { height: calc(60 * var(--s)); margin-top: calc(10 * var(--s)); background: var(--red); font-size: calc(18 * var(--s));
+  font-weight: 700; letter-spacing: calc(1.5 * var(--s)); text-transform: uppercase; border-radius: 40px; }
+
+/* ---------------- Visit our location ---------------- */
+.page-contact .map-section { padding: calc(90 * var(--s)) 0 calc(98 * var(--s)); }
+.page-contact .map-gopuram { left: calc(-22 * var(--s)); top: calc(7 * var(--s)); bottom: auto; width: auto; height: calc(525 * var(--s)); opacity: .45; filter: none; }
+.page-contact .map-grid { width: auto; max-width: none; margin: 0 0 0 calc(282 * var(--s)); grid-template-columns: calc(480 * var(--s)) calc(985 * var(--s)); gap: 0; }
+.map-orn { display: flex; align-items: center; gap: calc(15 * var(--s)); margin-bottom: calc(18 * var(--s)); color: #D9A54C; }
+.map-orn i { width: calc(113 * var(--s)); height: 1.5px; background: #E1BC7A; }
+.map-orn .ms { font-size: calc(26 * var(--s)); }
+.page-contact .map-text h2 { font-size: calc(44 * var(--s)); font-weight: 700; margin: 0 0 calc(18 * var(--s)); }
+.page-contact .map-text p { font-size: calc(19 * var(--s)); line-height: calc(27.5 * var(--s)); color: var(--ink); max-width: calc(360 * var(--s)); margin: 0 0 calc(24 * var(--s)); }
+.page-contact .map-btn { height: calc(52 * var(--s)); padding: 0 calc(30 * var(--s)); border: 1.5px solid #DDAE63; background: #fff; color: var(--red);
+  font-size: calc(19 * var(--s)); font-weight: 600; }
+.page-contact .map-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+.page-contact .map-frame { height: calc(364 * var(--s)); border: 2px solid #E8C48C; border-radius: calc(20 * var(--s)); box-shadow: none; }
+
+/* ---------------- We're Here to Help You ---------------- */
+.page-contact .simple-cta { min-height: calc(298 * var(--s)); margin: 0 0 calc(38 * var(--s)); padding: calc(56 * var(--s)) 0; background: var(--red);
+  display: flex; align-items: center; }
+.page-contact .simple-cta .ornament { display: none; }
+.page-contact .sc-gopuram { width: auto; height: calc(295 * var(--s)); opacity: 1; mix-blend-mode: normal; }
+.page-contact .sc-gopuram.left { left: 0; }
+.page-contact .sc-gopuram.right { right: 0; }
+.page-contact .sc-inner { max-width: none; }
+.page-contact .simple-cta h2 { font-size: calc(44 * var(--s)); font-weight: 700; margin: 0 0 calc(18 * var(--s)); }
+.page-contact .simple-cta p { font-size: calc(19 * var(--s)); opacity: 1; margin: 0 0 calc(26 * var(--s)); }
+.page-contact .simple-cta .btn { min-width: calc(300 * var(--s)); height: calc(50 * var(--s)); justify-content: center; font-size: calc(21 * var(--s)); color: #7B1A13; }
+
+/* ---------------- Tablet & mobile ---------------- */
+@media (max-width: 900px) {
+  .page-contact { --s: 1px; }
+  .contact-hero { min-height: 0; padding-bottom: 90px; background-position: 70% top; }
+  .contact-hero::before { content: ""; position: absolute; inset: 0; background: rgba(251,239,217,.75); }
+  .contact-hero-text { width: auto; margin: 0 4%; padding-top: 50px; }
+  .contact-hero h1 { white-space: normal; font-size: 2.1rem; }
+  .ch-tag i { width: 40px; } .ch-orn i { width: 70px; }
+  .ch-curve { height: 60px; }
+
+  .page-contact .contact-cards-section { margin-top: -20px; padding-bottom: 20px; }
+  .page-contact .contact-cards { width: 92%; grid-template-columns: 1fr; gap: 30px; max-width: 400px; }
+  .page-contact .contact-card { width: 100%; aspect-ratio: auto; min-height: 318px; padding-top: 80px; }
+  .page-contact .cc-gold { stroke-width: 5px; }
+  .page-contact .contact-card .big, .page-contact .contact-card .big.email { font-size: 1.6rem; }
+
+  .page-contact .consult-section .container { width: 94%; }
+  .page-contact .consult-box { grid-template-columns: 1fr; border-radius: 22px; }
+  .page-contact .consult-left { display: flex; flex-direction: column; align-items: center; padding: 30px 16px 0; }
+  .page-contact .consult-img { position: static; width: 70%; max-width: 300px; order: 2; }
+  .page-contact .consult-left-text { position: static; transform: none; width: auto; }
+  .page-contact .consult-form { margin: 14px; padding: 20px; }
+  .page-contact .field input, .page-contact .field textarea { font-size: 16px; }
+
+  .page-contact .map-grid { grid-template-columns: 1fr; margin: 0 4%; gap: 26px; }
+  .page-contact .map-gopuram { display: none; }
+  .page-contact .map-frame { height: 300px; }
+  .page-contact .sc-gopuram { height: 140px; opacity: .35; }
+  .page-contact .simple-cta { padding: 40px 16px; }
+}

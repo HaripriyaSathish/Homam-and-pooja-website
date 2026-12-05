@@ -1,0 +1,26 @@
+{# HOME – “Our Services”: temple-arch image cards (shape traced from the design). Cards: admin → Page Sections → Our Services #}
+<section class="section card-grid-section">
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+    <defs><clipPath id="templeArch" clipPathUnits="objectBoundingBox"><path d="M 0.0000 1.0000 V 0.3948 Q 0.0000 0.3090 0.0682 0.3047 Q 0.0831 0.2146 0.2107 0.2189 Q 0.2255 0.1202 0.3264 0.1030 C 0.4036 0.0944 0.4629 0.0773 0.5000 0.0258 C 0.5371 0.0773 0.5964 0.0944 0.6736 0.1030 Q 0.7745 0.1202 0.7893 0.2189 Q 0.9169 0.2146 0.9318 0.3047 Q 1.0000 0.3090 1.0000 0.3948 V 1.0000 Z"/></clipPath></defs>
+  </svg>
+  <div class="container">
+    {% include "includes/section_title.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="arch-cards">
+      {% for item in section.active_items %}
+      <article class="arch-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
+        <div class="arch-card-media">
+          <div class="arch-card-img">{% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}</div>
+          <svg class="arch-card-outline" viewBox="0 0 337 233" preserveAspectRatio="none" aria-hidden="true"><path d="M0 233 V92 Q0 72 23 71 Q28 50 71 51 Q76 28 110 24 C136 22 156 18 168.5 6 C181 18 201 22 227 24 Q261 28 266 51 Q309 50 314 71 Q337 72 337 92 V233" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+        <div class="arch-card-body">
+          <svg class="arch-card-curve" viewBox="0 0 420 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32Q210 -32 420 32Z"/></svg>
+          <span class="arch-card-icon"><span class="ms">{{ item.icon|default:'local_fire_department' }}</span></span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          {% if item.button_text %}<a href="{{ item.link|default:'#' }}" class="btn btn-red arch-card-btn">{{ item.button_text }} <span class="ms">arrow_forward</span></a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
