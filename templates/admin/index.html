@@ -30,30 +30,32 @@
   .dash-page footer a { font-size: 12px; }
   /* ---- bookings at a glance ---- */
   .bk-dash { margin: 0 0 34px; }
-  .bk-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-  .bk-card { display: block; border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; padding: 14px 16px;
-             background: var(--body-bg, #fff); border-top: 4px solid #9B0E07; text-decoration: none !important; }
+  .bk-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .bk-card { display: block; border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; padding: 18px 20px;
+             background: var(--body-bg, #fff); border-top: 5px solid #9B0E07; text-decoration: none !important; }
   .bk-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); }
-  .bk-card .k { font-size: 12px; color: var(--body-quiet-color, #777); text-transform: uppercase; letter-spacing: .4px; }
-  .bk-card .v { font-size: 26px; font-weight: 700; color: var(--body-fg, #222); margin: 4px 0 2px; line-height: 1.1; }
-  .bk-card .s { font-size: 12px; color: var(--body-quiet-color, #888); }
+  .bk-card .k { font-size: 15px; font-weight: 600; color: var(--body-quiet-color, #777); text-transform: uppercase; letter-spacing: .4px; }
+  .bk-card .v { font-size: 38px; font-weight: 700; color: var(--body-fg, #222); margin: 8px 0 4px; line-height: 1.1; }
+  .bk-card .s { font-size: 15px; color: var(--body-quiet-color, #888); }
   .bk-card.green { border-top-color: #1e7e34; } .bk-card.gold { border-top-color: #EBC27A; }
   .bk-card.orange { border-top-color: #d98200; } .bk-card.grey { border-top-color: #999; }
-  .bk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+  .bk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 1100px) { .bk-grid { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .bk-grid { grid-template-columns: 1fr; } .bk-cards { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .bk-cards { grid-template-columns: 1fr; } }
   .bk-box { border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; background: var(--body-bg, #fff); overflow: hidden; }
-  .bk-box h3 { margin: 0; padding: 11px 14px; font-size: 15px; background: var(--darkened-bg, #f6f6f6); }
+  .bk-box h3 { margin: 0; padding: 14px 18px; font-size: 19px; background: var(--darkened-bg, #f6f6f6); }
   .bk-box table { width: 100%; border-collapse: collapse; }
-  .bk-box td, .bk-box th { padding: 7px 12px; font-size: 13px; border-bottom: 1px solid var(--hairline-color, #eee); text-align: left; }
-  .bk-box th { font-weight: 600; color: var(--body-quiet-color, #777); font-size: 12px; background: none; }
+  .bk-box td, .bk-box th { padding: 11px 16px; font-size: 16px; border-bottom: 1px solid var(--hairline-color, #eee); text-align: left; }
+  .bk-box th { font-weight: 600; color: var(--body-quiet-color, #777); font-size: 14px; background: none; }
   .bk-box td.r, .bk-box th.r { text-align: right; white-space: nowrap; }
-  .bk-box .empty { padding: 14px; color: var(--body-quiet-color, #888); font-size: 13px; }
-  .pill { display: inline-block; padding: 1px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .bk-box .empty { padding: 18px; color: var(--body-quiet-color, #888); font-size: 16px; }
+  .pill { display: inline-block; padding: 3px 11px; border-radius: 20px; font-size: 13px; font-weight: 600; }
   .pill.paid { background: #e3f4e7; color: #1e7e34; } .pill.pending { background: #fff4d6; color: #8a5a00; }
   .pill.failed { background: #fde5e4; color: #9B0E07; } .pill.refunded { background: #eee; color: #555; }
-  .bar { height: 8px; border-radius: 4px; background: #9B0E07; min-width: 2px; }
-  .bar-cell { width: 40%; }
+  .bar { height: 10px; border-radius: 4px; background: #9B0E07; min-width: 2px; }
+  .bar-cell { width: 28%; }
+  .bk-box td:first-child, .bk-box th:first-child, .bk-box td a { white-space: nowrap; }
   /* ---- monthly bookings chart ---- */
   .bk-chart { --bar: #9B0E07; --grid: #e6e6e6; --axis: #777; --tip-bg: #fff;
               border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; background: var(--body-bg, #fff);
@@ -62,20 +64,20 @@
   @media (prefers-color-scheme: dark) {
     html[data-theme="auto"] .bk-chart, html:not([data-theme]) .bk-chart { --bar: #E8685F; --grid: #333; --axis: #aaa; --tip-bg: #222; }
   }
-  .bk-chart h3 { margin: 0; padding: 11px 14px; font-size: 15px; background: var(--darkened-bg, #f6f6f6); border-radius: 10px 10px 0 0; }
-  .bk-chart h3 small { font-weight: normal; color: var(--body-quiet-color, #888); font-size: 12px; margin-left: 6px; }
+  .bk-chart h3 { margin: 0; padding: 14px 18px; font-size: 19px; background: var(--darkened-bg, #f6f6f6); border-radius: 10px 10px 0 0; }
+  .bk-chart h3 small { font-weight: normal; color: var(--body-quiet-color, #888); font-size: 12px; margin-left: 8px; font-size: 14px; }
   .bk-chart .plot { padding: 10px 14px 6px; }
-  .bk-chart svg { width: 100%; height: 240px; display: block; overflow: visible; }
+  .bk-chart svg { width: 100%; height: 300px; display: block; overflow: visible; }
   .bk-chart .grid line { stroke: var(--grid); stroke-width: 1; }
-  .bk-chart .grid text, .bk-chart .xlab { fill: var(--axis); font-size: 11px; }
+  .bk-chart .grid text, .bk-chart .xlab { fill: var(--axis); font-size: 14px; }
   .bk-chart .bar { fill: var(--bar); }
   .bk-chart .hit { fill: transparent; cursor: pointer; }
   .bk-chart .hit:hover, .bk-chart .hit:focus { fill: rgba(127,127,127,.08); outline: none; }
-  .bk-chart .val { fill: var(--body-fg, #222); font-size: 12px; font-weight: 600; }
+  .bk-chart .val { fill: var(--body-fg, #222); font-size: 16px; font-weight: 600; }
   .bk-tip { position: absolute; pointer-events: none; background: var(--tip-bg); color: var(--body-fg, #222);
-            border: 1px solid var(--hairline-color, #ccc); border-radius: 8px; padding: 8px 10px; font-size: 12px;
+            border: 1px solid var(--hairline-color, #ccc); border-radius: 8px; padding: 10px 14px; font-size: 15px;
             box-shadow: 0 4px 14px rgba(0,0,0,.15); white-space: nowrap; display: none; z-index: 5; line-height: 1.5; }
-  .bk-tip b { font-size: 13px; }
+  .bk-tip b { font-size: 16px; }
 </style>
 {% endblock %}
 
@@ -84,8 +86,8 @@
 {% booking_stats as st %}
 {% url 'admin:bookings_booking_changelist' as bk %}
 <div class="bk-dash">
-  <h2 class="dash-title" style="font-size:20px;margin:0 0 4px">Bookings at a glance</h2>
-  <p class="dash-sub" style="margin:0 0 14px;color:var(--body-quiet-color,#666)">Click any box to open those bookings. Money is counted from paid bookings only.</p>
+  <h2 class="dash-title" style="font-size:28px;margin:0 0 6px">Bookings at a glance</h2>
+  <p class="dash-sub" style="margin:0 0 18px;font-size:16px;color:var(--body-quiet-color,#666)">Click any box to open those bookings. Money is counted from paid bookings only.</p>
   <div class="bk-cards">
     <a class="bk-card" href="{{ bk }}"><div class="k">Total bookings</div><div class="v">{{ st.total }}</div><div class="s">{{ st.today }} today</div></a>
     <a class="bk-card green" href="{{ bk }}?payment_status__exact=paid"><div class="k">Paid</div><div class="v">{{ st.paid }}</div><div class="s">{{ st.today_paid }} paid today</div></a>
@@ -110,7 +112,7 @@
       {% if st.recent %}<table>
         <tr><th>Booking</th><th>Name</th><th class="r">Amount</th><th class="r">Payment</th></tr>
         {% for b in st.recent %}<tr>
-          <td><a href="{% url 'admin:bookings_booking_change' b.pk %}">{{ b.booking_id }}</a><br><small style="color:#888">{{ b.created_at|date:"d M, h:i a" }}</small></td>
+          <td><a href="{% url 'admin:bookings_booking_change' b.pk %}">{{ b.booking_id }}</a><br><small style="color:#888;font-size:13px">{{ b.created_at|date:"d M, h:i a" }}</small></td>
           <td>{{ b.full_name|truncatechars:22 }}</td>
           <td class="r">₹{{ b.total|inr }}</td>
           <td class="r"><span class="pill {{ b.payment_status }}">{{ b.get_payment_status_display }}</span></td>
@@ -124,7 +126,7 @@
         <tr><th>Date</th><th>Booking</th><th>Mode</th><th class="r">Status</th></tr>
         {% for b in st.upcoming %}<tr>
           <td><b>{{ b.preferred_date|date:"d M Y" }}</b></td>
-          <td><a href="{% url 'admin:bookings_booking_change' b.pk %}">{{ b.booking_id }}</a><br><small style="color:#888">{{ b.full_name|truncatechars:22 }}</small></td>
+          <td><a href="{% url 'admin:bookings_booking_change' b.pk %}">{{ b.booking_id }}</a><br><small style="color:#888;font-size:13px">{{ b.full_name|truncatechars:22 }}</small></td>
           <td>{{ b.get_mode_display }}</td>
           <td class="r">{{ b.get_status_display }}</td>
         </tr>{% endfor %}
@@ -216,7 +218,7 @@
   function inr(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
   function draw() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var W = svg.clientWidth || 800, H = 240, L = 34, R = 8, T = 18, B = 26;
+    var W = svg.clientWidth || 800, H = 300, L = 42, R = 10, T = 24, B = 32;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     var max = Math.max.apply(null, data.map(function (d) { return d.bookings; }).concat([1]));
     var step = max <= 5 ? 1 : Math.ceil(max / 4 / 5) * 5 || 1;      // whole-number ticks
@@ -225,7 +227,7 @@
     var g = el("g", { "class": "grid" });
     for (var v = 0; v <= top; v += step) {
       g.appendChild(el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v) }));
-      g.appendChild(el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v));
+      g.appendChild(el("text", { x: L - 10, y: y(v) + 5, "text-anchor": "end" }, v));
     }
     svg.appendChild(g);
     var slot = (W - L - R) / data.length, bw = Math.min(36, slot * 0.55), r = Math.min(4, bw / 2);
@@ -240,7 +242,7 @@
              "H" + (x + bw - rr) + "Q" + (x + bw) + "," + y1 + " " + (x + bw) + "," + (y1 + rr) + "V" + y0 + "Z" }));
       }
       if (d.bookings > 0 && (i === peak || i === data.length - 1))      // label only the peak and this month
-        svg.appendChild(el("text", { "class": "val", x: cx, y: y1 - 6, "text-anchor": "middle" }, d.bookings));
+        svg.appendChild(el("text", { "class": "val", x: cx, y: y1 - 8, "text-anchor": "middle" }, d.bookings));
       svg.appendChild(el("text", { "class": "xlab", x: cx, y: H - 8, "text-anchor": "middle" }, d.short));
       var hit = el("rect", { "class": "hit", x: L + slot * i, y: T, width: slot, height: H - T - B, tabindex: 0,
                              "aria-label": d.label + ": " + d.bookings + " bookings, " + d.paid + " paid, " + inr(d.revenue) });
