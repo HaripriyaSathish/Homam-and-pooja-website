@@ -5,6 +5,7 @@
 <tr><td><b>Phone</b></td><td>{{ booking.phone }}</td></tr>
 <tr><td><b>Email</b></td><td>{{ booking.email }}</td></tr>
 <tr><td><b>Location</b></td><td>{{ booking.city }} {{ booking.country }}</td></tr>
+{% if booking.chosen_location %}<tr><td><b>Chosen on website</b></td><td>{{ booking.chosen_location }}</td></tr>{% endif %}
 <tr><td><b>Address</b></td><td>{{ booking.address|linebreaksbr }}</td></tr>
 <tr><td><b>Mode</b></td><td>{{ booking.get_mode_display }}</td></tr>
 <tr><td><b>Preferred date</b></td><td>{{ booking.preferred_date|date:"d M Y"|default:"-" }}</td></tr>

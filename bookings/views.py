@@ -15,7 +15,7 @@ from core.views import get_page
 from services.models import Service, ServicePackage
 
 from . import payments
-from .cart import Cart
+from .cart import Cart, chosen_location
 from .emails import send_booking_emails
 from .forms import CheckoutForm
 from .models import Booking, BookingItem
@@ -49,7 +49,7 @@ def cart_add(request, service_id):
     elif service.active_packages:
         package = service.active_packages[0]
     cart = Cart(request)
-    cart.add(service, package, int(request.POST.get("quantity", 1) or 1))
+    cart.add(service, package, int(request.POST.get("quantity", 1) or 1), location=chosen_location(request))
     if request.headers.get("x-requested-with") == "XMLHttpRequest":
         return JsonResponse({"ok": True, "count": len(cart), "message": f"{service.name} added to cart"})
     messages.success(request, f"{service.name} added to your cart.")
@@ -91,15 +91,20 @@ def checkout(request):
     for l in lines:
         s = l["service"]
         allowed &= {m for m, on in (("online", s.online_enabled), ("offline", s.offline_enabled)) if on}
-    form = CheckoutForm(request.POST or None, initial={"country": "India"}, allowed_modes=allowed)
+    # pre-fill country / city with the location the customer chose in the Locations menu
+    loc = next((l["location"] for l in lines if l["location"]), None)
+    initial = {"country": loc["country"], "city": loc["city"]} if loc else {"country": "India"}
+    form = CheckoutForm(request.POST or None, initial=initial, allowed_modes=allowed)
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
             booking = form.save(commit=False)
             booking.subtotal, booking.additional_charges, booking.total = subtotal, extra, total
+            booking.chosen_location = ", ".join(dict.fromkeys(l["location"]["label"] for l in lines if l["location"]))[:200]
             booking.save()
             BookingItem.objects.bulk_create([
                 BookingItem(booking=booking, service=l["service"], service_name=l["service"].name,
                             package_name=l["package"].name if l["package"] else "",
+                            location=(l["location"] or {}).get("label", ""),
                             price=l["price"], quantity=l["quantity"])
                 for l in lines
             ])
@@ -108,7 +113,7 @@ def checkout(request):
 
     return render(request, "pages/cart/checkout.html", {
         "page": get_page("cart", "Cart"), "form": form, "lines": lines,
-        "subtotal": subtotal, "additional": extra, "total": total,
+        "subtotal": subtotal, "additional": extra, "total": total, "chosen_location": loc,
     })
 
 

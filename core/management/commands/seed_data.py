@@ -606,7 +606,6 @@ class Command(BaseCommand):
             ("Singapore", "SG", [("Singapore", "SG")]),
             ("UAE", "UAE", [("Dubai", "DXB")]),
         ]
-        featured = [s for s in services.values() if s.is_featured]
         banner = self.img("gopuram_cutout", "locations")
         for ci, (country, code, cities) in enumerate(data, 1):
             c = Country.objects.create(name=country, code=code, order=ci)
@@ -619,7 +618,7 @@ class Command(BaseCommand):
                     content="Choose your Homam or Pooja, pick a convenient date and pay securely online. You'll receive a "
                             "confirmation email with all the details, and our team will share the live video link before "
                             "the ritual begins. Prasadam can be couriered to your address.")
-                city.services.set(featured)
+                # no services ticked = the city shows every service (tick some in admin to limit a city)
 
     def seed_admin(self):
         User = get_user_model()

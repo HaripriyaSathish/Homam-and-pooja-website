@@ -2,7 +2,7 @@
 {# CHECKOUT – saves a Booking, then opens Razorpay #}
 {% load static site_tags %}
 {% block title %}Checkout | {{ site.site_name }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.4">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.5">{% endblock %}
 {% block content %}
   <section class="cart-hero"><div class="container text-center"><h1 data-anim="fade-up">Checkout</h1><div class="ornament" data-anim="zoom-in"><span class="ms">spa</span></div>
     <div class="steps" data-anim="fade-up"><span class="done"><span class="ms">shopping_cart</span>Cart</span><i></i><span class="now"><span class="ms">edit_note</span>Details</span><i></i><span><span class="ms">payments</span>Payment</span></div></div></section>
@@ -27,7 +27,8 @@
       <aside class="summary-box" data-anim="fade-right">
         <div class="box-head"><span class="ms">receipt_long</span>Order Summary</div>
         <div class="summary-body">
-          {% for l in lines %}<div class="sum-item"><img src="{{ l.service.image.url }}" alt=""><div><b>{{ l.service.name }}</b><small>{% if l.package %}{{ l.package.name }} · {% endif %}Qty {{ l.quantity }}</small></div><span>₹{{ l.line_total|inr }}</span></div>{% endfor %}
+          {% if chosen_location %}<div class="sum-location"><span class="ms">location_on</span><div><small>Booking for</small><b>{{ chosen_location.label }}</b></div></div>{% endif %}
+          {% for l in lines %}<div class="sum-item"><img src="{{ l.service.image.url }}" alt=""><div><b>{{ l.service.name }}</b><small>{% if l.package %}{{ l.package.name }} · {% endif %}Qty {{ l.quantity }}</small>{% if l.location %}<small class="sum-loc"><span class="ms">location_on</span>{{ l.location.label }}</small>{% endif %}</div><span>₹{{ l.line_total|inr }}</span></div>{% endfor %}
           <div class="sum-row"><span>Subtotal</span><b>₹{{ subtotal|inr }}</b></div>
           <div class="sum-row"><span>Additional Charges</span><b>₹{{ additional|inr }}</b></div>
           <div class="sum-total"><span>Total Amount</span><b>₹{{ total|inr }}</b></div>

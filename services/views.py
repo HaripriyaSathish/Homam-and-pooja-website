@@ -25,6 +25,8 @@ def _decimal(value):
 
 
 def service_list(request):
+    from bookings.cart import clear_location
+    clear_location(request)   # plain Services page = no particular city
     qs = Service.objects.filter(is_active=True)
     # plain Services page = Figma list; a category (menu) or a search looks through every service
     if not [c for c in request.GET.getlist("category") if c] and not request.GET.get("q", "").strip():
@@ -94,7 +96,9 @@ def service_detail(request, slug):
 
 def online_pooja(request):
     """Online Pooja page (Figma): services that can be done online, with search, category & sort on one bar."""
+    from bookings.cart import clear_location
     from core.views import get_page
+    clear_location(request)   # online pooja is not tied to a city
     page = get_page("online-pooja", "Online Pooja")
     return service_listing(request, Service.objects.filter(is_active=True, mode__in=["online", "both"]), page=page, default_sort=("online_order", "order", "name"),
                            extra={"template": "pages/services/online.html", "sections": page.active_sections})

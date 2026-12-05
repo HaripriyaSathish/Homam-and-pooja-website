@@ -8,6 +8,7 @@
 <tr><td><b>Payment ID</b></td><td>{{ booking.razorpay_payment_id }}</td></tr>
 <tr><td><b>Paid on</b></td><td>{{ booking.paid_at|date:"d M Y, h:i A" }}</td></tr>
 <tr><td><b>Mode</b></td><td>{{ booking.get_mode_display }}</td></tr>
+{% if booking.chosen_location %}<tr><td><b>Location</b></td><td>{{ booking.chosen_location }}</td></tr>{% endif %}
 {% if booking.preferred_date %}<tr><td><b>Preferred date</b></td><td>{{ booking.preferred_date|date:"d M Y" }}</td></tr>{% endif %}
 {% if booking.gotra or booking.nakshatra %}<tr><td><b>Gotram / Nakshatram</b></td><td>{{ booking.gotra|default:"-" }} / {{ booking.nakshatra|default:"-" }}</td></tr>{% endif %}
 </table>

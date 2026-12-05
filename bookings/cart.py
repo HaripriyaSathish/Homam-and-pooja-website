@@ -4,6 +4,20 @@ from decimal import Decimal
 from services.models import Service, ServicePackage
 
 CART_KEY = "cart"
+LOCATION_KEY = "chosen_location"   # set when a visitor opens a city page (Locations menu)
+
+
+def set_location(request, city):
+    request.session[LOCATION_KEY] = {"city_id": city.id, "label": f"{city.name}, {city.country.name}",
+                                      "city": city.name, "country": city.country.name, "slug": city.slug}
+
+
+def clear_location(request):
+    request.session.pop(LOCATION_KEY, None)
+
+
+def chosen_location(request):
+    return request.session.get(LOCATION_KEY)
 
 
 class Cart:
@@ -19,10 +33,12 @@ class Cart:
     def make_key(service_id, package_id=None):
         return f"{service_id}:{package_id or 0}"
 
-    def add(self, service, package=None, quantity=1):
+    def add(self, service, package=None, quantity=1, location=None):
         key = self.make_key(service.id, package.id if package else None)
         line = self.data.get(key, {"service_id": service.id, "package_id": package.id if package else None, "quantity": 0})
         line["quantity"] = max(1, min(10, line["quantity"] + int(quantity)))
+        if location:
+            line["location"] = location
         self.data[key] = line
         self._save()
 
@@ -59,6 +75,7 @@ class Cart:
             result.append({
                 "key": key, "service": service, "package": package, "quantity": line["quantity"],
                 "price": price, "line_total": price * line["quantity"],
+                "location": line.get("location") or {},
             })
         for key in stale:
             del self.data[key]

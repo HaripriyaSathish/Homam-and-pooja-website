@@ -2,7 +2,7 @@
 {# SERVICES PAGE – services & categories: admin → Services & Prices #}
 {% load static site_tags %}
 {% block body_class %}page-services{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.4">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.5">{% endblock %}
 {% block content %}
   {% if city %}
     {% include "includes/page_banner.html" with title=banner_title crumbs=banner_crumbs show_crumbs=True subtitle=city.intro|default:page.banner_subtitle %}

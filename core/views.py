@@ -72,9 +72,12 @@ def location_detail(request, slug):
     """City page – Figma shows it as the services shop (filters + grid) for that city."""
     from services.views import service_listing
     city = get_object_or_404(City.objects.select_related("country"), slug=slug, is_active=True)
+    from bookings.cart import set_location
+    set_location(request, city)   # services added to the cart from here are booked for this city
+    # nothing ticked under "Services available here" = every active service; tick some to limit this city
     services = city.services.filter(is_active=True)
     if not services.exists():
-        services = Service.objects.filter(is_active=True, show_on_services=True)
+        services = Service.objects.filter(is_active=True)
     return service_listing(request, services, page=get_page("locations", "Locations"), extra={
         "city": city,
         "banner_title": city.heading or f"Services in {city.name}",

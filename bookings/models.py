@@ -29,6 +29,8 @@ class Booking(models.Model):
     participant_names = models.TextField("Names for sankalpam", blank=True)
     preferred_date = models.DateField("Preferred date", null=True, blank=True)
     mode = models.CharField("Online / Offline", max_length=10, choices=MODE, default="online")
+    chosen_location = models.CharField("Location chosen on website", max_length=200, blank=True,
+                                       help_text="The city / country the customer picked in the Locations menu.")
     notes = models.TextField("Special instructions", blank=True)
 
     subtotal = models.DecimalField("Subtotal (₹)", max_digits=12, decimal_places=2, default=0)
@@ -97,6 +99,7 @@ class BookingItem(models.Model):
     service = models.ForeignKey("services.Service", on_delete=models.SET_NULL, null=True, blank=True, verbose_name="Service")
     service_name = models.CharField("Service", max_length=200)
     package_name = models.CharField("Package", max_length=120, blank=True)
+    location = models.CharField("Location", max_length=120, blank=True)
     price = models.DecimalField("Price (₹)", max_digits=10, decimal_places=2)
     quantity = models.PositiveIntegerField("Qty", default=1)
 

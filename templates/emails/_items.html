@@ -1,6 +1,6 @@
 {% load site_tags %}<table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:14px;margin:16px 0">
 <tr style="background:#FDEBD0"><th align="left">Service</th><th align="center">Qty</th><th align="right">Amount</th></tr>
-{% for i in items %}<tr style="border-bottom:1px solid #F0D9B0"><td>{{ i.service_name }}{% if i.package_name %}<br><small style="color:#6d5650">{{ i.package_name }}</small>{% endif %}</td><td align="center">{{ i.quantity }}</td><td align="right">₹{{ i.line_total|inr }}</td></tr>{% endfor %}
+{% for i in items %}<tr style="border-bottom:1px solid #F0D9B0"><td>{{ i.service_name }}{% if i.package_name %}<br><small style="color:#6d5650">{{ i.package_name }}</small>{% endif %}{% if i.location %}<br><small style="color:#9B0E07">📍 {{ i.location }}</small>{% endif %}</td><td align="center">{{ i.quantity }}</td><td align="right">₹{{ i.line_total|inr }}</td></tr>{% endfor %}
 {% if booking.additional_charges %}<tr><td colspan="2" align="right">Additional charges</td><td align="right">₹{{ booking.additional_charges|inr }}</td></tr>{% endif %}
 <tr><td colspan="2" align="right"><b>Total paid</b></td><td align="right"><b style="color:#9B0E07">₹{{ booking.total|inr }}</b></td></tr>
 </table>

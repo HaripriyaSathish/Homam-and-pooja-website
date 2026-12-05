@@ -8,7 +8,7 @@ from .models import Booking, BookingItem
 class BookingItemInline(admin.TabularInline):
     model = BookingItem
     extra = 0
-    fields = ("service_name", "package_name", "price", "quantity")
+    fields = ("service_name", "package_name", "location", "price", "quantity")
     readonly_fields = fields
     can_delete = False
 
@@ -18,11 +18,11 @@ class BookingItemInline(admin.TabularInline):
 
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):
-    list_display = ("booking_id", "full_name", "phone", "services", "total_display", "payment_badge", "status",
+    list_display = ("booking_id", "full_name", "phone", "services", "chosen_location", "total_display", "payment_badge", "status",
                     "preferred_date", "invoice_link", "created_at")
     list_editable = ("status",)
     list_filter = ("payment_status", "status", "mode", "created_at")
-    search_fields = ("booking_id", "full_name", "email", "phone", "razorpay_payment_id")
+    search_fields = ("booking_id", "full_name", "email", "phone", "razorpay_payment_id", "chosen_location")
     inlines = [BookingItemInline]
     actions = ["check_with_razorpay", "resend_confirmation"]
     readonly_fields = ("booking_id", "subtotal", "additional_charges", "total", "payment_status",
@@ -30,7 +30,7 @@ class BookingAdmin(admin.ModelAdmin):
                        "confirmation_email_sent", "invoice_number", "invoice_date", "invoice_link", "created_at", "updated_at")
     fieldsets = (
         ("Booking", {"fields": ("booking_id", "status", "created_at")}),
-        ("Customer", {"fields": ("full_name", "email", "phone", ("country", "city"), "address")}),
+        ("Customer", {"fields": ("full_name", "email", "phone", "chosen_location", ("country", "city"), "address")}),
         ("Pooja details", {"fields": (("mode", "preferred_date"), ("gotra", "nakshatra", "rashi"), "participant_names", "notes")}),
         ("Payment (from Razorpay – cannot be edited)", {"fields": (("subtotal", "additional_charges", "total"), "payment_status",
                                                                   "razorpay_order_id", "razorpay_payment_id", "paid_at",

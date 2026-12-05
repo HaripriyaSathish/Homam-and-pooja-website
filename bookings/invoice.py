@@ -209,9 +209,11 @@ def build_invoice_pdf(booking):
 
     # ---------- booking details strip ----------
     details = [("Booking No.", booking.booking_id), ("Service mode", booking.get_mode_display())]
+    if booking.chosen_location:
+        details.append(("Location", booking.chosen_location[:40]))
     if booking.preferred_date:
         details.append(("Preferred date", f"{booking.preferred_date:%d %b %Y}"))
-    if booking.paid_at:
+    if booking.paid_at and len(details) < 4:   # "Paid on" is also printed next to the PAID stamp
         details.append(("Paid on", f"{timezone.localtime(booking.paid_at):%d %b %Y}"))
     sh = 44
     c.setFillColorRGB(*CREAM)
@@ -249,7 +251,7 @@ def build_invoice_pdf(booking):
     for n, it in enumerate(items, 1):
         amount = it.price * it.quantity
         svc_lines = simpleSplit(it.service_name, "Body-Med", 9, cols[1][1] - 12) or [""]
-        h = max(rh, 10 + 12 * len(svc_lines))
+        h = max(rh, 10 + 12 * len(svc_lines) + (11 if it.location else 0))
         if n % 2 == 0:
             c.setFillColorRGB(*CREAM)
             c.rect(M, y - h, W - 2 * M, h, stroke=0, fill=1)
@@ -261,6 +263,8 @@ def build_invoice_pdf(booking):
                 for line in svc_lines:
                     _text(c, cx + 8, ty, line, "Body-Med", 9, INK)
                     ty -= 12
+                if it.location:
+                    _text(c, cx + 8, ty + 1, "Location: " + it.location, "Body", 7.5, RED)
             else:
                 tx = cx + 8 if al == "left" else cx + w - 8
                 _text(c, tx, y - 16, v, "Body-Semi" if name == "Amount" else "Body", 9, INK, al)

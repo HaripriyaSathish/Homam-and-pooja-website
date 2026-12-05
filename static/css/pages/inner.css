@@ -479,3 +479,11 @@
 @media (max-width: 600px) { .pagination { justify-content: center; gap: 6px; } .pagination a, .pagination span { min-width: 36px; height: 36px; } }
 
 .field-help { display: block; margin-top: 4px; font-size: .8rem; color: #8a6d5a; }
+
+/* checkout: location chosen in the Locations menu */
+.sum-location { display: flex; align-items: center; gap: 10px; background: #FFF7EA; border: 1px solid #EBC27A; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+.sum-location > .ms { color: var(--red); font-size: 1.5rem; }
+.sum-location small { display: block; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.sum-location b { color: var(--red); font-size: .95rem; }
+.sum-item small.sum-loc { color: var(--red); display: flex; align-items: center; gap: 2px; }
+.sum-item small.sum-loc .ms { font-size: 1em; }

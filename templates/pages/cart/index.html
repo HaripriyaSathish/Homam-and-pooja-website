@@ -2,7 +2,7 @@
 {# CART PAGE #}
 {% load static site_tags %}
 {% block body_class %}page-cart{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.4">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.5">{% endblock %}
 {% block content %}
   <section class="cart-hero">
     <div class="container text-center">
@@ -23,7 +23,7 @@
           <div class="cart-info">
             <h3><a href="{{ l.service.get_absolute_url }}">{{ l.service.name }}</a></h3>
             <p>{{ l.service.short_description|truncatewords:12 }}</p>
-            <small>{% if l.package %}<span class="ms">sell</span>{{ l.package.name }} &nbsp;{% endif %}<span class="ms">location_on</span>{{ l.service.location_label }}</small>
+            <small>{% if l.package %}<span class="ms">sell</span>{{ l.package.name }} &nbsp;{% endif %}<span class="ms">location_on</span>{% if l.location %}<b>{{ l.location.label }}</b>{% else %}{{ l.service.location_label }}{% endif %}</small>
           </div>
           <input type="hidden" name="qty_{{ l.key }}" value="{{ l.quantity }}" form="cartForm">
           <div class="cart-price">₹{{ l.line_total|inr }}{% if l.quantity > 1 %}<small>× {{ l.quantity }}</small>{% endif %}</div>

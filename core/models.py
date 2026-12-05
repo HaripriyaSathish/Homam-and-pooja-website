@@ -550,7 +550,8 @@ class City(TimeStamped):
     intro = models.TextField("Introduction text", blank=True)
     content = models.TextField("More details", blank=True)
     services = models.ManyToManyField("services.Service", blank=True, related_name="cities",
-                                      verbose_name="Services available here", help_text="Empty = show all featured services.")
+                                      verbose_name="Services available here",
+                                      help_text="Leave empty to show ALL services in this city. Tick services only to limit this city to them.")
     order = models.PositiveIntegerField("Position", default=0)
     is_active = models.BooleanField("Visible", default=True)
 
