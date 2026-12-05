@@ -32,16 +32,19 @@ def booking_stats():
     paid = all_b.filter(payment_status="paid")
     money = lambda qs: qs.aggregate(s=Sum("total"))["s"] or 0
 
-    # last 6 months, oldest first
+    # last 12 months, oldest first (table shows the last 6, chart all 12)
     months, start = [], month_start
-    for _ in range(6):
+    for _ in range(12):
         nxt = (start + datetime.timedelta(days=32)).replace(day=1)
         qs = all_b.filter(created_at__gte=start, created_at__lt=nxt)
-        months.append({"label": start.strftime("%b %Y"), "bookings": qs.count(),
+        months.append({"label": start.strftime("%b %Y"), "short": start.strftime("%b"), "bookings": qs.count(),
                        "paid": qs.filter(payment_status="paid").count(),
                        "revenue": money(qs.filter(payment_status="paid"))})
         start = (start - datetime.timedelta(days=1)).replace(day=1)
     months.reverse()
+    chart = [{"label": m["label"], "short": m["short"], "bookings": m["bookings"], "paid": m["paid"],
+              "revenue": float(m["revenue"])} for m in months]
+    months = months[-6:]
     top_rev = max([m["revenue"] for m in months] + [1])
     for m in months:
         m["pct"] = round(float(m["revenue"]) * 100 / float(top_rev)) if m["revenue"] else 0
@@ -70,6 +73,7 @@ def booking_stats():
                          .annotate(n=Count("id")).order_by("-n")[:5],
         "new_enquiries": ContactEnquiry.objects.filter(status="new").count(),
         "months": months,
+        "chart": chart,
         "month_start": month_start.isoformat(),   # with time zone, so the admin filter matches exactly
         "today_iso": today.isoformat(),
     }
