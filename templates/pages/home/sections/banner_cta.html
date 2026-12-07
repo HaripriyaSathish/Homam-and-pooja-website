@@ -2,6 +2,11 @@
 <section class="section banner-cta-section">
   <div class="container">
     <div class="banner-cta" data-anim="zoom-in" {% if section.background_image %}style="--bg:url('{{ section.background_image.url }}')"{% endif %}>
+      {# light running along the two gold rings painted around the globe (traced in the picture's 1920×787 pixels) #}
+      <svg class="globe-rings" viewBox="0 0 1920 787" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="gr gr1" pathLength="1000" d="M245,244 C233,248 193,257 175,265 C157,273 138,282 135,290 C132,298 133,304 155,315 C177,326 228,348 265,357 C302,366 341,370 380,370 C419,370 463,362 500,355 C537,348 568,338 600,327 C632,316 666,300 690,287 C714,274 736,260 745,250 C754,240 758,232 745,227 C732,222 678,221 665,220"/>
+        <path class="gr gr2" pathLength="1000" d="M265,380 C256,382 227,388 210,395 C193,402 170,418 165,425 C160,432 149,438 180,437 C211,436 285,416 350,412 C415,408 516,418 570,414 C624,410 645,402 675,395 C705,386 736,373 750,365 C764,357 763,353 762,347 C761,341 757,335 745,330 C733,325 699,321 690,319"/>
+      </svg>
       {% if section.image_alt %}<span class="sr-only" role="img" aria-label="{{ section.image_alt }}"></span>{% endif %}
       <div class="banner-cta-content">
         <div class="om-diamonds" data-anim="fade-down"><i></i><b></b><span>ॐ</span><b></b><i></i></div>
