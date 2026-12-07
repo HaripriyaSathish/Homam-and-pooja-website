@@ -34,7 +34,15 @@
   /* ---------- Mobile menu ---------- */
   var toggle = $("#navToggle"), nav = $("#mainNav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () { toggle.classList.toggle("open"); nav.classList.toggle("open"); });
+    var setMenu = function (open) {
+      toggle.classList.toggle("open", open); nav.classList.toggle("open", open);
+      document.body.classList.toggle("nav-open", open);   /* dims the page behind the phone menu */
+    };
+    toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+    /* tap outside the menu (on the dimmed page) closes it */
+    document.addEventListener("click", function (e) {
+      if (nav.classList.contains("open") && !e.target.closest("#mainNav, #navToggle")) setMenu(false);
+    });
     $$(".has-drop > .nav-link, .has-mega > .nav-link", nav).forEach(function (a) {
       a.addEventListener("click", function (e) {
         /* desktop: Services opens its page (its list shows on hover); Locations opens its menu on click */

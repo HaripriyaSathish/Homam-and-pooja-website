@@ -8,6 +8,8 @@
     <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
 
     <nav class="main-nav" id="mainNav">
+      {# phone menu only: heading #}
+      <div class="nav-head"><span class="nav-head-om">ॐ</span><b>Menu</b><small>Vedic Homam &amp; Pooja</small></div>
       <ul>
         {% for p in menu_pages %}
           {% with url=p.get_absolute_url %}
@@ -56,6 +58,15 @@
           <a href="{% url 'bookings:cart' %}" class="nav-link cart-link"><span class="ms">shopping_cart</span>Cart<span class="cart-badge {% if not cart_count %}hide{% endif %}" id="cartBadge">{{ cart_count }}</span></a>
         </li>
       </ul>
+      {# phone menu only: blessing line + quick contact #}
+      <div class="nav-extra">
+        <div class="nav-extra-orn"><i></i><span class="ms">spa</span><i></i></div>
+        {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
+        <div class="nav-extra-btns">
+          {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="nx-call"><span class="ms">call</span>Call Us</a>{% endif %}
+          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="nx-wa"><span class="ms">chat</span>WhatsApp</a>{% endif %}
+        </div>
+      </div>
     </nav>
   </div>
 </header>

@@ -358,3 +358,67 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   /* Locations banner: Ganesha is on the left of the picture */
   body.page-locations .page-banner .page-banner-bg { background-position: 0 0, 18% center; }
 }
+
+/* ---------------- Phone menu (drawer): richer look ---------------- */
+.nav-head, .nav-extra { display: none; }
+@media (max-width: 991px) {
+  body .main-nav { background: linear-gradient(180deg, #fffaf1 0%, #fff1dc 100%); padding: 0 0 26px; border-left: 3px solid #d9a441; z-index: 5; }
+  body.nav-open::after { content: ""; position: fixed; inset: var(--header-h) 0 0 0; background: rgba(45,6,3,.45); backdrop-filter: blur(2px); z-index: 900; animation: navFade .35s ease; }
+  @keyframes navFade { from { opacity: 0; } }
+
+  .nav-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; position: sticky; top: 0; z-index: 2;
+    background: linear-gradient(135deg, #a8140b 0%, #6e0904 100%); color: #fff; box-shadow: 0 6px 16px rgba(110,9,4,.25); }
+  .nav-head-om { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 21px; color: #f7cb72;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(240,190,100,.7); box-shadow: 0 0 0 4px rgba(240,190,100,.12); }
+  .nav-head b { font-family: var(--head); font-size: 1.25rem; font-weight: 700; letter-spacing: .05em; }
+  .nav-head small { margin-left: auto; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #f3d9a6; }
+
+  body .main-nav > ul { padding: 14px 14px 4px; gap: 7px; }
+  body .main-nav > ul > li > .nav-link, body .main-nav li.active > .nav-link {
+    display: flex; align-items: center; justify-content: flex-start; gap: 13px; padding: 9px 12px; border-radius: 14px; font-size: 1rem; font-weight: 500;
+    color: #3B2520; background: rgba(255,255,255,.75); border: 1px solid #f0dfbd; box-shadow: 0 2px 6px rgba(150,90,20,.06);
+    transition: background .25s, color .25s, transform .25s, box-shadow .25s; }
+  body .main-nav > ul > li > .nav-link:active { transform: scale(.98); }
+  body .main-nav > ul > li > .nav-link:not(.cart-link)::before, body .main-nav .cart-link .ms {
+    content: var(--ico, "spa"); font-family: "Material Symbols Rounded"; font-variation-settings: 'FILL' 1, 'wght' 500;
+    width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; font-size: 20px; line-height: 1;
+    color: #9B0E07; background: linear-gradient(135deg, #fff0d6, #fbdcaa); }
+  body .main-nav .nav-link .caret { margin-left: auto; color: #b07a2a; }
+  body .main-nav li.active > .nav-link { color: #fff; background: linear-gradient(135deg, #b0150c, #7a0a05); border-color: transparent; box-shadow: 0 8px 18px rgba(155,14,7,.28); }
+  body .main-nav li.active > .nav-link::before, body .main-nav li.active > .cart-link .ms { color: #ffd27a; background: rgba(255,255,255,.14); }
+  body .main-nav li.active > .nav-link .caret { color: #ffd27a; }
+  body .main-nav .cart-badge { margin-left: auto; }
+
+  /* one icon per page (by its web address) */
+  .main-nav a.nav-link[href="/"] { --ico: "home"; }
+  .main-nav a.nav-link[href="/events/"] { --ico: "event"; }
+  .main-nav a.nav-link[href="/services/"] { --ico: "local_fire_department"; }
+  .main-nav a.nav-link[href="/locations/"] { --ico: "location_on"; }
+  .main-nav a.nav-link[href="/online-pooja/"] { --ico: "videocam"; }
+  .main-nav a.nav-link[href="/mantras/"] { --ico: "menu_book"; }
+  .main-nav a.nav-link[href="/gallery/"] { --ico: "photo_library"; }
+  .main-nav a.nav-link[href="/about/"] { --ico: "temple_hindu"; }
+  .main-nav a.nav-link[href="/contact/"] { --ico: "support_agent"; }
+
+  /* items slide in one after another when the menu opens */
+  .main-nav > ul > li, .main-nav .nav-extra { opacity: 0; transform: translateX(26px); transition: opacity .45s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .main-nav.open > ul > li, .main-nav.open .nav-extra { opacity: 1; transform: none; }
+  .main-nav.open > ul > li:nth-child(2) { transition-delay: .04s; } .main-nav.open > ul > li:nth-child(3) { transition-delay: .08s; }
+  .main-nav.open > ul > li:nth-child(4) { transition-delay: .12s; } .main-nav.open > ul > li:nth-child(5) { transition-delay: .16s; }
+  .main-nav.open > ul > li:nth-child(6) { transition-delay: .2s; } .main-nav.open > ul > li:nth-child(7) { transition-delay: .24s; }
+  .main-nav.open > ul > li:nth-child(8) { transition-delay: .28s; } .main-nav.open > ul > li:nth-child(9) { transition-delay: .32s; }
+  .main-nav.open > ul > li:nth-child(n+10) { transition-delay: .36s; } .main-nav.open .nav-extra { transition-delay: .4s; }
+
+  /* bottom card: blessing line + Call / WhatsApp */
+  .nav-extra { display: block; position: relative; overflow: hidden; margin: 16px 14px 0; padding: 18px 16px 16px; border-radius: 18px; text-align: center;
+    color: #fff; background: radial-gradient(circle at 50% 0, #b8180d, #7a0a05 70%); box-shadow: 0 10px 24px rgba(110,9,4,.25); }
+  .nav-extra::before { content: ""; position: absolute; inset: -40% -20% auto; height: 140%; background: url('../img/stats-mandala.webp') center/contain no-repeat; opacity: .1; pointer-events: none; }
+  .nav-extra-orn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; color: #f7cb72; }
+  .nav-extra-orn i { width: 46px; height: 1px; background: linear-gradient(90deg, transparent, #e8b860, transparent); }
+  .nav-extra p { position: relative; margin: 8px 0 14px; font-family: var(--head); font-style: italic; font-size: .98rem; color: #fbe3b0; }
+  .nav-extra-btns { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .nav-extra-btns a { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: 999px; font-weight: 600; font-size: .88rem; text-decoration: none; }
+  .nav-extra-btns .ms { font-size: 19px; }
+  .nx-call { color: #5a1a05; background: linear-gradient(135deg, #ffd885, #e3a63c); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  .nx-wa { color: #fff; background: #1faa52; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+}
