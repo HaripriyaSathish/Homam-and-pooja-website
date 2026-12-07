@@ -160,3 +160,6 @@
   .page-about .sc-btn-row i { width: 40px; }
   .page-about .simple-cta .btn { font-size: 1rem; }
 }
+
+/* banner paragraph – same red Playfair line as the Gallery banner */
+.page-about .about-hero-text p { font-family: var(--head); font-weight: 700; color: #9B0E07; letter-spacing: .03em; line-height: 1.5; }

@@ -145,3 +145,6 @@
 /* longer SEO heading: highlight on its own line, stays clear of the lamp picture */
 .contact-hero h1 { white-space: normal; }
 .contact-hero h1 .hl { display: block; }
+
+/* banner paragraph – same red Playfair line as the Gallery banner */
+.contact-hero p { font-family: var(--head); font-weight: 700; color: #9B0E07; letter-spacing: .03em; line-height: 1.55; }
