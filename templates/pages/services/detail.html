@@ -5,7 +5,7 @@
 {% block title %}{{ service.meta_title|default:service.name }}{% if not service.meta_title %} | {{ site.site_name }}{% endif %}{% endblock %}
 {% block meta_keywords %}{{ service.meta_keywords|default:site.meta_keywords }}{% endblock %}
 {% block meta_description %}{{ service.meta_description|default:service.short_description }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.8">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.9">{% endblock %}
 {% block content %}
   <section class="section svc-detail">
     <div class="svc-wrap svc-top">

@@ -2,7 +2,7 @@
 {# LOCATION (CITY) PAGE – content: admin → Locations – Cities & States. Uses the LOGO IMAGE from Website Settings. #}
 {% load static site_tags %}
 {% block title %}{{ city.display_heading }} | {{ site.site_name }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.8">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.9">{% endblock %}
 {% block content %}
   <section class="location-hero" {% if city.banner_image %}style="--banner:url('{{ city.banner_image.url }}')"{% endif %}>
     <div class="container location-hero-inner">

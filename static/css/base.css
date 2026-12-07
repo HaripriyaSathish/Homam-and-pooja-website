@@ -105,17 +105,20 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 .drop-menu::before, .mega-menu::before { content: ""; position: absolute; top: -17px; left: 0; right: 0; height: 17px; }
 
 /* Locations mega menu – Figma: 951 × 683 box, gold border, everything visible without scrolling */
-.mega-menu { --m: clamp(.72px, calc(100vw / 1800), 1px); width: calc(951 * var(--m)); display: grid; grid-template-columns: calc(346 * var(--m)) 1fr; padding: 0;
+.mega-menu { --m: clamp(.72px, calc(100vw / 1800), 1px); width: min(calc(1320 * var(--m)), calc(100vw - 40px)); display: grid; grid-template-columns: calc(480 * var(--m)) 1fr; padding: 0;
   overflow: hidden; border: 2px solid #F3C46B; border-radius: calc(18 * var(--m)); top: calc(100% + 22px); box-shadow: 0 18px 45px rgba(110, 9, 4, .16);
-  max-height: calc(100vh - var(--header-h) - 16px); overflow-y: auto; }
+}
 .mega-col { padding: calc(16 * var(--m)) calc(38 * var(--m)) calc(22 * var(--m)); }
 .mega-col h4 { display: inline-flex; align-items: center; justify-content: center; gap: calc(12 * var(--m)); background: var(--red); color: #fff; font-family: var(--head);
   font-weight: 600; font-size: calc(24 * var(--m)); letter-spacing: .03em; height: calc(50 * var(--m)); padding: 0 calc(26 * var(--m)); border-radius: 40px;
   margin: 0 0 calc(25 * var(--m)); white-space: nowrap; }
 .mega-col h4 .ms { font-size: calc(22 * var(--m)); font-variation-settings: 'FILL' 1; }
 .mega-locations { background: #fff; border-right: 1.5px solid #F3D9A6; padding-left: calc(41 * var(--m)); padding-right: calc(21 * var(--m)); }
-.mega-locations h4 { display: flex; width: calc(290 * var(--m)); }
-.country-tabs { width: calc(263 * var(--m)); }
+.mega-locations h4 { display: flex; width: 100%; }
+.country-tabs { width: 100%; }
+/* cities in two columns so long countries (USA) fit without a scrollbar */
+.country-tab.open .city-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(10 * var(--m)); }
+.mega-locations .city-list a { gap: calc(10 * var(--m)); padding: 0 calc(10 * var(--m)) 0 calc(14 * var(--m)); font-size: calc(19 * var(--m)); white-space: nowrap; overflow: hidden; }
 .country-tab:not(.open) { display: none; }
 /* country picker: click the open country (e.g. USA ›) to list every country, click one to see its cities */
 .mega-locations.choosing .country-tab { display: block; }
@@ -146,9 +149,9 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 .city-code { font-size: calc(14 * var(--m)); font-weight: 600; color: #8E1A0F; min-width: calc(26 * var(--m)); text-align: center; }
 .mega-services { display: flex; flex-direction: column; align-items: flex-start; padding-right: calc(10 * var(--m)); }
 .mega-services .mega-cats, .mega-services .mega-ornament { align-self: stretch; }
-.mega-cats { list-style: none; margin: calc(6 * var(--m)) 0 0; padding: 0; display: grid; grid-template-columns: calc(279 * var(--m)) 1fr; gap: calc(39 * var(--m)) 0; }
+.mega-cats { list-style: none; margin: calc(6 * var(--m)) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(30 * var(--m)) calc(12 * var(--m)); }
 .mega-cats a { display: flex; align-items: center; gap: calc(17 * var(--m)); padding: 0 0 0 calc(10 * var(--m)); font-family: var(--head); font-size: calc(20 * var(--m));
-  font-weight: 600; letter-spacing: .03em; color: var(--red); white-space: nowrap; transition: transform .25s; }
+  font-weight: 600; letter-spacing: .03em; color: var(--red); line-height: 1.25; transition: transform .25s; }
 .mega-cats a:hover { transform: translateX(3px); }
 .icon-dot { width: calc(56 * var(--m)); height: calc(56 * var(--m)); border-radius: 50%; background: #FFF1E2; color: var(--red); display: grid !important; place-items: center;
   font-size: calc(22 * var(--m)); flex-shrink: 0; font-variation-settings: 'FILL' 1; transition: background .25s, color .25s; }
@@ -325,6 +328,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   .mega-menu { --m: .85px; max-height: none; border-radius: 14px; }
   .mega-locations h4, .country-tabs { width: 100%; }
   .mega-cats a { white-space: normal; }
+  .mega-cats { grid-template-columns: 1fr 1fr; }
+  .country-tab.open .city-list { display: block; }
   .nav-link.cart-link { justify-content: flex-start; gap: 8px; }
   .main-nav > ul > li > .nav-link .caret { display: inline-block; }
   .main-nav li.active > .nav-link { padding: 8px 14px; }
