@@ -347,7 +347,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   .footer-deepam { width: 80px; opacity: .55; right: 2%; }
   .footer-brand { padding-right: 0; }
   .footer-bottom .sep { display: none; }
-  .footer-bottom .container { flex-direction: column; gap: 4px; }
+  .footer-bottom .container { flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding-right: 70px; }
+  .footer-bottom { padding-bottom: 24px; font-size: .78rem; }
   .float-stack { right: 14px; bottom: 16px; } .float-btn { width: 48px; height: 48px; } .back-to-top { right: 16px; bottom: 140px; }
   .section-title h2 .line { width: 24px; }
   .mega-cats { grid-template-columns: 1fr; }
