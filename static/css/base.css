@@ -454,8 +454,6 @@ select { accent-color: var(--red); }
 .footer-lang .gt_float_switcher .gt-selected .gt-current-lang { color: #3B2520 !important; font-weight: 600 !important; padding: 8px 14px !important; }
 .footer-lang .gt_float_switcher .gt_options { max-height: 300px !important; }
 .footer-lang .gt_float_switcher .gt_options a:hover { background: #FDF1DA !important; color: var(--red) !important; }
-.footer-policy-link { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); transition: color .25s, border-color .25s; }
-.footer-policy-link:hover { color: #FBC158; border-color: #FBC158; }
 /* Google Translate: keep its top bar from pushing the page down */
 body { top: 0 !important; }
 .skiptranslate iframe.skiptranslate, #goog-gt-tt, .goog-te-banner-frame { display: none !important; }
