@@ -1049,3 +1049,10 @@
 /* About-style hero: tag row / divider diamonds are only drawn on the About page (css/pages/about.css) */
 .hero-tag-row { display: block; }
 .hero-tag-row > i, .about-hero .dia { display: none; }
+
+/* Mobile: the "Online Pooja Worldwide" card shows its globe & lamp picture on top, text below
+   (the wide desktop picture would otherwise sit hidden behind the text) */
+@media (max-width: 900px) {
+  .banner-cta { display: block; background: var(--bg, none) 26% 0 / auto 280px no-repeat, linear-gradient(180deg, #fffaf0 0%, #fff3df 100%); }
+  .banner-cta-content { padding-top: 250px; }
+}

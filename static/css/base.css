@@ -344,3 +344,17 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   .section-title h2 .line { width: 24px; }
   .mega-cats { grid-template-columns: 1fr; }
 }
+
+/* Mobile page banners: show the picture (the desktop overlay is dark on the left, where all the text sits on a phone)
+   and keep the text inside the screen on every page */
+@media (max-width: 700px) {
+  body .page-banner .page-banner-bg {
+    background: linear-gradient(180deg, rgba(110,9,4,.62) 0%, rgba(120,10,5,.72) 55%, rgba(110,9,4,.88) 100%), var(--banner, none) 78% center / cover no-repeat;
+  }
+  body .page-banner .page-banner-inner { padding-left: 20px; padding-right: 20px; }
+  body .page-banner h1, body .page-banner p { text-shadow: 0 2px 10px rgba(60,4,2,.45); max-width: 100%; }
+}
+@media (max-width: 700px) {
+  /* Locations banner: Ganesha is on the left of the picture */
+  body.page-locations .page-banner .page-banner-bg { background-position: 0 0, 18% center; }
+}
