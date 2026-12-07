@@ -32,7 +32,7 @@
           {% if pkgs %}
             <label class="svc-label" for="pkgSelect">{{ service.package_label|default:"Choose a package" }}</label>
             <div class="svc-select-wrap">
-              <select name="package" id="pkgSelect" class="svc-select" required>
+              <select name="package" id="pkgSelect" class="svc-select js-dropdown" required>
                 <option value="">Select Option</option>
                 {% for pk in pkgs %}<option value="{{ pk.id }}" data-price="{{ pk.price|inr }}">{{ pk.name }}{% if pk.description %} – {{ pk.description }}{% endif %}</option>{% endfor %}
               </select>

@@ -1,7 +1,7 @@
 {# Inner-page banner. Text & image come from admin → Website Pages. #}
 {# banner_url (optional) replaces the page's own banner picture, e.g. city pages use the Services banner #}
 <section class="page-banner {% if banner_url or page.banner_image %}has-image{% endif %}" {% if banner_url %}style="--banner:url('{{ banner_url }}')"{% elif page.banner_image %}style="--banner:url('{{ page.banner_image.url }}')"{% endif %}>
-  <div class="page-banner-bg"></div>
+  <div class="page-banner-bg"{% if page.banner_image and page.banner_image_alt and not banner_url %} role="img" aria-label="{{ page.banner_image_alt }}"{% endif %}></div>
   <div class="container container-wide page-banner-inner">
     {% if show_crumbs %}
     <nav class="crumbs" data-anim="fade-up" aria-label="Breadcrumb">
@@ -23,4 +23,5 @@
       {% if subtitle or page.banner_subtitle %}<p class="banner-sub-italic" data-anim="fade-up" data-delay="250">{{ subtitle|default:page.banner_subtitle }}</p>{% endif %}
     {% endif %}
   </div>
+  <div class="hero-sparks" aria-hidden="true">{% for i in "123456789012" %}<i></i>{% endfor %}</div>
 </section>

@@ -69,7 +69,9 @@
 /* banner (Figma: 289px tall, 60px title, Playfair sub-text) */
 .page-online .page-banner { --s: clamp(.62px, calc(100vw / 1800), 1.15px); min-height: calc(289 * var(--s)); padding: 0; display: flex; align-items: center;
   background: linear-gradient(90deg, #6E1114 0%, #741418 55%, #9B0E07 100%); }
-.page-online .page-banner .page-banner-bg { display: none; }
+.page-online .page-banner:not(.has-image) .page-banner-bg { display: none; }
+.page-online .page-banner.has-image .page-banner-bg { top: 0; bottom: 0; background: linear-gradient(90deg, #6E1114 0%, rgba(116,20,24,.92) 32%, rgba(155,14,7,.45) 58%, rgba(155,14,7,.08) 85%), var(--banner) right center/cover no-repeat; }
+@media (max-width: 900px) { .page-online .page-banner.has-image .page-banner-bg { background: linear-gradient(90deg, rgba(110,17,20,.95), rgba(155,14,7,.6)), var(--banner) 70% center/cover no-repeat; } }
 .page-online .page-banner-inner { width: 100%; max-width: none; padding: calc(30 * var(--s)) 0 calc(30 * var(--s)) calc(70 * var(--s)); }
 .page-online .page-banner h1 { font-size: calc(60 * var(--s)); font-weight: 700; letter-spacing: .02em; margin: 0 0 calc(18 * var(--s)); }
 .page-online .page-banner .banner-om { margin-top: 0; }

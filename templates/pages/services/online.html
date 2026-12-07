@@ -2,7 +2,7 @@
 {# ONLINE POOJA PAGE – services marked “Online” or “Online & Offline” (admin → Services). Banner: admin → Website Pages → Online Pooja #}
 {% load static site_tags %}
 {% block body_class %}page-online{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.9"><link rel="stylesheet" href="{% static 'css/pages/online.css' %}?v=10">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.9"><link rel="stylesheet" href="{% static 'css/pages/online.css' %}?v=11">{% endblock %}
 {% block content %}
   {% include "includes/page_banner.html" with crumbs=None %}
   <section class="op-section">
@@ -12,13 +12,13 @@
         <button type="submit" aria-label="Search"><span class="ms">search</span></button>
       </div>
       <label class="op-select"><span>Filter by Category:</span>
-        <select name="category" onchange="this.form.submit()">
+        <select name="category" class="js-dropdown" onchange="this.form.submit()">
           <option value="">All Categories</option>
           {% for cat in categories %}<option value="{{ cat.slug }}" {% if cat.slug in selected %}selected{% endif %}>{{ cat.name }}</option>{% endfor %}
         </select>
       </label>
       <label class="op-select"><span>Sort By:</span>
-        <select name="sort" onchange="this.form.submit()">
+        <select name="sort" class="js-dropdown" onchange="this.form.submit()">
           {% for val, label in sorts %}<option value="{{ val }}" {% if sort == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
         </select>
       </label>

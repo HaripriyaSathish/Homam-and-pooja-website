@@ -363,3 +363,88 @@
     });
   });
 })();
+
+/* Dropdown lists in the site's colours (desktop). The browser's own list is
+   painted blue by Windows and cannot be recoloured, so on mouse/keyboard
+   devices a select.js-dropdown opens this list instead. The select itself
+   stays as the closed box and still holds the value for the form; phones
+   keep their own picker. */
+(function () {
+  if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  var openOne = null;
+  function close() {
+    if (!openOne) return;
+    openOne.list.remove(); openOne.sel.setAttribute("aria-expanded", "false");
+    openOne = null;
+  }
+  function choose(sel, i) {
+    close();
+    if (sel.selectedIndex !== i) {
+      sel.selectedIndex = i;
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    sel.focus();
+  }
+  function open(sel) {
+    close();
+    var list = document.createElement("ul");
+    list.className = "nice-list";
+    list.setAttribute("role", "listbox");
+    var r = sel.getBoundingClientRect();
+    list.style.minWidth = r.width + "px";
+    list.style.left = (r.left + window.scrollX) + "px";
+    list.style.top = (r.bottom + window.scrollY + 4) + "px";
+    var active = sel.selectedIndex < 0 ? 0 : sel.selectedIndex;
+    Array.prototype.forEach.call(sel.options, function (opt, i) {
+      var li = document.createElement("li");
+      li.textContent = opt.textContent;
+      li.setAttribute("role", "option");
+      if (i === sel.selectedIndex) { li.className = "is-selected"; li.setAttribute("aria-selected", "true"); }
+      if (opt.disabled) li.classList.add("is-disabled");
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); if (!opt.disabled) choose(sel, i); });
+      li.addEventListener("mousemove", function () { setActive(i); });
+      list.appendChild(li);
+    });
+    document.body.appendChild(list);
+    // open upwards if there is no room below
+    var lh = list.offsetHeight;
+    if (r.bottom + lh + 8 > window.innerHeight && r.top > lh + 8) list.style.top = (r.top + window.scrollY - lh - 4) + "px";
+    openOne = { sel: sel, list: list, active: active };
+    sel.setAttribute("aria-expanded", "true");
+    setActive(active, true);
+  }
+  function setActive(i, scroll) {
+    if (!openOne) return;
+    var items = openOne.list.children;
+    if (items[openOne.active]) items[openOne.active].classList.remove("is-active");
+    openOne.active = Math.max(0, Math.min(items.length - 1, i));
+    var li = items[openOne.active];
+    li.classList.add("is-active");
+    if (scroll) li.scrollIntoView({ block: "nearest" });
+  }
+  document.querySelectorAll("select.js-dropdown").forEach(function (sel) {
+    sel.setAttribute("aria-haspopup", "listbox");
+    sel.setAttribute("aria-expanded", "false");
+    sel.addEventListener("mousedown", function (e) {
+      e.preventDefault(); sel.focus();
+      if (openOne && openOne.sel === sel) close(); else open(sel);
+    });
+    sel.addEventListener("keydown", function (e) {
+      var isOpen = openOne && openOne.sel === sel;
+      if (!isOpen) {
+        if (e.key === " " || e.key === "Enter" || (e.altKey && e.key === "ArrowDown")) { e.preventDefault(); open(sel); }
+        return;
+      }
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(openOne.active + 1, true); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(openOne.active - 1, true); }
+      else if (e.key === "Home") { e.preventDefault(); setActive(0, true); }
+      else if (e.key === "End") { e.preventDefault(); setActive(sel.options.length - 1, true); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!sel.options[openOne.active].disabled) choose(sel, openOne.active); }
+      else if (e.key === "Escape" || e.key === "Tab") { if (e.key === "Escape") e.preventDefault(); close(); }
+    });
+    sel.addEventListener("blur", function () { setTimeout(function () { if (openOne && openOne.sel === sel && document.activeElement !== sel) close(); }, 0); });
+  });
+  document.addEventListener("mousedown", function (e) { if (openOne && !openOne.list.contains(e.target) && e.target !== openOne.sel) close(); });
+  window.addEventListener("resize", close);
+  window.addEventListener("scroll", function () { if (openOne) close(); }, { passive: true });
+})();
