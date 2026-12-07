@@ -59,7 +59,7 @@ def service_listing(request, base_qs, extra=None, page=None, default_sort=SORTS[
         qs = qs.filter(price__lte=max_price)
     qs = qs.order_by(*(default_sort if sort == "default" else SORTS.get(sort, default_sort)))
 
-    paginator = Paginator(qs, 6)
+    paginator = Paginator(qs, 12)   # 12 = full rows with 3, 2 or 1 cards per row
     page_obj = paginator.get_page(request.GET.get("page"))
     params = request.GET.copy()
     params.pop("page", None)
