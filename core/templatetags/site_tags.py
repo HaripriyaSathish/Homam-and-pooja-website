@@ -115,3 +115,51 @@ def inr2(value):
     except (TypeError, ValueError):
         return value
     return f"{inr(int(v))}.{round((v - int(v)) * 100):02d}"
+
+
+@register.filter
+def policy_text(text):
+    """Policy page text → HTML. “## ” line = heading, “- ” line = bullet, **bold**, blank line = new paragraph."""
+    import re
+    from django.utils.html import escape
+    from django.utils.safestring import mark_safe
+
+    def inline(s):
+        s = escape(s.strip())
+        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"(https?://[^\s<]+)", r'<a href="\1" target="_blank" rel="noopener">\1</a>', s)
+        s = re.sub(r"([\w.+-]+@[\w-]+\.[\w.]+)", r'<a href="mailto:\1">\1</a>', s)
+        return s
+
+    html, para, items = [], [], []
+
+    def flush():
+        if para:
+            html.append("<p>" + "<br>".join(inline(p) for p in para) + "</p>"); para.clear()
+        if items:
+            html.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>"); items.clear()
+
+    for raw in (text or "").replace("\r\n", "\n").split("\n"):
+        line = raw.strip()
+        if not line:
+            flush()
+        elif line.startswith("## "):
+            flush(); html.append(f"<h2>{inline(line[3:])}</h2>")
+        elif line.startswith(("- ", "• ")):
+            if para:
+                flush()
+            items.append(line[2:])
+        else:
+            if items:
+                flush()
+            para.append(line)
+    flush()
+    return mark_safe("\n".join(html))
+
+
+@register.filter
+def safe_json(value):
+    """Python list/dict → JSON that is safe inside a <script> tag."""
+    import json
+    from django.utils.safestring import mark_safe
+    return mark_safe(json.dumps(value).replace("<", "\u003c").replace(">", "\u003e").replace("&", "\u0026"))

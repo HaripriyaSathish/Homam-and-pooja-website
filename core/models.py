@@ -70,6 +70,10 @@ ICON_CHOICES = [
 
 
 # ---------------------------------------------------------------- Site settings
+TRANSLATE_LANGUAGES = ("en,ta,hi,te,kn,ml,mr,gu,bn,pa,ur,ne,si,ms,id,th,vi,zh-CN,zh-TW,ja,ko,ar,fa,iw,tr,ru,uk,pl,de,fr,es,"
+                       "pt,it,nl,sv,no,da,fi,el,cs,hu,ro,bg,sr,hr,sk,sl,af,sw,zu,tl")
+
+
 class SiteSettings(models.Model):
     """One row only: logo, contact details, social links, footer text."""
 
@@ -97,6 +101,7 @@ class SiteSettings(models.Model):
     instagram_url = models.URLField("Instagram page", blank=True)
     youtube_url = models.URLField("YouTube channel", blank=True)
     twitter_url = models.URLField("X / Twitter page", blank=True)
+    linkedin_url = models.URLField("LinkedIn page", max_length=500, blank=True)
 
     footer_about = models.TextField("Footer short text", blank=True)
     copyright_text = models.CharField("Copyright line", max_length=200, blank=True,
@@ -106,6 +111,11 @@ class SiteSettings(models.Model):
                                         default="Designed & Developed by Vetri IT Systems",
                                         help_text="Shown at the bottom of the footer as a link. Leave empty to hide it.")
     credit_link_url = models.URLField("Developer credit link", max_length=300, blank=True, default="https://vetriitsystems.com/")
+    # Language switcher (Google Translate via the free GTranslate widget), shown in the footer
+    translate_enabled = models.BooleanField("Show language switcher", default=True)
+    translate_languages = models.TextField(
+        "Languages in the switcher", blank=True, default=TRANSLATE_LANGUAGES,
+        help_text="Language codes separated by commas, e.g. en,ta,hi,te,kn,ml,fr,de. English (en) is the site's own language.")
     footer_descriptor = models.CharField("Footer line under the tagline", max_length=200, blank=True,
                                          help_text="e.g. Online Pooja, Homam & Vedic Priest Services Worldwide")
 
@@ -155,6 +165,11 @@ class SiteSettings(models.Model):
     class Meta:
         verbose_name = "Website Settings (Logo, Contact & Footer)"
         verbose_name_plural = "Website Settings (Logo, Contact & Footer)"
+
+    @property
+    def translate_language_list(self):
+        langs = [c.strip() for c in (self.translate_languages or "").replace(chr(10), ",").split(",") if c.strip()]
+        return (["en"] if "en" not in langs else []) + langs
 
     def __str__(self):
         return "Website Settings"
@@ -635,3 +650,29 @@ class ContactEnquiry(models.Model):
 
     def __str__(self):
         return f"{self.name} – {self.pooja_name or 'Enquiry'}"
+
+
+class PolicyPage(TimeStamped):
+    """Terms & Conditions, Privacy Policy, Refund Policy … – linked in the footer, each opens in a popup."""
+
+    title = models.CharField("Page heading", max_length=150)
+    slug = models.SlugField("Web address name", max_length=120, unique=True,
+                            help_text="Short name used inside the website, e.g. privacy-policy. A link to #privacy-policy opens this popup.")
+    intro = models.TextField("Short line under the heading", blank=True)
+    content = models.TextField(
+        "Page text",
+        help_text="Write normally. A line starting with ## becomes a heading, a line starting with - becomes a bullet point, "
+                  "and **words** become bold. Leave an empty line between paragraphs.")
+    last_updated = models.DateField("Last updated", blank=True, null=True)
+    show_in_footer = models.BooleanField("Show in footer", default=True)
+    footer_order = models.PositiveIntegerField("Position in footer", default=0)
+    is_active = models.BooleanField("Published", default=True)
+
+    class Meta:
+        ordering = ["footer_order", "id"]
+        verbose_name = "Policy Page"
+        verbose_name_plural = "Policy Pages (Terms, Privacy …)"
+
+    def __str__(self):
+        return self.title
+

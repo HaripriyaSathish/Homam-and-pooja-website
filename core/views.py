@@ -130,3 +130,4 @@ def custom_page(request, slug):
 
 def page_not_found(request, exception=None):
     return render(request, "404.html", status=404)
+

@@ -6,7 +6,7 @@ from django.shortcuts import redirect
 from django.urls import path, reverse
 from django.utils.html import format_html
 
-from .models import (City, ContactEnquiry, Country, Event, GalleryImage, HeroSlide, Mantra, Page, Section,
+from .models import (PolicyPage, City, ContactEnquiry, Country, Event, GalleryImage, HeroSlide, Mantra, Page, Section,
                      SectionItem, SiteSettings, Testimonial, Video, VideoSection)
 
 
@@ -69,9 +69,12 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Logo & Name", {"fields": ("site_name", "tagline", "logo", "logo_preview", "logo_alt", "footer_logo", "footer_logo_preview", "footer_logo_alt")}),
         ("Contact Details", {"fields": ("phone_primary", "phone_secondary", "whatsapp_number", "email", "address",
                                         "map_embed_url", "directions_url")}),
-        ("Social Media Links", {"fields": ("facebook_url", "instagram_url", "youtube_url", "twitter_url")}),
+        ("Social Media Links", {"fields": ("facebook_url", "instagram_url", "twitter_url", "linkedin_url", "youtube_url")}),
         ("Footer", {"fields": ("footer_about", "footer_descriptor", "copyright_text", "footer_credit",
                                "credit_link_text", "credit_link_url")}),
+        ("Language Switcher", {"fields": ("translate_enabled", "translate_languages"),
+                               "description": "Shown in the footer. Pages are translated live by Google, so new services, cards "
+                                              "and text added in English are translated too."}),
         ("Google Reviews Badge", {"fields": ("google_rating_label", "google_review_count", "google_reviews_url")}),
         ("Booking & Payment", {"fields": ("booking_notification_email", "additional_charges",
                                           "invoice_prefix", "invoice_business_name", ("gstin", "pan"), "invoice_terms"),
@@ -553,3 +556,15 @@ class ContactEnquiryAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return False
+
+
+@admin.register(PolicyPage)
+class PolicyPageAdmin(admin.ModelAdmin):
+    list_display = ("title", "slug", "show_in_footer", "footer_order", "is_active", "last_updated")
+    list_editable = ("show_in_footer", "footer_order", "is_active")
+    prepopulated_fields = {"slug": ("title",)}
+    fieldsets = (
+        (None, {"fields": ("title", "slug", "intro", "content", "last_updated")}),
+        ("Footer", {"fields": ("show_in_footer", "footer_order", "is_active"),
+                    "description": "Linked at the bottom of the footer; opens in a popup on the same page."}),
+    )

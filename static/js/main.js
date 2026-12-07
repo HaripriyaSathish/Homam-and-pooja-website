@@ -448,3 +448,40 @@
   window.addEventListener("resize", close);
   window.addEventListener("scroll", function () { if (openOne) close(); }, { passive: true });
 })();
+
+/* Terms, Privacy … popups. Footer links point at #<name>; the text lives in <dialog id="policy-<name>">. */
+(function () {
+  function openPolicy(slug) {
+    var dlg = document.getElementById("policy-" + slug);
+    if (!dlg || dlg.open) return false;
+    dlg.showModal(); document.body.classList.add("policy-open");
+    dlg.querySelector(".policy-dialog-body").scrollTop = 0;
+    return true;
+  }
+  document.querySelectorAll(".policy-dialog").forEach(function (dlg) {
+    dlg.querySelector(".policy-close").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });   // click on the dark backdrop
+    dlg.addEventListener("close", function () {
+      document.body.classList.remove("policy-open");
+      if (location.hash === "#" + dlg.id.replace("policy-", "")) history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href^='#']");
+    if (a && a.getAttribute("href").length > 1 && openPolicy(a.getAttribute("href").slice(1))) e.preventDefault();
+  });
+  if (location.hash.length > 1) openPolicy(location.hash.slice(1));   // e.g. a shared link …/#privacy-policy
+})();
+
+/* Language switcher: icon names (Material Symbols ligatures like “call”, “event”) must not be translated */
+(function () {
+  function mark(root) {
+    (root.querySelectorAll ? root : document).querySelectorAll(".ms, .material-symbols-outlined, .material-icons").forEach(function (el) {
+      el.classList.add("notranslate"); el.setAttribute("translate", "no");
+    });
+  }
+  mark(document);
+  if (window.MutationObserver) new MutationObserver(function (list) {
+    list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.matches(".ms")) { n.classList.add("notranslate"); } mark(n); } }); });
+  }).observe(document.body, { childList: true, subtree: true });
+})();

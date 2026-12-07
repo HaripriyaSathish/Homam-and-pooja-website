@@ -3,7 +3,7 @@ from django.urls import reverse
 from bookings.cart import Cart
 from services.models import ServiceCategory
 
-from .models import Country, Page, SiteSettings
+from .models import Country, Page, PolicyPage, SiteSettings
 
 
 def site_context(request):
@@ -18,6 +18,7 @@ def site_context(request):
         "site": SiteSettings.load(),
         "menu_pages": [p for p in pages if p.show_in_menu and p.slug != "cart"],
         "footer_pages": [p for p in pages if p.show_in_footer and p.slug != "cart"],
+        "policy_pages": PolicyPage.objects.filter(is_active=True, show_in_footer=True),
         "menu_categories": categories,
         "menu_countries": Country.objects.filter(is_active=True).prefetch_related("cities"),
         "cart_count": len(Cart(request)),

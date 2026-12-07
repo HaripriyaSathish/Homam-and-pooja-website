@@ -1,4 +1,4 @@
-{% load static %}
+{% load static site_tags %}
 {# FOOTER – texts, phones, email, social links & logo: admin → Site Settings. Footer links: admin → Website Pages (“Show in footer”). #}
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -8,6 +8,13 @@
       </a>
       {% if site.tagline %}<p class="footer-tagline">{{ site.tagline }}</p>{% endif %}
       {% if site.footer_descriptor %}<p class="footer-descriptor">{{ site.footer_descriptor }}</p>{% endif %}
+      {% if site.translate_enabled %}
+      {# language switcher – admin → Site Settings → Language Switcher. Google translates the page live, new content included. #}
+      <div class="footer-lang notranslate">
+        <span class="footer-lang-label"><span class="ms">translate</span>Language</span>
+        <div class="gtranslate_wrapper"></div>
+      </div>
+      {% endif %}
     </div>
 
     <div data-anim="fade-up" data-delay="100">
@@ -32,10 +39,13 @@
         {% if site.phone_secondary %}<li><span class="ms">call</span><a href="tel:{{ site.phone_secondary|cut:' ' }}">{{ site.phone_secondary }}</a></li>{% endif %}
         {% if site.email %}<li><span class="ms">mail</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
       </ul>
+      {# social icons: admin → Site Settings → Social Media Links. An icon shows only when its link is filled in. #}
       <div class="social-row">
-        <a href="{% firstof site.youtube_url '#' %}" {% if site.youtube_url %}target="_blank" rel="noopener"{% endif %} aria-label="Shastrigal on YouTube"><span class="ms">smart_display</span></a>
-        <a href="{% firstof site.facebook_url '#' %}" {% if site.facebook_url %}target="_blank" rel="noopener"{% endif %} aria-label="Shastrigal website"><span class="ms">language</span></a>
-        <a href="{% firstof site.instagram_url '#' %}" {% if site.instagram_url %}target="_blank" rel="noopener"{% endif %} aria-label="Shastrigal on Instagram"><span class="ms">photo_camera</span></a>
+        {% if site.facebook_url %}<a href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Shastrigal on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8z"/></svg></a>{% endif %}
+        {% if site.twitter_url %}<a href="{{ site.twitter_url }}" target="_blank" rel="noopener" aria-label="Shastrigal on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>{% endif %}
+        {% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Shastrigal on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>{% endif %}
+        {% if site.linkedin_url %}<a href="{{ site.linkedin_url }}" target="_blank" rel="noopener" aria-label="Shastrigal on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.6v11H4zM5.8 3.6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.5h.1c.5-.9 1.7-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.4V20h-3.6v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg></a>{% endif %}
+        {% if site.youtube_url %}<a href="{{ site.youtube_url }}" target="_blank" rel="noopener" aria-label="Shastrigal on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 8.6C2 6.6 3.6 5 5.6 5h12.8c2 0 3.6 1.6 3.6 3.6v6.8c0 2-1.6 3.6-3.6 3.6H5.6C3.6 19 2 17.4 2 15.4zM10 8.8v6.4l5.4-3.2z"/></svg></a>{% endif %}
       </div>
     </div>
   </div>
@@ -43,8 +53,30 @@
   <div class="footer-bottom">
     <div class="container">
       <span>{{ site.copyright_text|default:"© 2026 Homam & Pooja Services. All Rights Reserved." }}</span>
+      {% for p in policy_pages %}<span class="sep">|</span><a class="footer-policy-link" href="#{{ p.slug }}" data-policy="{{ p.slug }}" aria-haspopup="dialog">{{ p.title }}</a>{% endfor %}
       {% if site.footer_credit %}<span class="sep">|</span><span>{{ site.footer_credit }}</span>{% endif %}
       {% if site.credit_link_text %}<span class="sep">|</span>{% if site.credit_link_url %}<a class="footer-credit-link" href="{{ site.credit_link_url }}" target="_blank" rel="noopener">{{ site.credit_link_text }}</a>{% else %}<span>{{ site.credit_link_text }}</span>{% endif %}{% endif %}
     </div>
   </div>
 </footer>
+{# Terms, Privacy … popups – text: admin → Policy Pages #}
+{% for p in policy_pages %}
+<dialog class="policy-dialog" id="policy-{{ p.slug }}" aria-labelledby="policy-title-{{ p.slug }}">
+  <div class="policy-dialog-head">
+    <div>
+      <h2 id="policy-title-{{ p.slug }}">{{ p.title }}</h2>
+      {% if p.last_updated %}<p class="policy-updated"><span class="ms">event</span>Last updated: {{ p.last_updated|date:"F Y" }}</p>{% endif %}
+    </div>
+    <button type="button" class="policy-close" aria-label="Close {{ p.title }}"><span class="ms">close</span></button>
+  </div>
+  <div class="policy-dialog-body">
+    {% if p.intro %}<p class="policy-intro">{{ p.intro }}</p>{% endif %}
+    {{ p.content|policy_text }}
+  </div>
+</dialog>
+{% endfor %}
+{% if site.translate_enabled %}
+<script>window.gtranslateSettings = {"default_language": "en", "languages": {{ site.translate_language_list|safe_json }}, "wrapper_selector": ".gtranslate_wrapper",
+  "switcher_horizontal_position": "inline", "float_switcher_open_direction": "top", "flag_style": "2d", "alt_flags": {}};</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+{% endif %}
