@@ -66,11 +66,12 @@ class SiteSettingsForm(forms.ModelForm):
 class SiteSettingsAdmin(admin.ModelAdmin):
     form = SiteSettingsForm
     fieldsets = (
-        ("Logo & Name", {"fields": ("site_name", "tagline", "logo", "logo_preview", "footer_logo", "footer_logo_preview")}),
+        ("Logo & Name", {"fields": ("site_name", "tagline", "logo", "logo_preview", "logo_alt", "footer_logo", "footer_logo_preview", "footer_logo_alt")}),
         ("Contact Details", {"fields": ("phone_primary", "phone_secondary", "whatsapp_number", "email", "address",
                                         "map_embed_url", "directions_url")}),
         ("Social Media Links", {"fields": ("facebook_url", "instagram_url", "youtube_url", "twitter_url")}),
-        ("Footer", {"fields": ("footer_about", "copyright_text", "footer_credit")}),
+        ("Footer", {"fields": ("footer_about", "footer_descriptor", "copyright_text", "footer_credit",
+                               "credit_link_text", "credit_link_url")}),
         ("Google Reviews Badge", {"fields": ("google_rating_label", "google_review_count", "google_reviews_url")}),
         ("Booking & Payment", {"fields": ("booking_notification_email", "additional_charges",
                                           "invoice_prefix", "invoice_business_name", ("gstin", "pan"), "invoice_terms"),
@@ -254,7 +255,7 @@ class PageAdmin(admin.ModelAdmin):
     fieldsets = (
         ("Page", {"fields": ("title", "slug", "is_active")}),
         ("Top Banner", {"fields": ("banner_tag", "banner_title", "banner_highlight", "banner_subtitle",
-                                   ("banner_image", "banner_preview"))}),
+                                   ("banner_image", "banner_preview"), "banner_image_alt")}),
         ("Menu", {"fields": ("menu_title", "show_in_menu", "show_in_footer", "menu_order"), "classes": ("collapse",)}),
         ("SEO (Google search)", {"fields": ("meta_title", "meta_description", "meta_keywords"), "classes": ("collapse",)}),
     )
@@ -289,7 +290,7 @@ class PageAdmin(admin.ModelAdmin):
 class SectionItemInline(admin.StackedInline):
     model = SectionItem
     extra = 0
-    fields = (("title", "value"), "description", ("icon", "image"), ("button_text", "link"), ("order", "is_active"))
+    fields = (("title", "value"), "description", ("icon", "image"), "image_alt", ("button_text", "link"), ("order", "is_active"))
     classes = ("section-items",)
 
 
@@ -307,7 +308,7 @@ class SectionAdmin(admin.ModelAdmin):
     fieldsets = (
         ("Where is this section shown?", {"fields": ("page", "layout", ("order", "is_active"), "admin_label")}),
         ("Headings & Text", {"fields": ("tag_line", "heading", "highlight", "sub_heading", "description", "extra_text")}),
-        ("Images", {"fields": (("image", "image_preview"), "image_2", "background_image", "image_position")}),
+        ("Images", {"fields": (("image", "image_preview"), "image_alt", "image_2", "background_image", "image_position")}),
         ("Button", {"fields": (("button_text", "button_link"),)}),
         ("Services list options", {"fields": ("service_category", "item_limit")}),
     )
@@ -430,7 +431,7 @@ class VideoAdmin(admin.ModelAdmin):
     list_display = ("title", "image_thumb", "youtube_url", "show_on_home", "show_on_gallery", "order", "is_active")
     list_editable = ("show_on_home", "show_on_gallery", "order", "is_active")
     fieldsets = (
-        ("Video", {"fields": ("title", "label", "youtube_url", "video_file", "thumbnail")}),
+        ("Video", {"fields": ("title", "label", "youtube_url", "video_file", "thumbnail", "thumbnail_alt")}),
         ("Where to show", {"fields": ("show_on_home", "show_on_gallery", "order", "is_active"),
                            "description": "To hide the whole video section on Home or Gallery, use "
                                           "“Videos – Show / hide sections” in the admin menu."}),

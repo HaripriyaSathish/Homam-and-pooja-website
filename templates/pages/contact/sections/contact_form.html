@@ -3,7 +3,7 @@
   <div class="container">
     <div class="consult-box" data-anim="fade-up">
       <div class="consult-left">
-        {% if section.image %}<img src="{{ section.image.url }}" alt="" class="consult-img" loading="lazy">{% endif %}
+        {% if section.image %}<img src="{{ section.image.url }}" alt="{{ section.image_alt }}" class="consult-img" loading="lazy">{% endif %}
         <div class="consult-left-text">
           <h2><span class="c-small">{{ section.heading }}</span>{% if section.highlight %}{% with words=section.highlight.split %}<span class="c-big">{{ words.0 }}</span>{% if words|length > 1 %}<span class="c-mid">{{ section.highlight|cut:words.0|cut:" " }}</span>{% endif %}{% endwith %}{% endif %}</h2>
           <div class="c-orn"><i></i><span class="ms">spa</span><i></i></div>

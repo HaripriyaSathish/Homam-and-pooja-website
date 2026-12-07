@@ -9,7 +9,7 @@
       {% for item in section.active_items %}
       <article class="arch-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
         <div class="arch-card-media">
-          <div class="arch-card-img">{% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}</div>
+          <div class="arch-card-img">{% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }}" loading="lazy">{% endif %}</div>
           <svg class="arch-card-outline" viewBox="0 0 337 233" preserveAspectRatio="none" aria-hidden="true"><path d="M0 233 V92 Q0 72 23 71 Q28 50 71 51 Q76 28 110 24 C136 22 156 18 168.5 6 C181 18 201 22 227 24 Q261 28 266 51 Q309 50 314 71 Q337 72 337 92 V233" vector-effect="non-scaling-stroke"/></svg>
         </div>
         <div class="arch-card-body">

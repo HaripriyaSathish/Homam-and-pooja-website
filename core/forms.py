@@ -23,9 +23,12 @@ class ContactForm(forms.ModelForm):
                                             "autocomplete": "tel", "data-rule": "phone"}),
             "email": forms.EmailInput(attrs={"placeholder": "Email Address", "maxlength": 120, "autocomplete": "email",
                                              "data-rule": "email"}),
-            "pooja_name": forms.TextInput(attrs={"placeholder": "Pooja Name", "maxlength": 80, "data-rule": "pooja"}),
-            "preferred_date": forms.DateInput(attrs={"type": "date", "data-rule": "date"}, format="%Y-%m-%d"),
-            "message": forms.Textarea(attrs={"placeholder": "Your Message", "rows": 4, "maxlength": 1000,
+            "pooja_name": forms.TextInput(attrs={"placeholder": "Pooja Name (e.g. Ganapathi Homam, Chandi Homam)", "maxlength": 80,
+                                                 "aria-label": "Pooja Name", "data-rule": "pooja"}),
+            "preferred_date": forms.DateInput(attrs={"type": "date", "data-rule": "date", "aria-label": "Preferred Date",
+                                                     "title": "Preferred Date"}, format="%Y-%m-%d"),
+            "message": forms.Textarea(attrs={"placeholder": "Tell us which Homam or Pooja you need, and your country.", "rows": 4, "maxlength": 1000,
+                                             "aria-label": "Message",
                                              "data-rule": "message"}),
         }
         error_messages = {

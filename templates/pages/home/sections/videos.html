@@ -9,10 +9,10 @@
       {% for v in videos %}
       <article class="video-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
         <div class="video-frame {% if v.embed_url or v.video_file %}playable{% endif %}" {% if v.embed_url %}data-embed="{{ v.embed_url }}"{% elif v.video_file %}data-file="{{ v.video_file.url }}"{% endif %}>
-          {% if v.thumbnail %}<img src="{{ v.thumbnail.url }}" alt="{{ v.title }}" loading="lazy">{% endif %}
+          {% if v.thumbnail %}<img src="{{ v.thumbnail.url }}" alt="{{ v.thumbnail_alt|default:v.title }}" loading="lazy">{% endif %}
           {% if v.label %}<span class="video-label">{{ v.label }}</span>{% endif %}
           {% if v.embed_url or v.video_file %}
-            <button class="play-btn" aria-label="Play video"><span class="ms">play_arrow</span></button>
+            <button class="play-btn" aria-label="Play video: {{ v.title }}" title="{{ v.title }}"><span class="ms">play_arrow</span></button>
           {% else %}
             <a class="play-btn" href="{{ site.youtube_url|default:'#' }}" target="_blank" rel="noopener" aria-label="Watch on YouTube"><span class="ms">play_arrow</span></a>
           {% endif %}

@@ -4,7 +4,7 @@
     <div class="checklist-grid">
       {% if section.image %}
       <div class="checklist-media" data-anim="{% if section.image_position == 'right' %}fade-right{% else %}fade-left{% endif %}">
-        <div class="circle-frame{% if section.image_position == 'right' %} edge-frame{% endif %}"><img src="{{ section.image.url }}" alt="{{ section.heading }}" loading="lazy"></div>
+        <div class="circle-frame{% if section.image_position == 'right' %} edge-frame{% endif %}"><img src="{{ section.image.url }}" alt="{{ section.image_alt|default:section.heading }}" loading="lazy"></div>
       </div>
       {% endif %}
       <div class="checklist-text">

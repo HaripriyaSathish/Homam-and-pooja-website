@@ -1,22 +1,23 @@
 {# CONTACT – Address / Phone / Email arched cards (details from admin → Website Settings) #}
 {% load site_tags %}
 <section class="section contact-cards-section">
+  {% if section.heading %}<h2 class="sr-only">{{ section.heading }}</h2>{% endif %}
   <div class="container contact-cards">
     <div class="contact-card" data-anim="fade-up"><svg class="cc-shape" viewBox="0 0 400 318" preserveAspectRatio="none" aria-hidden="true"><path class="cc-fill" d="M0,318 L0,140 C0,126 8,119 22,118 C22,86 36,73 58,72 C58,52 76,46 102,44 C102,32 116,25 140,24 C160,23 180,14 195,0 C212,12 232,22 252,23 C270,24 289,34 289,46 C312,46 334,55 334,77 C360,77 380,88 380,119 C392,120 400,126 400,140 L400,318 Z"/><path class="cc-gold" d="M5.50,312.50 L5.50,140.66 C5.50,127.14 13.28,120.38 26.90,119.42 C26.90,88.53 40.51,75.97 61.91,75.01 C61.91,55.70 79.41,49.91 104.69,47.98 C104.69,36.39 118.31,29.64 141.65,28.67 C161.10,27.70 180.55,19.02 195.14,5.50 C211.67,17.08 231.12,26.74 250.57,27.70 C268.07,28.67 286.55,38.32 286.55,49.91 C308.92,49.91 330.31,58.60 330.31,79.84 C355.60,79.84 375.05,90.46 375.05,120.38 C386.72,121.35 394.50,127.14 394.50,140.66 L394.50,312.50 Z" vector-effect="non-scaling-stroke"/></svg>
-      <span class="cc-icon"><span class="ms">location_on</span></span>
+      <span class="cc-icon" aria-hidden="true"><span class="ms">location_on</span></span>
       <h3>Our Address</h3>
-      <p>{{ site.address|linebreaksbr }}</p>
+      <address class="cc-address"><p>{{ site.address|linebreaksbr }}</p></address>
     </div>
     <div class="contact-card" data-anim="fade-up" data-delay="120"><svg class="cc-shape" viewBox="0 0 400 318" preserveAspectRatio="none" aria-hidden="true"><path class="cc-fill" d="M0,318 L0,140 C0,126 8,119 22,118 C22,86 36,73 58,72 C58,52 76,46 102,44 C102,32 116,25 140,24 C160,23 180,14 195,0 C212,12 232,22 252,23 C270,24 289,34 289,46 C312,46 334,55 334,77 C360,77 380,88 380,119 C392,120 400,126 400,140 L400,318 Z"/><path class="cc-gold" d="M5.50,312.50 L5.50,140.66 C5.50,127.14 13.28,120.38 26.90,119.42 C26.90,88.53 40.51,75.97 61.91,75.01 C61.91,55.70 79.41,49.91 104.69,47.98 C104.69,36.39 118.31,29.64 141.65,28.67 C161.10,27.70 180.55,19.02 195.14,5.50 C211.67,17.08 231.12,26.74 250.57,27.70 C268.07,28.67 286.55,38.32 286.55,49.91 C308.92,49.91 330.31,58.60 330.31,79.84 C355.60,79.84 375.05,90.46 375.05,120.38 C386.72,121.35 394.50,127.14 394.50,140.66 L394.50,312.50 Z" vector-effect="non-scaling-stroke"/></svg>
-      <span class="cc-icon"><span class="ms">call</span></span>
+      <span class="cc-icon" aria-hidden="true"><span class="ms">call</span></span>
       <h3>Phone</h3>
-      {% if site.phone_primary %}<a class="big" href="tel:{{ site.phone_primary|cut:' ' }}">{{ site.phone_primary }}</a>{% endif %}
-      {% if site.phone_secondary %}<a class="big" href="tel:{{ site.phone_secondary|cut:' ' }}">{{ site.phone_secondary }}</a>{% endif %}
+      {% if site.phone_primary %}<a class="big" href="tel:{{ site.phone_primary|cut:' ' }}" title="Call Shastrigal on {{ site.phone_primary }}">{{ site.phone_primary }}</a>{% endif %}
+      {% if site.phone_secondary %}<a class="big" href="tel:{{ site.phone_secondary|cut:' ' }}" title="Call Shastrigal on {{ site.phone_secondary }}">{{ site.phone_secondary }}</a>{% endif %}
     </div>
     <div class="contact-card" data-anim="fade-up" data-delay="240"><svg class="cc-shape" viewBox="0 0 400 318" preserveAspectRatio="none" aria-hidden="true"><path class="cc-fill" d="M0,318 L0,140 C0,126 8,119 22,118 C22,86 36,73 58,72 C58,52 76,46 102,44 C102,32 116,25 140,24 C160,23 180,14 195,0 C212,12 232,22 252,23 C270,24 289,34 289,46 C312,46 334,55 334,77 C360,77 380,88 380,119 C392,120 400,126 400,140 L400,318 Z"/><path class="cc-gold" d="M5.50,312.50 L5.50,140.66 C5.50,127.14 13.28,120.38 26.90,119.42 C26.90,88.53 40.51,75.97 61.91,75.01 C61.91,55.70 79.41,49.91 104.69,47.98 C104.69,36.39 118.31,29.64 141.65,28.67 C161.10,27.70 180.55,19.02 195.14,5.50 C211.67,17.08 231.12,26.74 250.57,27.70 C268.07,28.67 286.55,38.32 286.55,49.91 C308.92,49.91 330.31,58.60 330.31,79.84 C355.60,79.84 375.05,90.46 375.05,120.38 C386.72,121.35 394.50,127.14 394.50,140.66 L394.50,312.50 Z" vector-effect="non-scaling-stroke"/></svg>
-      <span class="cc-icon"><span class="ms">mail</span></span>
+      <span class="cc-icon" aria-hidden="true"><span class="ms">mail</span></span>
       <h3>Email</h3>
-      <a class="big email" href="mailto:{{ site.email }}">{{ site.email|email_break }}</a>
+      <a class="big email" href="mailto:{{ site.email }}" title="Email Shastrigal">{{ site.email|email_break }}</a>
     </div>
   </div>
 </section>

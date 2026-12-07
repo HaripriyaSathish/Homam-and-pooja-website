@@ -4,9 +4,10 @@
   <div class="container footer-grid">
     <div class="footer-brand" data-anim="fade-up">
       <a href="{% url 'core:home' %}" class="footer-logo">
-        {% if site.footer_logo_image %}<img src="{{ site.footer_logo_image.url }}" alt="{{ site.site_name }}">{% else %}<span>{{ site.site_name }}</span>{% endif %}
+        {% if site.footer_logo_image %}<img src="{{ site.footer_logo_image.url }}" alt="{{ site.footer_logo_alt|default:site.site_name }}">{% else %}<span>{{ site.site_name }}</span>{% endif %}
       </a>
       {% if site.tagline %}<p class="footer-tagline">{{ site.tagline }}</p>{% endif %}
+      {% if site.footer_descriptor %}<p class="footer-descriptor">{{ site.footer_descriptor }}</p>{% endif %}
     </div>
 
     <div data-anim="fade-up" data-delay="100">
@@ -32,9 +33,9 @@
         {% if site.email %}<li><span class="ms">mail</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
       </ul>
       <div class="social-row">
-        <a href="{% firstof site.youtube_url '#' %}" {% if site.youtube_url %}target="_blank" rel="noopener"{% endif %} aria-label="YouTube"><span class="ms">smart_display</span></a>
-        <a href="{% firstof site.facebook_url '#' %}" {% if site.facebook_url %}target="_blank" rel="noopener"{% endif %} aria-label="Website"><span class="ms">language</span></a>
-        <a href="{% firstof site.instagram_url '#' %}" {% if site.instagram_url %}target="_blank" rel="noopener"{% endif %} aria-label="Instagram"><span class="ms">photo_camera</span></a>
+        <a href="{% firstof site.youtube_url '#' %}" {% if site.youtube_url %}target="_blank" rel="noopener"{% endif %} aria-label="Shastrigal on YouTube"><span class="ms">smart_display</span></a>
+        <a href="{% firstof site.facebook_url '#' %}" {% if site.facebook_url %}target="_blank" rel="noopener"{% endif %} aria-label="Shastrigal website"><span class="ms">language</span></a>
+        <a href="{% firstof site.instagram_url '#' %}" {% if site.instagram_url %}target="_blank" rel="noopener"{% endif %} aria-label="Shastrigal on Instagram"><span class="ms">photo_camera</span></a>
       </div>
     </div>
   </div>
@@ -43,6 +44,7 @@
     <div class="container">
       <span>{{ site.copyright_text|default:"© 2026 Homam & Pooja Services. All Rights Reserved." }}</span>
       {% if site.footer_credit %}<span class="sep">|</span><span>{{ site.footer_credit }}</span>{% endif %}
+      {% if site.credit_link_text %}<span class="sep">|</span>{% if site.credit_link_url %}<a class="footer-credit-link" href="{{ site.credit_link_url }}" target="_blank" rel="noopener">{{ site.credit_link_text }}</a>{% else %}<span>{{ site.credit_link_text }}</span>{% endif %}{% endif %}
     </div>
   </div>
 </footer>

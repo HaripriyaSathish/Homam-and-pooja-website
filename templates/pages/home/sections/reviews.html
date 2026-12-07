@@ -10,7 +10,7 @@
     </div>
     <div class="ornament" data-anim="zoom-in"><span class="ms">spa</span></div>
     <div class="review-slider" data-anim="fade-up">
-      <button class="rs-arrow prev" aria-label="Previous"><span class="ms">chevron_left</span></button>
+      <button class="rs-arrow prev" aria-label="Previous reviews"><span class="ms">chevron_left</span></button>
       <div class="review-track">
         {% get_reviews as reviews %}{% for r in reviews %}
         <article class="review-card">
@@ -24,7 +24,7 @@
         </article>
         {% endfor %}
       </div>
-      <button class="rs-arrow next" aria-label="Next"><span class="ms">chevron_right</span></button>
+      <button class="rs-arrow next" aria-label="Next reviews"><span class="ms">chevron_right</span></button>
     </div>
     <div class="ornament"><span class="ms">spa</span></div>
     {% if site.google_reviews_url %}<div class="text-center"><a href="{{ site.google_reviews_url }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Read all reviews <span class="ms">open_in_new</span></a></div>{% endif %}

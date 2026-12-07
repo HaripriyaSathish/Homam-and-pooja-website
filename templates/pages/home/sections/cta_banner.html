@@ -2,7 +2,7 @@
 <section class="section cta-banner-section">
   <div class="container">
     <div class="cta-banner" data-anim="zoom-in" {% if section.background_image %}style="--bg:url('{{ section.background_image.url }}')"{% endif %}>
-      {% if section.image %}<div class="cta-img" data-anim="fade-left"><img src="{{ section.image.url }}" alt="" loading="lazy"></div>{% endif %}
+      {% if section.image %}<div class="cta-img" data-anim="fade-left"><img src="{{ section.image.url }}" alt="{{ section.image_alt }}" loading="lazy"></div>{% endif %}
       <div class="cta-text">
         <div class="ornament light" data-anim="fade-down"><span class="ms">spa</span></div>
         <h2 data-anim="fade-up">{{ section.heading }}</h2>

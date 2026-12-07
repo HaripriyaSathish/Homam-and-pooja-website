@@ -2,7 +2,7 @@
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a href="{% url 'core:home' %}" class="brand" aria-label="{{ site.site_name }}">
-      {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.site_name }}">{% else %}<span class="brand-text">{{ site.site_name }}</span>{% endif %}
+      {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.logo_alt|default:site.site_name }}">{% else %}<span class="brand-text">{{ site.site_name }}</span>{% endif %}
     </a>
 
     <button class="nav-toggle" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>

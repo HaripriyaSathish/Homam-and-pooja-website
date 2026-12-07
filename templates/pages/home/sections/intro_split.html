@@ -4,10 +4,10 @@
     {% if section.image %}
     <div class="intro-media" data-anim="{% if section.image_position == 'right' %}fade-right{% else %}fade-left{% endif %}">
       {% if section.image_position == 'right' %}
-      <div class="arch-frame"><img src="{{ section.image.url }}" alt="{{ section.heading }}" loading="lazy"></div>
+      <div class="arch-frame"><img src="{{ section.image.url }}" alt="{{ section.image_alt|default:section.heading }}" loading="lazy"></div>
       {% else %}
       {# Figma frame: stepped double arch at the top-right, gold edge growing from the top into the right side #}
-      <svg class="arch-svg" viewBox="0 0 1016 1020" role="img" aria-label="{{ section.heading }}">
+      <svg class="arch-svg" viewBox="0 0 1016 1020" role="img" aria-label="{{ section.image_alt|default:section.heading }}">
         <defs>
           <clipPath id="introArch"><path d="M0 0H726A214 214 0 0 1 913 110A87 114 0 0 1 1000 224V1020H0Z"/></clipPath>
           <linearGradient id="introGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBC158"/><stop offset="1" stop-color="#f3ad3f"/></linearGradient>

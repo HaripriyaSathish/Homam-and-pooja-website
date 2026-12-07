@@ -5,7 +5,7 @@
     <div class="info-cards cols-{{ section.active_items|length }}">
       {% for item in section.active_items %}
       <article class="info-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
-        <div class="info-card-img">{% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}
+        <div class="info-card-img">{% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }}" loading="lazy">{% endif %}
           <svg class="info-card-wave" viewBox="0 0 413 60" preserveAspectRatio="none" aria-hidden="true">
             <path class="wave-gold" d="M0 12C110 12 150 41 206.5 41C263 41 303 12 413 12V60H0Z"/>
             <path class="wave-cream" d="M0 23C110 23 150 51 206.5 51C263 51 303 23 413 23V60H0Z"/>

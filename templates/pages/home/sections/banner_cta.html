@@ -2,6 +2,7 @@
 <section class="section banner-cta-section">
   <div class="container">
     <div class="banner-cta" data-anim="zoom-in" {% if section.background_image %}style="--bg:url('{{ section.background_image.url }}')"{% endif %}>
+      {% if section.image_alt %}<span class="sr-only" role="img" aria-label="{{ section.image_alt }}"></span>{% endif %}
       <div class="banner-cta-content">
         <div class="om-diamonds" data-anim="fade-down"><i></i><b></b><span>ॐ</span><b></b><i></i></div>
         <h2 data-anim="fade-up">{{ section.heading }}{% if section.highlight %}<span class="big">{{ section.highlight }}</span>{% endif %}</h2>

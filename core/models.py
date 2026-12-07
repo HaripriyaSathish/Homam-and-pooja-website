@@ -79,6 +79,8 @@ class SiteSettings(models.Model):
                              help_text="Shown in the top menu bar. Wide PNG/WebP works best (about 600×200).")
     footer_logo = models.ImageField("Footer logo", upload_to="site/", blank=True,
                                     help_text="Shown in the footer and on location pages. Leave empty to reuse the header logo.")
+    logo_alt = models.CharField("Header logo description (alt text)", max_length=200, blank=True)
+    footer_logo_alt = models.CharField("Footer logo description (alt text)", max_length=200, blank=True)
     favicon = models.ImageField("Browser tab icon (favicon)", upload_to="site/", blank=True)
 
     phone_primary = models.CharField("Main phone number", max_length=30, blank=True)
@@ -100,6 +102,12 @@ class SiteSettings(models.Model):
     copyright_text = models.CharField("Copyright line", max_length=200, blank=True,
                                       default="© 2026 Homam & Pooja Services. All Rights Reserved.")
     footer_credit = models.CharField("Footer right-side text", max_length=200, blank=True, default="Powered by Devotion & Tradition")
+    credit_link_text = models.CharField("Developer credit text", max_length=150, blank=True,
+                                        default="Designed & Developed by Vetri IT Systems",
+                                        help_text="Shown at the bottom of the footer as a link. Leave empty to hide it.")
+    credit_link_url = models.URLField("Developer credit link", max_length=300, blank=True, default="https://vetriitsystems.com/")
+    footer_descriptor = models.CharField("Footer line under the tagline", max_length=200, blank=True,
+                                         help_text="e.g. Online Pooja, Homam & Vedic Priest Services Worldwide")
 
     google_rating_label = models.CharField("Google rating label", max_length=40, blank=True, default="EXCELLENT")
     google_review_count = models.PositiveIntegerField("Number of Google reviews", default=0)
@@ -192,6 +200,8 @@ class Page(TimeStamped):
                                         help_text="Optional words shown in a different colour after the heading.")
     banner_subtitle = models.TextField("Banner sub-text", blank=True)
     banner_image = models.ImageField("Banner background image", upload_to="banners/", blank=True)
+    banner_image_alt = models.CharField("Banner picture description (alt text)", max_length=250, blank=True,
+                                        help_text="Describes the banner picture for Google and screen readers.")
 
     meta_title = models.CharField("SEO title", max_length=200, blank=True)
     meta_description = models.CharField("SEO description", max_length=300, blank=True)
@@ -250,6 +260,7 @@ class Section(TimeStamped):
         ("red_split", "Red box with photo + flower heading + text (e.g. Prana Pradishtai)"),
         ("process_steps", "Centred heading + numbered step cards with photos (e.g. Basic Process)"),
         ("enquiry_split", "Red heading box + enquiry form (e.g. Planning a Kumbabhishekam Ceremony?)"),
+        ("faq", "Questions & answers (FAQ) – items: title = question, short text = answer"),
     ]
     IMAGE_POSITIONS = [("left", "Image on the left"), ("right", "Image on the right")]
 
@@ -272,6 +283,7 @@ class Section(TimeStamped):
                                 help_text="Used by the two-panel price banner and some decorations.")
     background_image = models.ImageField("Background image", upload_to="sections/", blank=True)
     image_position = models.CharField("Image position", max_length=10, choices=IMAGE_POSITIONS, default="left")
+    image_alt = models.CharField("Picture description (alt text)", max_length=250, blank=True, help_text="Describes the picture for Google and screen readers. Leave empty to use the heading.")
 
     button_text = models.CharField("Button text", max_length=60, blank=True)
     button_link = models.CharField("Button link", max_length=300, blank=True, help_text="e.g. /services/ or /contact/ or a full https:// link")
@@ -315,6 +327,7 @@ class SectionItem(models.Model):
     description = models.TextField("Short text", blank=True)
     icon = models.CharField("Icon", max_length=60, choices=ICON_CHOICES, blank=True)
     image = models.ImageField("Image", upload_to="sections/items/", blank=True)
+    image_alt = models.CharField("Picture description (alt text)", max_length=250, blank=True, help_text="Describes the picture for Google and screen readers. Leave empty to use the title.")
     value = models.CharField("Number / value", max_length=40, blank=True, help_text="For counters, e.g. 2585")
     button_text = models.CharField("Button text", max_length=60, blank=True)
     link = models.CharField("Link", max_length=300, blank=True)
@@ -336,6 +349,7 @@ class HeroSlide(models.Model):
     title = models.CharField("Slide title", max_length=150)
     description = models.TextField("Slide text", blank=True)
     image = models.ImageField("Slide image", upload_to="slides/", help_text="Wide image, at least 1600×900.")
+    image_alt = models.CharField("Picture description (alt text)", max_length=250, blank=True, help_text="Describes the picture for Google and screen readers. Leave empty to use the slide title.")
     button_text = models.CharField("Button text", max_length=60, blank=True, default="Book Homam")
     button_link = models.CharField("Button link", max_length=300, blank=True, default="/services/")
     LAYOUTS = [("left", "Photo – text on the left"),
@@ -388,6 +402,8 @@ class Video(models.Model):
     youtube_url = models.URLField("YouTube link", blank=True, help_text="Paste a normal YouTube link. Leave empty if uploading a file.")
     video_file = models.FileField("Or upload a video file (MP4)", upload_to="videos/", blank=True)
     thumbnail = models.ImageField("Cover image", upload_to="videos/thumbs/", blank=True)
+    thumbnail_alt = models.CharField("Cover picture description (alt text)", max_length=250, blank=True,
+                                     help_text="Describes the video for Google and screen readers. Leave empty to use the title.")
     show_on_home = models.BooleanField("Show on Home page", default=True)
     show_on_gallery = models.BooleanField("Show on Gallery page", default=True)
     order = models.PositiveIntegerField("Position", default=0)

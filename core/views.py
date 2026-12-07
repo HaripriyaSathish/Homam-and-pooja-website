@@ -9,6 +9,10 @@ from services.models import Service
 from .forms import ContactForm
 from .models import City, Country, Event, GalleryImage, HeroSlide, Mantra, Page
 
+# enquiry form messages (Contact page SEO document)
+ENQUIRY_THANKS = "Thank you for contacting Shastrigal. Our team will reach out soon about your Homam or Pooja enquiry."
+ENQUIRY_FIX = "Please fill in your name, phone number and email address, then try again."
+
 
 def get_page(slug, title=None):
     """Fetch a page record; built-in pages are created on first visit so the site never 404s."""
@@ -92,9 +96,9 @@ def contact(request):
         if form.is_valid():
             enquiry = form.save()
             send_enquiry_email(enquiry)
-            messages.success(request, "Thank you! Your enquiry has been received. Our team will contact you shortly.")
+            messages.success(request, ENQUIRY_THANKS)
             return redirect(request.POST.get("next") or "core:contact")
-        messages.error(request, "Please correct the highlighted fields.")
+        messages.error(request, ENQUIRY_FIX)
     return render_page(request, "pages/contact/index.html", "contact", "Contact Us", {"contact_form": form})
 
 
@@ -110,9 +114,9 @@ def custom_page(request, slug):
     if request.method == "POST":
         if form.is_valid():
             send_enquiry_email(form.save())
-            messages.success(request, "Thank you! Your enquiry has been received. Our team will contact you shortly.")
+            messages.success(request, ENQUIRY_THANKS)
             return redirect(request.path)
-        messages.error(request, "Please correct the highlighted fields.")
+        messages.error(request, ENQUIRY_FIX)
     else:
         prefill = next((s.extra_text for s in sections if s.layout == "enquiry_split" and s.extra_text), "")
         if prefill:

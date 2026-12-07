@@ -1,0 +1,19 @@
+{# SHARED – Frequently Asked Questions. Items: title = question, short text = answer. Also tells Google (FAQPage data). #}
+<section class="section faq-section">
+  <div class="container faq-container">
+    {% include "includes/section_title.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="faq-list">
+      {% for item in section.active_items %}
+      <details class="faq-item" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 80 %}"{% if forloop.first %} open{% endif %}>
+        <summary><span class="faq-q">{{ item.title }}</span><span class="faq-toggle ms" aria-hidden="true">expand_more</span></summary>
+        <div class="faq-a">{{ item.description|linebreaks }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{% for item in section.active_items %}
+    {"@type": "Question", "name": "{{ item.title|escapejs }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ item.description|escapejs }}"}}{% if not forloop.last %},{% endif %}{% endfor %}
+  ]}
+  </script>
+</section>

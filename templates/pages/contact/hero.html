@@ -1,6 +1,7 @@
 {% load site_tags %}
 {# CONTACT – full-width banner (admin → Website Pages → Contact Us) with the scalloped gold curve at the bottom #}
 <section class="contact-hero" {% if page.banner_image %}style="background-image:url('{{ page.banner_image.url }}')"{% endif %}>
+  {% if page.banner_image and page.banner_image_alt %}<span class="sr-only" role="img" aria-label="{{ page.banner_image_alt }}"></span>{% endif %}
   <div class="contact-hero-text">
     {% if page.banner_tag %}<div class="ch-tag" data-anim="fade-down"><i></i><span>{{ page.banner_tag }}</span><i></i></div>{% endif %}
     <h1 data-anim="fade-up">{{ page.banner_title|fancy_amp }}{% if page.banner_highlight %} <span class="hl">{{ page.banner_highlight }}</span>{% endif %}</h1>

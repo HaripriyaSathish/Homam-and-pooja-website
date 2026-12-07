@@ -139,3 +139,9 @@
   .page-contact .sc-gopuram { height: 140px; opacity: .35; }
   .page-contact .simple-cta { padding: 40px 16px; }
 }
+
+/* address cards: crawlable <address> tag, same look as before */
+.page-contact address { font-style: normal; margin: 0; }
+/* longer SEO heading: highlight on its own line, stays clear of the lamp picture */
+.contact-hero h1 { white-space: normal; }
+.contact-hero h1 .hl { display: block; }
