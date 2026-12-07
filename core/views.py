@@ -76,8 +76,11 @@ def location_detail(request, slug):
     set_location(request, city)   # services added to the cart from here are booked for this city
     # nothing ticked under "Services available here" = every active service; tick some to limit this city
     services = city.available_services()
+    # banner picture: the Services page banner, so a city page looks like the Services page
+    banner = get_page("services", "Services").banner_image
     return service_listing(request, services, page=get_page("locations", "Locations"), extra={
         "city": city,
+        "banner_url": banner.url if banner else "",
         "banner_title": city.heading or f"Services in {city.name}",
         "banner_crumbs": [("Locations", reverse("core:locations")), (city.name, "")],
     })

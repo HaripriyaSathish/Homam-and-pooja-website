@@ -1,5 +1,6 @@
 {# Inner-page banner. Text & image come from admin → Website Pages. #}
-<section class="page-banner {% if page.banner_image %}has-image{% endif %}" {% if page.banner_image %}style="--banner:url('{{ page.banner_image.url }}')"{% endif %}>
+{# banner_url (optional) replaces the page's own banner picture, e.g. city pages use the Services banner #}
+<section class="page-banner {% if banner_url or page.banner_image %}has-image{% endif %}" {% if banner_url %}style="--banner:url('{{ banner_url }}')"{% elif page.banner_image %}style="--banner:url('{{ page.banner_image.url }}')"{% endif %}>
   <div class="page-banner-bg"></div>
   <div class="container container-wide page-banner-inner">
     {% if show_crumbs %}
