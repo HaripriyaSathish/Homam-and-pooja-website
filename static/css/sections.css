@@ -689,15 +689,15 @@
 .banner-cta .om-diamonds i { width: 9.7cqw; background: #e0b46a; }
 .banner-cta .om-diamonds b { width: .75cqw; height: .75cqw; background: #9B0E07; }
 .banner-cta .om-diamonds span { font-size: 2.4cqw; color: #9B0E07; font-weight: 700; }
-.banner-cta h2 { color: #3B2520; font-weight: 700; font-size: 4.9cqw; line-height: 1.1; }
-.banner-cta h2 .big { font-size: 7.5cqw; font-weight: 800; line-height: 1.05; margin-top: .3cqw; animation: none; background: none; color: #9B0E07; -webkit-text-fill-color: #9B0E07; }
-.banner-cta .gold-underline { width: 18.8cqw; height: 3px; margin: 1.4cqw auto 2cqw; background: #e0aa45; border-radius: 50%/100% 100% 0 0; }
-.banner-cta-content p { color: #3B2520; font-size: 1.48cqw; line-height: 1.55; margin: 0 auto; max-width: 46cqw; }
-.banner-cta .chips { gap: 1.1cqw; margin: 1.5cqw 0 2cqw; }
-.banner-cta .chip { width: 18.6cqw; height: 3.4cqw; justify-content: center; gap: .9cqw; padding: 0; font-size: 1.1cqw; font-weight: 500; letter-spacing: .4px; color: #3B2520;
+.banner-cta h2 { color: #3B2520; font-weight: 700; font-size: 4.3cqw; line-height: 1.1; }
+.banner-cta h2 .big { font-size: 6.6cqw; font-weight: 800; line-height: 1.05; margin-top: .3cqw; animation: none; background: none; color: #9B0E07; -webkit-text-fill-color: #9B0E07; }
+.banner-cta .gold-underline { width: 18.8cqw; height: 3px; margin: 1.1cqw auto 1.5cqw; background: #e0aa45; border-radius: 50%/100% 100% 0 0; }
+.banner-cta-content p { color: #3B2520; font-size: 1.3cqw; line-height: 1.55; margin: 0 auto; max-width: 42cqw; }
+.banner-cta .chips { gap: 1.1cqw; margin: 1.4cqw 0 1.6cqw; }
+.banner-cta .chip { width: 17.4cqw; height: 3.1cqw; justify-content: center; gap: .9cqw; padding: 0; font-size: 1cqw; font-weight: 500; letter-spacing: .4px; color: #3B2520;
   border: 1px solid #e3c79c; box-shadow: none; }
 .banner-cta .chip .ms { font-size: 1.6cqw; }
-.banner-cta-content .btn { font-size: 1.3cqw; font-weight: 600; padding: 0 2.4cqw; height: 4.2cqw; gap: 1cqw; border: 2px solid #b87f2e; }
+.banner-cta-content .btn { font-size: 1.15cqw; font-weight: 600; padding: 0 2.4cqw; height: 3.7cqw; gap: 1cqw; border: 2px solid #b87f2e; }
 .banner-cta-content .btn .ms { font-size: 2.1cqw; color: #fff; }
 .bcta-btn-row { display: flex; align-items: center; justify-content: center; gap: 1.1cqw; }
 .bcta-btn-row i { width: 10.7cqw; height: 1px; background: #e0b46a; }
