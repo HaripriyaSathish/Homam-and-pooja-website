@@ -27,11 +27,8 @@ def _decimal(value):
 def service_list(request):
     from bookings.cart import clear_location
     clear_location(request)   # plain Services page = no particular city
-    qs = Service.objects.filter(is_active=True)
-    # plain Services page = Figma list; a category (menu) or a search looks through every service
-    if not [c for c in request.GET.getlist("category") if c] and not request.GET.get("q", "").strip():
-        qs = qs.filter(show_on_services=True)
-    return service_listing(request, qs)
+    # Services page lists every active service
+    return service_listing(request, Service.objects.filter(is_active=True))
 
 
 def service_listing(request, base_qs, extra=None, page=None, default_sort=SORTS["default"]):
@@ -67,13 +64,15 @@ def service_listing(request, base_qs, extra=None, page=None, default_sort=SORTS[
     params = request.GET.copy()
     params.pop("page", None)
 
+    categories = ServiceCategory.objects.filter(is_active=True)
     ctx = {
         "page": page or get_page("services", "Services"),
+        "selected_names": [c.name for c in categories if c.slug in selected],
         "page_obj": page_obj,
         # short page list: 1 2 3 … 10 (instead of every page number)
         "page_range": paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1),
         "total": paginator.count,
-        "categories": ServiceCategory.objects.filter(is_active=True),
+        "categories": categories,
         "selected": selected, "q": q, "mode": mode, "sort": sort,
         "max_price": int(max_price) if max_price is not None else price_ceiling,
         "price_floor": price_floor, "price_ceiling": price_ceiling,

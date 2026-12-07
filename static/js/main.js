@@ -17,6 +17,15 @@
     if (header) header.classList.toggle("scrolled", y > 20);
     if (progress) progress.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
     if (toTop) toTop.classList.toggle("show", y > 500);
+    parallax(y);
+  }
+  /* page banner picture drifts slower than the page (parallax) */
+  var bannerBg = $(".page-banner-bg"), still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ticking = false;
+  function parallax(y) {
+    if (!bannerBg || still || ticking || y > bannerBg.parentElement.offsetHeight + 200) return;
+    ticking = true;
+    requestAnimationFrame(function () { bannerBg.style.translate = "0 " + (y * 0.18).toFixed(1) + "px";   /* translate, so the slow zoom (transform) keeps running */ ticking = false; });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -55,13 +64,35 @@
     });
   });
 
+  /* ---------- Mega menu: pick a city, then a service → that city's page for that service ---------- */
+  var cityPicks = $$(".city-pick");
+  cityPicks.forEach(function (a) {
+    if (a.pathname === location.pathname) a.classList.add("selected");   // on a city page: that city is chosen
+    a.addEventListener("click", function (e) {
+      e.preventDefault();   // a city only gets chosen; the service clicked next opens the page
+      cityPicks.forEach(function (o) { o.classList.remove("selected"); });
+      a.classList.add("selected");
+    });
+  });
+  $$(".mega-cats a[data-cat]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var city = document.querySelector(".city-pick.selected");
+      if (!city) return;   // no city chosen: the service's own page
+      e.preventDefault();
+      location.href = city.pathname + "?category=" + encodeURIComponent(a.getAttribute("data-cat"));
+    });
+  });
+
   /* ---------- Scroll reveal (every [data-anim] on every page) ---------- */
   var animated = $$("[data-anim]");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
+      /* items that come into view together appear one after another (cards row by row) */
+      var batch = 0;
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        var el = en.target, d = Math.min(parseInt(el.getAttribute("data-delay") || "0", 10), 600);
+        var el = en.target, fixed = el.hasAttribute("data-delay") && !el.classList.contains("service-card");
+        var d = Math.min(fixed ? parseInt(el.getAttribute("data-delay"), 10) || 0 : batch++ * 110, 600);
         el.style.transitionDelay = d + "ms";
         el.classList.add("in");
         setTimeout(function () { el.style.transitionDelay = ""; }, d + 1000);

@@ -141,6 +141,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 .city-list a { display: flex; align-items: center; gap: calc(18 * var(--m)); height: calc(48 * var(--m)); padding: 0 calc(16 * var(--m)) 0 calc(22 * var(--m));
   font-size: calc(22 * var(--m)); border-radius: 40px; background: #FFF9F1; color: #8E1A0F; transition: background .25s, transform .25s; }
 .city-list a:hover { background: #FDEBC8; transform: translateX(3px); }
+.city-list a.selected { background: #FDEBC8; box-shadow: inset 0 0 0 2px var(--red); font-weight: 600; }
+.city-list a.selected::after { content: "check_circle"; font-family: "Material Symbols Rounded"; margin-left: auto; font-size: calc(20 * var(--m)); color: var(--red); }
 .city-code { font-size: calc(14 * var(--m)); font-weight: 600; color: #8E1A0F; min-width: calc(26 * var(--m)); text-align: center; }
 .mega-services { display: flex; flex-direction: column; align-items: flex-start; padding-right: calc(10 * var(--m)); }
 .mega-services .mega-cats, .mega-services .mega-ornament { align-self: stretch; }
@@ -265,15 +267,20 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 .field.has-error input, .field.has-error textarea, .field.has-error select { border-color: var(--red); }
 
 /* ---------------- Reveal animations ---------------- */
-[data-anim] { opacity: 0; transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); will-change: transform, opacity; }
+[data-anim] { opacity: 0; filter: blur(6px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.16,.84,.24,1), filter 1s ease; will-change: transform, opacity, filter; }
 [data-anim="fade-up"] { transform: translateY(40px); }
 [data-anim="fade-down"] { transform: translateY(-30px); }
 [data-anim="fade-left"] { transform: translateX(-60px); }
 [data-anim="fade-right"] { transform: translateX(60px); }
 [data-anim="zoom-in"] { transform: scale(.85); }
 [data-anim="flip-up"] { transform: perspective(800px) rotateX(25deg) translateY(40px); }
-[data-anim].in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { [data-anim] { opacity: 1; transform: none; transition: none; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+[data-anim].in { opacity: 1; transform: none; filter: none; will-change: auto; }
+/* premium touches: card pictures settle in from a soft zoom, banner picture has room for parallax */
+.service-card[data-anim] .service-img img { transform: scale(1.18); transition: transform 1.6s cubic-bezier(.16,.84,.24,1); }
+.service-card[data-anim].in .service-img img { transform: scale(1); }
+.service-card[data-anim].in:hover .service-img img { transform: scale(1.08); transition-duration: 1s; }
+.page-banner-bg { top: -60px; bottom: -60px; will-change: transform, translate; }
+@media (prefers-reduced-motion: reduce) { [data-anim] { opacity: 1; transform: none; filter: none; transition: none; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
 
 @keyframes flicker { 0% { transform: scale(1) rotate(-2deg); opacity: .9; } 100% { transform: scale(1.08, 1.15) rotate(2deg); opacity: 1; } }
 @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12) translate(-1%, -1%); } }
