@@ -1108,3 +1108,10 @@
 .service-card:hover, .op-card:hover { border-color: #C99A45; box-shadow: 0 18px 34px rgba(155,14,7,.14), 0 0 18px rgba(251,193,88,.45); }
 @keyframes cardBorderRun { to { --card-a: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .service-card:hover::before, .op-card:hover::before { animation: none; } }
+
+/* Home “Preserving Sacred Traditions”: paragraph in the red Playfair style (like Gallery), kept left of the Veda books */
+.pricing-split .ps-right p { font-family: var(--head); font-weight: 700; color: #9B0E07; letter-spacing: .03em; font-size: 1.12cqw; line-height: 1.65;
+  max-width: 21.5cqw; text-shadow: 0 0 .6cqw rgba(253,243,226,.95), 0 0 .2cqw rgba(253,243,226,.9); }
+.pricing-split .ps-right { padding-top: 5.4cqw; }
+.pricing-split .ps-right .ps-orn { margin-bottom: 1.6cqw; }
+@media (max-width: 900px) { .pricing-split .ps-right p { font-size: .95rem; max-width: none; } .pricing-split .ps-right { padding-top: 40px; } }
