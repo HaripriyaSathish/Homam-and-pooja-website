@@ -1056,3 +1056,16 @@
   .banner-cta { display: block; background: var(--bg, none) 26% 0 / auto 280px no-repeat, linear-gradient(180deg, #fffaf0 0%, #fff3df 100%); }
   .banner-cta-content { padding-top: 250px; }
 }
+
+/* Mobile: pictures never sit on top of text */
+@media (max-width: 900px) {
+  /* "Preserving Sacred Traditions": text on top, the books & kalash picture below it (full width) */
+  .pricing-split .ps-right { background: #fdf3e2 var(--img, none) center bottom / 100% auto no-repeat; padding: 36px 22px 64vw; }
+  .pricing-split .ps-right h3 { font-size: 1.5rem; max-width: none; }
+  .pricing-split .ps-right p { font-size: .95rem; line-height: 1.6; max-width: none; }
+}
+@media (max-width: 700px) {
+  /* bottom "Explore… / Contact Us" strip: the temple towers would sit behind the heading and button */
+  .simple-cta .sc-gopuram { display: none; }
+  .simple-cta { padding-left: 16px; padding-right: 16px; }
+}
