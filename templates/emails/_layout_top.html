@@ -2,5 +2,5 @@
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF7EA;padding:24px 0"><tr><td align="center">
 <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #F0D9B0">
 <tr><td style="background:#9B0E07;padding:22px;text-align:center">
-{% if site.logo and base_url %}<img src="{{ base_url }}{{ site.logo.url }}" alt="{{ site.site_name }}" style="height:56px;background:#fff;border-radius:10px;padding:6px 10px">{% else %}<span style="font-family:Georgia,serif;font-size:22px;color:#FBC158;font-weight:bold">{{ site.site_name }}</span>{% endif %}
+{% if logo_cid %}<img src="cid:{{ logo_cid }}" alt="{{ site.site_name }}" style="height:56px;background:#fff;border-radius:10px;padding:6px 10px">{% else %}<span style="font-family:Georgia,serif;font-size:22px;color:#FBC158;font-weight:bold">{{ site.site_name }}</span>{% endif %}
 </td></tr><tr><td style="padding:28px">

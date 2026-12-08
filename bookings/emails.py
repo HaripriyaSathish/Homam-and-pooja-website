@@ -1,7 +1,14 @@
 """Booking & enquiry emails, sent through the SMTP settings saved in the admin panel (Website Settings)."""
+import io
 import logging
+import os
+from email.mime.image import MIMEImage
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+from functools import lru_cache
 
-from django.core.mail import EmailMultiAlternatives, get_connection
+from PIL import Image
+from django.core.mail import EmailMessage, EmailMultiAlternatives, get_connection
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
 
@@ -32,12 +39,55 @@ def from_address(site):
     return site.smtp_from_email.strip() or site.smtp_username.strip() or "no-reply@homampooja.local"
 
 
+LOGO_CID = "site-logo"
+
+
+@lru_cache(maxsize=4)
+def _logo_png(path, mtime):
+    """The logo as PNG bytes (WebP etc. converted), sized for the email header. Cached per file version."""
+    with Image.open(path) as img:
+        img = img.convert("RGBA")
+        img.thumbnail((600, 112))  # 2x the 56px display height, sharp on phones
+        out = io.BytesIO()
+        img.save(out, "PNG", optimize=True)
+        return out.getvalue()
+
+
+def _logo_part(site):
+    """Inline logo image (Content-ID: site-logo), or None if there is no logo or it cannot be read."""
+    if not site.logo:
+        return None
+    try:
+        path = site.logo.path
+        part = MIMEImage(_logo_png(path, os.path.getmtime(path)), "png")
+    except Exception:
+        log.exception("Email logo could not be embedded")
+        return None
+    part.add_header("Content-ID", f"<{LOGO_CID}>")
+    part.add_header("Content-Disposition", "inline", filename="logo.png")
+    return part
+
+
 def _send(subject, template, context, to, reply_to=None, site=None, attachments=None):
+    """HTML email with the logo embedded inside the message (shows in every mail app, even when the site runs
+    on localhost). Structure: mixed[ related[ alternative[text, html], logo ], attachments… ]."""
     site = site or SiteSettings.load()
-    html = render_to_string(template, context)
-    msg = EmailMultiAlternatives(subject, strip_tags(html), from_address(site), to, reply_to=reply_to,
-                                 connection=smtp_connection(site))
-    msg.attach_alternative(html, "text/html")
+    logo = _logo_part(site)
+    html = render_to_string(template, {**context, "logo_cid": LOGO_CID if logo else ""})
+
+    alternative = MIMEMultipart("alternative")
+    alternative.attach(MIMEText(strip_tags(html), "plain", "utf-8"))
+    alternative.attach(MIMEText(html, "html", "utf-8"))
+    if logo:
+        body = MIMEMultipart("related")
+        body.attach(alternative)
+        body.attach(logo)
+    else:
+        body = alternative
+
+    # Empty body: Django then only wraps the parts attached below in multipart/mixed.
+    msg = EmailMessage(subject, "", from_address(site), to, reply_to=reply_to, connection=smtp_connection(site))
+    msg.attach(body)
     for name, data, mime in attachments or []:
         msg.attach(name, data, mime)
     msg.send(fail_silently=False)
