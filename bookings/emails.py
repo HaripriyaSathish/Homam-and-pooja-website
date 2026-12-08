@@ -64,26 +64,27 @@ def _logo_part(site):
         log.exception("Email logo could not be embedded")
         return None
     part.add_header("Content-ID", f"<{LOGO_CID}>")
+    part.add_header("X-Attachment-Id", LOGO_CID)  # Gmail matches inline images by this too
     part.add_header("Content-Disposition", "inline", filename="logo.png")
     return part
 
 
 def _send(subject, template, context, to, reply_to=None, site=None, attachments=None):
     """HTML email with the logo embedded inside the message (shows in every mail app, even when the site runs
-    on localhost). Structure: mixed[ related[ alternative[text, html], logo ], attachments… ]."""
+    on localhost). Structure: mixed[ alternative[ text, related[html, logo] ], attachments… ]."""
     site = site or SiteSettings.load()
     logo = _logo_part(site)
     html = render_to_string(template, {**context, "logo_cid": LOGO_CID if logo else ""})
 
-    alternative = MIMEMultipart("alternative")
-    alternative.attach(MIMEText(strip_tags(html), "plain", "utf-8"))
-    alternative.attach(MIMEText(html, "html", "utf-8"))
-    if logo:
-        body = MIMEMultipart("related")
-        body.attach(alternative)
-        body.attach(logo)
-    else:
-        body = alternative
+    html_part = MIMEText(html, "html", "utf-8")
+    if logo:  # the image sits next to the HTML that uses it, as Gmail expects
+        related = MIMEMultipart("related", type="text/html")
+        related.attach(html_part)
+        related.attach(logo)
+        html_part = related
+    body = MIMEMultipart("alternative")
+    body.attach(MIMEText(strip_tags(html), "plain", "utf-8"))
+    body.attach(html_part)
 
     # Empty body: Django then only wraps the parts attached below in multipart/mixed.
     msg = EmailMessage(subject, "", from_address(site), to, reply_to=reply_to, connection=smtp_connection(site))
