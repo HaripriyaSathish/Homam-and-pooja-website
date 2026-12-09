@@ -20,13 +20,31 @@
     localLabel.innerHTML = "Local<span class=\"tb-place\"> (" + place + ")</span>";
     localLabel.parentElement.title = "Your local time – " + tz.replace(/_/g, " ");
   }
+  /* each digit rolls in when it changes (only the changed ones move) */
+  function setTime(el, text) {
+    var old = el._t || "";
+    if (old === text) return;
+    if (old.length !== text.length) { el.innerHTML = ""; old = ""; }
+    if (!el.children.length) {
+      el.textContent = "";
+      for (var i = 0; i < text.length; i++) { var c = document.createElement("span"); c.className = "tb-ch"; el.appendChild(c); }
+    }
+    for (var j = 0; j < text.length; j++) {
+      var ch = el.children[j];
+      if (old[j] !== text[j]) {
+        ch.textContent = text[j];
+        if (old) { ch.classList.remove("tb-roll"); void ch.offsetWidth; ch.classList.add("tb-roll"); }
+      }
+    }
+    el._t = text;
+  }
   function tick() {
     var now = new Date();
-    if (ist) ist.textContent = fmt(now, "Asia/Kolkata");
+    if (ist) setTime(ist, fmt(now, "Asia/Kolkata"));
     if (istDate) {
       try { istDate.textContent = now.toLocaleDateString("en-GB", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short" }) + " ·"; } catch (e) {}
     }
-    if (local) local.textContent = fmt(now);
+    if (local) setTime(local, fmt(now));
   }
   if (ist || local) { tick(); setInterval(tick, 1000); }
 

@@ -500,7 +500,35 @@ html.translated-ltr .main-nav .nav-link, html.translated-rtl .main-nav .nav-link
 
 /* ---------------- Top bar: IST & local clock, currency switcher ---------------- */
 body.has-topbar { --topbar-h: 34px; }
-.top-bar { height: var(--topbar-h); background: linear-gradient(90deg, var(--red-dark), var(--red)); color: #fff; font-size: 12.5px; }
+.top-bar { position: relative; overflow: hidden; height: var(--topbar-h); background: linear-gradient(90deg, var(--red-dark), var(--red), var(--red-dark)); background-size: 200% 100%;
+  color: #fff; font-size: 12.5px; animation: tbFlow 12s ease-in-out infinite alternate; }
+/* a soft golden light that sweeps across the bar */
+.top-bar::after { content: ""; position: absolute; top: 0; bottom: 0; left: -30%; width: 30%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(251,193,88,.22), transparent); animation: tbShine 7s ease-in-out infinite; }
+.top-bar-inner { position: relative; z-index: 1; }
+@keyframes tbFlow { from { background-position: 0 0; } to { background-position: 100% 0; } }
+@keyframes tbShine { 0%, 55% { left: -30%; } 100% { left: 110%; } }
+/* clock: ticking icon, spinning globe, live dot, rolling digits */
+.tb-clock .ms { display: inline-block; }
+.tb-clock:first-child .ms { animation: tbTick 1s steps(1) infinite; }
+@keyframes tbTick { 0% { transform: rotate(0); } 50% { transform: rotate(8deg); } }
+#clockLocalWrap .ms { animation: tbSpin 9s linear infinite; }
+@keyframes tbSpin { to { transform: rotate(360deg); } }
+.tb-clock:first-child b { position: relative; padding-left: 12px; }
+.tb-clock:first-child b::before { content: ""; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+  background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.7); animation: tbLive 1.6s ease-out infinite; }
+@keyframes tbLive { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.7); } 100% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } }
+#clockIST, #clockLocal { display: inline-flex; overflow: hidden; height: 1.35em; line-height: 1.35em; vertical-align: middle; }
+.tb-ch { display: inline-block; white-space: pre; }
+.tb-ch.tb-roll { animation: tbRoll .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes tbRoll { from { transform: translateY(-75%); opacity: 0; color: var(--gold); } to { transform: none; opacity: 1; } }
+.tb-currency select { transition: background-color .25s, border-color .25s; }
+.tb-currency:hover select { background-color: rgba(255,255,255,.22); border-color: var(--gold); }
+.tb-currency .ms { transition: transform .5s; }
+.tb-currency:hover .ms { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .top-bar, .top-bar::after, .tb-clock .ms, .tb-clock b::before, .tb-ch.tb-roll { animation: none !important; }
+}
 .top-bar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .tb-clocks { display: flex; align-items: center; gap: 18px; min-width: 0; }
 .tb-clock { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
