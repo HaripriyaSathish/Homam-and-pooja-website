@@ -46,6 +46,8 @@
 .page-contact .contact-card h3 { font-size: calc(26 * var(--s)); font-weight: 600; letter-spacing: calc(.5 * var(--s)); line-height: 1.25; color: #F6DFC0; margin: 0 0 calc(19 * var(--s)); }
 .page-contact .contact-card p { font-size: calc(19 * var(--s)); line-height: calc(27.5 * var(--s)); margin: 0; color: #FBEFE6; }
 .page-contact .contact-card .big, .page-contact .contact-card .big.email { font-size: calc(34 * var(--s)); font-weight: 700; line-height: 1.38; color: #fff; }
+/* the e-mail is longer than the phone numbers: smaller, and it may wrap inside the card */
+.page-contact .contact-card .big.email { font-size: calc(23 * var(--s)); line-height: 1.45; max-width: 100%; overflow-wrap: anywhere; }
 
 /* ---------------- Free consultation form (sharp image, no overlay) ---------------- */
 .page-contact .consult-section { padding: calc(50 * var(--s)) 0 0; }
@@ -124,6 +126,7 @@
   .page-contact .contact-card { width: 100%; aspect-ratio: auto; min-height: 318px; padding-top: 80px; }
   .page-contact .cc-gold { stroke-width: 5px; }
   .page-contact .contact-card .big, .page-contact .contact-card .big.email { font-size: 1.6rem; }
+  .page-contact .contact-card .big.email { font-size: 1.15rem; }
 
   .page-contact .consult-section .container { width: 94%; }
   .page-contact .consult-box { grid-template-columns: 1fr; border-radius: 22px; }
