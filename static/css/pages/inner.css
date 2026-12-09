@@ -80,7 +80,7 @@
 /* ---------- SERVICES LIST ---------- */
 .page-banner.slim { padding: 50px 0 40px; }
 .shop-layout { display: grid; grid-template-columns: 324px 1fr; gap: 32px; align-items: start; }
-.filters { position: sticky; top: calc(var(--header-h) + 16px); background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+.filters { position: sticky; top: calc(var(--header-h) + var(--topbar-h) + 16px); background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
 .filter-head { background: var(--red); color: #fff; padding: 12px 18px; font-family: var(--head); font-weight: 600; display: flex; align-items: center; gap: 8px; }
 .filter-body { padding: 18px; }
 .filter-body h4 { font-size: .95rem; margin: 18px 0 10px; }
@@ -147,7 +147,7 @@
 .cart-layout { display: grid; grid-template-columns: 1fr 380px; gap: 28px; align-items: start; }
 .cart-section { padding-top: 30px; }
 .cart-box, .summary-box { background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
-.summary-box { position: sticky; top: calc(var(--header-h) + 16px); }
+.summary-box { position: sticky; top: calc(var(--header-h) + var(--topbar-h) + 16px); }
 .box-head { background: var(--red); color: #fff; padding: 13px 20px; font-family: var(--head); font-weight: 600; display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
 .cart-row { display: grid; grid-template-columns: 90px 1fr 70px 110px auto; gap: 16px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); transition: background .3s; }
 .cart-row:hover { background: #fffaf2; }

@@ -1,4 +1,5 @@
 {# HOME – “Begin Your Homam Journey” (left, red) + first item (right, cream) #}
+{% load site_tags %}
 <section class="section pricing-split-section">
   <div class="container">
     <div class="pricing-split" data-anim="zoom-in">
@@ -9,7 +10,7 @@
           {% if section.tag_line %}<span class="ps-tag" data-anim="fade-up"><span class="ms">spa</span>{{ section.tag_line }}</span>{% endif %}
           <h2 data-anim="fade-up" data-delay="80">{{ section.heading }}{% if section.highlight %}<br><span class="gold">{{ section.highlight }}</span>{% endif %}</h2>
           {% if section.description %}<p data-anim="fade-up" data-delay="120">{{ section.description }}</p>{% endif %}
-          {% if section.extra_text %}<div class="price-box" data-anim="zoom-in" data-delay="160"><span>STARTING FROM</span><strong>{{ section.extra_text }}</strong></div>{% endif %}
+          {% if section.extra_text %}<div class="price-box" data-anim="zoom-in" data-delay="160"><span>STARTING FROM</span><strong>{{ section.extra_text|money_text }}</strong></div>{% endif %}
           {% if section.button_text %}<a href="{{ section.button_link|default:'#' }}" class="btn btn-gold" data-anim="fade-up" data-delay="200">{{ section.button_text }} <span class="ms">arrow_forward</span></a>{% endif %}
         </div>
       </div>

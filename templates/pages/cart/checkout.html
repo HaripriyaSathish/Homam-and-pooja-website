@@ -2,7 +2,7 @@
 {# CHECKOUT – saves a Booking, then opens Razorpay #}
 {% load static site_tags %}
 {% block title %}Checkout | {{ site.site_name }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.9">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.0">{% endblock %}
 {% block content %}
   <section class="cart-hero"><div class="container text-center"><h1 data-anim="fade-up">Checkout</h1><div class="ornament" data-anim="zoom-in"><span class="ms">spa</span></div>
     <div class="steps" data-anim="fade-up"><span class="done"><span class="ms">shopping_cart</span>Cart</span><i></i><span class="now"><span class="ms">edit_note</span>Details</span><i></i><span><span class="ms">payments</span>Payment</span></div></div></section>
@@ -31,10 +31,11 @@
         <div class="box-head"><span class="ms">receipt_long</span>Order Summary</div>
         <div class="summary-body">
           {% if chosen_location %}<div class="sum-location"><span class="ms">location_on</span><div><small>Booking for</small><b>{{ chosen_location.label }}</b></div></div>{% endif %}
-          {% for l in lines %}<div class="sum-item"><img src="{{ l.service.image.url }}" alt=""><div><b>{{ l.service.name }}</b><small>{% if l.package %}{{ l.package.name }} · {% endif %}Qty {{ l.quantity }}</small>{% if l.location %}<small class="sum-loc"><span class="ms">location_on</span>{{ l.location.label }}</small>{% endif %}</div><span>₹{{ l.line_total|inr }}</span></div>{% endfor %}
-          <div class="sum-row"><span>Subtotal</span><b>₹{{ subtotal|inr }}</b></div>
-          <div class="sum-row"><span>Additional Charges</span><b>₹{{ additional|inr }}</b></div>
-          <div class="sum-total"><span>Total Amount</span><b>₹{{ total|inr }}</b></div>
+          {% for l in lines %}<div class="sum-item"><img src="{{ l.service.image.url }}" alt=""><div><b>{{ l.service.name }}</b><small>{% if l.package %}{{ l.package.name }} · {% endif %}Qty {{ l.quantity }}</small>{% if l.location %}<small class="sum-loc"><span class="ms">location_on</span>{{ l.location.label }}</small>{% endif %}</div><span>{{ l.line_total|money }}</span></div>{% endfor %}
+          <div class="sum-row"><span>Subtotal</span><b>{{ subtotal|money }}</b></div>
+          <div class="sum-row"><span>Additional Charges</span><b>{{ additional|money }}</b></div>
+          <div class="sum-total"><span>Total Amount</span><b>{{ total|money }}</b></div>
+          <p class="inr-note" hidden><span class="ms">info</span>Prices shown in <b class="cur-name"></b> are approximate. Payment is charged in Indian Rupees: <span class="inr-amt">₹{{ total|inr }}</span>.</p>
           <button type="submit" class="btn btn-red btn-block"><span class="ms">lock</span>Continue to Payment <span class="ms">arrow_forward</span></button>
           <p class="secure-note"><span class="ms">verified_user</span>Payments are processed securely by Razorpay (UPI, cards, net banking, wallets).</p>
         </div>

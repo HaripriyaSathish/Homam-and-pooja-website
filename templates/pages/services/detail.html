@@ -5,7 +5,7 @@
 {% block title %}{{ service.meta_title|default:service.name }}{% if not service.meta_title %} | {{ site.site_name }}{% endif %}{% endblock %}
 {% block meta_keywords %}{{ service.meta_keywords|default:site.meta_keywords }}{% endblock %}
 {% block meta_description %}{{ service.meta_description|default:service.short_description }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.9">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.0">{% endblock %}
 {% block content %}
   <section class="section svc-detail">
     <div class="svc-wrap svc-top">
@@ -24,7 +24,18 @@
         <p class="svc-meta">SKU: {{ service.display_sku }}</p>
         {% if service.category %}<p class="svc-meta">Category: <a href="{{ service.category.get_absolute_url }}">{{ service.category.name }}</a></p>{% endif %}
         <div class="svc-om"><i></i><span>ॐ</span><i></i></div>
-        <div class="svc-price" id="productPrice" data-default="₹{{ service.min_price|inr }}{% if service.has_range %} – ₹{{ service.top_price|inr }}{% endif %}">₹{{ service.min_price|inr }}{% if service.has_range %} – ₹{{ service.top_price|inr }}{% endif %}</div>
+        {% if service.price_on_call %}
+        <div class="svc-price svc-price-call" id="productPrice">On-Call Cost <small>Contact for Pricing</small></div>
+        {% if service.price_note %}<p class="svc-price-note"><span class="ms">verified</span>{{ service.price_note }}</p>{% endif %}
+        <p class="svc-call-text">The cost depends on your requirements, venue and the number of Pandits. Call or WhatsApp us and our team will share the exact cost.</p>
+        <div class="svc-call-btns">
+          {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="btn-book-now"><span class="ms">call</span> Call for Price</a>{% endif %}
+          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello, I would like to know the cost of '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms">chat</span> WhatsApp</a>{% endif %}
+          <a href="{% url 'core:contact' %}" class="btn-book-now btn-outline"><span class="ms">mail</span> Send Enquiry</a>
+        </div>
+        {% else %}
+        <div class="svc-price" id="productPrice">{{ service.min_price|money }}{% if service.has_range %} – {{ service.top_price|money }}{% endif %}</div>
+        {% if service.price_note %}<p class="svc-price-note"><span class="ms">verified</span>{{ service.price_note }}</p>{% endif %}
 
         <form method="post" action="{% url 'bookings:cart_add' service.id %}" class="svc-form">
           {% csrf_token %}
@@ -34,17 +45,18 @@
             <div class="svc-select-wrap">
               <select name="package" id="pkgSelect" class="svc-select js-dropdown" required>
                 <option value="">Select Option</option>
-                {% for pk in pkgs %}<option value="{{ pk.id }}" data-price="{{ pk.price|inr }}">{{ pk.name }}{% if pk.description %} – {{ pk.description }}{% endif %}</option>{% endfor %}
+                {% for pk in pkgs %}<option value="{{ pk.id }}" data-inr="{{ pk.price|floatformat:2 }}">{{ pk.name }}{% if pk.description %} – {{ pk.description }}{% endif %}</option>{% endfor %}
               </select>
               <span class="ms">expand_more</span>
             </div>
             <div class="svc-total"><strong>Total:</strong> <span id="svcTotal">-</span></div>
           {% else %}
-            <div class="svc-total"><strong>Total:</strong> <span id="svcTotal">₹{{ service.min_price|inr }}</span></div>
+            <div class="svc-total"><strong>Total:</strong> <span id="svcTotal">{{ service.min_price|money }}</span></div>
           {% endif %}
           {% endwith %}
           <button type="submit" name="buy_now" value="1" class="btn-book-now">Book Now <span class="ms">arrow_forward</span></button>
         </form>
+        {% endif %}
       </div>
     </div>
 
@@ -72,10 +84,15 @@
   (function () {
     var sel = document.getElementById("pkgSelect"), total = document.getElementById("svcTotal"), price = document.getElementById("productPrice");
     if (!sel) return;
+    var initial = price.innerHTML;
+    function money(v) {
+      return '<span class="money" data-inr="' + v + '">₹' + Math.round(Number(v)).toLocaleString("en-IN") + "</span>";
+    }
     sel.addEventListener("change", function () {
-      var opt = sel.options[sel.selectedIndex], p = opt && opt.dataset.price;
-      total.textContent = p ? "₹" + p : "-";
-      price.textContent = p ? "₹" + p : price.dataset.default;
+      var opt = sel.options[sel.selectedIndex], p = opt && opt.dataset.inr;
+      total.innerHTML = p ? money(p) : "-";
+      price.innerHTML = p ? money(p) : initial;
+      if (window.HPMoney) { window.HPMoney.render(total); window.HPMoney.render(price); }
       price.animate([{ transform: "scale(1.08)" }, { transform: "scale(1)" }], 300);
     });
   })();

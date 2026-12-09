@@ -242,7 +242,7 @@ class Command(BaseCommand):
         s.phone_primary = "+91 8825758721"
         s.phone_secondary = "+91 9841558766"
         s.whatsapp_number = "918825758721"
-        s.email = "sesha.sathya@gmail.com"
+        s.email = "shastrigal.poojaservice@gmail.com"
         s.address = ("Homam & Pooja Services, Shivalaya No 82 A Dhanapuri Housing Colony, "
                      "Anjaneyar Kovil Street, Madambakkam, Chennai 600126")
         s.map_embed_url = "https://maps.google.com/maps?q=Madambakkam%20Chennai%20600126&t=&z=15&ie=UTF8&iwloc=&output=embed"

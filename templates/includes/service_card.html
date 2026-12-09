@@ -6,10 +6,15 @@
   </a>
   <div class="service-body">
     <h3><a href="{{ service.get_absolute_url }}">{{ service.name }}</a></h3>
-    <div class="price">₹{{ service.min_price|inr }}{% if service.has_range %} – ₹{{ service.top_price|inr }}{% endif %}</div>
+    {% if service.price_on_call %}
+    <div class="price price-call">On-Call Cost <small>Contact for Pricing</small></div>
+    <a href="{{ service.get_absolute_url }}" class="btn-cart">Contact for Price</a>
+    {% else %}
+    <div class="price">{{ service.min_price|money }}{% if service.has_range %} – {{ service.top_price|money }}{% endif %}</div>
     <form method="post" action="{% url 'bookings:cart_add' service.id %}" class="js-add-cart">
       {% csrf_token %}
       <button type="submit" class="btn-cart">Add to Cart</button>
     </form>
+    {% endif %}
   </div>
 </article>

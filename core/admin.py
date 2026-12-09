@@ -75,6 +75,10 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Language Switcher", {"fields": ("translate_enabled", "translate_languages"),
                                "description": "Shown in the footer. Pages are translated live by Google, so new services, cards "
                                               "and text added in English are translated too."}),
+        ("Top Bar: Clock & Currency", {"fields": ("show_clock", "currency_switcher_enabled", "currency_auto_rates",
+                                                  ("rate_usd", "rate_gbp", "rate_sgd")),
+                                       "description": "Prices are entered in ₹. Visitors can switch to $, £ or S$ in the top bar; "
+                                                      "payment is always taken in ₹ (INR)."}),
         ("Google Reviews Badge", {"fields": ("google_rating_label", "google_review_count", "google_reviews_url")}),
         ("Booking & Payment", {"fields": ("booking_notification_email", "additional_charges",
                                           "invoice_prefix", "invoice_business_name", ("gstin", "pan"), "invoice_terms"),

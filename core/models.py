@@ -1,3 +1,4 @@
+from decimal import Decimal
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
@@ -153,6 +154,15 @@ class SiteSettings(models.Model):
     smtp_from_email = models.CharField("“From” address", max_length=200, blank=True,
                                        help_text="e.g. Homam & Pooja Services <no-reply@homampooja.com>. "
                                                  "Leave empty to use the SMTP username.")
+
+    # Currency switcher (top bar) – prices are stored in ₹ and converted in the visitor's browser
+    currency_switcher_enabled = models.BooleanField("Show currency switcher (₹ / $ / £ / S$)", default=True)
+    currency_auto_rates = models.BooleanField("Update exchange rates automatically", default=True,
+                                              help_text="Fetches today's rates a few times a day. If that fails, the rates below are used.")
+    rate_usd = models.DecimalField("₹ for 1 US Dollar ($)", max_digits=8, decimal_places=2, default=Decimal("88.00"))
+    rate_gbp = models.DecimalField("₹ for 1 British Pound (£)", max_digits=8, decimal_places=2, default=Decimal("117.00"))
+    rate_sgd = models.DecimalField("₹ for 1 Singapore Dollar (S$)", max_digits=8, decimal_places=2, default=Decimal("68.00"))
+    show_clock = models.BooleanField("Show IST & local time clock in the top bar", default=True)
 
     meta_title = models.CharField("Default SEO title", max_length=200, blank=True,
                                   help_text="Browser tab / Google title for the home page and any page without its own. "

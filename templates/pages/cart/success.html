@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static site_tags %}
 {% block title %}Booking Confirmed | {{ site.site_name }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.9">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.0">{% endblock %}
 {% block content %}
   <section class="section result-section">
     <div class="container narrow">
@@ -13,7 +13,7 @@
           <div><span>Booking No.</span><b>{{ booking.booking_id }}</b></div>
           {% if booking.invoice_number %}<div><span>Invoice No.</span><b>{{ booking.invoice_number }}</b></div>{% endif %}
           <div><span>Payment ID</span><b>{{ booking.razorpay_payment_id|default:"—" }}</b></div>
-          <div><span>Amount Paid</span><b>₹{{ booking.total|inr }}</b></div>
+          <div><span>Amount Paid</span><b>{{ booking.total|money }}</b></div>
           {% if booking.preferred_date %}<div><span>Preferred Date</span><b>{{ booking.preferred_date|date:"d M Y" }}</b></div>{% endif %}
           {% for item in booking.items.all %}<div><span>{{ item.service_name }}{% if item.package_name %} ({{ item.package_name }}){% endif %}</span><b>× {{ item.quantity }}</b></div>{% endfor %}
         </div>

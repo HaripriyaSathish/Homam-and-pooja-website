@@ -231,6 +231,7 @@
       fetch(form.action, { method: "POST", body: new FormData(form), headers: { "X-Requested-With": "XMLHttpRequest" } })
         .then(function (r) { return r.json(); })
         .then(function (d) {
+          if (d.redirect) { window.location.href = d.redirect; return; }
           var badge = $("#cartBadge");
           if (badge) { badge.textContent = d.count; badge.classList.remove("hide"); badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump"); }
           btn.innerHTML = '<span class="ms">check</span>Added';
@@ -243,7 +244,11 @@
 
   /* ---------- Service filters ---------- */
   var range = $("#priceRange"), out = $("#priceOut");
-  if (range && out) range.addEventListener("input", function () { out.textContent = Number(range.value).toLocaleString("en-IN"); });
+  if (range && out) range.addEventListener("input", function () {
+    var m = $(".money", out) || out;
+    m.dataset.inr = range.value; m.textContent = "₹" + Number(range.value).toLocaleString("en-IN");
+    if (window.HPMoney) window.HPMoney.render(out);
+  });
   $$(".mode-toggle label").forEach(function (l) {
     /* one click = select; clicking the selected mode again clears it. We set the radio ourselves
        (the browser's own label→radio click used to run this twice and undo the choice). */
@@ -260,7 +265,7 @@
     inp.addEventListener("change", function () {
       $$(".package").forEach(function (p) { p.classList.remove("on"); });
       inp.parentElement.classList.add("on");
-      var price = $("#productPrice"); if (price) { price.textContent = "₹" + inp.dataset.price; price.animate([{ transform: "scale(1.15)" }, { transform: "scale(1)" }], 300); }
+      var price = $("#productPrice"); if (price) { price.innerHTML = '<span class="money" data-inr="' + inp.dataset.price.replace(/,/g, "") + '">₹' + inp.dataset.price + "</span>"; if (window.HPMoney) window.HPMoney.render(price); price.animate([{ transform: "scale(1.15)" }, { transform: "scale(1)" }], 300); }
     });
   });
   $$(".product-thumbs button").forEach(function (b) {

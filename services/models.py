@@ -70,6 +70,11 @@ class Service(models.Model):
     duration = models.CharField("Duration", max_length=80, blank=True, help_text="e.g. 2–3 hours")
     location_label = models.CharField("Location label", max_length=120, blank=True, default="Chennai, Tamil Nadu")
     sku = models.CharField("SKU / code", max_length=40, blank=True, help_text="Shown on the service page. Leave blank to create one automatically.")
+    price_on_call = models.BooleanField("On-Call Cost (no fixed price)", default=False,
+                                        help_text="Tick to show “On-Call Cost – Contact for Pricing” instead of a price. "
+                                                  "Customers call / WhatsApp / send an enquiry instead of adding it to the cart.")
+    price_note = models.CharField("Note under the price", max_length=300, blank=True,
+                                  help_text="e.g. Pooja Samagri & Pandit Dakshina included.")
     package_label = models.CharField("Package dropdown title", max_length=60, blank=True, default="Number Of Pandits",
                                      help_text="Heading above the package dropdown on the service page.")
 

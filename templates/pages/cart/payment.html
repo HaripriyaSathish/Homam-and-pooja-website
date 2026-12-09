@@ -2,7 +2,7 @@
 {# PAYMENT – opens Razorpay Checkout automatically #}
 {% load static site_tags %}
 {% block title %}Payment | {{ site.site_name }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.9">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.0">{% endblock %}
 {% block content %}
   <section class="cart-hero"><div class="container text-center"><h1>Complete Your Payment</h1><div class="ornament"><span class="ms">spa</span></div>
     <div class="steps"><span class="done"><span class="ms">shopping_cart</span>Cart</span><i></i><span class="done"><span class="ms">edit_note</span>Details</span><i></i><span class="now"><span class="ms">payments</span>Payment</span></div></div></section>
@@ -13,8 +13,9 @@
         <span class="pay-icon"><span class="ms">account_balance_wallet</span></span>
         <h2>Booking #{{ booking.booking_id }}</h2>
         <p>{{ booking.full_name }} · {{ booking.email }}</p>
-        <div class="pay-amount">₹{{ booking.total|inr }}</div>
-        <button id="payBtn" class="btn btn-red"><span class="ms">lock</span>Pay ₹{{ booking.total|inr }} Securely</button>
+        <div class="pay-amount">{{ booking.total|money }}</div>
+          <p class="inr-note" hidden><span class="ms">info</span>Prices shown in <b class="cur-name"></b> are approximate. Payment is charged in Indian Rupees: <span class="inr-amt">₹{{ booking.total|inr }}</span>.</p>
+        <button id="payBtn" class="btn btn-red"><span class="ms">lock</span>Pay {{ booking.total|money }} Securely</button>
         <p class="secure-note"><span class="ms">verified_user</span>UPI · Cards · Net Banking · Wallets</p>
         <a href="{% url 'bookings:checkout' %}" class="link-btn"><span class="ms">chevron_left</span>Edit details</a>
         {% if test_mode %}

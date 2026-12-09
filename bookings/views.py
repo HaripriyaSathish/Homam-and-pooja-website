@@ -44,6 +44,11 @@ def cart_view(request):
 @require_POST
 def cart_add(request, service_id):
     service = get_object_or_404(Service, pk=service_id, is_active=True)
+    if service.price_on_call:   # “On-Call Cost” services are booked by phone / enquiry, not through the cart
+        if request.headers.get("x-requested-with") == "XMLHttpRequest":
+            return JsonResponse({"ok": False, "redirect": service.get_absolute_url()}, status=400)
+        messages.info(request, f"Please contact us for the cost of {service.name}.")
+        return redirect(service.get_absolute_url())
     package = None
     package_id = request.POST.get("package")
     if package_id:

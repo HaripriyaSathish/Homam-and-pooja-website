@@ -163,3 +163,34 @@ def safe_json(value):
     import json
     from django.utils.safestring import mark_safe
     return mark_safe(json.dumps(value).replace("<", "\u003c").replace(">", "\u003e").replace("&", "\u0026"))
+
+
+def _money_span(value, decimals=0):
+    from django.utils.safestring import mark_safe
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return value
+    shown = inr2(v) if decimals else inr(v)
+    dec = ' data-dec="2"' if decimals else ""
+    return mark_safe(f'<span class="money notranslate" translate="no" data-inr="{v:.2f}"{dec}>₹{shown}</span>')
+
+
+@register.filter
+def money(value):
+    """Price in ₹ that the currency switcher can show as $ / £ / S$: 11500 -> <span class="money" …>₹11,500</span>."""
+    return _money_span(value)
+
+
+@register.filter
+def money2(value):
+    """Like money, with two decimals (Online Pooja prices)."""
+    return _money_span(value, 2)
+
+
+@register.filter
+def money_text(text):
+    """Admin text such as “₹11,000” → a switchable price; any other text is shown as it is."""
+    import re
+    m = re.fullmatch(r"\s*(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d+)?)\s*", str(text or ""))
+    return _money_span(m.group(1).replace(",", "")) if m else text

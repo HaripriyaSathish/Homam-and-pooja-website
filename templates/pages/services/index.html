@@ -2,7 +2,7 @@
 {# SERVICES PAGE – services & categories: admin → Services & Prices #}
 {% load static site_tags %}
 {% block body_class %}page-services{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.9">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.0">{% endblock %}
 {% block content %}
   {% if city %}
     {% include "includes/page_banner.html" with title=banner_title crumbs=banner_crumbs show_crumbs=True subtitle=city.intro|default:page.banner_subtitle %}
@@ -32,7 +32,7 @@
 
             <h4>Price Range</h4>
             <input type="range" name="max_price" min="{{ price_floor }}" max="{{ price_ceiling }}" step="500" value="{{ max_price }}" class="price-range" id="priceRange">
-            <div class="price-out">₹{{ price_floor|inr }} – ₹<span id="priceOut">{{ max_price|inr }}</span></div>
+            <div class="price-out">{{ price_floor|money }} – <span id="priceOut">{{ max_price|money }}</span></div>
             <button type="submit" class="btn btn-red btn-block btn-sm"><span class="ms">tune</span>Apply Filters</button>
             <a href="{% url 'services:list' %}" class="btn btn-outline btn-block btn-sm mt-10"><span class="ms">close</span>Clear All Filters</a>
           </div>

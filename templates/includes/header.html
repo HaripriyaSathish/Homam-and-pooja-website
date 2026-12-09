@@ -1,5 +1,26 @@
 {% load static %}
 <header class="site-header" id="siteHeader">
+  {% if site.show_clock or currency_config %}
+  {# Top bar: live Indian time + the visitor's own time, and the currency switcher (admin → Website Settings → Top Bar) #}
+  <div class="top-bar notranslate" translate="no">
+    <div class="container top-bar-inner">
+      {% if site.show_clock %}
+      <div class="tb-clocks">
+        <span class="tb-clock" title="Indian Standard Time (IST)"><span class="ms">schedule</span><b>IST</b> <span class="tb-date" id="clockISTDate"></span> <span id="clockIST">--:--</span></span>
+        <span class="tb-clock" id="clockLocalWrap" title="Your local time"><span class="ms">public</span><b class="tb-local-label" id="clockLocalLabel">Local</b> <span id="clockLocal">--:--</span></span>
+      </div>
+      {% endif %}
+      {% if currency_config %}
+      <label class="tb-currency" title="Show prices in">
+        <span class="ms">currency_exchange</span>
+        <select id="currencySelect" class="js-dropdown" aria-label="Show prices in">
+          {% for c in currency_config.currencies %}<option value="{{ c.code }}">{{ c.symbol }} {{ c.code }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
   <div class="container header-inner">
     <a href="{% url 'core:home' %}" class="brand" aria-label="{{ site.site_name }}">
       {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.logo_alt|default:site.site_name }}">{% else %}<span class="brand-text">{{ site.site_name }}</span>{% endif %}

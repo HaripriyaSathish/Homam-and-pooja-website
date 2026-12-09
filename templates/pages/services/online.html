@@ -2,7 +2,7 @@
 {# ONLINE POOJA PAGE – services marked “Online” or “Online & Offline” (admin → Services). Banner: admin → Website Pages → Online Pooja #}
 {% load static site_tags %}
 {% block body_class %}page-online{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=7.9"><link rel="stylesheet" href="{% static 'css/pages/online.css' %}?v=11">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.0"><link rel="stylesheet" href="{% static 'css/pages/online.css' %}?v=11">{% endblock %}
 {% block content %}
   {% include "includes/page_banner.html" with crumbs=None %}
   <section class="op-section">
@@ -30,11 +30,16 @@
           <a href="{{ service.get_absolute_url }}" class="op-img"><img src="{% if service.online_image %}{{ service.online_image.url }}{% else %}{{ service.image.url }}{% endif %}" alt="{{ service.name }}" loading="lazy"></a>
           <h3><a href="{{ service.get_absolute_url }}">{{ service.name }}</a></h3>
           {% if service.category %}<span class="op-badge">{{ service.category.name }}</span>{% endif %}
-          <div class="op-price">₹{{ service.min_price|inr2 }}{% if service.has_range %} - ₹{{ service.top_price|inr2 }}{% endif %}</div>
+          {% if service.price_on_call %}
+          <div class="op-price">On-Call Cost</div>
+          <a href="{{ service.get_absolute_url }}" class="op-cart"><span class="ms">call</span>Contact for Price</a>
+          {% else %}
+          <div class="op-price">{{ service.min_price|money2 }}{% if service.has_range %} - {{ service.top_price|money2 }}{% endif %}</div>
           <form method="post" action="{% url 'bookings:cart_add' service.id %}" class="js-add-cart">
             {% csrf_token %}
             <button type="submit" class="op-cart"><span class="ms">shopping_cart</span>Add to Cart</button>
           </form>
+          {% endif %}
         </article>
       {% empty %}
         <div class="empty-state full"><span class="ms">search_off</span><h3>No online poojas match your search</h3><a href="{% url 'online_pooja' %}" class="btn btn-red btn-sm">Show all</a></div>

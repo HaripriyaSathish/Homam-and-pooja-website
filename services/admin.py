@@ -80,7 +80,7 @@ class ServiceAdmin(admin.ModelAdmin):
     save_on_top = True
     fieldsets = (
         ("Service", {"fields": ("name", "slug", "sku", "category", "also_categories", "image", "short_description")}),
-        ("Price", {"fields": (("price", "max_price"),),
+        ("Price", {"fields": (("price", "max_price"), "price_on_call", "price_note"),
                    "description": "Add price packages at the bottom of this page if the customer should choose an option."}),
         ("Details", {"fields": ("description", "benefits", "includes", "package_label", "duration", "location_label")}),
         ("Service mode", {"fields": (("online_enabled", "offline_enabled"),),

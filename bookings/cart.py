@@ -68,7 +68,7 @@ class Cart:
         for key, line in self.data.items():
             service = services.get(line["service_id"])
             package = packages.get(line.get("package_id")) if line.get("package_id") else None
-            if not service or (line.get("package_id") and not package):
+            if not service or service.price_on_call or (line.get("package_id") and not package):
                 stale.append(key)
                 continue
             price = service.price_for(package)
