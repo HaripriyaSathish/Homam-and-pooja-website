@@ -62,9 +62,9 @@ class BookingAdmin(admin.ModelAdmin):
         colors = {"paid": "#1e7e34", "pending": "#b8860b", "failed": "#b02a37", "refunded": "#555"}
         return format_html('<b style="color:{}">{}</b>', colors.get(obj.payment_status, "#333"), obj.get_payment_status_display())
 
-    @admin.action(description="Export selected bookings to Excel (CSV)")
+    @admin.action(description="Export selected bookings to Excel (colour)")
     def export_csv(self, request, queryset):
-        from core.exports import csv_response, local
+        from core.exports import excel_response, local
         header = ["Booking number", "Booked on", "Name", "Email", "Phone", "Country", "City", "Address", "Location chosen",
                   "Services (package × qty)", "Online / Offline", "Preferred date", "Gotram", "Nakshatram", "Rasi",
                   "Names for sankalpam", "Special instructions", "Subtotal (₹)", "Additional charges (₹)", "Total (₹)",
@@ -76,7 +76,7 @@ class BookingAdmin(admin.ModelAdmin):
                  b.get_payment_status_display(), local(b.paid_at), b.razorpay_payment_id, b.get_status_display(),
                  b.invoice_number, b.admin_notes]
                 for b in queryset.prefetch_related("items").order_by("-created_at"))
-        return csv_response("bookings", header, rows)
+        return excel_response("bookings", header, rows, title="Bookings & Payments")
 
     @admin.action(description="Check payment with Razorpay (for pending / failed bookings)")
     def check_with_razorpay(self, request, queryset):

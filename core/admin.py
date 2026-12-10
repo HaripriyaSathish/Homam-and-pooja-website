@@ -555,10 +555,10 @@ class ContactEnquiryAdmin(admin.ModelAdmin):
     actions = ["export_csv"]
     readonly_fields = ("name", "phone", "email", "pooja_name", "preferred_date", "message", "created_at")
 
-    @admin.action(description="Export selected enquiries to Excel (CSV)")
+    @admin.action(description="Export selected enquiries to Excel (colour)")
     def export_csv(self, request, queryset):
-        from .exports import csv_response, local
-        return csv_response("enquiries", ["Received on", "Name", "Phone", "Email", "Pooja / Homam wanted", "Preferred date",
+        from .exports import excel_response, local
+        return excel_response("enquiries", ["Received on", "Name", "Phone", "Email", "Pooja / Homam wanted", "Preferred date",
                                           "Message", "Status", "Your notes"],
                             ([local(e.created_at), e.name, e.phone, e.email, e.pooja_name,
                               e.preferred_date.strftime("%d-%m-%Y") if e.preferred_date else "", e.message,

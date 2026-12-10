@@ -135,9 +135,9 @@ class ServiceAdmin(admin.ModelAdmin):
     def turn_offline_off(self, request, queryset):
         self._switch(request, queryset, "offline_enabled", False, "Offline switched off")
 
-    @admin.action(description="Export selected services & prices to Excel (CSV)")
+    @admin.action(description="Export selected services & prices to Excel (colour)")
     def export_prices(self, request, queryset):
-        from core.exports import csv_response
+        from core.exports import excel_response
         rows = []
         for s in queryset.select_related("category").prefetch_related("packages").order_by("category__order", "order", "name"):
             shown = "On-Call Cost" if s.price_on_call else ("Shown" if s.price_confirmed else "Hidden – Price on Request")
@@ -147,8 +147,9 @@ class ServiceAdmin(admin.ModelAdmin):
                              p.price if p else s.price, shown, s.price_note,
                              "Yes" if s.online_enabled else "No", "Yes" if s.offline_enabled else "No",
                              "Yes" if s.is_active else "No", request.build_absolute_uri(s.get_absolute_url())])
-        return csv_response("services-prices", ["Category", "Service", "Package / Pandits", "Price (₹)", "On website",
-                                                "Note under price", "Online", "In person", "Visible", "Link"], rows)
+        return excel_response("services-prices", ["Category", "Service", "Package / Pandits", "Price (₹)", "On website",
+                                                "Note under price", "Online", "In person", "Visible", "Link"], rows,
+                              title="Services & Prices", totals=False)
 
     @admin.action(description="Mark selected prices as CONFIRMED (show on website)")
     def confirm_prices(self, request, queryset):
