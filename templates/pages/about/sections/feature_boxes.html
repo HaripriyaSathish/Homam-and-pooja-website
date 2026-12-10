@@ -1,0 +1,24 @@
+{% comment %} ABOUT – “The Shastrigals Behind Every Ritual”: photo + heading + intro + trust points (icon, title, text).
+   Untick an item's “Visible” to hide a point until it is confirmed. {% endcomment %}
+<section class="section priests-section">
+  <div class="container container-wide priests-grid">
+    {% if section.image %}
+    <div class="priests-media" data-anim="fade-right"><div class="priests-frame"><img src="{{ section.image.url }}" alt="{{ section.image_alt|default:section.heading }}" loading="lazy"></div></div>
+    {% endif %}
+    <div class="priests-text">
+      <div class="leaf-line" data-anim="fade-down"><i></i><span class="ms">spa</span><i></i></div>
+      <h2 data-anim="fade-up">{{ section.heading }}</h2>
+      {% if section.sub_heading %}<p class="priests-intro" data-anim="fade-up">{{ section.sub_heading }}</p>{% endif %}
+      {% for p in section.paragraphs %}<p class="priests-intro" data-anim="fade-up">{{ p }}</p>{% endfor %}
+      <div class="priests-points">
+        {% for item in section.active_items %}
+        <div class="priests-point" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 100 %}">
+          <span class="pp-icon"><span class="ms">{{ item.icon|default:'verified' }}</span></span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

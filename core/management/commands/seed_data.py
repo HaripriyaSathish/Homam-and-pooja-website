@@ -243,8 +243,8 @@ class Command(BaseCommand):
         s.phone_secondary = "+91 9841558766"
         s.whatsapp_number = "918825758721"
         s.email = "shastrigal.poojaservice@gmail.com"
-        s.address = ("Homam & Pooja Services, Shivalaya No 82 A Dhanapuri Housing Colony, "
-                     "Anjaneyar Kovil Street, Madambakkam, Chennai 600126")
+        s.address = ("Homam & Pooja Services, Shivalaya No 82 A, Dhenupuri Housing Colony, "
+                     "Anjaneyar Kovil Street, Madambakkam, Chennai 600126, Tamil Nadu, India")
         s.map_embed_url = "https://maps.google.com/maps?q=Madambakkam%20Chennai%20600126&t=&z=15&ie=UTF8&iwloc=&output=embed"
         s.directions_url = "https://www.google.com/maps/dir/?api=1&destination=Madambakkam+Chennai+600126"
         s.footer_about = "Authentic Vedic Homam, Pooja and spiritual services performed by experienced priests – online and in person."

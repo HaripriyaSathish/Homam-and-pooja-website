@@ -2,7 +2,7 @@
 {# ONLINE POOJA PAGE – services marked “Online” or “Online & Offline” (admin → Services). Banner: admin → Website Pages → Online Pooja #}
 {% load static site_tags %}
 {% block body_class %}page-online{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.0"><link rel="stylesheet" href="{% static 'css/pages/online.css' %}?v=11">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.1"><link rel="stylesheet" href="{% static 'css/pages/online.css' %}?v=11">{% endblock %}
 {% block content %}
   {% include "includes/page_banner.html" with crumbs=None %}
   <section class="op-section">
@@ -30,8 +30,8 @@
           <a href="{{ service.get_absolute_url }}" class="op-img"><img src="{% if service.online_image %}{{ service.online_image.url }}{% else %}{{ service.image.url }}{% endif %}" alt="{{ service.name }}" loading="lazy"></a>
           <h3><a href="{{ service.get_absolute_url }}">{{ service.name }}</a></h3>
           {% if service.category %}<span class="op-badge">{{ service.category.name }}</span>{% endif %}
-          {% if service.price_on_call %}
-          <div class="op-price">On-Call Cost</div>
+          {% if service.price_hidden %}
+          <div class="op-price">{% if service.price_on_call %}On-Call Cost{% else %}Price on Request{% endif %}</div>
           <a href="{{ service.get_absolute_url }}" class="op-cart"><span class="ms">call</span>Contact for Price</a>
           {% else %}
           <div class="op-price">{{ service.min_price|money2 }}{% if service.has_range %} - {{ service.top_price|money2 }}{% endif %}</div>

@@ -112,19 +112,22 @@
     animated.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* ---------- Counters: count up from 0 every time the stats come into view ---------- */
+  /* ---------- Counters: the real number is already in the page; it counts up from 0 when the stats
+     come into view and always ends on the full number (never left showing 0) ---------- */
   function runCounter(el) {
     if (el._running) return;
     el._running = true;
-    var target = parseInt(String(el.getAttribute("data-target")).replace(/[^\d]/g, ""), 10) || 0;
+    var raw = String(el.getAttribute("data-target") || "");
+    var target = parseInt(raw.replace(/[^\d]/g, ""), 10) || 0;
+    var suffix = (raw.match(/[^\d,.]*$/) || [""])[0];   // keeps a trailing “+” or “ Vedas”
     var start = null, dur = 2600;
     el.classList.remove("counted");
     function step(ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1), eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = Math.floor(target * eased).toLocaleString("en-IN");
+      el.textContent = Math.floor(target * eased).toLocaleString("en-IN") + suffix;
       if (p < 1) requestAnimationFrame(step);
-      else { el.textContent = target.toLocaleString("en-IN"); el.classList.add("counted"); el._running = false; }
+      else { el.textContent = target.toLocaleString("en-IN") + suffix; el.classList.add("counted"); el._running = false; }
     }
     requestAnimationFrame(step);
   }
@@ -132,10 +135,9 @@
   if (counters.length && "IntersectionObserver" in window) {
     var co = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) runCounter(en.target);
-        else if (!en.target._running) { en.target.textContent = "0"; en.target.classList.remove("counted"); }
+        if (en.isIntersecting) { runCounter(en.target); co.unobserve(en.target); }
       });
-    }, { threshold: 0.6 });
+    }, { threshold: 0.3 });
     counters.forEach(function (c) { co.observe(c); });
   } else counters.forEach(runCounter);
 

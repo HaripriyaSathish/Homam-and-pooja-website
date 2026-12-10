@@ -21,7 +21,9 @@ log = logging.getLogger(__name__)
 def smtp_connection(site=None):
     """Mail connection built from the admin's SMTP settings. Without a server/login, mails go to the terminal."""
     site = site or SiteSettings.load()
-    if not (site.smtp_host and site.smtp_username):
+    from django.conf import settings
+    # EMAIL_TO_CONSOLE=True in .env: test bookings print their mails in the server terminal instead of sending them
+    if getattr(settings, "EMAIL_TO_CONSOLE", False) or not (site.smtp_host and site.smtp_username):
         return get_connection("django.core.mail.backends.console.EmailBackend")
     return get_connection(
         "django.core.mail.backends.smtp.EmailBackend",

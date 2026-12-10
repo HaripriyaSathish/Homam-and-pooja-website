@@ -1,6 +1,10 @@
-{% load static %}
+{% load static site_tags %}
 {% comment %} HOME – counters strip. Background: admin → section “Home – Counters”. The mandala (rotating) and the two
-   hanging lamps (glowing) are separate images in static/img so they can animate. {% endcomment %}
+   hanging lamps (glowing) are separate images in static/img so they can animate.
+   Numbers: admin → Page Sections → “Home – Counters” → items → “Number / value” (e.g. 2585 or 2585+).
+   A counter with no number (or 0) is not shown; with none left the whole strip is left out.
+   Untick “Visible” on the section to hide the strip completely. {% endcomment %}
+{% with items=section|counter_items|with_value %}{% if items %}
 <section class="stats-section" {% if section.background_image %}style="--bg:url('{{ section.background_image.url }}')"{% endif %}>
   <img class="stats-mandala" src="{% static 'img/stats-mandala.webp' %}" alt="" aria-hidden="true">
   <img class="stats-lamp left" src="{% static 'img/lamp-hang-left.webp' %}" alt="" aria-hidden="true">
@@ -10,14 +14,17 @@
   <div class="stats-container">
     {% if section.heading %}<h2 class="stats-heading" data-anim="fade-up">{{ section.heading }}</h2>{% endif %}
     <div class="stats-grid">
-      {% for item in section.active_items %}
+      {% for item in items %}
       <div class="stat" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
         <span class="stat-icon"><span class="ms">{{ item.icon|default:'star' }}</span></span>
-        <strong class="counter" data-target="{{ item.value }}">0</strong>
+        {# the real number is in the page; the script only animates it up when it scrolls into view #}
+        <strong class="counter" data-target="{{ item.value }}">{{ item.value }}</strong>
         <span class="stat-label">{{ item.title }}</span>
       </div>
       {% endfor %}
     </div>
+    {% if section.sub_heading %}<p class="stats-note" data-anim="fade-up">{{ section.sub_heading }}</p>{% endif %}
     <div class="stats-orn" data-anim="zoom-in"><i></i><span class="ms">spa</span><i></i></div>
   </div>
 </section>
+{% endif %}{% endwith %}

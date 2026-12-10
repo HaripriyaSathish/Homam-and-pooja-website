@@ -261,7 +261,7 @@ class PageAdmin(admin.ModelAdmin):
     save_on_top = True
     fieldsets = (
         ("Page", {"fields": ("title", "slug", "is_active")}),
-        ("Top Banner", {"fields": ("banner_tag", "banner_title", "banner_highlight", "banner_subtitle",
+        ("Top Banner", {"fields": ("banner_tag", "banner_title", "banner_highlight", "banner_subtitle", ("banner_button_text", "banner_button_link"),
                                    ("banner_image", "banner_preview"), "banner_image_alt")}),
         ("Menu", {"fields": ("menu_title", "show_in_menu", "show_in_footer", "menu_order"), "classes": ("collapse",)}),
         ("SEO (Google search)", {"fields": ("meta_title", "meta_description", "meta_keywords"), "classes": ("collapse",)}),
@@ -532,14 +532,14 @@ class CountryAdmin(admin.ModelAdmin):
 
 @admin.register(City)
 class CityAdmin(admin.ModelAdmin):
-    list_display = ("name", "country", "code", "order", "is_active")
-    list_editable = ("order", "is_active")
-    list_filter = ("country",)
+    list_display = ("name", "country", "code", "in_person_available", "order", "is_active")
+    list_editable = ("in_person_available", "order", "is_active")
+    list_filter = ("country", "in_person_available")
     search_fields = ("name",)
     prepopulated_fields = {"slug": ("name",)}
     filter_horizontal = ("services",)
     fieldsets = (
-        ("Location", {"fields": ("country", "name", "code", "slug", ("order", "is_active"))}),
+        ("Location", {"fields": ("country", "name", "code", "slug", ("order", "is_active"), "in_person_available")}),
         ("Location page content", {"fields": ("banner_image", "heading", "intro", "content")}),
         ("Services shown on this location page", {"fields": ("services",)}),
     )
@@ -552,7 +552,17 @@ class ContactEnquiryAdmin(admin.ModelAdmin):
     list_editable = ("status",)
     list_filter = ("status", "created_at")
     search_fields = ("name", "phone", "email", "pooja_name")
+    actions = ["export_csv"]
     readonly_fields = ("name", "phone", "email", "pooja_name", "preferred_date", "message", "created_at")
+
+    @admin.action(description="Export selected enquiries to Excel (CSV)")
+    def export_csv(self, request, queryset):
+        from .exports import csv_response, local
+        return csv_response("enquiries", ["Received on", "Name", "Phone", "Email", "Pooja / Homam wanted", "Preferred date",
+                                          "Message", "Status", "Your notes"],
+                            ([local(e.created_at), e.name, e.phone, e.email, e.pooja_name,
+                              e.preferred_date.strftime("%d-%m-%Y") if e.preferred_date else "", e.message,
+                              e.get_status_display(), e.admin_notes] for e in queryset.order_by("-created_at")))
     fieldsets = (
         ("Enquiry from website", {"fields": ("name", "phone", "email", "pooja_name", "preferred_date", "message", "created_at")}),
         ("Follow-up", {"fields": ("status", "admin_notes")}),

@@ -224,6 +224,9 @@ class Page(TimeStamped):
     banner_highlight = models.CharField("Banner highlighted words", max_length=120, blank=True,
                                         help_text="Optional words shown in a different colour after the heading.")
     banner_subtitle = models.TextField("Banner sub-text", blank=True)
+    banner_button_text = models.CharField("Banner button text", max_length=60, blank=True,
+                                          help_text="Optional button under the banner text (About Us page), e.g. “Explore Our Homams”.")
+    banner_button_link = models.CharField("Banner button link", max_length=300, blank=True, help_text="e.g. /page/homam/")
     banner_image = models.ImageField("Banner background image", upload_to="banners/", blank=True)
     banner_image_alt = models.CharField("Banner picture description (alt text)", max_length=250, blank=True,
                                         help_text="Describes the banner picture for Google and screen readers.")
@@ -607,6 +610,10 @@ class City(TimeStamped):
     services = models.ManyToManyField("services.Service", blank=True, related_name="cities",
                                       verbose_name="Services available here",
                                       help_text="Leave empty to use the country's services (or ALL services if the country has none ticked). Tick services only to limit this city to them.")
+    in_person_available = models.BooleanField(
+        "In-person (offline) services here", default=False,
+        help_text="Tick only where our priests really perform in person. Unticked = this page lists online services only "
+                  "and says that the rituals are performed by our priests in India and streamed live.")
     order = models.PositiveIntegerField("Position", default=0)
     is_active = models.BooleanField("Visible", default=True)
 
@@ -633,11 +640,16 @@ class City(TimeStamped):
     def available_services(self):
         """City's own ticked services, else the country's ticked services, else every active service."""
         from services.models import Service
+        qs = None
         for chosen in (self.services, self.country.services):
-            qs = chosen.filter(is_active=True)
-            if qs.exists():
-                return qs
-        return Service.objects.filter(is_active=True)
+            if chosen.filter(is_active=True).exists():
+                qs = chosen.filter(is_active=True)
+                break
+        if qs is None:
+            qs = Service.objects.filter(is_active=True)
+        if not self.in_person_available:   # no in-person services claimed where we do not operate
+            qs = qs.filter(online_enabled=True)
+        return qs
 
 
 # ---------------------------------------------------------------- Enquiries

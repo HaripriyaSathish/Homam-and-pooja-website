@@ -7,6 +7,7 @@
       <h1 data-anim="fade-up">{{ page.banner_title|fancy_amp }}{% if page.banner_highlight %} <span class="hl">{{ page.banner_highlight }}</span>{% endif %}</h1>
       <div class="leaf-line leaf-center" data-anim="zoom-in"><i></i><b class="dia"></b>{% if page.slug == "gallery" %}<span class="om-mark">ॐ</span>{% else %}<span class="ms">spa</span>{% endif %}<b class="dia"></b><i></i></div>
       {% if page.banner_subtitle %}<p data-anim="fade-up" data-delay="120">{{ page.banner_subtitle }}</p>{% endif %}
+      {% if page.banner_button_text %}<a href="{{ page.banner_button_link|default:'/services/' }}" class="btn btn-red about-hero-btn" data-anim="fade-up" data-delay="200">{{ page.banner_button_text }} <span class="ms">arrow_forward</span></a>{% endif %}
     </div>
   </div>
   <div class="hero-sparks" aria-hidden="true">{% for i in "123456789012" %}<i></i>{% endfor %}</div>

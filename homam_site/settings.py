@@ -123,6 +123,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # SMTP server, login and password are set in the admin panel (Website Settings → Email (SMTP) Settings).
 # This backend is only the fallback for anything that sends mail without those settings.
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+EMAIL_TO_CONSOLE = env_bool("EMAIL_TO_CONSOLE", False)   # True = never send real mails (testing)
 
 # ---------- Razorpay ----------
 RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID", "")

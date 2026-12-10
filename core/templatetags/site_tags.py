@@ -40,6 +40,25 @@ def inr(value):
 
 
 @register.filter
+def counter_items(section):
+    """Counters for a strip. On any page other than Home, the Home counters come first (same numbers on every page),
+    followed by the strip's own extra counters (e.g. About Us: 50+ priests, 4 Vedas)."""
+    items = list(section.active_items)
+    if section.page.slug != "home":
+        from core.models import SectionItem
+        home = SectionItem.objects.filter(section__page__slug="home", section__layout="stats", is_active=True)
+        items = list(home.order_by("order", "id")) + items
+    return items
+
+
+@register.filter
+def with_value(items):
+    """Counter items that have a real number (empty / 0 → left out)."""
+    import re
+    return [i for i in items if int(re.sub(r"\D", "", i.value or "") or 0) > 0]
+
+
+@register.filter
 def paragraphs(text):
     return [p.strip() for p in (text or "").split("\n\n") if p.strip()]
 

@@ -217,7 +217,7 @@
 .ps-left h2 .gold { color: var(--gold); }
 .ps-left p { font-size: .9rem; opacity: .92; }
 .price-box { display: inline-flex; align-items: center; gap: 16px; border: 1px solid var(--gold); border-radius: 12px; padding: 10px 20px; margin: 4px 0 18px; }
-.price-box span { font-size: .78rem; letter-spacing: 1.5px; }
+.price-box > span { font-size: .78rem; letter-spacing: 1.5px; }
 .price-box strong { font-family: var(--body); font-size: 2rem; color: #fff; }
 .ps-right { position: relative; background: linear-gradient(90deg, #fff8ec 40%, rgba(255,248,236,.2)), var(--img, none) right bottom/contain no-repeat, #fff8ec; padding: 50px 42px; display: flex; flex-direction: column; justify-content: center; }
 .ps-right h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); max-width: 340px; }
@@ -826,8 +826,9 @@
 .pricing-split .ps-left h2 .gold { color: #FBC158; }
 .pricing-split .ps-left p { font-size: 1.24cqw; line-height: 1.47; opacity: 1; margin: 0 0 4.1cqw; max-width: 28cqw; }
 .pricing-split .price-box { width: 27.3cqw; height: 6.2cqw; justify-content: center; gap: 1.6cqw; padding: 0; border: 2px solid #FBC158; border-radius: 1.2cqw; margin: 0 0 1.5cqw; }
-.pricing-split .price-box span { font-size: 1.3cqw; letter-spacing: .1cqw; color: #FBC158; font-weight: 500; }
+.pricing-split .price-box > span { font-size: 1.3cqw; letter-spacing: .1cqw; color: #FBC158; font-weight: 500; }
 .pricing-split .price-box strong { font-size: 3.25cqw; font-weight: 700; color: #FBC158; line-height: 1; }
+.pricing-split .price-box strong .money { font: inherit; letter-spacing: 0; color: inherit; }
 .pricing-split .ps-left .btn { font-size: 1.37cqw; height: 3.25cqw; padding: 0 2cqw; gap: .8cqw; color: #9B0E07; font-weight: 600; background: linear-gradient(180deg, #ffd889, #f6b347); }
 .pricing-split .ps-right { background: #fdf3e2 var(--img, none) center / cover no-repeat; padding: 8.5cqw 0 0 3.1cqw; justify-content: flex-start; }
 .pricing-split .ps-right::before { content: ""; position: absolute; top: 50%; left: -1px; width: 1.1cqw; height: 2.2cqw; transform: translateY(-50%);
@@ -849,7 +850,7 @@
   .pricing-split .ps-tag, .pricing-split .ps-tag.dark { font-size: .72rem; letter-spacing: 1.5px; gap: 6px; } .pricing-split .ps-tag .ms { font-size: 16px; }
   .pricing-split .ps-left h2 { font-size: 2rem; } .pricing-split .ps-left p { font-size: .95rem; max-width: none; margin-bottom: 20px; }
   .pricing-split .price-box { width: auto; height: auto; padding: 12px 20px; gap: 14px; border-radius: 12px; margin-bottom: 16px; }
-  .pricing-split .price-box span { font-size: .8rem; } .pricing-split .price-box strong { font-size: 1.8rem; }
+  .pricing-split .price-box > span { font-size: .8rem; } .pricing-split .price-box strong { font-size: 1.8rem; }
   .pricing-split .ps-left .btn { font-size: .95rem; height: auto; padding: 12px 24px; gap: 8px; }
   .pricing-split .ps-right { padding: 40px 24px 260px; background-position: right bottom; background-size: 160% auto; }
   .pricing-split .ps-right::before { display: none; }

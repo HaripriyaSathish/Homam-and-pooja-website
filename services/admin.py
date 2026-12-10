@@ -69,10 +69,12 @@ class ServiceAdminForm(forms.ModelForm):
 @admin.register(Service)
 class ServiceAdmin(admin.ModelAdmin):
     form = ServiceAdminForm
-    list_display = ("name", "image_thumb", "category", "price_display", "online_enabled", "offline_enabled", "is_featured", "order", "is_active")
-    list_editable = ("online_enabled", "offline_enabled", "is_featured", "order", "is_active")
-    list_filter = ("category", "countries", "online_enabled", "offline_enabled", "is_featured", "is_active")
-    actions = ["turn_online_on", "turn_online_off", "turn_offline_on", "turn_offline_off"]
+    list_display = ("name", "image_thumb", "category", "price_display", "price_confirmed", "price_on_call", "online_enabled",
+                    "offline_enabled", "is_featured", "order", "is_active")
+    list_editable = ("price_confirmed", "price_on_call", "online_enabled", "offline_enabled", "is_featured", "order", "is_active")
+    list_filter = ("price_confirmed", "price_on_call", "category", "countries", "online_enabled", "offline_enabled", "is_featured", "is_active")
+    actions = ["export_prices", "confirm_prices", "unconfirm_prices",
+               "turn_online_on", "turn_online_off", "turn_offline_on", "turn_offline_off"]
     search_fields = ("name", "short_description")
     prepopulated_fields = {"slug": ("name",)}
     inlines = [PackageInline, ServiceImageInline]
@@ -80,9 +82,10 @@ class ServiceAdmin(admin.ModelAdmin):
     save_on_top = True
     fieldsets = (
         ("Service", {"fields": ("name", "slug", "sku", "category", "also_categories", "image", "short_description")}),
-        ("Price", {"fields": (("price", "max_price"), "price_on_call", "price_note"),
-                   "description": "Add price packages at the bottom of this page if the customer should choose an option."}),
-        ("Details", {"fields": ("description", "benefits", "includes", "package_label", "duration", "location_label")}),
+        ("Price", {"fields": (("price", "max_price"), "price_confirmed", "price_on_call", "price_note"),
+                   "description": "Add price packages (e.g. 1 / 2 / 3 Pandits) at the bottom of this page. "
+                                  "The price is shown on the website only when “Price confirmed” is ticked."}),
+        ("Details", {"fields": ("description", "benefits", "ritual_details", "includes", "package_label", "duration", "location_label")}),
         ("Service mode", {"fields": (("online_enabled", "offline_enabled"),),
                           "description": "Switch Online and / or Offline on for this service. Keep at least one on."}),
         ("Display", {"fields": (("is_featured", "is_active", "order"), "show_on_services")}),
@@ -131,6 +134,31 @@ class ServiceAdmin(admin.ModelAdmin):
     @admin.action(description="Switch OFFLINE off for selected services")
     def turn_offline_off(self, request, queryset):
         self._switch(request, queryset, "offline_enabled", False, "Offline switched off")
+
+    @admin.action(description="Export selected services & prices to Excel (CSV)")
+    def export_prices(self, request, queryset):
+        from core.exports import csv_response
+        rows = []
+        for s in queryset.select_related("category").prefetch_related("packages").order_by("category__order", "order", "name"):
+            shown = "On-Call Cost" if s.price_on_call else ("Shown" if s.price_confirmed else "Hidden – Price on Request")
+            pkgs = s.active_packages
+            for p in pkgs or [None]:
+                rows.append([s.category.name if s.category else "", s.name, p.name if p else "(no packages)",
+                             p.price if p else s.price, shown, s.price_note,
+                             "Yes" if s.online_enabled else "No", "Yes" if s.offline_enabled else "No",
+                             "Yes" if s.is_active else "No", request.build_absolute_uri(s.get_absolute_url())])
+        return csv_response("services-prices", ["Category", "Service", "Package / Pandits", "Price (₹)", "On website",
+                                                "Note under price", "Online", "In person", "Visible", "Link"], rows)
+
+    @admin.action(description="Mark selected prices as CONFIRMED (show on website)")
+    def confirm_prices(self, request, queryset):
+        n = queryset.update(price_confirmed=True)
+        self.message_user(request, f"{n} service price(s) are now shown on the website.")
+
+    @admin.action(description="Mark selected prices as NOT confirmed (hide – Price on Request)")
+    def unconfirm_prices(self, request, queryset):
+        n = queryset.update(price_confirmed=False)
+        self.message_user(request, f"{n} service price(s) are now hidden (Price on Request).")
 
     @admin.display(description="Price")
     def price_display(self, obj):

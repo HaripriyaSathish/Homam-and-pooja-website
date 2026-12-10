@@ -1,4 +1,5 @@
-{# ABOUT – “Our Purpose” / “Our Commitment”: text with icon list + image (left or right) #}
+{% comment %} ABOUT – “Our Purpose” / “Serving Devotees Across the World” / “Our Commitment”: text + image (left or right).
+   Items with a short text become cards (e.g. Our Mission / Our Vision / Our Values); items with only a title become a tick-list. {% endcomment %}
 <section class="section checklist-section img-{{ section.image_position }} {% if section.image_position == 'right' %}boxed{% endif %}">
   <div class="container">
     <div class="checklist-grid">
@@ -11,11 +12,24 @@
         <div class="leaf-line" data-anim="fade-down"><i></i><span class="ms">spa</span><i></i></div>
         <h2 data-anim="fade-up">{{ section.heading }}</h2>
         {% for p in section.paragraphs %}<p data-anim="fade-up" data-delay="100">{{ p }}</p>{% endfor %}
-        <ul class="checklist">
-          {% for item in section.active_items %}
+        {% with items=section.active_items %}
+        {% if items and items.0.description %}
+        <div class="purpose-cards">
+          {% for item in items %}
+          <div class="purpose-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter 1 100 %}">
+            <span class="ck-icon"><span class="ms">{{ item.icon|default:'spa' }}</span></span>
+            <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <ul class="checklist{% if items|length > 5 %} two-col{% endif %}">
+          {% for item in items %}
             <li data-anim="fade-left" data-delay="{% widthratio forloop.counter 1 100 %}"><span class="ck-icon"><span class="ms">{{ item.icon|default:'check_circle' }}</span></span>{{ item.title }}</li>
           {% endfor %}
         </ul>
+        {% endif %}
+        {% endwith %}
         {% if section.button_text %}<a href="{{ section.button_link|default:'#' }}" class="btn btn-red" data-anim="fade-up">{{ section.button_text }} <span class="ms">arrow_forward</span></a>{% endif %}
       </div>
     </div>

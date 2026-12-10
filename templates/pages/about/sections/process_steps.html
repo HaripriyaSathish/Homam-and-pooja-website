@@ -1,0 +1,21 @@
+{# ABOUT – “How Your Online Homam & Pooja Works”: numbered gold circles on a thin line, title + text, button #}
+<section class="section how-section">
+  <div class="container container-wide">
+    <div class="principles-title" data-anim="fade-up">
+      <div class="leaf-line leaf-center"><i></i><span class="ms">spa</span><i></i></div>
+      <h2>{{ section.heading }}</h2>
+      {% if section.sub_heading %}<p>{{ section.sub_heading }}</p>{% endif %}
+      {% for p in section.paragraphs %}<p>{{ p }}</p>{% endfor %}
+    </div>
+    <ol class="how-steps" data-anim="steps">
+      {% for item in section.active_items %}
+      <li class="how-step" style="--i:{{ forloop.counter0 }}">
+        <b class="how-no">{{ forloop.counter }}</b>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% if section.button_text %}<div class="text-center" data-anim="fade-up"><a href="{{ section.button_link|default:'/services/' }}" class="btn btn-red">{{ section.button_text }} <span class="ms">arrow_forward</span></a></div>{% endif %}
+  </div>
+</section>

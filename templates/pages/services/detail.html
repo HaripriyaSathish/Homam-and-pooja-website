@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 {# SERVICE DETAIL – everything comes from admin → Services: photo (+ extra photos), SKU, category, price packages
-   (shown in the dropdown), full description (“About This …” box) and key benefits (“icon | text” per line). #}
+   (shown in the dropdown and the Pandit options table), full description (“About This …” box), key benefits
+   (“icon | text” per line = Purpose & Benefits), ritual details, what is included.
+   Prices show only when “Price confirmed” is ticked (and On-Call Cost is not). #}
 {% load static site_tags %}
 {% block title %}{{ service.meta_title|default:service.name }}{% if not service.meta_title %} | {{ site.site_name }}{% endif %}{% endblock %}
 {% block meta_keywords %}{{ service.meta_keywords|default:site.meta_keywords }}{% endblock %}
 {% block meta_description %}{{ service.meta_description|default:service.short_description }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.0">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.1">{% endblock %}
 {% block content %}
+  {% with kind_label=service.kind|title %}
   <section class="section svc-detail">
     <div class="svc-wrap svc-top">
       <div class="svc-media" data-anim="fade-left">
@@ -23,14 +26,19 @@
         <h1>{{ service.name }}</h1>
         <p class="svc-meta">SKU: {{ service.display_sku }}</p>
         {% if service.category %}<p class="svc-meta">Category: <a href="{{ service.category.get_absolute_url }}">{{ service.category.name }}</a></p>{% endif %}
+        <p class="svc-meta svc-modes">
+          {% if service.online_enabled %}<span class="svc-mode"><span class="ms">smart_display</span>Online – watch live from anywhere</span>{% endif %}
+          {% if service.offline_enabled %}<span class="svc-mode"><span class="ms">temple_hindu</span>In person</span>{% endif %}
+          {% if service.duration %}<span class="svc-mode"><span class="ms">schedule</span>{{ service.duration }}</span>{% endif %}
+        </p>
         <div class="svc-om"><i></i><span>ॐ</span><i></i></div>
-        {% if service.price_on_call %}
-        <div class="svc-price svc-price-call" id="productPrice">On-Call Cost <small>Contact for Pricing</small></div>
+        {% if service.price_hidden %}
+        <div class="svc-price svc-price-call" id="productPrice">{% if service.price_on_call %}On-Call Cost{% else %}Price on Request{% endif %} <small>Contact for Pricing</small></div>
         {% if service.price_note %}<p class="svc-price-note"><span class="ms">verified</span>{{ service.price_note }}</p>{% endif %}
         <p class="svc-call-text">The cost depends on your requirements, venue and the number of Pandits. Call or WhatsApp us and our team will share the exact cost.</p>
         <div class="svc-call-btns">
+          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I would like to know the cost of '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms">chat</span> WhatsApp</a>{% endif %}
           {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="btn-book-now"><span class="ms">call</span> Call for Price</a>{% endif %}
-          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello, I would like to know the cost of '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms">chat</span> WhatsApp</a>{% endif %}
           <a href="{% url 'core:contact' %}" class="btn-book-now btn-outline"><span class="ms">mail</span> Send Enquiry</a>
         </div>
         {% else %}
@@ -54,7 +62,10 @@
             <div class="svc-total"><strong>Total:</strong> <span id="svcTotal">{{ service.min_price|money }}</span></div>
           {% endif %}
           {% endwith %}
-          <button type="submit" name="buy_now" value="1" class="btn-book-now">Book Now <span class="ms">arrow_forward</span></button>
+          <div class="svc-call-btns">
+            <button type="submit" name="buy_now" value="1" class="btn-book-now">Book Now <span class="ms">arrow_forward</span></button>
+            {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I would like to book '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa js-wa-book" data-service="{{ service.name }}"><span class="ms">chat</span> Book on WhatsApp</a>{% endif %}
+          </div>
         </form>
         {% endif %}
       </div>
@@ -62,12 +73,12 @@
 
     <div class="svc-wrap svc-boxes">
       <div class="svc-box svc-about" data-anim="fade-up">
-        <span class="svc-ribbon">About This {% if "Homam" in service.name %}Homam{% elif "Pooja" in service.name or "Puja" in service.name %}Pooja{% else %}Service{% endif %}</span>
+        <span class="svc-ribbon">About This {{ kind_label }}</span>
         {% for p in service.paragraphs %}<p>{{ p }}</p>{% empty %}<p>{{ service.short_description }}</p>{% endfor %}
       </div>
       {% if service.benefit_items %}
       <div class="svc-box svc-benefits" data-anim="fade-up" data-delay="120">
-        <span class="svc-ribbon">Key Benefits</span>
+        <span class="svc-ribbon">Purpose &amp; Benefits</span>
         <div class="benefit-list">
           {% for icon, text in service.benefit_items %}
           <div class="benefit"><span class="b-icon"><span class="ms">{{ icon }}</span></span><span class="b-text">{{ text }}</span></div>
@@ -76,7 +87,70 @@
       </div>
       {% endif %}
     </div>
+
+    <div class="svc-wrap svc-boxes svc-boxes-2">
+      <div class="svc-box svc-steps-box" data-anim="fade-up">
+        <span class="svc-ribbon">Ritual Details</span>
+        <ol class="svc-steps">
+          {% for step in service.ritual_steps %}<li>{{ step }}</li>{% endfor %}
+        </ol>
+      </div>
+      <div class="svc-box svc-includes-box" data-anim="fade-up" data-delay="120">
+        <span class="svc-ribbon">Package Inclusions</span>
+        <ul class="svc-includes">
+          {% for item in service.inclusion_list %}<li><span class="ms">check_circle</span>{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc-wrap svc-boxes svc-boxes-2">
+      <div class="svc-box svc-pandits-box" data-anim="fade-up">
+        <span class="svc-ribbon">Pandit Options &amp; Pricing</span>
+        {% with pkgs=service.active_packages %}
+        {% if service.price_hidden %}
+          {% if pkgs %}
+          <ul class="svc-includes">{% for pk in pkgs %}<li><span class="ms">person</span>{{ pk.name }}{% if pk.description %} – {{ pk.description }}{% endif %}</li>{% endfor %}</ul>
+          {% endif %}
+          <p class="svc-small">{% if service.price_on_call %}On-Call Cost{% else %}Price on request{% endif %} – the cost depends on the number of Pandits and your requirements. Call or WhatsApp us for the exact cost.</p>
+        {% elif pkgs %}
+          <table class="svc-price-table">
+            <thead><tr><th>{{ service.package_label|default:"Package" }}</th><th>Price</th></tr></thead>
+            <tbody>{% for pk in pkgs %}<tr><td>{{ pk.name }}{% if pk.description %}<small>{{ pk.description }}</small>{% endif %}</td><td>{{ pk.price|money }}</td></tr>{% endfor %}</tbody>
+          </table>
+          {% if service.price_note %}<p class="svc-small">{{ service.price_note }}</p>{% endif %}
+        {% else %}
+          <table class="svc-price-table"><tbody><tr><td>{{ service.name }}</td><td>{{ service.min_price|money }}</td></tr></tbody></table>
+        {% endif %}
+        {% endwith %}
+      </div>
+      {% if service.online_enabled %}
+      <div class="svc-box svc-online-box" data-anim="fade-up" data-delay="120">
+        <span class="svc-ribbon">How Online Participation Works</span>
+        <ol class="svc-online-steps">
+          {% for icon, title, text in online_steps %}
+          <li><span class="b-icon"><span class="ms">{{ icon }}</span></span><div><strong>{{ title }}</strong><span>{{ text }}</span></div></li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% else %}
+      <div class="svc-box svc-online-box" data-anim="fade-up" data-delay="120">
+        <span class="svc-ribbon">How to Book</span>
+        <p class="svc-small">This {{ kind_label|lower }} is performed in person by our Shastrigal. Call or WhatsApp us with your date, place and requirements, and our team will confirm the arrangements and cost.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if site.whatsapp_number %}
+    <div class="svc-wrap svc-wa-strip" data-anim="fade-up">
+      <div>
+        <h2>Book {{ service.name }} on WhatsApp</h2>
+        <p>Message us with your preferred date and the number of Pandits – our team will reply with the details{% if service.online_enabled %} and the live video link{% endif %}.</p>
+      </div>
+      <a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I would like to book '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms">chat</span> Book on WhatsApp</a>
+    </div>
+    {% endif %}
   </section>
+  {% endwith %}
 {% endblock %}
 
 {% block extra_js %}
@@ -85,6 +159,7 @@
     var sel = document.getElementById("pkgSelect"), total = document.getElementById("svcTotal"), price = document.getElementById("productPrice");
     if (!sel) return;
     var initial = price.innerHTML;
+    var wa = document.querySelector(".js-wa-book"), waBase = wa && wa.href;
     function money(v) {
       return '<span class="money" data-inr="' + v + '">₹' + Math.round(Number(v)).toLocaleString("en-IN") + "</span>";
     }
@@ -94,6 +169,8 @@
       price.innerHTML = p ? money(p) : initial;
       if (window.HPMoney) { window.HPMoney.render(total); window.HPMoney.render(price); }
       price.animate([{ transform: "scale(1.08)" }, { transform: "scale(1)" }], 300);
+      // the WhatsApp message also names the chosen package
+      if (wa) wa.href = waBase + (p ? encodeURIComponent(" – " + opt.text.trim()) : "");
     });
   })();
 </script>

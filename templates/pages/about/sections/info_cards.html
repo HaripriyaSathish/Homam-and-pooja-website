@@ -1,4 +1,4 @@
-{# ABOUT – “Our Vedic Principles”: 4 photo cards with title band #}
+{# ABOUT – “Our Vedic Principles”: 4 photo cards with title + short text #}
 <section class="section principles-section">
   <div class="container container-wide">
     <div class="principles-title" data-anim="fade-up">
@@ -12,6 +12,7 @@
         <div class="principle-img">{% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }}" loading="lazy">{% endif %}</div>
         <div class="principle-body">
           <h3>{{ item.title }}</h3>
+          {% if item.description %}<p>{{ item.description }}</p>{% endif %}
         </div>
       </article>
       {% endfor %}

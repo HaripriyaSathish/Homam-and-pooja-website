@@ -85,7 +85,7 @@ def location_detail(request, slug):
     return service_listing(request, services, page=get_page("locations", "Locations"), extra={
         "city": city,
         "banner_url": banner.url if banner else "",
-        "banner_title": city.heading or f"Services in {city.name}",
+        "banner_title": city.heading or (f"Services in {city.name}" if city.in_person_available else f"Online Homam & Pooja in {city.name}"),
         "banner_crumbs": [("Locations", reverse("core:locations")), (city.name, "")],
     })
 

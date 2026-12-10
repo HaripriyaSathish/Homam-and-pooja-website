@@ -2,10 +2,32 @@
 {# SERVICES PAGE – services & categories: admin → Services & Prices #}
 {% load static site_tags %}
 {% block body_class %}page-services{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.0">{% endblock %}
+{% block title %}{% if city %}{% if city.heading %}{{ city.heading }}{% elif city.in_person_available %}Homam & Pooja Services in {{ city.name }}{% else %}Online Homam & Pooja for Devotees in {{ city.name }}{% endif %} | {{ site.site_name }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block meta_description %}{% if city %}{% if city.in_person_available %}Book Vedic Homam and Pooja in {{ city.name }}, {{ city.country.name }} – in person or online live with experienced Shastrigal.{% else %}Online Vedic Homam and Pooja for devotees in {{ city.name }}, {{ city.country.name }} – performed by our priests in India and streamed live to you, with Sankalpam in your family's name.{% endif %}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.1">{% endblock %}
 {% block content %}
   {% if city %}
-    {% include "includes/page_banner.html" with title=banner_title crumbs=banner_crumbs show_crumbs=True subtitle=city.intro|default:page.banner_subtitle %}
+    {% include "includes/page_banner.html" with title=banner_title crumbs=banner_crumbs show_crumbs=True subtitle=page.banner_subtitle %}
+    {# city text (admin → Locations – Cities & States) + what we really offer there #}
+    <section class="section city-info">
+      <div class="container city-info-grid">
+        <div class="city-info-text" data-anim="fade-up">
+          {% for p in city.intro|paragraphs %}<p class="lead">{{ p }}</p>{% endfor %}
+          {% for p in city.content|paragraphs %}<p>{{ p }}</p>{% endfor %}
+        </div>
+        <aside class="city-info-note" data-anim="fade-up" data-delay="100">
+          {% if city.in_person_available %}
+          <h2><span class="ms">temple_hindu</span>In person &amp; online</h2>
+          <p>Our Shastrigal perform Homam and Pooja in person in {{ city.name }}, and every online service is also available live.</p>
+          {% else %}
+          <h2><span class="ms">public</span>Online service</h2>
+          <p>We do not have priests based in {{ city.name }}. Your Homam or Pooja is performed by our Shastrigal in India and streamed live to you, with the Sankalpam in your family's name, gotram and nakshatram.</p>
+          <p>Below are the services you can book online from {{ city.country.name }}.</p>
+          {% endif %}
+          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I am in '|urlencode }}{{ city.name|urlencode }}{{ ' and would like to book a Homam / Pooja.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-red btn-sm"><span class="ms">chat</span>Ask on WhatsApp</a>{% endif %}
+        </aside>
+      </div>
+    </section>
   {% else %}
     {% include "includes/page_banner.html" with crumbs=None show_crumbs=True %}
   {% endif %}

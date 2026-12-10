@@ -24,7 +24,7 @@ class BookingAdmin(admin.ModelAdmin):
     list_filter = ("payment_status", "status", "mode", "created_at")
     search_fields = ("booking_id", "full_name", "email", "phone", "razorpay_payment_id", "chosen_location")
     inlines = [BookingItemInline]
-    actions = ["check_with_razorpay", "resend_confirmation"]
+    actions = ["export_csv", "check_with_razorpay", "resend_confirmation"]
     readonly_fields = ("booking_id", "subtotal", "additional_charges", "total", "payment_status",
                        "razorpay_order_id", "razorpay_payment_id", "razorpay_signature", "paid_at",
                        "confirmation_email_sent", "invoice_number", "invoice_date", "invoice_link", "created_at", "updated_at")
@@ -61,6 +61,22 @@ class BookingAdmin(admin.ModelAdmin):
     def payment_badge(self, obj):
         colors = {"paid": "#1e7e34", "pending": "#b8860b", "failed": "#b02a37", "refunded": "#555"}
         return format_html('<b style="color:{}">{}</b>', colors.get(obj.payment_status, "#333"), obj.get_payment_status_display())
+
+    @admin.action(description="Export selected bookings to Excel (CSV)")
+    def export_csv(self, request, queryset):
+        from core.exports import csv_response, local
+        header = ["Booking number", "Booked on", "Name", "Email", "Phone", "Country", "City", "Address", "Location chosen",
+                  "Services (package × qty)", "Online / Offline", "Preferred date", "Gotram", "Nakshatram", "Rasi",
+                  "Names for sankalpam", "Special instructions", "Subtotal (₹)", "Additional charges (₹)", "Total (₹)",
+                  "Payment", "Paid on", "Razorpay payment ID", "Booking status", "Invoice number", "Your notes"]
+        rows = ([b.booking_id, local(b.created_at), b.full_name, b.email, b.phone, b.country, b.city, b.address, b.chosen_location,
+                 "; ".join(f"{i.service_name}{' – ' + i.package_name if i.package_name else ''} × {i.quantity}" for i in b.items.all()),
+                 b.get_mode_display(), b.preferred_date.strftime("%d-%m-%Y") if b.preferred_date else "",
+                 b.gotra, b.nakshatra, b.rashi, b.participant_names, b.notes, b.subtotal, b.additional_charges, b.total,
+                 b.get_payment_status_display(), local(b.paid_at), b.razorpay_payment_id, b.get_status_display(),
+                 b.invoice_number, b.admin_notes]
+                for b in queryset.prefetch_related("items").order_by("-created_at"))
+        return csv_response("bookings", header, rows)
 
     @admin.action(description="Check payment with Razorpay (for pending / failed bookings)")
     def check_with_razorpay(self, request, queryset):

@@ -54,7 +54,10 @@ class Service(models.Model):
     benefits = models.TextField("Key benefits", blank=True,
                                 help_text="One benefit per line. Optional icon first, e.g. “spa | Remove Obstacles” "
                                           "(icon names from fonts.google.com/icons).")
-    includes = models.TextField("What is included", blank=True, help_text="One item per line.")
+    includes = models.TextField("What is included", blank=True,
+                                help_text="One item per line. Empty = the standard list (Sankalpam, Pooja Samagri, Pandit Dakshina…).")
+    ritual_details = models.TextField("Ritual details (steps)", blank=True,
+                                      help_text="One step per line, in order. Empty = the standard steps for a Homam / Japam / Pooja.")
 
     price = models.DecimalField("Starting price (₹)", max_digits=10, decimal_places=2,
                                 validators=[min_price_rule], help_text="Minimum ₹11,000. Used when no packages are added below.")
@@ -73,6 +76,10 @@ class Service(models.Model):
     price_on_call = models.BooleanField("On-Call Cost (no fixed price)", default=False,
                                         help_text="Tick to show “On-Call Cost – Contact for Pricing” instead of a price. "
                                                   "Customers call / WhatsApp / send an enquiry instead of adding it to the cart.")
+    price_confirmed = models.BooleanField(
+        "Price confirmed – show it on the website", default=False,
+        help_text="Only confirmed prices are published. Unticked = the price and packages stay saved here, but the website "
+                  "shows “Contact for Pricing” with Call / WhatsApp buttons and the service cannot be added to the cart.")
     price_note = models.CharField("Note under the price", max_length=300, blank=True,
                                   help_text="e.g. Pooja Samagri & Pandit Dakshina included.")
     package_label = models.CharField("Package dropdown title", max_length=60, blank=True, default="Number Of Pandits",
@@ -129,6 +136,32 @@ class Service(models.Model):
 
     def get_absolute_url(self):
         return reverse("services:detail", args=[self.slug])
+
+    @property
+    def price_hidden(self):
+        """No price on the website: “On-Call Cost” services, and prices not yet confirmed."""
+        return self.price_on_call or not self.price_confirmed
+
+    @property
+    def kind(self):
+        """homam / japam / pooja – picks the standard ritual steps and the “About This …” label."""
+        text = f"{self.name} {self.category.name if self.category else ''}".lower()
+        if "japam" in text or "parayanam" in text:
+            return "japam"
+        if "homam" in text or "havan" in text:
+            return "homam"
+        return "pooja"
+
+    @property
+    def ritual_steps(self):
+        from .content import RITUAL_STEPS
+        own = [b.strip() for b in self.ritual_details.splitlines() if b.strip()]
+        return own or RITUAL_STEPS[self.kind]
+
+    @property
+    def inclusion_list(self):
+        from .content import STANDARD_INCLUDES
+        return self.include_list or STANDARD_INCLUDES
 
     @property
     def active_packages(self):

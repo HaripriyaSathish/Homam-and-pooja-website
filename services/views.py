@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, render
 
 from core.views import get_page
 
+from .content import ONLINE_STEPS
 from .models import Service, ServiceCategory
 
 SORTS = {
@@ -90,6 +91,7 @@ def service_detail(request, slug):
     related = Service.objects.filter(is_active=True, category=service.category).exclude(pk=service.pk).prefetch_related("packages")[:3]
     return render(request, "pages/services/detail.html", {
         "page": get_page("services", "Services"), "service": service, "related": related,
+        "online_steps": ONLINE_STEPS,
     })
 
 
