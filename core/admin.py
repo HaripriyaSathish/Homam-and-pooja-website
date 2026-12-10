@@ -128,12 +128,16 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         if not to:
             messages.error(request, "Add a “Send new-booking alerts to” address (or an email on your admin user) first.")
             return back
+        from django.conf import settings as dj_settings
+        via = "Brevo API" if getattr(dj_settings, "BREVO_API_KEY", "") else f"SMTP ({site.smtp_host or 'not set'})"
         try:
             send_test_email(to, site)
         except Exception as exc:
-            messages.error(request, f"Test email failed: {exc}")
+            messages.error(request, f"Test email failed (sent via {via}): {exc}")
         else:
-            if site.smtp_host and site.smtp_username:
+            if via == "Brevo API":
+                messages.success(request, f"Test email sent to {to} through Brevo. Check the inbox (and spam folder).")
+            elif site.smtp_host and site.smtp_username:
                 messages.success(request, f"Test email sent to {to}. Check the inbox (and spam folder).")
             else:
                 messages.warning(request, "SMTP is not set up, so the test email was only printed in the server terminal.")
