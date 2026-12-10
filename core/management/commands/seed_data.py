@@ -252,7 +252,7 @@ class Command(BaseCommand):
         s.footer_credit = "Powered by Devotion & Tradition"
         s.google_rating_label = "EXCELLENT"
         s.google_review_count = 30
-        s.booking_notification_email = "sesha.sathya@gmail.com"
+        s.booking_notification_email = "shastrigal.poojaservice@gmail.com"
         s.additional_charges = Decimal("0")
         s.meta_description = "Book authentic Vedic Homam and Pooja services online and in person with experienced priests."
         s.save()
