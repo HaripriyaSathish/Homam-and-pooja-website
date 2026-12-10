@@ -124,6 +124,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # This backend is only the fallback for anything that sends mail without those settings.
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 EMAIL_TO_CONSOLE = env_bool("EMAIL_TO_CONSOLE", False)   # True = never send real mails (testing)
+# Render only: set BREVO_API_KEY in Render → Environment and all emails go through Brevo's API (Render blocks
+# SMTP ports). Leave it out of the local .env – locally the admin panel's SMTP settings are used.
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "")
+SITE_URL = os.getenv("SITE_URL", "")   # optional; on Render RENDER_EXTERNAL_URL is used for the email logo
 
 # ---------- Razorpay ----------
 RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID", "")

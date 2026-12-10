@@ -5,6 +5,7 @@ from django.templatetags.static import static as static_url
 from django.urls import include, path
 from django.views.generic import RedirectView
 
+from bookings.emails import email_logo_png
 from services import views as services_views
 
 admin.site.site_header = "Homam & Pooja Services – Admin"
@@ -13,6 +14,7 @@ admin.site.index_title = "Manage your website"
 
 urlpatterns = [
     path("favicon.ico", RedirectView.as_view(url=static_url("img/favicon/favicon.ico"), permanent=True)),
+    path("email-logo.png", email_logo_png, name="email_logo"),
     path("admin/", admin.site.urls),
     path("services/", include("services.urls")),
     path("online-pooja/", services_views.online_pooja, name="online_pooja"),

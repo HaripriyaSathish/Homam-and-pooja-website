@@ -23,7 +23,12 @@ def smtp_connection(site=None):
     site = site or SiteSettings.load()
     from django.conf import settings
     # EMAIL_TO_CONSOLE=True in .env: test bookings print their mails in the server terminal instead of sending them
-    if getattr(settings, "EMAIL_TO_CONSOLE", False) or not (site.smtp_host and site.smtp_username):
+    if getattr(settings, "EMAIL_TO_CONSOLE", False):
+        return get_connection("django.core.mail.backends.console.EmailBackend")
+    # Render: BREVO_API_KEY set in its Environment → send through Brevo's web API (Render blocks SMTP ports)
+    if getattr(settings, "BREVO_API_KEY", ""):
+        return get_connection("core.brevo.BrevoAPIBackend")
+    if not (site.smtp_host and site.smtp_username):
         return get_connection("django.core.mail.backends.console.EmailBackend")
     return get_connection(
         "django.core.mail.backends.smtp.EmailBackend",
@@ -151,3 +156,16 @@ def send_enquiry_email(enquiry):
               {"enquiry": enquiry, "site": site}, [site.alert_email], reply_to=[enquiry.email], site=site)
     except Exception:
         log.exception("Enquiry email failed")
+
+
+def email_logo_png(request):
+    """/email-logo.png – the site logo as PNG, for emails sent through Brevo's API (they link the logo instead of
+    embedding it, and Outlook cannot show WebP)."""
+    from django.http import Http404, HttpResponse
+    site = SiteSettings.load()
+    if not site.logo:
+        raise Http404
+    path = site.logo.path
+    response = HttpResponse(_logo_png(path, os.path.getmtime(path)), content_type="image/png")
+    response["Cache-Control"] = "public, max-age=86400"
+    return response
