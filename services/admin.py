@@ -81,7 +81,7 @@ class ServiceAdmin(admin.ModelAdmin):
     filter_horizontal = ("also_categories",)
     save_on_top = True
     fieldsets = (
-        ("Service", {"fields": ("name", "slug", "sku", "category", "also_categories", "image", "short_description")}),
+        ("Service", {"fields": ("name", "slug", "sku", "category", "also_categories", "image", "card_crop", "short_description")}),
         ("Price", {"fields": (("price", "max_price"), "price_confirmed", "price_on_call", "price_note"),
                    "description": "Add price packages (e.g. 1 / 2 / 3 Pandits) at the bottom of this page. "
                                   "The price is shown on the website only when “Price confirmed” is ticked."}),

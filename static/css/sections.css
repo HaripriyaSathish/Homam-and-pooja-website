@@ -1116,3 +1116,9 @@
 .pricing-split .ps-right { padding-top: 5.4cqw; }
 .pricing-split .ps-right .ps-orn { margin-bottom: 1.6cqw; }
 @media (max-width: 900px) { .pricing-split .ps-right p { font-size: .95rem; max-width: none; } .pricing-split .ps-right { padding-top: 40px; } }
+
+/* service card photo: shows the automatically chosen window so the deity / ritual sits in the centre */
+.service-img img.is-framed { position: absolute; max-width: none; object-fit: fill; }
+/* fewer than three cards: keep them centred instead of stuck to the left */
+.service-grid:has(> :only-child) { grid-template-columns: minmax(0, 400px); justify-content: center; }
+.service-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 400px)); justify-content: center; }

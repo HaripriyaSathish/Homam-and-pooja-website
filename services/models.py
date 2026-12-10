@@ -49,6 +49,9 @@ class Service(models.Model):
     category = models.ForeignKey(ServiceCategory, on_delete=models.SET_NULL, null=True, blank=True,
                                  related_name="services", verbose_name="Category")
     image = models.ImageField("Main image", upload_to="services/")
+    card_crop = models.CharField("Card photo window (automatic)", max_length=60, blank=True,
+                                 help_text="Filled automatically when the main image is uploaded, so the deity / ritual sits in the "
+                                           "centre of the service card. Clear it and save to work it out again.")
     short_description = models.CharField("Short description (on cards & cart)", max_length=300, blank=True)
     description = models.TextField("Full description", blank=True, help_text="Press Enter twice for a new paragraph.")
     benefits = models.TextField("Key benefits", blank=True,
@@ -120,7 +123,36 @@ class Service(models.Model):
                 slug, n = f"{base}-{n}", n + 1
             self.slug = slug
         self.mode = self.mode_from_switches()
+        if self.image and (not self.card_crop or self._image_changed()):
+            self.card_crop = self.work_out_card_crop()
         super().save(*args, **kwargs)
+
+    def _image_changed(self):
+        if not self.pk:
+            return True
+        old = Service.objects.filter(pk=self.pk).values_list("image", flat=True).first()
+        return old != self.image.name
+
+    def work_out_card_crop(self):
+        from .focus import find_crop
+        try:
+            self.image.open("rb")
+            self.image.seek(0)
+            return ",".join(str(v) for v in find_crop(self.image))
+        except Exception:
+            return ""
+
+    @property
+    def card_img_style(self):
+        """CSS that shows the chosen 1.8 : 1 window of the photo inside the card frame."""
+        try:
+            left, top, w, h = (float(v) for v in self.card_crop.split(","))
+        except (ValueError, AttributeError):
+            return ""
+        if w <= 0 or h <= 0:
+            return ""
+        return (f"width:{100 / w:.2f}%;height:{100 / h:.2f}%;left:{-left / w * 100:.2f}%;top:{-top / h * 100:.2f}%;"
+                f"transform-origin:{(left + w / 2) * 100:.1f}% {(top + h / 2) * 100:.1f}%")
 
     def mode_from_switches(self):
         if self.online_enabled and self.offline_enabled:
