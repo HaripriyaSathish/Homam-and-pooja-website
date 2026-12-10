@@ -41,7 +41,7 @@
 
       <div class="shop-main">
         <div class="shop-bar" data-anim="fade-down">
-          <h2>{{ selected_names|join:", "|default:"All Services" }} <small>({{ total }} Products)</small></h2>
+          <h2>{{ selected_names|join:", "|default:"All Services" }} <small>({{ total }} Services)</small></h2>
           <label class="sort">Sort By
             <select name="sort" class="js-dropdown" form="filterForm" onchange="this.form.submit()">
               {% for val, label in sorts %}<option value="{{ val }}" {% if sort == val %}selected{% endif %}>{{ label }}</option>{% endfor %}

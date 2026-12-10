@@ -440,7 +440,7 @@ class Command(BaseCommand):
                                             "methods to conduct Homam, Pooja and other sacred ceremonies."}])
         self.section(home, 8, "videos", "Home – Videos", heading="Watch Our Pooja & Homam Videos",
                      sub_heading="Explore our traditional Vedic rituals and spiritual ceremonies through videos.",
-                     button_text="Watch More on YouTube", button_link="https://www.youtube.com/")
+                     button_text="Watch More on YouTube", button_link="https://www.youtube.com/@HomamPoojaService")
         self.section(home, 9, "reviews", "Home – Google Reviews", heading="Our Google Reviews")
         self.section(home, 10, "cta_banner", "Home – Need Help", heading="Need Help With Homam or Pooja?",
                      description="Connect with our experienced team to know more about our Homam and Pooja services.",
