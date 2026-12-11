@@ -68,8 +68,34 @@ def gallery(request):
 
 
 def locations(request):
-    countries = Country.objects.filter(is_active=True).prefetch_related("cities")
-    return render_page(request, "pages/locations/index.html", "locations", "Locations", {"countries": countries})
+    """Every block on this page is a Page Section (loc_* designs); this only hands them the location data."""
+    countries = list(Country.objects.filter(is_active=True).prefetch_related("cities"))
+    home, regions, total = None, [], 0
+    for country in countries:
+        country.active_cities = [c for c in country.cities.all() if c.is_active]
+        total += len(country.active_cities)
+        if not home:
+            home = next((c for c in country.active_cities if c.in_person_available), None)
+        if country.map_longitude is not None and country.map_latitude is not None:
+            regions.append(country)
+    # globe pins (banner globe + pointing globe): one per region with a map pin; the home-base region is the hub
+    globe_pins = [{"id": c.pk, "name": c.name, "lon": c.map_longitude, "lat": c.map_latitude,
+                   "hub": bool(home and c.pk == home.country_id), "count": len(c.active_cities),
+                   "cities": " · ".join(x.name for x in c.active_cities)} for c in regions]
+
+    page_sections = list(get_page("locations", "Locations").active_sections)
+    services = next((s for s in page_sections if s.layout == "loc_services"), None)
+    return render_page(request, "pages/locations/index.html", "locations", "Locations", {
+        "sections": page_sections,
+        "countries": countries,
+        "regions": regions,
+        "globe_pins": globe_pins,
+        "home_city": home,
+        "loc_counts": {"regions": len(countries), "locations": total,
+                       "services": len(services.active_items) if services else 0},
+        "upcoming_events": Event.objects.filter(is_active=True),
+        "show_whatsapp_cta": True,
+    })
 
 
 def location_detail(request, slug):

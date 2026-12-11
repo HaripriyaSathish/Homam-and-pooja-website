@@ -1,0 +1,48 @@
+{% comment %} LOCATIONS – time zones. Items = table rows (title = places, short text = standard time, value = summer time).
+   Sub heading = note, extra text = pre-filled IST time. Finder cities: admin → Locations – Cities (time zone). {% endcomment %}
+<section class="section loc-tz" id="time-zones">
+  <div class="container">
+    {% include "pages/locations/sections/_head.html" %}
+    <div class="loc-tz-grid">
+      <div class="loc-tz-tool" data-anim="fade-left">
+        <div class="loc-tz-clock" aria-hidden="true">
+          <div class="dial"><i class="h"></i><i class="m"></i><i class="s"></i>{% for n in "123456789012" %}<b style="--n:{{ forloop.counter }}"></b>{% endfor %}</div>
+        </div>
+        <h3>Ritual time in your city</h3>
+        <div class="loc-tz-fields">
+          <label><span>Choose your city</span>
+            <select id="tzCity">
+              {% for country in countries %}<optgroup label="{{ country.name }}">{% for city in country.active_cities %}{% if city.time_zone %}<option value="{{ city.time_zone }}" data-name="{{ city.name }}">{{ city.name }}</option>{% endif %}{% endfor %}</optgroup>{% endfor %}
+            </select>
+          </label>
+          <label><span>Ritual date</span><input id="tzDate" type="date"></label>
+          <label><span>Time in India (IST)</span><input id="tzTime" type="time" value="{{ section.extra_text|default:'07:00' }}" step="900"></label>
+        </div>
+        <div class="loc-tz-result" aria-live="polite">
+          <span class="tz-label">Your local time</span>
+          <b id="tzOut">–</b>
+          <span id="tzDiff" class="tz-diff"></span>
+        </div>
+        <div class="loc-tz-live">
+          <span class="tz-label"><i class="loc-dot"></i>Live right now</span>
+          <ul>{% for country in countries %}{% for city in country.active_cities %}{% if forloop.first and city.time_zone %}<li><b>{{ country.name }}</b><time data-clock-tz="{{ city.time_zone }}">--:--</time></li>{% endif %}{% endfor %}{% endfor %}</ul>
+        </div>
+        {% if section.sub_heading %}<p class="loc-tz-note"><span class="ms">info</span>{{ section.sub_heading }}</p>{% endif %}
+      </div>
+      {% if section.active_items %}
+      <div class="loc-tz-table-wrap" data-anim="fade-right">
+        <table class="loc-tz-table">
+          <caption class="sr-only">Time difference from India Standard Time</caption>
+          <thead><tr><th scope="col">Location</th><th scope="col">Compared with India (IST), standard time</th><th scope="col">In local summer time</th></tr></thead>
+          <tbody>{% for item in section.active_items %}<tr><th scope="row">{{ item.title }}</th><td>{{ item.description }}</td><td>{{ item.value }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="loc-ticker" aria-hidden="true">
+    <div class="loc-ticker-track">
+      {% for pass in "12" %}{% for country in countries %}{% for city in country.active_cities %}{% if city.time_zone and forloop.counter <= 2 %}<span><i class="ms">schedule</i><b>{{ city.name }}</b><time data-clock-tz="{{ city.time_zone }}">--:--</time></span>{% endif %}{% endfor %}{% endfor %}{% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+{% load static %}
+{# LOCATIONS – contact panel. Phones / WhatsApp / email / address: admin → Website Settings. Extra text = address label. #}
+<section class="section loc-talk">
+  <div class="container">
+    <div class="loc-talk-box" data-anim="zoom-in">
+      <img class="loc-talk-mandala" src="{% static 'img/stats-mandala.webp' %}" alt="" aria-hidden="true" loading="lazy">
+      <div class="loc-talk-text">
+        {% if section.tag_line %}<span class="loc-eyebrow"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}
+        <h2>{{ section.heading }}{% if section.highlight %} <span class="hl">{{ section.highlight }}</span>{% endif %}</h2>
+        {% if section.description %}{{ section.description|linebreaks }}{% endif %}
+        {% if section.extra_text and site.address %}<p class="loc-talk-addr"><span class="ms">home_pin</span><span><b>{{ section.extra_text }}</b>{{ site.address }}</span></p>{% endif %}
+      </div>
+      <div class="loc-talk-actions">
+        {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="loc-talk-btn" data-anim="fade-right"><span class="ms ring">call</span><span><small>Call us</small>{{ site.phone_primary }}</span></a>{% endif %}
+        {% if site.phone_secondary %}<a href="tel:{{ site.phone_secondary|cut:' ' }}" class="loc-talk-btn" data-anim="fade-right"><span class="ms ring">call</span><span><small>Call us</small>{{ site.phone_secondary }}</span></a>{% endif %}
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="loc-talk-btn wa" data-anim="fade-right"><span class="ms ring">chat</span><span><small>WhatsApp</small>Message our team</span></a>{% endif %}
+        {% if site.email %}<a href="mailto:{{ site.email }}" class="loc-talk-btn" data-anim="fade-right"><span class="ms ring">mail</span><span><small>Email</small>{{ site.email }}</span></a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>

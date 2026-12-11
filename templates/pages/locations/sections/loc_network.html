@@ -1,0 +1,49 @@
+{% load site_tags %}
+{% comment %} LOCATIONS – counters + world network map. Items = counters ({regions} {locations} {services} {ist} or a number).
+   Pins: admin → Locations – Countries (map pin longitude / latitude). {% endcomment %}
+<section class="section loc-team">
+  <div class="loc-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="container">
+    {% include "pages/locations/sections/_head.html" %}
+    {% if section.active_items %}
+    <div class="loc-counters">
+      {% for item in section.active_items %}
+      <div class="loc-counter" data-anim="zoom-in" style="--i:{{ forloop.counter0 }}">
+        <div class="loc-counter-in">
+        <span class="loc-counter-fill" aria-hidden="true"></span>
+        <span class="loc-counter-icon"><span class="ms">{{ item.icon|default:'star' }}</span></span>
+        {% if item.value == "{ist}" %}<b class="loc-live" data-ist-clock>--:--</b>
+        {% else %}{% with v=item.value|loc_count:loc_counts %}<b class="counter" data-target="{{ v }}">{{ v }}</b>{% endwith %}{% endif %}
+        <span class="loc-counter-label">{{ item.title }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if regions %}
+    <div class="loc-globe-stage" data-anim="fade-up">
+      <div class="loc-globe-side">
+        <p class="loc-globe-hint"><span class="ms">touch_app</span>Choose a region – the globe turns and points to it</p>
+        <div class="loc-globe-list" role="group" aria-label="Regions on the globe">
+          {% for country in regions %}
+          <button type="button" class="loc-globe-item" aria-pressed="false">
+            <span class="code">{{ country.code|default:country.name|slice:':3' }}</span>
+            <span class="txt"><b>{{ country.name }}</b><small>{% for c in country.active_cities|slice:":3" %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if country.active_cities|length > 3 %} +{{ country.active_cities|length|add:"-3" }}{% endif %}</small></span>
+            <span class="ms go">arrow_forward</span>
+          </button>
+          {% endfor %}
+        </div>
+        <div class="loc-globe-progress" aria-hidden="true"><i></i></div>
+        {% if home_city %}<p class="loc-globe-key"><i></i>Home base: {{ home_city.name }} – gold arcs show where our rituals reach</p>{% endif %}
+      </div>
+      <div class="loc-globe-big">
+        <span class="loc-globe-big-halo" aria-hidden="true"></span>
+        <span class="loc-globe-ring r1" aria-hidden="true"></span><span class="loc-globe-ring r2" aria-hidden="true"><i></i></span>
+        <canvas id="locGlobeBig" role="img" aria-label="{{ section.image_alt|default:'Globe with gold pins marking the regions we serve' }}"></canvas>
+        <div class="loc-globe-card" aria-live="polite"><em></em><b></b><span></span><a href="#where-we-serve">See its cities <span class="ms">arrow_forward</span></a></div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>

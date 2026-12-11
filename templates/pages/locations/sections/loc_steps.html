@@ -1,0 +1,17 @@
+{# LOCATIONS – numbered steps with a gold line that fills as you scroll. Items: icon, title, short text. #}
+<section class="section loc-steps">
+  <div class="container">
+    {% include "pages/locations/sections/_head.html" %}
+    <ol class="loc-step-list" style="--n:{{ section.active_items|length }}">
+      <li class="loc-step-line" aria-hidden="true"><i></i></li>
+      {% for item in section.active_items %}
+      <li class="loc-step" data-anim="fade-up">
+        <span class="loc-step-no"><span class="ms">{{ item.icon|default:'check' }}</span><em>{{ forloop.counter }}</em></span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% if section.button_text %}<div class="loc-center" data-anim="zoom-in"><a href="{{ section.button_link|default:'/contact/' }}" class="btn btn-red magnetic">{{ section.button_text }} <span class="ms">arrow_forward</span></a></div>{% endif %}
+  </div>
+</section>

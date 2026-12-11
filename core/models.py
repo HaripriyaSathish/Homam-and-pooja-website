@@ -289,6 +289,14 @@ class Section(TimeStamped):
         ("process_steps", "Centred heading + numbered step cards with photos (e.g. Basic Process)"),
         ("enquiry_split", "Red heading box + enquiry form (e.g. Planning a Kumbabhishekam Ceremony?)"),
         ("faq", "Questions & answers (FAQ) – items: title = question, short text = answer"),
+        ("loc_finder", "Locations – city finder box with search & buttons"),
+        ("loc_network", "Locations – counters + world network map (e.g. One Team, Every Time Zone)"),
+        ("loc_regions", "Locations – region tabs + location cards (e.g. Where We Serve)"),
+        ("loc_services", "Locations – service cards on red (e.g. Sacred Services in Every City)"),
+        ("loc_timezones", "Locations – time zone finder + table + live clocks (e.g. Plan Around Your Time Zone)"),
+        ("loc_steps", "Locations – numbered steps with progress line (e.g. How Booking Works)"),
+        ("loc_events", "Locations – upcoming event cards from Events (e.g. Plan Ahead for Auspicious Days)"),
+        ("loc_contact", "Locations – contact panel with call / WhatsApp / email (e.g. Talk to Our Team)"),
     ]
     IMAGE_POSITIONS = [("left", "Image on the left"), ("right", "Image on the right")]
 
@@ -580,6 +588,13 @@ class Event(TimeStamped):
 class Country(models.Model):
     name = models.CharField("Country", max_length=100)
     code = models.CharField("Short code", max_length=5, blank=True, help_text="e.g. USA, IN, UK")
+    intro = models.TextField("Region intro (Locations page)", blank=True,
+                             help_text="One or two sentences shown above this region's cities on the Locations page.")
+    map_longitude = models.FloatField("Map pin – longitude", null=True, blank=True,
+                                      help_text="Where this region's gold pin sits on the Locations map, e.g. -96 for the USA, "
+                                                "80.3 for Chennai. The map shows longitude -135 to 165. Empty = no pin.")
+    map_latitude = models.FloatField("Map pin – latitude", null=True, blank=True,
+                                     help_text="e.g. 39 for the USA, 13.1 for Chennai (the map shows latitude 70 to -45).")
     order = models.PositiveIntegerField("Position", default=0)
     is_active = models.BooleanField("Visible", default=True)
     services = models.ManyToManyField("services.Service", blank=True, related_name="countries",
@@ -614,6 +629,10 @@ class City(TimeStamped):
         "In-person (offline) services here", default=False,
         help_text="Tick only where our priests really perform in person. Unticked = this page lists online services only "
                   "and says that the rituals are performed by our priests in India and streamed live.")
+    time_zone = models.CharField(
+        "Time zone", max_length=60, blank=True,
+        help_text="For the live local clock and the ritual-time finder on the Locations page, written as a time zone name "
+                  "such as America/New_York, Europe/London, Asia/Dubai, Australia/Sydney. Empty = no clock.")
     order = models.PositiveIntegerField("Position", default=0)
     is_active = models.BooleanField("Visible", default=True)
 

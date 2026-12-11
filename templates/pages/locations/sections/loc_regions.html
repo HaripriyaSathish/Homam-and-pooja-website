@@ -1,0 +1,59 @@
+{% load static %}
+{# LOCATIONS – region tabs + location cards. Regions & cities: admin → Locations. Button = shown when a search finds nothing. #}
+<section class="section loc-serve" id="where-we-serve">
+  <div class="container">
+    {% include "pages/locations/sections/_head.html" %}
+    <nav class="loc-tabs" aria-label="Regions" data-anim="fade-up">
+      <span class="loc-tab-ink" aria-hidden="true"></span>
+      <button type="button" class="loc-tab active" data-tab="all" aria-pressed="true"><span class="ms">public</span>All regions</button>
+      {% for country in countries %}<button type="button" class="loc-tab" data-tab="{{ country.pk }}" aria-pressed="false">{{ country.name }}<em>{{ country.active_cities|length }}</em></button>{% endfor %}
+    </nav>
+    <div class="loc-regions">
+      {% for country in countries %}
+      <div class="loc-region" id="region-{{ country.pk }}" data-region="{{ country.pk }}">
+        <div class="loc-region-head" data-anim="fade-left">
+          <span class="loc-region-code"><span>{{ country.code|default:country.name|slice:':3' }}</span></span>
+          <div class="loc-region-text">
+            <h3>{{ country.name }}</h3>
+            {% if country.intro %}<p>{{ country.intro }}</p>{% endif %}
+          </div>
+          <span class="loc-region-count"><b>{{ country.active_cities|length }}</b> location{{ country.active_cities|length|pluralize }}</span>
+        </div>
+        <div class="loc-cards">
+          {% for city in country.active_cities %}
+          <article class="loc-card tilt{% if city.in_person_available %} is-home{% endif %}" data-anim="fade-up"
+                   data-search="{{ city.name|lower }} {{ city.code|lower }} {{ country.name|lower }} {{ country.code|lower }}">
+            <div class="loc-card-inner">
+              {% if city.in_person_available %}<span class="loc-arch-ribbon">Home base</span>{% endif %}
+              <div class="loc-pass-head">
+                <img class="loc-pass-mandala" src="{% static 'img/stats-mandala.webp' %}" alt="" aria-hidden="true" loading="lazy">
+                <span class="loc-pass-meta"><small><span class="ms">location_on</span>{{ country.name }}</small>{% if city.time_zone %}<time data-clock-tz="{{ city.time_zone }}" title="Local time in {{ city.name }}">--:--</time>{% endif %}</span>
+                <h3 class="loc-pass-name">{{ city.name }}</h3>
+                <svg class="loc-pass-wave" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q50 2 100 14 T200 14 T300 14 T400 14 V26 H0Z"/></svg>
+              </div>
+              <div class="loc-pass-perf" aria-hidden="true"></div>
+              <div class="loc-card-body">
+                <span class="loc-card-spot" aria-hidden="true"></span>
+                <div class="loc-card-orn" aria-hidden="true"><i></i><span class="ms">spa</span><i></i></div>
+                <p>Homam &amp; Pooja services for families in {{ city.name }}</p>
+                <div class="loc-badges">
+                  {% if city.in_person_available %}<span class="loc-badge person"><span class="ms">groups</span>In person</span>{% endif %}
+                  <span class="loc-badge online"><i class="live-dot"></i>Live online</span>
+                </div>
+                <a href="{{ city.get_absolute_url }}" class="loc-card-btn"><span>Plan a Ritual in {{ city.name }}</span><span class="ms">arrow_forward</span></a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+      <div class="loc-nomatch" hidden>
+        <span class="ms">travel_explore</span>
+        <h3>We haven't listed that place yet</h3>
+        <p>Tell us your city and country and our team will confirm how we can serve your family.</p>
+        {% if section.button_text %}<a href="{{ section.button_link|default:'/contact/' }}" class="btn btn-red">{{ section.button_text }} <span class="ms">arrow_forward</span></a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>

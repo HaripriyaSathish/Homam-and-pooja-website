@@ -193,6 +193,14 @@ SECTION_FIELDS = {
     "red_split": ["heading", "description", "image", "image_position"],
     "process_steps": ["heading", "description"],
     "enquiry_split": ["heading", "highlight", "description", "extra_text", "button_text"],
+    "loc_finder": ["heading", "sub_heading", "button_text", "button_link"],
+    "loc_network": ["tag_line", "heading", "highlight", "description", "image_alt"],
+    "loc_regions": ["tag_line", "heading", "highlight", "description", "button_text", "button_link"],
+    "loc_services": ["tag_line", "heading", "highlight", "description", "background_image"],
+    "loc_timezones": ["tag_line", "heading", "highlight", "description", "sub_heading", "extra_text"],
+    "loc_steps": ["tag_line", "heading", "highlight", "description", "button_text", "button_link"],
+    "loc_events": ["tag_line", "heading", "highlight", "description", "button_text", "item_limit"],
+    "loc_contact": ["tag_line", "heading", "highlight", "description", "extra_text"],
 }
 # What the "items" list means for designs that have one.
 SECTION_ITEM_HINTS = {
@@ -220,6 +228,21 @@ SECTION_CONTENT_NOTES = {
                   "“Highlighted heading words” go on a second line.",
     "enquiry_split": "The enquiry form is added automatically. “Extra text” pre-fills the Pooja Name box (e.g. Kumbabhishekam).",
     "featured_services": "Services come from the Services menu (choose a category below, or leave empty for featured ones).",
+    "loc_finder": "“Main heading” = label above the search box, “Sub heading” = placeholder in the box. Items = quick "
+                  "chips under the box (title = place to search). A WhatsApp button is added from Website Settings.",
+    "loc_network": "One item per counter: icon, label in “Title”, number in “Number / value”. Type {regions}, {locations} "
+                   "or {services} to count them from the data, or {ist} for a live India clock. The map pins come from "
+                   "Locations – Countries (map pin longitude / latitude). “Picture description” = map alt text.",
+    "loc_regions": "Regions and cities come from Locations – Countries / Cities (region intro, in-person tick, time zone). "
+                   "The button shows when a search finds nothing.",
+    "loc_services": "One item per card: icon, title, short text, link (and an optional image).",
+    "loc_timezones": "One item per table row: “Title” = places, “Short text” = difference in standard time, “Number / "
+                     "value” = difference in local summer time. “Sub heading” = note under the table, “Extra text” = the "
+                     "time pre-filled in the finder (e.g. 07:00). Cities in the finder come from Locations – Cities (time zone).",
+    "loc_steps": "One item per step: icon, title, short text (numbered automatically).",
+    "loc_events": "Cards come from the Events menu. “Button text” is shown on each card. “Maximum items” limits the cards.",
+    "loc_contact": "Phones, WhatsApp, email and address come from Website Settings. “Extra text” = label above the "
+                   "address (empty = address not shown).",
 }
 
 
@@ -501,21 +524,102 @@ class MantraAdmin(admin.ModelAdmin):
 
 
 # --------------------------------------------------------------- Locations
+# Dropdown of time zones for the Locations page clocks / ritual-time finder (label → IANA name)
+TIME_ZONE_CHOICES = [("", "— No clock —")] + [(tz, label) for label, tz in [
+    ("India – IST (Chennai, Bengaluru, Hyderabad…)", "Asia/Kolkata"),
+    ("USA – Eastern (New York, New Jersey, Florida, Miami)", "America/New_York"),
+    ("USA – Eastern, Michigan (Detroit)", "America/Detroit"),
+    ("USA – Central (Chicago, Texas)", "America/Chicago"),
+    ("USA – Mountain (Denver)", "America/Denver"),
+    ("USA – Arizona (no clock change)", "America/Phoenix"),
+    ("USA – Pacific (California, Los Angeles, Seattle)", "America/Los_Angeles"),
+    ("Canada – Eastern (Toronto, Ottawa)", "America/Toronto"),
+    ("Canada – Pacific (Vancouver)", "America/Vancouver"),
+    ("Canada – Mountain (Calgary)", "America/Edmonton"),
+    ("UK (London, Manchester, Birmingham)", "Europe/London"),
+    ("Ireland (Dublin)", "Europe/Dublin"),
+    ("Germany", "Europe/Berlin"), ("France", "Europe/Paris"), ("Netherlands", "Europe/Amsterdam"),
+    ("Switzerland", "Europe/Zurich"), ("Italy", "Europe/Rome"), ("Sweden", "Europe/Stockholm"),
+    ("UAE (Dubai, Abu Dhabi)", "Asia/Dubai"), ("Qatar (Doha)", "Asia/Qatar"), ("Oman (Muscat)", "Asia/Muscat"),
+    ("Kuwait", "Asia/Kuwait"), ("Saudi Arabia (Riyadh)", "Asia/Riyadh"), ("Bahrain", "Asia/Bahrain"),
+    ("Singapore", "Asia/Singapore"), ("Malaysia (Kuala Lumpur)", "Asia/Kuala_Lumpur"),
+    ("Sri Lanka (Colombo)", "Asia/Colombo"), ("Nepal (Kathmandu)", "Asia/Kathmandu"),
+    ("Australia – Sydney", "Australia/Sydney"), ("Australia – Melbourne", "Australia/Melbourne"),
+    ("Australia – Brisbane (no clock change)", "Australia/Brisbane"), ("Australia – Adelaide", "Australia/Adelaide"),
+    ("Australia – Perth (no clock change)", "Australia/Perth"), ("New Zealand (Auckland)", "Pacific/Auckland"),
+    ("South Africa (Johannesburg)", "Africa/Johannesburg"), ("Kenya (Nairobi)", "Africa/Nairobi"),
+    ("Mauritius", "Indian/Mauritius"), ("Fiji", "Pacific/Fiji"),
+]]
+
+# Dropdown that places a region's pin on the Locations map (fills longitude / latitude)
+MAP_PIN_PRESETS = {
+    "USA": ("USA", -96, 39), "CA": ("Canada", -98, 56), "UK": ("United Kingdom", -2, 53.5), "EU": ("Europe", 9, 48),
+    "IN": ("India – Chennai", 80.3, 13.1), "UAE": ("UAE & Gulf", 54.4, 24.5), "SG": ("Singapore & Malaysia", 103.8, 1.4),
+    "AU": ("Australia", 134, -26), "NZ": ("New Zealand", 174, -41), "LK": ("Sri Lanka", 80.7, 7.9),
+    "ZA": ("South Africa", 25, -29), "KE": ("East Africa", 37, -1), "MU": ("Mauritius", 57.5, -20.2),
+    "JP": ("Japan", 138, 36), "HK": ("Hong Kong", 114.2, 22.3), "FJ": ("Fiji", 178, -18), "BR": ("South America", -55, -12),
+}
+
+
+class CityAdminForm(forms.ModelForm):
+    time_zone = forms.ChoiceField(label="Time zone", required=False, choices=TIME_ZONE_CHOICES,
+                                  help_text="Shows this place's live local time and fills the ritual-time finder on the Locations page.")
+
+    class Meta:
+        model = City
+        fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        current = self.initial.get("time_zone") or getattr(self.instance, "time_zone", "")
+        if current and current not in dict(TIME_ZONE_CHOICES):   # keep a zone typed in earlier
+            self.fields["time_zone"].choices = TIME_ZONE_CHOICES + [(current, current)]
+
+
+class CountryAdminForm(forms.ModelForm):
+    map_pin = forms.ChoiceField(
+        label="Map pin position", required=False,
+        choices=[("", "— Keep / type the numbers below —")] + [(k, v[0]) for k, v in MAP_PIN_PRESETS.items()],
+        help_text="Pick a place to put this region's gold pin on the Locations map and banner globe. "
+                  "Or leave this empty and type your own longitude / latitude.")
+
+    class Meta:
+        model = Country
+        fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        lon, lat = getattr(self.instance, "map_longitude", None), getattr(self.instance, "map_latitude", None)
+        for key, (_, plon, plat) in MAP_PIN_PRESETS.items():
+            if lon == plon and lat == plat:
+                self.initial["map_pin"] = key
+
+    def clean(self):
+        data = super().clean()
+        key = data.get("map_pin")
+        if key in MAP_PIN_PRESETS:
+            _, data["map_longitude"], data["map_latitude"] = MAP_PIN_PRESETS[key]
+            self.instance.map_longitude, self.instance.map_latitude = data["map_longitude"], data["map_latitude"]
+        return data
+
+
 class CityInline(admin.TabularInline):
     model = City
+    form = CityAdminForm
     extra = 0
-    fields = ("name", "code", "order", "is_active")
+    fields = ("name", "code", "time_zone", "in_person_available", "order", "is_active")
     show_change_link = True
 
 
 @admin.register(Country)
 class CountryAdmin(admin.ModelAdmin):
+    form = CountryAdminForm
     list_display = ("name", "code", "city_count", "service_count", "order", "is_active")
     list_editable = ("order", "is_active")
     inlines = [CityInline]
     filter_horizontal = ("services",)
     fieldsets = (
-        ("Country", {"fields": ("name", "code", ("order", "is_active"))}),
+        ("Country", {"fields": ("name", "code", "intro", "map_pin", ("map_longitude", "map_latitude"), ("order", "is_active"))}),
         ("Services available in this country", {
             "fields": ("services",),
             "description": "Move services to the right box to show only those in this country. "
@@ -536,14 +640,15 @@ class CountryAdmin(admin.ModelAdmin):
 
 @admin.register(City)
 class CityAdmin(admin.ModelAdmin):
-    list_display = ("name", "country", "code", "in_person_available", "order", "is_active")
+    form = CityAdminForm
+    list_display = ("name", "country", "code", "time_zone", "in_person_available", "order", "is_active")
     list_editable = ("in_person_available", "order", "is_active")
     list_filter = ("country", "in_person_available")
     search_fields = ("name",)
     prepopulated_fields = {"slug": ("name",)}
     filter_horizontal = ("services",)
     fieldsets = (
-        ("Location", {"fields": ("country", "name", "code", "slug", ("order", "is_active"), "in_person_available")}),
+        ("Location", {"fields": ("country", "name", "code", "slug", ("order", "is_active"), "in_person_available", "time_zone")}),
         ("Location page content", {"fields": ("banner_image", "heading", "intro", "content")}),
         ("Services shown on this location page", {"fields": ("services",)}),
     )

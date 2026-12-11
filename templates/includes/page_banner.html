@@ -23,5 +23,6 @@
       {% if subtitle or page.banner_subtitle %}<p class="banner-sub-italic" data-anim="fade-up" data-delay="250">{{ subtitle|default:page.banner_subtitle }}</p>{% endif %}
     {% endif %}
   </div>
+  {% if banner_globe %}<div class="loc-globe" aria-hidden="true"><span class="loc-globe-halo"></span><span class="loc-globe-orbit"><i></i></span><span class="loc-globe-orbit o2"><i></i></span><canvas id="locGlobe" width="520" height="520"></canvas></div>{% endif %}
   <div class="hero-sparks" aria-hidden="true">{% for i in "123456789012" %}<i></i>{% endfor %}</div>
 </section>

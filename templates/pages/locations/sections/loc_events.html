@@ -1,0 +1,36 @@
+{# LOCATIONS – event cards from admin → Events (dates only when the event has them). Button text on every card. #}
+{% load static %}
+{% if upcoming_events %}
+<section class="section loc-ahead">
+  <div class="container">
+    {% include "pages/locations/sections/_head.html" %}
+    <div class="loc-ahead-grid">
+      {% for ev in upcoming_events %}{% if not section.item_limit or forloop.counter <= section.item_limit %}
+      <article class="loc-ev" data-anim="fade-up">
+        <div class="loc-ev-img">{% if ev.image %}<img src="{{ ev.image.url }}" alt="{{ ev.title }}" loading="lazy">{% endif %}
+          <span class="loc-ev-type">{{ ev.event_type }}</span>
+          {% if ev.start_date %}<span class="loc-ev-date"><b>{{ ev.start_date|date:"j" }}</b>{{ ev.start_date|date:"M" }}</span>{% endif %}
+          <span class="loc-ev-ring" aria-hidden="true"></span>
+        </div>
+        <div class="loc-ev-body">
+          <img class="loc-ev-orn" src="{% static 'img/stats-mandala.webp' %}" alt="" aria-hidden="true" loading="lazy">
+          <span class="loc-ev-kicker"><span class="ms">auto_awesome</span>{{ ev.event_type|default:"Upcoming ritual" }}</span>
+          <h3>{{ ev.title }}</h3>
+          <p class="loc-ev-short">{{ ev.description|striptags|truncatewords:26 }}</p>
+          <p class="loc-ev-long">{{ ev.description|striptags|truncatewords:60 }}</p>
+          <ul class="loc-ev-chips">
+            {% if ev.start_date %}<li><span class="ms">event</span>{{ ev.start_date|date:"j M Y" }}{% if ev.end_date and ev.end_date != ev.start_date %} – {{ ev.end_date|date:"j M Y" }}{% endif %}</li>{% endif %}
+            <li><span class="ms">{% if ev.venue %}place{% else %}videocam{% endif %}</span>{{ ev.venue|default:"Join online from any country" }}</li>
+            {% if ev.service %}<li><span class="ms">local_fire_department</span>{{ ev.service }}</li>{% endif %}
+          </ul>
+          <div class="loc-ev-actions">
+            <a href="{% url 'core:event_detail' ev.slug %}" class="loc-card-btn">{{ section.button_text|default:ev.button_text }}<span class="ms">arrow_forward</span></a>
+            <a href="{% url 'core:events' %}" class="loc-ev-all">All events <span class="ms">east</span></a>
+          </div>
+        </div>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

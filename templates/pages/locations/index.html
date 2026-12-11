@@ -1,27 +1,15 @@
 {% extends "base.html" %}
-{# LOCATIONS PAGE – countries & cities: admin → Locations #}
+{% comment %} LOCATIONS PAGE – fully admin-driven:
+   banner text & SEO → admin → Website Pages → Locations;
+   every block below (city finder, map, regions, services, time zones, steps, events, contact, FAQ, closing banner)
+   → that page's sections (designs “Locations – …”, templates in pages/locations/sections/);
+   regions & cities (intro, map pin, in-person tick, time zone) → admin → Locations. {% endcomment %}
 {% load static %}
 {% block body_class %}page-locations{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.1">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.1"><link rel="stylesheet" href="{% static 'css/pages/locations.css' %}?v=15">{% endblock %}
 {% block content %}
-  {% include "includes/page_banner.html" %}
-  <section class="section locations-section">
-    <div class="container">
-      {% for country in countries %}
-      <div class="country-block" data-anim="fade-up">
-        <h2><span class="ms">public</span>{{ country.name }}</h2>
-        <div class="city-grid">
-          {% for city in country.cities.all %}{% if city.is_active %}
-          <a href="{{ city.get_absolute_url }}" class="city-card" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 60 %}">
-            <span class="city-badge">{{ city.code|default:city.name|slice:':2'|upper }}</span>
-            <b>{{ city.name }}</b>
-            <span class="ms arrow">arrow_forward</span>
-          </a>
-          {% endif %}{% endfor %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </section>
+  {% include "includes/page_banner.html" with show_crumbs=True banner_globe=True %}
+  {{ globe_pins|json_script:"locGlobePins" }}
   {% include "includes/sections_loop.html" %}
 {% endblock %}
+{% block extra_js %}<script src="{% static 'js/locations.js' %}?v=6" defer></script>{% endblock %}

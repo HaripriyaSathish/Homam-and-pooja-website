@@ -1,0 +1,22 @@
+{# LOCATIONS – city finder. Heading = label, sub heading = placeholder, items = quick chips, button = Find My City. #}
+<section class="loc-finder-wrap" aria-label="{{ section.heading|default:'Find your city' }}">
+  <div class="container">
+    <form class="loc-finder" role="search" data-anim="flip-up" onsubmit="return false">
+      <span class="loc-finder-shine" aria-hidden="true"></span>
+      <label for="locSearch" class="loc-finder-label"><span class="ms">travel_explore</span>{{ section.heading|default:"Find your city or country" }}</label>
+      <div class="loc-finder-row">
+        <div class="loc-search">
+          <span class="ms" aria-hidden="true">search</span>
+          <input id="locSearch" type="search" placeholder="{{ section.sub_heading|default:'Type a city, state or country' }}" autocomplete="off" aria-describedby="locSearchStatus">
+          <button type="button" class="loc-search-clear" aria-label="Clear search" hidden><span class="ms">close</span></button>
+        </div>
+        {% if section.button_text %}<a href="{{ section.button_link|default:'#where-we-serve' }}" class="btn btn-red loc-find-btn magnetic"><span class="ms">my_location</span>{{ section.button_text }}</a>{% endif %}
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-gold magnetic"><span class="ms">chat</span>Talk to Our Team</a>{% endif %}
+      </div>
+      <p id="locSearchStatus" class="loc-search-status" aria-live="polite"></p>
+      {% if section.active_items %}
+      <div class="loc-quick"><span>Popular:</span>{% for item in section.active_items %}<button type="button" data-q="{{ item.title }}">{{ item.title }}</button>{% endfor %}</div>
+      {% endif %}
+    </form>
+  </div>
+</section>

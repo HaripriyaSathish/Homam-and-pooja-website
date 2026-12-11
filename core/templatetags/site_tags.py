@@ -213,3 +213,13 @@ def money_text(text):
     import re
     m = re.fullmatch(r"\s*(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d+)?)\s*", str(text or ""))
     return _money_span(m.group(1).replace(",", "")) if m else text
+
+
+@register.filter
+def loc_count(value, counts):
+    """Locations counters: “{regions}”, “{locations}” or “{services}” become the live number from the data
+    (any other text, e.g. “2,585+”, is shown as typed)."""
+    value = (value or "").strip()
+    if value.startswith("{") and value.endswith("}") and counts:
+        return counts.get(value[1:-1], "")
+    return value
