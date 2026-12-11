@@ -1,0 +1,26 @@
+{% comment %} EVENTS – “Join from Anywhere”: India's clock in the middle, a live clock for each city around it.
+   Items: title = city, short text = gap with India, Number / value = time zone (e.g. America/New_York). {% endcomment %}
+<section class="section seo-sec ev-time">
+  <div class="container">
+    <div class="evt-head" data-anim="fade-up">
+      {% if section.tag_line %}<span class="seo-tag"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}
+      <h2>{{ section.heading }}</h2>
+      <div class="seo-orn" aria-hidden="true"><i></i><b></b><span class="ms">public</span><b></b><i></i></div>
+      <p>{{ section.description }}</p>
+    </div>
+    <div class="evt-clocks" id="evClocks">
+      <div class="evt-clock home" data-anim="zoom-in" data-tz="Asia/Kolkata">
+        <span class="evt-dial" aria-hidden="true"><i class="h"></i><i class="m"></i><i class="s"></i><b></b></span>
+        <h3>India</h3><time class="evt-digital">--:--</time><small>Ritual time</small>
+      </div>
+      {% for item in section.active_items %}
+      <div class="evt-clock" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 90 %}"{% if item.value %} data-tz="{{ item.value }}"{% endif %}>
+        <span class="evt-dial" aria-hidden="true"><i class="h"></i><i class="m"></i><i class="s"></i><b></b></span>
+        <h3>{{ item.title }}</h3><time class="evt-digital">{% if not item.value %}&nbsp;{% else %}--:--{% endif %}</time><small>{{ item.description }}</small>
+      </div>
+      {% endfor %}
+    </div>
+    {% if section.extra_text %}<p class="evt-note" data-anim="fade-up"><span class="ms">info</span>{{ section.extra_text }}</p>{% endif %}
+    <div class="text-center">{% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link %}</div>
+  </div>
+</section>

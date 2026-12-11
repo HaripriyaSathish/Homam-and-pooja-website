@@ -1,0 +1,16 @@
+{% comment %} MANTRAS – “Learn With Shastrigal”: temple-pillar cards with a small gopuram top. Items: icon, title, short text. {% endcomment %}
+<section class="section seo-sec mn-learn">
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="mnlr-row">
+      {% for item in section.active_items %}
+      <article class="mnlr-pillar" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 130 %}">
+        <span class="mnlr-top" aria-hidden="true"></span>
+        <span class="mnlr-ic"><span class="ms">{{ item.icon|default:'temple_hindu' }}</span></span>
+        <h3>{{ item.title }}</h3><p>{{ item.description }}</p>
+        <span class="mnlr-base" aria-hidden="true"></span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

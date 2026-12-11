@@ -1,0 +1,19 @@
+{% comment %} A painted clay diya (side view): coloured rim, dotted band, flower on the bowl, flame on the spout wick.
+   with: tone (1–4 colourway)  lit (True = flame)  {% endcomment %}
+<span class="diya t{{ tone|default:1 }}{% if not lit %} unlit{% endif %}" aria-hidden="true">
+  <svg viewBox="0 0 100 60" focusable="false">
+    <path class="d-body" d="M8 24 Q12 53 48 55 Q80 53 86 31 L98 18 Q88 25 80 24 Z"/>
+    <path class="d-band" d="M14 34 Q22 48 48 49.5 Q74 48 81 35" fill="none"/>
+    <path class="d-dots" d="M16 39 Q25 51 48 52 Q71 51 79 40" fill="none"/>
+    <g class="d-flower" transform="translate(47 41)">
+      <circle r="5.6" class="d-ring"/>
+      <g class="d-petals"><circle cx="0" cy="-3.2" r="1.5"/><circle cx="3" cy="-1" r="1.5"/><circle cx="1.9" cy="2.6" r="1.5"/><circle cx="-1.9" cy="2.6" r="1.5"/><circle cx="-3" cy="-1" r="1.5"/></g>
+      <circle r="1.2" class="d-eye"/>
+    </g>
+    <ellipse class="d-rim" cx="45" cy="24" rx="37" ry="8.5"/>
+    <ellipse class="d-rimdots" cx="45" cy="24" rx="35" ry="7" fill="none"/>
+    <ellipse class="d-oil" cx="45" cy="24" rx="29" ry="5"/>
+    <path class="d-wick" d="M78 23 Q88 21 95 18" fill="none"/>
+  </svg>
+  {% if lit %}<span class="clay-flame"><i class="glow"></i><i class="body"></i><i class="core"></i><i class="base"></i></span>{% endif %}
+</span>

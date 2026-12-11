@@ -389,6 +389,18 @@ class Section(TimeStamped):
         ("op_prepare", "Online Pooja – preparation checklist cards (e.g. Prepare for Your Online Pooja)"),
         ("op_compare", "Online Pooja – online vs in person comparison (e.g. Online or In Person?)"),
         ("op_events", "Online Pooja – events banner with button (e.g. Join Our Online Pooja Events)"),
+        ("ev_featured", "Events – the first event as a large featured card (e.g. Featured Online Pooja Event)"),
+        ("ev_open", "Events – the other events as cards, or a ‘next event soon’ note when none is open (e.g. Events Open for Booking)"),
+        ("ev_notify", "Events – ‘tell me about new events’ form (e.g. Never Miss a Sacred Event)"),
+        ("ev_steps", "Events – booking steps on a winding lamp-lit path (e.g. How to Book an Online Pooja Event)"),
+        ("ev_receive", "Events – four assurances around a glowing seal (e.g. How You Will Know Your Pooja Is Offered)"),
+        ("ev_time", "Events – live world clocks for each city (e.g. Join Online Pooja Events from Anywhere)"),
+        ("mn_library", "Mantras – the mantra cards with badges (e.g. Our Mantra Library)"),
+        ("mn_days", "Mantras – day-of-the-week table (e.g. Chant by Day of the Week)"),
+        ("mn_ritual", "Mantras – each mantra with its related homam / pooja (e.g. From Chanting to Ritual)"),
+        ("mn_basics", "Mantras – palm-leaf manuscript cards (e.g. Understanding Mantras and Ashtothram)"),
+        ("mn_steps", "Mantras – steps strung on a japa mala (e.g. How to Chant at Home)"),
+        ("mn_learn", "Mantras – temple-pillar cards (e.g. Learn With Shastrigal)"),
     ]
     IMAGE_POSITIONS = [("left", "Image on the left"), ("right", "Image on the right")]
 
@@ -599,6 +611,8 @@ class Mantra(TimeStamped):
     deity = models.CharField("Deity", max_length=100, blank=True)
     image = models.ImageField("Image", upload_to="mantras/")
     short_description = models.TextField("Short description (on card)")
+    card_text = models.CharField("Line on the Mantra Library card", max_length=250, blank=True,
+                                 help_text="One short sentence for the card on the Mantras page. Empty = the short description is used.")
     content = models.TextField("Mantra verses – English", blank=True,
                                help_text="One verse per line. Shown in the English tab.")
     content_tamil = models.TextField("Mantra verses – Tamil", blank=True,
@@ -658,6 +672,8 @@ class Event(TimeStamped):
     event_type = models.CharField("Event type label", max_length=80, blank=True, default="Online Pooja Event")
     image = models.ImageField("Event image", upload_to="events/")
     description = models.TextField("Description")
+    card_text = models.CharField("Short text on the event card", max_length=300, blank=True,
+                                 help_text="One or two sentences for the card on the Events page. Empty = the start of the description is used.")
     start_date = models.DateField("Starts on", null=True, blank=True)
     end_date = models.DateField("Ends on", null=True, blank=True)
     venue = models.CharField("Venue / mode", max_length=200, blank=True)

@@ -1,0 +1,17 @@
+{% comment %} MANTRAS – “How to Chant at Home”: each step is a bead on a japa mala thread, with the guru bead at the end;
+   when the list comes into view each palm leaf (olai) unrolls from its bead, one after another.
+   Items in order: icon, title, short text. {% endcomment %}
+<section class="section seo-sec mn-steps">
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <ol class="mns-mala" data-anim="olai">
+      {% for item in section.active_items %}
+      <li class="mns-step" style="--i:{{ forloop.counter0 }}">
+        <span class="mns-bead" aria-hidden="true"><b>{{ forloop.counter }}</b></span>
+        <div class="mns-card"><span class="ms">{{ item.icon|default:'spa' }}</span><div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div></div>
+      </li>
+      {% endfor %}
+      <li class="mns-guru" aria-hidden="true" data-anim="zoom-in"><span class="mns-tassel"></span></li>
+    </ol>
+  </div>
+</section>

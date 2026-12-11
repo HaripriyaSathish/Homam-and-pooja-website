@@ -5,7 +5,7 @@
   <span class="seo-shape lotus s1" aria-hidden="true"></span>
   <div class="container">
     {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
-    <div class="opr-wrap">
+    <div class="opr-wrap{% if not section.extra_text and not section.description %} no-side{% endif %}">
       <ul class="opr-list">
         {% for item in section.active_items %}
         <li class="opr-row" data-anim="fade-right" data-delay="{% widthratio forloop.counter0 1 110 %}">

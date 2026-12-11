@@ -1,0 +1,21 @@
+{% load site_tags %}{% comment %} MANTRAS – “Chant by Day of the Week”: the whole week as a strip of lamps; days that have an item glow,
+   with the deity under them. Items: title = the day (Monday…Sunday), short text = the deity, link = optional mantra page.
+   “Extra text” = the note under the strip. {% endcomment %}
+<section class="section seo-sec mn-days">
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    {% with items=section.active_items %}
+    <div class="mnd-week" role="list">
+      {% for day in "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday"|split %}{% with it=items|item_for:day %}
+      <div class="mnd-cell{% if it %} on{% endif %}" role="listitem" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 70 %}">
+        <span class="mnd-ab">{{ day|slice:":3" }}</span>
+        <span class="mnd-diya">{% if it %}{% include "includes/clay_diya.html" with tone=forloop.counter lit=True %}{% else %}{% include "includes/clay_diya.html" with tone=forloop.counter %}{% endif %}</span>
+        <span class="mnd-full">{{ day }}</span>
+        {% if it %}{% if it.link %}<a href="{{ it.link }}" class="mnd-god">{{ it.description }}<span class="ms">arrow_forward</span></a>{% else %}<span class="mnd-god">{{ it.description }}</span>{% endif %}{% endif %}
+      </div>
+      {% endwith %}{% endfor %}
+    </div>
+    {% endwith %}
+    {% if section.extra_text %}<p class="mnd-note" data-anim="fade-up"><span class="ms">family_restroom</span>{{ section.extra_text }}</p>{% endif %}
+  </div>
+</section>

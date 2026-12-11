@@ -1,0 +1,18 @@
+{% load site_tags %}{% comment %} MANTRAS – “From Chanting to Ritual”: items = rows (title = mantra, short text = related ritual,
+   button text + link = the service page). {% endcomment %}
+<section class="section seo-sec mn-ritual">
+  <span class="seo-shape lotus s1" aria-hidden="true"></span>
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="mnr-list">
+      {% for item in section.active_items %}
+      <div class="mnr-row" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 100 %}">
+        <span class="mnr-chant"><span class="ms">{{ item.icon|default:'self_improvement' }}</span>{{ item.title }}</span>
+        <span class="mnr-arrow" aria-hidden="true"><i></i><span class="ms">local_fire_department</span><i></i></span>
+        <p class="mnr-rite">{{ item.description }}</p>
+        {% if item.button_text %}<a href="{% btn_href item.link %}" class="btn btn-outline btn-sm">{{ item.button_text }} <span class="ms">arrow_forward</span></a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

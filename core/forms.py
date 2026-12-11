@@ -80,3 +80,51 @@ class ContactForm(forms.ModelForm):
         if len(value) < 10:
             raise forms.ValidationError("Message must be at least 10 characters.")
         return value
+
+
+class EventNotifyForm(forms.Form):
+    """Events page – “Never Miss a Sacred Event”: saved to admin → Contact Enquiries.
+    Checked strictly, with the same rules in the browser (static/js/main.js, rules name / contact / country)."""
+    name = forms.CharField(max_length=60, widget=forms.TextInput(attrs={
+        "placeholder": "Your name", "autocomplete": "name", "maxlength": 60, "data-rule": "name"}))
+    contact = forms.CharField(label="WhatsApp number or email", max_length=120, widget=forms.TextInput(attrs={
+        "placeholder": "WhatsApp number (with country code) or email", "maxlength": 120, "data-rule": "contact"}))
+    country = forms.ChoiceField(choices=(), error_messages={"required": "Please choose your country.", "invalid_choice": "Please choose your country from the list."}, widget=forms.Select(attrs={"data-rule": "country", "class": "js-dropdown",
+                                                                         "aria-label": "Country"}))
+
+    def __init__(self, *args, **kwargs):
+        from .models import Country
+        super().__init__(*args, **kwargs)
+        names = list(Country.objects.filter(is_active=True).order_by("order", "name").values_list("name", flat=True))
+        self.fields["country"].choices = [("", "Your country")] + [(n, n) for n in names] + [("Other", "Other country")]
+
+    def clean_name(self):
+        value = " ".join(self.cleaned_data["name"].split())
+        if not NAME_RE.match(value):
+            raise forms.ValidationError("Name can contain only letters (A–Z) and spaces.")
+        if len(value.replace(" ", "")) < 2:
+            raise forms.ValidationError("Name must be at least 2 letters.")
+        return value
+
+    def clean_contact(self):
+        import re
+        v = self.cleaned_data["contact"].strip()
+        if "@" in v:
+            if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[A-Za-z]{2,}", v):
+                raise forms.ValidationError("Enter a valid email address, e.g. name@example.com.")
+            return v.lower()
+        digits = v.replace(" ", "")
+        if not re.fullmatch(r"\+?[0-9]+", digits):
+            raise forms.ValidationError("Enter a WhatsApp number (digits only, + allowed at the start) or an email address.")
+        if not 10 <= len(digits.lstrip("+")) <= 15:
+            raise forms.ValidationError("WhatsApp number must be 10 to 15 digits, with the country code.")
+        return digits
+
+    def save(self):
+        from .models import ContactEnquiry
+        d = self.cleaned_data
+        is_email = "@" in d["contact"]
+        return ContactEnquiry.objects.create(
+            name=d["name"], email=d["contact"] if is_email else "", phone="" if is_email else d["contact"],
+            pooja_name="Notify me about new events",
+            message=f"Please tell me when booking opens for the next online pooja event.\nCountry: {d['country']}")

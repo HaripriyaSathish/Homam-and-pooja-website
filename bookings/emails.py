@@ -153,7 +153,7 @@ def send_enquiry_email(enquiry):
         return
     try:
         _send(f"New Website Enquiry – {enquiry.name}", "emails/enquiry_admin_alert.html",
-              {"enquiry": enquiry, "site": site}, [site.alert_email], reply_to=[enquiry.email], site=site)
+              {"enquiry": enquiry, "site": site}, [site.alert_email], reply_to=[enquiry.email] if enquiry.email else None, site=site)
     except Exception:
         log.exception("Enquiry email failed")
 

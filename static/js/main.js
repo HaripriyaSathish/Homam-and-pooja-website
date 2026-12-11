@@ -341,13 +341,22 @@
       if (isNaN(d)) return "Choose a valid date.";
       if (d < today) return "Preferred date cannot be in the past.";
     },
+    contact: function (v) {     // Events → Never Miss a Sacred Event: a WhatsApp number or an email
+      if (!v) return "Please enter your WhatsApp number or email.";
+      if (v.indexOf("@") > -1) { if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v)) return "Enter a valid email address, e.g. name@example.com."; return; }
+      var d = v.replace(/ /g, "");
+      if (!/^\+?[0-9]+$/.test(d)) return "Enter a WhatsApp number (digits only, + allowed at the start) or an email address.";
+      var n = d.replace(/^\+/, "").length;
+      if (n < 10 || n > 15) return "WhatsApp number must be 10 to 15 digits, with the country code.";
+    },
+    country: function (v) { if (!v) return "Please choose your country."; },
     message: function (v) {
       if (!v) return "Please type your message.";
       if (v.length < 10) return "Message must be at least 10 characters.";
     }
   };
   // Characters each field may contain while typing
-  var FILTERS = { name: /[^A-Za-z ]/g, phone: /[^0-9]/g, pooja: /[^A-Za-z &()'\-]/g };
+  var FILTERS = { name: /[^A-Za-z ]/g, phone: /[^0-9]/g, pooja: /[^A-Za-z &()'\-]/g, contact: /[^A-Za-z0-9@._%+\- ]/g };
 
   function check(input) {
     var rule = input.dataset.rule, field = input.closest(".field");
@@ -379,6 +388,7 @@
         input.addEventListener("input", function () { if (input.closest(".field.has-error")) check(input); });
       }
       input.addEventListener("blur", function () { if (input.value) check(input); });
+      if (input.tagName === "SELECT") input.addEventListener("change", function () { check(input); });
     });
     form.addEventListener("submit", function (e) {
       var firstBad = null;

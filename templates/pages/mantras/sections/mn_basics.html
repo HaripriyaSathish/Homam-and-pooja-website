@@ -1,0 +1,18 @@
+{% comment %} MANTRAS – “Understanding Mantras and Ashtothram”: palm-leaf manuscript cards tied with a thread.
+   Items: icon, title, short text. {% endcomment %}
+<section class="section seo-sec mn-basics">
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="mnb-stack">
+      {% for item in section.active_items %}
+      <article class="mnb-leaf" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 140 %}">
+        <span class="mnb-hole" aria-hidden="true"></span><span class="mnb-hole r" aria-hidden="true"></span>
+        <span class="mnb-thread" aria-hidden="true"></span>
+        <span class="mnb-ic"><span class="ms">{{ item.icon|default:'menu_book' }}</span></span>
+        <div class="mnb-text"><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+        <span class="mnb-num" aria-hidden="true">0{{ forloop.counter }}</span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

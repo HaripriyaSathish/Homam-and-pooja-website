@@ -1,0 +1,20 @@
+{% comment %} EVENTS – “How to Book”: steps on a winding golden path, each with a lit lamp; left and right in turn.
+   Items in order: icon, title, short text. Optional button. {% endcomment %}
+<section class="section seo-sec ev-steps">
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <ol class="evs-path">
+      <span class="evs-thread" aria-hidden="true"><i></i></span>
+      {% for item in section.active_items %}
+      <li class="evs-step {% cycle 'l' 'r' %}" data-anim="{% cycle 'fade-right' 'fade-left' %}" data-delay="{% widthratio forloop.counter0 1 90 %}">
+        <span class="evs-lamp" aria-hidden="true">{% cycle "1" "2" "3" "4" as tn silent %}{% include "includes/clay_diya.html" with tone=tn lit=True %}<b>{{ forloop.counter }}</b></span>
+        <div class="evs-card">
+          <span class="evs-ic ms">{{ item.icon|default:'spa' }}</span>
+          <div><small>Step {{ forloop.counter }}</small><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% if section.button_text %}<div class="text-center">{% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link %}</div>{% endif %}
+  </div>
+</section>

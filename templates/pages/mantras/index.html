@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{# MANTRAS PAGE – mantras: admin → Mantras #}
-{% load static %}
-{% block body_class %}page-mantras{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/mantras.css' %}?v=1">{% endblock %}
+{% comment %} MANTRAS PAGE – mantras: admin → Mantras. Banner, buttons, SEO text and every section: admin → Website Pages → Mantras.
+   The mantra cards appear where the “Mantras – the mantra cards” section sits. {% endcomment %}
+{% load static site_tags %}
+{% block body_class %}page-mantras page-mantra-list page-seo{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/mantras.css' %}?v=1"><link rel="stylesheet" href="{% static 'css/pages/seo.css' %}?v=41">{% endblock %}
 {% block content %}
-  {% include "includes/page_banner.html" %}
-  <section class="section mantras-section">
-    <div class="container mantra-grid">
-      {% for m in mantras %}{% include "includes/mantra_card.html" with delay=forloop.counter0 %}{% endfor %}
-    </div>
-  </section>
-  {% include "includes/sections_loop.html" %}
+  {% include "includes/page_banner.html" with show_crumbs=True banner_buttons=True %}
+  {% for section in page.active_sections %}
+    {% render_section section %}
+  {% empty %}
+    {% include "pages/mantras/sections/mn_library.html" %}
+  {% endfor %}
 {% endblock %}
+{% block extra_js %}<script src="{% static 'js/seo.js' %}?v=2" defer></script>{% endblock %}

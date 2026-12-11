@@ -221,13 +221,25 @@ SECTION_FIELDS = {
     "gal_modes": ["tag_line", "heading", "description", "button_text", "button_link", "button2_text", "button2_link"],
     "gal_social": ["tag_line", "heading", "sub_heading"],
     "op_what": ["tag_line", "heading", "sub_heading"],
-    "op_steps": ["tag_line", "heading", "sub_heading"],
+    "op_steps": ["tag_line", "heading", "sub_heading", "button_text", "button_link"],
     "op_grid": ["tag_line", "heading", "sub_heading", "extra_text"],
     "op_receive": ["tag_line", "heading", "sub_heading", "extra_text", "description"],
-    "op_time": ["tag_line", "heading", "description", "button_text", "button_link"],
+    "op_time": ["tag_line", "heading", "description", "extra_text", "button_text", "button_link"],
     "op_prepare": ["tag_line", "heading", "sub_heading"],
     "op_compare": ["tag_line", "heading", "sub_heading", "button_text", "button_link", "button2_text", "button2_link"],
     "op_events": ["tag_line", "heading", "description", "button_text", "button_link"],
+    "ev_featured": ["tag_line", "heading", "sub_heading"],
+    "ev_open": ["tag_line", "heading", "sub_heading", "extra_text", "button_text", "button_link"],
+    "ev_notify": ["tag_line", "heading", "description", "button_text"],
+    "mn_library": ["tag_line", "heading", "sub_heading", "extra_text"],
+    "mn_days": ["tag_line", "heading", "sub_heading", "extra_text"],
+    "mn_ritual": ["tag_line", "heading", "sub_heading"],
+    "ev_steps": ["tag_line", "heading", "sub_heading", "button_text", "button_link"],
+    "ev_receive": ["tag_line", "heading", "sub_heading"],
+    "ev_time": ["tag_line", "heading", "description", "extra_text", "button_text", "button_link"],
+    "mn_basics": ["tag_line", "heading", "sub_heading"],
+    "mn_steps": ["tag_line", "heading", "sub_heading"],
+    "mn_learn": ["tag_line", "heading", "sub_heading"],
 }
 # What the "items" list means for designs that have one.
 SECTION_ITEM_HINTS = {
@@ -288,16 +300,34 @@ SECTION_CONTENT_NOTES = {
     "gal_modes": "Two items, one per card: icon, title, short text.",
     "gal_social": "No items: the links come from Website Settings → Social Media Links.",
     "op_what": "Three items, one per card: icon, title, short text.",
-    "op_steps": "One item per step, in order: icon, title, short text. The step number is added for you.",
     "op_grid": "No items. “Extra text” = the small line under a “Price on Request” card. The pooja cards come from admin → Services "
                "(services set to Online or Online & In person).",
     "op_receive": "One item per row: icon, title, short text. “Extra text” = heading of the side box for families outside India, "
                   "“Description” = its text (one point per line). The Prasadam line in that box comes from Website Settings.",
-    "op_time": "No items. The city list comes from admin → Locations → Cities (each city's time zone).",
     "op_prepare": "One item per card: icon, title, short text.",
     "op_compare": "One item per row: title = the row name; short text = two lines, the ONLINE answer on the first line "
                   "and the IN PERSON answer on the second.",
     "op_events": "No items.",
+    "ev_featured": "No items. Shows the first visible event (admin → Upcoming Events); its card text is the event's “Short text on the event card”.",
+    "ev_open": "No items. Shows every visible event after the first. “Extra text” = the note shown when no event is open; "
+               "the button (e.g. Notify Me → #notify) appears under that note.",
+    "ev_notify": "No items. The form sends Name, WhatsApp number or email and Country to admin → Contact Enquiries. "
+                 "“Button text” = the form button.",
+    "mn_library": "No items. The cards are the visible mantras (admin → Mantras); each card uses the mantra's “Line on the Mantra Library card”. "
+                  "“Extra text” = an optional note under the cards.",
+    "mn_days": "One item per row: title = the day, short text = the deity, link = optional mantra page (e.g. /mantras/shiva-ashtothram-mantra/). "
+               "“Extra text” = the note under the table.",
+    "ev_steps": "One item per step, in order: icon, title, short text. The step number is added for you. Optional button under the path.",
+    "ev_receive": "Four items work best (two each side of the seal): icon, title, short text.",
+    "ev_time": "One item per city clock: title = city, short text = its gap with India, Number / value = the time zone "
+               "(e.g. America/New_York, Europe/London, Asia/Dubai). “Extra text” = the small note under the clocks.",
+    "mn_basics": "One item per palm-leaf card: icon, title, short text.",
+    "mn_steps": "One item per bead, in order: icon, title, short text. The step number is added for you.",
+    "mn_learn": "One item per pillar card: icon, title, short text.",
+    "mn_ritual": "One item per row: title = the mantra, short text = the related ritual, button text + link = where it goes (a service page).",
+    "op_time": "Optional items: title = city or zone, short text = its gap with India (e.g. 10 h 30 min behind India), shown as a list. "
+               "The live clock's city list comes from admin → Locations → Cities.",
+    "op_steps": "One item per step: icon, title, short text. Optional button under the steps.",
     "simple_cta": "Optional second button (e.g. Chat on WhatsApp – type whatsapp as its link).",
 }
 
@@ -551,7 +581,7 @@ class EventAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("title",)}
     autocomplete_fields = ("service",)
     fieldsets = (
-        ("Event", {"fields": ("title", "slug", "event_type", "image", "description")}),
+        ("Event", {"fields": ("title", "slug", "event_type", "image", "card_text", "description")}),
         ("Dates & Venue", {"fields": (("start_date", "end_date"), "venue")}),
         ("Booking button", {"fields": ("service", "button_text")}),
         ("Display", {"fields": ("order", "is_active")}),
@@ -568,7 +598,7 @@ class MantraAdmin(admin.ModelAdmin):
     list_editable = ("order", "is_active")
     prepopulated_fields = {"slug": ("name",)}
     fieldsets = (
-        ("Mantra card", {"fields": ("name", "slug", "deity", "image", "short_description")}),
+        ("Mantra card", {"fields": ("name", "slug", "deity", "image", "card_text", "short_description")}),
         ("About box (top of the mantra page)", {"fields": ("about_heading", "meaning")}),
         ("Mantra verses – English / Tamil / Hindi tabs", {
             "description": "Type the verses in English, one per line, and save. Tamil and Hindi are created automatically.",

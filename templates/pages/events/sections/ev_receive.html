@@ -1,0 +1,20 @@
+{% comment %} EVENTS – “How You Will Know Your Pooja Is Offered”: a turning golden seal in the middle, the assurances on both sides.
+   Items: icon, title, short text (four work best). {% endcomment %}
+<section class="section seo-sec ev-receive">
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="evr-stage">
+      <div class="evr-seal" data-anim="zoom-in" aria-hidden="true">
+        <span class="evr-ring"></span><span class="evr-ring r2"></span>
+        <span class="evr-core"><span class="ms">verified</span><b>Offered</b><small>in your name</small></span>
+      </div>
+      {% for item in section.active_items %}
+      <article class="evr-card c{{ forloop.counter }}" data-anim="{% cycle 'fade-right' 'fade-left' %}" data-delay="{% widthratio forloop.counter0 1 120 %}">
+        <span class="evr-ic"><span class="ms">{{ item.icon|default:'check_circle' }}</span></span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -755,3 +755,532 @@ body [data-anim]:is(.album-card, .video-card, .ticket, .faq-item, .opw-card, .op
 .op-section [data-anim]:not(.op-card) { transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), filter 1.1s ease, transform 1.2s cubic-bezier(.16,.84,.24,1); }
 body [data-anim]:is(.album-card, .video-card, .ticket, .faq-item, .opw-card, .op-card, .opr-row, .opp-card, .opc-row, .need-tile, .service-card, .incl-card, .ops-card, .bk-card) {
   transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), filter 1.1s ease, transform 1s cubic-bezier(.16,.84,.24,1), box-shadow .45s ease, border-color .3s ease, background-color .3s ease; }
+
+/* =====================================================================================================
+   EVENTS + MANTRAS pages (SEO sections, Dec 2026)
+   ===================================================================================================== */
+/* banners: buttons sit under the text, gold highlight on the second half of the heading */
+:is(.page-events, .page-mantra-list) .page-banner .seo-btns { margin-top: 16px; justify-content: flex-start; }
+:is(.page-events, .page-mantra-list) .page-banner h1 .hl { color: var(--gold, #FBC158); }
+.page-events .page-banner-inner h1 { max-width: 820px; font-size: clamp(1.7rem, 2.9vw, 2.8rem); line-height: 1.2; }
+.page-events .page-banner-inner p { max-width: 640px; }
+.page-mantra-list .page-banner h1 { max-width: calc(820 * var(--s)); }
+.page-mantra-list .page-banner-inner { padding-top: calc(26 * var(--s)); padding-bottom: calc(40 * var(--s)); }
+.page-mantra-list .page-banner p { max-width: 640px; line-height: 1.65; }
+@media (max-width: 700px) {
+  :is(.page-events, .page-mantra-list) .page-banner h1 { font-size: clamp(1.55rem, 7vw, 2rem); line-height: 1.25; max-width: none; }
+  :is(.page-events, .page-mantra-list) .page-banner .seo-btns .btn { padding: 10px 18px; font-size: .9rem; }
+  .page-mantra-list .page-banner-inner { padding: 22px 18px 30px; }
+}
+
+/* ---------- Featured event: big card, photo left, gold foil border ---------- */
+.evf-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); max-width: 1120px; margin: 0 auto;
+  border-radius: 30px; overflow: hidden; border: 1.5px solid transparent;
+  background: linear-gradient(#fffdf8, #fff4e3) padding-box, var(--foil) border-box; box-shadow: var(--deep); }
+.evf-img { position: relative; display: block; min-height: 340px; overflow: hidden; }
+.evf-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.16,.84,.24,1); }
+.evf-card:hover .evf-img img { transform: scale(1.06); }
+.evf-glow { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 60%, rgba(255,244,227,.9)); pointer-events: none; }
+.evf-body { position: relative; padding: 38px 42px 36px 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.evf-label { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 30px; background: #fdecc8; color: #8a1a0c;
+  font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.evf-label .ms { font-size: 1.05rem; animation: seoPulse 2.6s infinite; border-radius: 50%; }
+.evf-body h3 { font-family: var(--head); font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.3; margin: 0; }
+.evf-body h3 a, .evo-body h3 a { color: var(--red, #8B0F08); }
+.evf-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: #7a6650; font-size: .9rem; }
+.evf-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.evf-meta .ms { font-size: 1.05rem; color: #b8862e; }
+.evf-body p { margin: 0; color: #4d3b2e; line-height: 1.7; }
+.evf-price { font-family: var(--head); font-size: 1.7rem; font-weight: 700; color: var(--red, #8B0F08); line-height: 1.1; }
+.evf-price small { display: block; font-family: var(--body, inherit); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #9a8468; }
+.evf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+@media (max-width: 860px) {
+  .evf-card { grid-template-columns: 1fr; }
+  .evf-img { min-height: 0; aspect-ratio: 16 / 10; }
+  .evf-glow { background: linear-gradient(180deg, transparent 65%, rgba(255,250,240,.9)); }
+  .evf-body { padding: 22px 22px 26px; }
+  .evf-actions .btn { flex: 1 1 140px; justify-content: center; }
+}
+
+/* ---------- Events open for booking ---------- */
+.evo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px; }
+.evo-card { border-radius: 22px; overflow: hidden; border: 1.5px solid transparent; background: linear-gradient(#fffdf8, #fff6e8) padding-box, var(--foil) border-box; box-shadow: var(--deep); }
+.evo-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.evo-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+.evo-card:hover .evo-img img { transform: scale(1.06); }
+.evo-body { padding: 18px 20px 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.evo-body h3 { font-family: var(--head); font-size: 1.12rem; margin: 0; }
+.evo-body .evf-price { font-size: 1.3rem; }
+.evo-empty { max-width: 640px; margin: 0 auto; text-align: center; padding: 34px 28px; border-radius: 26px; border: 2px dashed #e7c27a; background: #fffaf0; }
+.evo-empty > .ms { font-size: 2.6rem; color: #b8862e; }
+.evo-empty p { color: #4d3b2e; line-height: 1.7; }
+
+/* ---------- Time list under the Find Your Time text ---------- */
+.opt-gaps { list-style: none; margin: 16px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt-gaps li { display: flex; flex-direction: column; gap: 1px; padding: 9px 14px; border-radius: 12px; background: rgba(255,255,255,.1); border: 1px solid rgba(251,193,88,.35); }
+.opt-gaps span { font-size: .82rem; opacity: .85; }
+.opt-gaps b { color: var(--gold, #FBC158); font-size: .92rem; font-weight: 600; }
+.opt-small { display: flex; gap: 6px; align-items: flex-start; font-size: .84rem; opacity: .85; margin: 8px 0 0 !important; }
+.opt-small .ms { font-size: 1rem; margin-top: 2px; }
+@media (max-width: 520px) { .opt-gaps { grid-template-columns: 1fr; } }
+
+/* ---------- Mantra library: real-text cards with badges ---------- */
+.mnl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 28px; }
+.mnl-card { position: relative; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; border: 1.5px solid transparent;
+  background: linear-gradient(#fffdf8, #fff4e3) padding-box, var(--foil) border-box; box-shadow: var(--deep); }
+.mnl-img { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.mnl-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform 1.2s cubic-bezier(.16,.84,.24,1); }
+.mnl-card:hover .mnl-img img { transform: scale(1.07); }
+.mnl-108 { position: absolute; right: 14px; bottom: -26px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: radial-gradient(circle at 35% 30%, #c41a10, #7e0b05); color: #fff; border: 2px solid var(--gold, #FBC158); box-shadow: 0 8px 18px rgba(110,9,4,.35); }
+.mnl-108 b { font-family: var(--head); font-size: 1.2rem; line-height: 1; }
+.mnl-108 small { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.mnl-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(transparent, rgba(60,8,4,.35)); }
+.mnl-card:hover .mnl-108 { animation: mnlSpin 1.2s cubic-bezier(.16,.84,.24,1); }
+@keyframes mnlSpin { from { transform: rotate(-200deg) scale(.7); } to { transform: none; } }
+.mnl-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 22px 22px; }
+.mnl-deity { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #b8862e; }
+.mnl-body h3 { font-family: var(--head); font-size: 1.28rem; margin: -4px 0 0; }
+.mnl-body h3 a { color: var(--red, #8B0F08); }
+.mnl-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mnl-badges li { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 20px; background: #fdecc8; color: #7a3b0c; font-size: .74rem; font-weight: 600; }
+.mnl-badges .ms { font-size: .95rem; }
+.mnl-body p { margin: 0; color: #4d3b2e; line-height: 1.65; font-size: .95rem; flex: 1; }
+.mnl-btn { margin-top: 6px; }
+.mnl-note { display: flex; gap: 8px; justify-content: center; align-items: center; margin: 26px 0 0; color: #7a6650; font-style: italic; }
+
+/* ---------- From chanting to ritual: chant → fire → ritual rows ---------- */
+.mnr-list { display: grid; gap: 14px; max-width: 1060px; margin: 0 auto; }
+.mnr-row { display: grid; grid-template-columns: 230px 110px 1fr auto; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 18px;
+  background: #fffaf2; border: 1px solid #f1d9a8; box-shadow: 0 6px 16px rgba(110,9,4,.06); transition: box-shadow .4s ease, border-color .3s ease; }
+.mnr-row:hover { border-color: #e2b65e; box-shadow: 0 14px 30px rgba(110,9,4,.12); }
+.mnr-chant { display: inline-flex; align-items: center; gap: 8px; font-family: var(--head); font-weight: 600; color: var(--red, #8B0F08); }
+.mnr-chant .ms { color: #b8862e; }
+.mnr-arrow { display: flex; align-items: center; gap: 4px; color: #d9551c; }
+.mnr-arrow i { flex: 1; height: 2px; background: linear-gradient(90deg, #f1d9a8, #e2b65e); border-radius: 2px; }
+.mnr-arrow .ms { font-size: 1.3rem; animation: opeFlicker 2.2s ease-in-out infinite; }
+.mnr-rite { margin: 0; color: #4d3b2e; line-height: 1.55; }
+@media (max-width: 860px) {
+  .mnr-row { grid-template-columns: 1fr; gap: 6px; text-align: left; }
+  .mnr-arrow { display: none; }
+  .mnr-row .btn { justify-self: start; margin-top: 4px; }
+}
+/* What you receive without the side box (Events): a centred two-column grid */
+.opr-wrap.no-side { display: block; max-width: 1080px; margin: 0 auto; }
+.opr-wrap.no-side .opr-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 760px) { .opr-wrap.no-side .opr-list { grid-template-columns: 1fr; } }
+
+/* ---------- EVENTS · How to book: winding golden thread, lamps left/right ---------- */
+.evs-path { position: relative; list-style: none; margin: 0 auto; padding: 10px 0; max-width: 980px; }
+.evs-thread { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; transform: translateX(-50%); border-radius: 4px;
+  background: repeating-linear-gradient(180deg, #e9c27a 0 10px, transparent 10px 18px); }
+.evs-thread i { position: absolute; inset: 0; border-radius: 4px; background: linear-gradient(180deg, #f6d38a, #c0861f); transform-origin: top; transform: scaleY(0); transition: transform 2.4s ease; }
+.ev-steps .evs-path:has(.evs-step.in) .evs-thread i { transform: scaleY(1); }
+.evs-step { position: relative; display: grid; grid-template-columns: 1fr 86px 1fr; align-items: center; min-height: 118px; }
+.evs-step.l .evs-card { grid-column: 1; grid-row: 1; }
+.evs-step.r .evs-card { grid-column: 3; grid-row: 1; }
+.evs-lamp { grid-column: 2; grid-row: 1; justify-self: center; position: relative; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 70%, #fff3cf, #f2be52 70%); border: 3px solid #fff; box-shadow: 0 0 0 2px #e2b65e, 0 10px 22px rgba(110,9,4,.18); z-index: 1; }
+.evs-lamp b { font-family: var(--head); font-size: 1.25rem; color: #7e0b05; margin-top: 12px; }
+.evs-fire { position: absolute; top: -16px; left: 50%; width: 16px; height: 24px; margin-left: -8px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 75%, #fff6c4, #ffb63a 45%, #e8551b 80%); filter: drop-shadow(0 0 8px rgba(255,170,60,.8)); animation: evsFlame 1.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes evsFlame { from { transform: scale(.9, .95) rotate(-3deg); } to { transform: scale(1.08, 1.15) rotate(3deg); } }
+.evs-card { position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 18px; background: #fffaf2; border: 1px solid #f0d8a6;
+  box-shadow: 0 8px 20px rgba(110,9,4,.07); transition: transform .5s cubic-bezier(.16,.84,.24,1), box-shadow .5s ease, border-color .4s ease, background-color .4s ease; }
+.evs-step.l .evs-card::after, .evs-step.r .evs-card::after { content: ""; position: absolute; top: 50%; width: 22px; height: 2px; background: #e2b65e; }
+.evs-step.l .evs-card::after { right: -22px; } .evs-step.r .evs-card::after { left: -22px; }
+.evs-ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #8B0F08; color: #FBC158; transition: transform .6s cubic-bezier(.16,.84,.24,1); }
+.evs-card small { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #b8862e; }
+.evs-card h3 { font-family: var(--head); font-size: 1.08rem; color: var(--red, #8B0F08); margin: 2px 0 4px; }
+.evs-card p { margin: 0; color: #5b4a3a; font-size: .93rem; line-height: 1.6; }
+/* hover: the card leans toward the thread and the lamp flares */
+.evs-step.l:hover .evs-card { transform: translateX(10px); } .evs-step.r:hover .evs-card { transform: translateX(-10px); }
+.evs-step:hover .evs-card { background-color: #fff; border-color: #e2b65e; box-shadow: 0 16px 34px rgba(110,9,4,.14); }
+.evs-step:hover .evs-ic { transform: rotate(-12deg) scale(1.1); }
+.evs-step:hover .evs-fire { animation-duration: .5s; filter: drop-shadow(0 0 16px rgba(255,170,60,1)); }
+@media (max-width: 760px) {
+  .evs-thread { left: 31px; }
+  .evs-step { grid-template-columns: 62px 1fr; gap: 12px; min-height: 0; margin-bottom: 18px; }
+  .evs-step .evs-lamp { grid-column: 1; }
+  .evs-step.l .evs-card, .evs-step.r .evs-card { grid-column: 2; }
+  .evs-step .evs-card::after { display: none; }
+  .evs-step.l:hover .evs-card, .evs-step.r:hover .evs-card { transform: translateX(4px); }
+}
+
+/* ---------- EVENTS · What you receive: turning seal with the assurances around it ---------- */
+.evr-stage { display: grid; grid-template-columns: 1fr 260px 1fr; grid-template-rows: auto auto; gap: 22px 34px; align-items: center; max-width: 1100px; margin: 0 auto; }
+.evr-seal { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 240px; height: 240px; margin: 0 auto; display: grid; place-items: center; }
+.evr-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed #e2b65e; animation: evrTurn 30s linear infinite; }
+.evr-ring.r2 { inset: 22px; border: 6px double #d9a441; animation-direction: reverse; animation-duration: 45s; }
+@keyframes evrTurn { to { transform: rotate(360deg); } }
+.evr-core { position: relative; width: 150px; height: 150px; border-radius: 50%; display: grid; place-content: center; text-align: center; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #c41a10, #6e0904); box-shadow: 0 0 0 6px #fbe1a6, 0 18px 40px rgba(110,9,4,.35); transition: transform .6s cubic-bezier(.16,.84,.24,1); }
+.evr-core .ms { font-size: 2.2rem; color: #FBC158; margin: 0 auto; }
+.evr-core b { font-family: var(--head); font-size: 1.15rem; }
+.evr-core small { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.evr-seal:hover .evr-core { transform: scale(1.07) rotate(-6deg); }
+.evr-seal:hover .evr-ring { animation-duration: 6s; }
+.evr-card { position: relative; padding: 22px 22px 20px; border-radius: 22px; background: #fffaf2; border: 1px solid #f0d8a6;
+  transition: transform .5s cubic-bezier(.16,.84,.24,1), box-shadow .5s ease, background-color .4s ease; }
+.evr-card.c1 { grid-column: 1; grid-row: 1; text-align: right; } .evr-card.c2 { grid-column: 3; grid-row: 1; }
+.evr-card.c3 { grid-column: 1; grid-row: 2; text-align: right; } .evr-card.c4 { grid-column: 3; grid-row: 2; }
+.evr-card.c1 .evr-ic, .evr-card.c3 .evr-ic { margin-left: auto; }
+.evr-card::before { content: ""; position: absolute; top: 50%; width: 30px; height: 2px; background: linear-gradient(90deg, #e2b65e, transparent); }
+.evr-card.c1::before, .evr-card.c3::before { right: -32px; transform: scaleX(-1); } .evr-card.c2::before, .evr-card.c4::before { left: -32px; }
+.evr-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fdecc8; color: #8B0F08; margin-bottom: 10px; transition: background-color .4s, color .4s, transform .6s; }
+.evr-card h3 { font-family: var(--head); font-size: 1.08rem; color: var(--red, #8B0F08); margin: 0 0 6px; }
+.evr-card p { margin: 0; color: #5b4a3a; font-size: .93rem; line-height: 1.6; }
+/* hover: the card slides toward the seal, its icon turns red-and-gold */
+.evr-card.c1:hover, .evr-card.c3:hover { transform: translateX(8px); } .evr-card.c2:hover, .evr-card.c4:hover { transform: translateX(-8px); }
+.evr-card:hover { background-color: #fff; box-shadow: 0 16px 34px rgba(110,9,4,.13); }
+.evr-card:hover .evr-ic { background: #8B0F08; color: #FBC158; transform: rotateY(180deg); }
+@media (max-width: 900px) {
+  .evr-stage { grid-template-columns: 1fr 1fr; }
+  .evr-seal { grid-column: 1 / -1; grid-row: auto; order: -1; width: 200px; height: 200px; }
+  .evr-card.c1, .evr-card.c2, .evr-card.c3, .evr-card.c4 { grid-column: auto; grid-row: auto; text-align: left; }
+  .evr-card .evr-ic { margin-left: 0 !important; } .evr-card::before { display: none; }
+}
+@media (max-width: 560px) { .evr-stage { grid-template-columns: 1fr; } }
+
+/* ---------- EVENTS · Join from anywhere: India clock in the middle, live city clocks ---------- */
+.evt-head { text-align: center; max-width: 860px; margin: 0 auto 30px; }
+.evt-head h2 { font-family: var(--head); font-size: clamp(1.6rem, 2.6vw, 2.3rem); color: var(--red, #8B0F08); margin: 10px 0 6px; }
+.evt-head p { color: #5b4a3a; line-height: 1.75; margin: 12px 0 0; }
+.evt-clocks { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.evt-clock { text-align: center; padding: 18px 10px 16px; border-radius: 20px; background: #fffaf2; border: 1px solid #f0d8a6;
+  transition: transform .5s cubic-bezier(.16,.84,.24,1), box-shadow .5s ease, background-color .5s ease, color .5s ease; }
+.evt-clock.home { order: 3; background: radial-gradient(circle at 50% 20%, #b8160d, #6e0904); color: #fff; border-color: #e2b65e; padding: 24px 10px 20px; box-shadow: 0 18px 36px rgba(110,9,4,.28); }
+.evt-clock:nth-child(2), .evt-clock:nth-child(3), .evt-clock:nth-child(4) { order: 1; }
+.evt-clock:nth-child(n+5) { order: 4; }
+.evt-dial { position: relative; display: block; width: 74px; height: 74px; margin: 0 auto 10px; border-radius: 50%; background: #fff;
+  border: 3px solid #e2b65e; box-shadow: inset 0 0 0 4px #fff7e6, inset 0 -6px 10px rgba(110,9,4,.08); transition: transform .6s cubic-bezier(.16,.84,.24,1), background-color .6s; }
+.evt-clock.home .evt-dial { width: 92px; height: 92px; }
+.evt-dial i { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; border-radius: 3px; background: #6e0904; }
+.evt-dial .h { width: 4px; height: 24%; margin-left: -2px; } .evt-dial .m { width: 3px; height: 34%; margin-left: -1.5px; } .evt-dial .s { width: 1.5px; height: 38%; margin-left: -.75px; background: #e8551b; }
+.evt-dial b { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #FBC158; border: 2px solid #6e0904; }
+.evt-clock.night .evt-dial { background: #1f2a4a; } .evt-clock.night .evt-dial i { background: #f3d48c; } .evt-clock.night .evt-dial .s { background: #ff8a5b; }
+.evt-clock h3 { font-family: var(--head); font-size: .95rem; margin: 0; color: var(--red, #8B0F08); line-height: 1.3; }
+.evt-clock.home h3 { color: #fff; font-size: 1.15rem; }
+.evt-digital { display: block; font-weight: 700; font-size: 1.05rem; margin: 4px 0 2px; color: #3b2520; font-variant-numeric: tabular-nums; }
+.evt-clock.home .evt-digital { color: #FBC158; font-size: 1.3rem; }
+.evt-clock small { display: block; font-size: .76rem; color: #8a7458; line-height: 1.35; }
+.evt-clock.home small { color: #ffe6b3; letter-spacing: .1em; text-transform: uppercase; }
+/* hover: the clock lifts and its dial spins once */
+.evt-clock:hover { transform: translateY(-8px); box-shadow: 0 18px 34px rgba(110,9,4,.16); background-color: #fff; }
+.evt-clock.home:hover { background-color: transparent; }
+.evt-clock:hover .evt-dial { transform: rotate(360deg) scale(1.06); }
+.evt-note { display: flex; gap: 6px; justify-content: center; align-items: center; color: #8a7458; font-size: .88rem; margin: 22px 0 0; text-align: center; }
+@media (max-width: 1100px) { .evt-clocks { grid-template-columns: repeat(4, minmax(0, 1fr)); } .evt-clock.home { order: 0; grid-column: 1 / -1; } }
+@media (max-width: 620px) { .evt-clocks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- EVENTS · Never miss an event: cream invitation card with gold corners ---------- */
+.evn-panel { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: 36px; align-items: center; padding: 46px 52px; border-radius: 6px;
+  background: radial-gradient(circle at 20% 0%, #fffdf6, #fbefd6); border: 1px solid #e6c47e; outline: 1px solid #e6c47e; outline-offset: -12px;
+  box-shadow: 0 22px 44px rgba(110,9,4,.12); }
+.evn-corner { position: absolute; width: 46px; height: 46px; border: 3px solid #c0861f; pointer-events: none; transition: transform .6s cubic-bezier(.16,.84,.24,1); }
+.evn-corner.tl { left: 20px; top: 20px; border-right: 0; border-bottom: 0; border-radius: 18px 0 0 0; }
+.evn-corner.tr { right: 20px; top: 20px; border-left: 0; border-bottom: 0; border-radius: 0 18px 0 0; }
+.evn-corner.bl { left: 20px; bottom: 20px; border-right: 0; border-top: 0; border-radius: 0 0 0 18px; }
+.evn-corner.br { right: 20px; bottom: 20px; border-left: 0; border-top: 0; border-radius: 0 0 18px 0; }
+.evn-panel:hover .evn-corner.tl { transform: translate(-6px, -6px); } .evn-panel:hover .evn-corner.tr { transform: translate(6px, -6px); }
+.evn-panel:hover .evn-corner.bl { transform: translate(-6px, 6px); } .evn-panel:hover .evn-corner.br { transform: translate(6px, 6px); }
+.evn-text, .evn-form { position: relative; z-index: 1; }
+.evn-bell { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; margin: 8px 0 6px; color: #FBC158;
+  background: radial-gradient(circle at 35% 30%, #c41a10, #6e0904); box-shadow: 0 0 0 5px #fbe1a6, 0 10px 22px rgba(110,9,4,.3); }
+.evn-bell .ms { font-size: 1.9rem; animation: evnRing 3.2s ease-in-out infinite; transform-origin: 50% 10%; }
+.evn-panel:hover .evn-bell .ms { animation-duration: .9s; }
+@keyframes evnRing { 0%, 70%, 100% { transform: rotate(0); } 74% { transform: rotate(16deg); } 80% { transform: rotate(-14deg); } 86% { transform: rotate(9deg); } 92% { transform: rotate(-5deg); } }
+.evn-text h2 { font-family: var(--head); font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin: 8px 0 10px; color: var(--red, #8B0F08); }
+.evn-text p { line-height: 1.75; color: #5b4a3a; margin: 0; }
+.evn-form { display: grid; gap: 16px; }
+.evn-field { position: relative; display: block; }
+.evn-field > .ms { position: absolute; left: 2px; top: 12px; color: #b8862e; font-size: 1.25rem; pointer-events: none; transition: color .3s, transform .3s; }
+.evn-field input { width: 100%; padding: 12px 6px 10px 34px; border: 0; border-bottom: 2px solid #e2c48a; background: transparent; color: #3b2520; font: inherit; border-radius: 0; transition: border-color .3s; }
+.evn-field input::placeholder { color: #9a8468; }
+.evn-field input:focus { outline: none; border-bottom-color: #8B0F08; }
+.evn-field:focus-within > .ms { color: #8B0F08; transform: scale(1.15); }
+.evn-field small { display: block; color: #b3261e; font-size: .8rem; margin-top: 4px; }
+.evn-field.has-error input { border-bottom-color: #d9534f; }
+.evn-form .btn { justify-content: center; width: 100%; margin-top: 6px; }
+@media (max-width: 860px) { .evn-panel { grid-template-columns: 1fr; padding: 36px 26px; gap: 18px; } }
+
+/* ---------- MANTRAS · Basics: palm-leaf manuscripts tied with a thread ---------- */
+.mnb-stack { display: grid; gap: 18px; max-width: 980px; margin: 0 auto; }
+.mnb-leaf { position: relative; display: grid; grid-template-columns: 66px 1fr auto; gap: 18px; align-items: center; padding: 22px 64px; border-radius: 60px / 26px;
+  background: linear-gradient(180deg, #f3dfae, #e8c886 50%, #f0d9a2); box-shadow: inset 0 0 0 1px rgba(140,90,30,.25), inset 0 6px 0 rgba(255,255,255,.35), 0 10px 22px rgba(110,60,10,.15);
+  transition: transform .6s cubic-bezier(.16,.84,.24,1), box-shadow .5s ease; }
+.mnb-leaf::before { content: ""; position: absolute; inset: 10px 60px; background: repeating-linear-gradient(180deg, transparent 0 13px, rgba(120,70,20,.12) 13px 14px); border-radius: 8px; pointer-events: none; }
+.mnb-hole { position: absolute; left: 26px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fffaf0; box-shadow: inset 0 2px 3px rgba(80,40,10,.4); }
+.mnb-hole.r { left: auto; right: 26px; }
+.mnb-thread { position: absolute; left: 32px; top: 50%; width: 3px; height: 70px; background: #8B0F08; border-radius: 3px; transform-origin: top; transform: rotate(18deg); transition: transform .8s cubic-bezier(.16,.84,.24,1); }
+.mnb-ic { position: relative; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #8B0F08; color: #FBC158; box-shadow: 0 0 0 4px rgba(255,255,255,.45); transition: transform .6s cubic-bezier(.16,.84,.24,1); }
+.mnb-text { position: relative; }
+.mnb-text h3 { font-family: var(--head); font-size: 1.15rem; color: #6e0904; margin: 0 0 4px; }
+.mnb-text p { margin: 0; color: #4a321c; line-height: 1.65; }
+.mnb-num { position: relative; font-family: var(--head); font-size: 2.4rem; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(110,9,4,.45); white-space: nowrap; transition: color .5s; }
+.mnb-leaf:hover .mnb-num { color: rgba(110,9,4,.18); }
+/* hover: the leaf rises and tilts like being lifted, the thread swings */
+.mnb-leaf:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: inset 0 0 0 1px rgba(140,90,30,.3), inset 0 6px 0 rgba(255,255,255,.35), 0 20px 36px rgba(110,60,10,.22); }
+.mnb-leaf:hover .mnb-thread { transform: rotate(-14deg); }
+.mnb-leaf:hover .mnb-ic { transform: rotate(360deg); }
+@media (max-width: 700px) {
+  .mnb-leaf { grid-template-columns: 50px 1fr; padding: 22px 34px 22px 40px; border-radius: 36px / 20px; gap: 12px; }
+  .mnb-leaf::before { inset: 10px 30px; }
+  .mnb-ic { width: 48px; height: 48px; } .mnb-num { display: none; }
+  .mnb-hole { left: 14px; } .mnb-hole.r { right: 14px; } .mnb-thread { left: 20px; }
+}
+
+/* ---------- MANTRAS · Chant at home: steps strung on a japa mala ---------- */
+.mns-mala { position: relative; list-style: none; margin: 0 auto; padding: 0 0 0 0; max-width: 820px; }
+.mns-mala::before { content: ""; position: absolute; left: 30px; top: 20px; bottom: 50px; width: 3px; background: linear-gradient(180deg, #c0861f, #8B0F08); border-radius: 3px; }
+.mns-step { position: relative; display: grid; grid-template-columns: 62px 1fr; gap: 18px; align-items: center; margin-bottom: 14px; }
+.mns-bead { position: relative; justify-self: center; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 32% 28%, #f7d9a0, #a0581c 55%, #5e2a0a); box-shadow: 0 6px 12px rgba(80,30,5,.35), inset 0 -3px 6px rgba(0,0,0,.25);
+  transition: transform .6s cubic-bezier(.16,.84,.24,1), box-shadow .5s ease; }
+.mns-bead b { color: #fff6df; font-family: var(--head); font-size: 1.05rem; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.mns-card { display: flex; gap: 14px; align-items: flex-start; padding: 14px 20px; border-radius: 14px 40px 40px 14px; background: #fffaf2; border: 1px solid #f0d8a6;
+  transition: transform .5s cubic-bezier(.16,.84,.24,1), box-shadow .5s ease, background-color .4s, border-color .4s; }
+.mns-card > .ms { color: #b8862e; font-size: 1.5rem; margin-top: 2px; transition: transform .5s, color .4s; }
+.mns-card h3 { font-family: var(--head); font-size: 1.04rem; color: var(--red, #8B0F08); margin: 0 0 3px; }
+.mns-card p { margin: 0; color: #5b4a3a; font-size: .93rem; line-height: 1.6; }
+.mns-guru { position: relative; width: 62px; height: 70px; list-style: none; }
+.mns-guru::before { content: ""; position: absolute; left: 50%; top: 0; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff1c4, #d9a441 55%, #8a5a12); box-shadow: 0 6px 12px rgba(80,30,5,.35); }
+.mns-tassel { position: absolute; left: 50%; top: 30px; width: 18px; height: 38px; margin-left: -9px; border-radius: 4px 4px 9px 9px;
+  background: repeating-linear-gradient(90deg, #8B0F08 0 2px, #b3200f 2px 4px); transform-origin: top; animation: mnsSwing 3s ease-in-out infinite; }
+@keyframes mnsSwing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+/* hover: the bead is “counted” – it spins and glows, the card slides along the thread */
+.mns-step:hover .mns-bead { transform: rotate(360deg) scale(1.15); box-shadow: 0 0 0 6px rgba(251,193,88,.35), 0 0 24px rgba(251,193,88,.8); }
+.mns-step:hover .mns-card { transform: translateX(8px); background-color: #fff; border-color: #e2b65e; box-shadow: 0 14px 30px rgba(110,9,4,.12); }
+.mns-step:hover .mns-card > .ms { transform: scale(1.2); color: #8B0F08; }
+
+/* ---------- MANTRAS · Chant by day: the whole week as a strip of lamps ---------- */
+.mnd-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 1100px; margin: 0 auto; border-radius: 22px; overflow: hidden;
+  border: 1px solid #f0d8a6; background: #fffaf2; box-shadow: var(--deep); }
+.mnd-cell { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 8px 20px; text-align: center; border-right: 1px solid #f3e2bf;
+  transition: background-color .5s ease, transform .5s cubic-bezier(.16,.84,.24,1); }
+.mnd-cell:last-child { border-right: 0; }
+.mnd-ab { font-family: var(--head); font-size: 1.5rem; font-weight: 700; text-transform: uppercase; color: #c9b38e; letter-spacing: .04em; }
+.mnd-full { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #b5a183; }
+.mnd-diya { position: relative; width: 38px; height: 20px; border-radius: 0 0 20px 20px; background: #e4d4b4; margin-top: 18px; }
+.mnd-god { display: inline-flex; align-items: center; gap: 3px; font-family: var(--head); font-weight: 600; font-size: .95rem; line-height: 1.35; color: #4d2a1a; }
+a.mnd-god .ms { font-size: .95rem; transition: transform .3s; }
+.mnd-cell.on { background: linear-gradient(180deg, #fff3d6, #ffe7b8); }
+.mnd-cell.on .mnd-ab { color: var(--red, #8B0F08); }
+.mnd-cell.on .mnd-full { color: #9a6a1c; }
+.mnd-cell.on .mnd-diya { background: linear-gradient(180deg, #e8b04a, #a8741f); }
+/* hover: a lit day rises and its flame flares; an unlit day gently warms */
+.mnd-cell:hover { background-color: #fff6e4; }
+.mnd-cell.on:hover { transform: translateY(-6px); background: linear-gradient(180deg, #fff, #ffe2a6); }
+a.mnd-god:hover { color: var(--red, #8B0F08); } a.mnd-god:hover .ms { transform: translateX(4px); }
+.mnd-note { display: flex; gap: 8px; justify-content: center; align-items: center; text-align: center; margin: 24px auto 0; max-width: 720px; color: #7a6650; font-style: italic; }
+.mnd-note .ms { color: #b8862e; }
+@media (max-width: 760px) {
+  .mnd-week { grid-template-columns: 1fr; }
+  .mnd-cell { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 12px 18px; border-right: 0; border-bottom: 1px solid #f3e2bf; text-align: left; }
+  .mnd-cell:not(.on) { display: none; }
+  .mnd-diya { margin-top: 12px; order: -1; } .mnd-full { display: none; } .mnd-ab { width: 56px; }
+  .mnd-cell.on:hover { transform: none; }
+}
+
+/* ---------- MANTRAS · Learn with Shastrigal: temple pillars with a gopuram top (hidden until confirmed) ---------- */
+.mnlr-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; max-width: 1000px; margin: 0 auto; }
+.mnlr-pillar { position: relative; text-align: center; padding: 70px 22px 40px; background: linear-gradient(180deg, #fffaf0, #fbecd0); border: 1px solid #ecd09a;
+  border-radius: 6px 6px 4px 4px; transition: transform .6s cubic-bezier(.16,.84,.24,1), box-shadow .5s ease; }
+.mnlr-top { position: absolute; left: 50%; top: -1px; width: 120px; height: 46px; margin-left: -60px; background: linear-gradient(180deg, #c0861f, #8B0F08);
+  clip-path: polygon(10% 100%, 18% 60%, 30% 60%, 36% 25%, 46% 25%, 50% 0, 54% 25%, 64% 25%, 70% 60%, 82% 60%, 90% 100%); }
+.mnlr-ic { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; background: #8B0F08; color: #FBC158; transition: transform .6s; }
+.mnlr-pillar h3 { font-family: var(--head); color: var(--red, #8B0F08); font-size: 1.1rem; margin: 0 0 6px; }
+.mnlr-pillar p { margin: 0; color: #5b4a3a; line-height: 1.6; font-size: .94rem; }
+.mnlr-base { position: absolute; left: -8px; right: -8px; bottom: -10px; height: 12px; border-radius: 3px; background: linear-gradient(180deg, #e2b65e, #a8741f); }
+.mnlr-pillar:hover { transform: translateY(-8px); box-shadow: 0 22px 40px rgba(110,9,4,.15); }
+.mnlr-pillar:hover .mnlr-ic { transform: translateY(-4px) scale(1.12); }
+
+/* ---------- hover polish for the other new Events / Mantras designs ---------- */
+.evf-card { transition: box-shadow .5s ease, transform .6s cubic-bezier(.16,.84,.24,1); }
+.evf-card:hover { box-shadow: 0 30px 60px -20px rgba(110,9,4,.35); }
+.evf-card .evf-label .ms { transition: transform .5s; }
+.evf-card:hover .evf-label .ms { transform: scale(1.25); }
+.evf-actions .btn-outline:hover { background: #8B0F08; color: #fff; }
+.evo-card { transition: transform .5s cubic-bezier(.16,.84,.24,1), box-shadow .5s ease; }
+.evo-card:hover { transform: translateY(-8px); box-shadow: 0 26px 50px -18px rgba(110,9,4,.35); }
+.mnl-card { transition: transform .5s cubic-bezier(.16,.84,.24,1), box-shadow .5s ease; }
+.mnl-card:hover { box-shadow: 0 26px 50px -18px rgba(110,9,4,.35); }
+.mnl-card:hover .mnl-badges li { animation: mnlPop .5s cubic-bezier(.16,.84,.24,1) both; }
+.mnl-card:hover .mnl-badges li:nth-child(2) { animation-delay: .06s; } .mnl-card:hover .mnl-badges li:nth-child(3) { animation-delay: .12s; }
+@keyframes mnlPop { 0% { transform: translateY(0); } 40% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
+.mnr-row { transition: box-shadow .4s ease, border-color .3s ease, transform .5s cubic-bezier(.16,.84,.24,1); }
+.mnr-row:hover { transform: translateX(6px); }
+.mnr-row:hover .mnr-arrow .ms { animation-duration: .5s; transform: scale(1.3); }
+.mnr-row:hover .mnr-arrow i { background: linear-gradient(90deg, #e2b65e, #d9551c); }
+@media (hover: none) { .evs-step:hover .evs-card, .mns-step:hover .mns-card, .mnr-row:hover { transform: none; } }
+/* notify form: country dropdown + error lines in the invitation style */
+.evn-field select { width: 100%; padding: 12px 6px 10px 34px; border: 0; border-bottom: 2px solid #e2c48a; background: transparent; color: #3b2520; font: inherit; border-radius: 0; cursor: pointer; }
+.evn-field select:focus { outline: none; border-bottom-color: #8B0F08; }
+.evn-field .field-error { display: block; min-height: 0; color: #b3261e; font-size: .8rem; margin-top: 4px; }
+.evn-field .field-error:empty { display: none; }
+.evn-field.has-error input, .evn-field.has-error select { border-bottom-color: #d9534f; }
+.evn-field.has-error > .ms { color: #b3261e; }
+.evn-privacy { display: flex; align-items: center; gap: 6px; margin: 0; font-size: .8rem; color: #8a7458; }
+.evn-privacy .ms { font-size: 1rem; color: #b8862e; }
+
+/* Events banner: room for heading, text and both buttons (they were touching the bottom edge) */
+.page-events .page-banner { min-height: clamp(380px, 46vh, 470px); }
+.page-events .page-banner-inner { padding-top: 26px; padding-bottom: 52px; }
+.page-events .page-banner-inner h1 { margin-top: 4px; }
+@media (max-width: 700px) { .page-events .page-banner { min-height: 0; } .page-events .page-banner-inner { padding-bottom: 36px; } }
+
+/* ---------- clay lamp flame: wick, blue base, white core, orange body and a breathing glow,
+   each moving at its own speed so the flame never repeats exactly (Events steps + Mantras week strip) ---------- */
+.evs-step .evs-fire { display: none; }
+.clay-flame { position: absolute; left: 50%; width: 18px; height: 30px; margin-left: -9px; transform-origin: 50% 100%; pointer-events: none;
+  animation: claySway 3.4s ease-in-out infinite; z-index: 2; }
+.clay-flame::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 2px; height: 6px; margin-left: -1px; border-radius: 1px; background: #3a1d0c; }  /* wick */
+.clay-flame i { position: absolute; left: 50%; bottom: 0; transform-origin: 50% 100%; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; }
+.clay-flame .glow { width: 64px; height: 64px; margin-left: -32px; bottom: -16px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,200,90,.55) 0%, rgba(255,170,60,.22) 40%, transparent 70%); animation: clayGlow 2.6s ease-in-out infinite; }
+.clay-flame .body { width: 18px; height: 30px; margin-left: -9px;
+  background: radial-gradient(ellipse at 50% 88%, #fff6d0 0%, #ffd24d 26%, #ff9a1f 54%, #e8480f 78%, rgba(200,40,0,0) 100%);
+  filter: blur(.3px) drop-shadow(0 0 6px rgba(255,150,40,.85)); animation: clayFlicker 1.1s ease-in-out infinite; }
+.clay-flame .core { width: 8px; height: 14px; margin-left: -4px; bottom: 2px; background: radial-gradient(ellipse at 50% 80%, #ffffff 0%, #fff7cf 55%, rgba(255,240,180,0) 100%);
+  animation: clayCore .7s ease-in-out infinite alternate; }
+.clay-flame .base { width: 10px; height: 6px; margin-left: -5px; bottom: 0; border-radius: 50%; background: radial-gradient(ellipse, rgba(80,140,255,.75), rgba(80,140,255,0) 75%); opacity: .8; }
+@keyframes claySway { 0%, 100% { transform: rotate(-2deg); } 18% { transform: rotate(3deg) skewX(-3deg); } 37% { transform: rotate(-1deg) skewX(2deg); }
+  55% { transform: rotate(4deg) skewX(-4deg); } 74% { transform: rotate(-3deg) skewX(3deg); } 88% { transform: rotate(1deg); } }
+@keyframes clayFlicker { 0%, 100% { transform: scale(1, 1); opacity: 1; } 12% { transform: scale(.94, 1.1); } 27% { transform: scale(1.05, .93); opacity: .92; }
+  43% { transform: scale(.97, 1.14); } 61% { transform: scale(1.03, .97); opacity: .96; } 79% { transform: scale(.95, 1.08); } }
+@keyframes clayCore { from { transform: scale(.9, .85); opacity: .85; } to { transform: scale(1.08, 1.12); opacity: 1; } }
+@keyframes clayGlow { 0%, 100% { transform: scale(.92); opacity: .75; } 50% { transform: scale(1.12); opacity: 1; } }
+
+/* steps: the flame stands on the round clay lamp */
+.evs-lamp .clay-flame { top: -26px; }
+.evs-step:hover .clay-flame { animation-duration: 1.2s; }
+.evs-step:hover .clay-flame .body { animation-duration: .35s; filter: blur(.3px) drop-shadow(0 0 12px rgba(255,150,40,1)); }
+.evs-step:hover .clay-flame .glow { transform: scale(1.35); }
+.evs-step:hover .evs-lamp { box-shadow: 0 0 0 2px #e2b65e, 0 0 26px rgba(255,180,70,.7), 0 10px 22px rgba(110,9,4,.18); }
+.evs-lamp { transition: box-shadow .5s ease, transform .5s cubic-bezier(.16,.84,.24,1); }
+.evs-step:hover .evs-lamp { transform: scale(1.08); }
+
+/* week strip: a small clay diya; only the chanting days carry a flame */
+.mnd-diya { width: 40px; height: 18px; margin-top: 26px; border-radius: 4px 4px 22px 22px; background: linear-gradient(180deg, #d9c6a4, #b9a17a); }
+.mnd-cell.on .mnd-diya { background: linear-gradient(180deg, #c8692c, #8a3a12); box-shadow: inset 0 3px 0 rgba(255,210,150,.45), 0 4px 8px rgba(110,40,10,.3); }
+.mnd-diya .clay-flame { top: -27px; transform: scale(.85); }
+.mnd-cell.on:hover .clay-flame .body { animation-duration: .35s; }
+.mnd-cell.on:hover .clay-flame .glow { transform: scale(1.35); }
+@media (max-width: 760px) { .mnd-diya { margin-top: 18px; } }
+@media (prefers-reduced-motion: reduce) { .clay-flame, .clay-flame i { animation: none !important; } }
+
+/* ---------- painted clay diya (includes/clay_diya.html): four colourways like hand-painted Deepavali diyas ---------- */
+.diya { position: relative; display: block; width: 100%; aspect-ratio: 100 / 60; }
+.diya svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 6px rgba(90,30,5,.28)); }
+.diya .d-body { fill: var(--d-body); }
+.diya .d-band { stroke: var(--d-band); stroke-width: 3.2; }
+.diya .d-dots { stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-dasharray: .1 3.6; }
+.diya .d-ring { fill: var(--d-ring); }
+.diya .d-petals circle { fill: #fff; }
+.diya .d-eye { fill: var(--d-band); }
+.diya .d-rim { fill: var(--d-rim); }
+.diya .d-rimdots { stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: .1 3.2; }
+.diya .d-oil { fill: #7a3b0c; opacity: .55; }
+.diya .d-wick { stroke: #f4e2c0; stroke-width: 2.2; stroke-linecap: round; }
+.diya.t1, .diya.t5 { --d-body: #f26a1b; --d-band: #2f9e4b; --d-ring: #ffb12b; --d-rim: #34a853; }
+.diya.t2, .diya.t6 { --d-body: #d8261b; --d-band: #f5b80f; --d-ring: #2f9e4b; --d-rim: #f2b705; }
+.diya.t3, .diya.t7 { --d-body: #2bb3c0; --d-band: #f2b705; --d-ring: #e8551b; --d-rim: #f5c518; }
+.diya.t4 { --d-body: #f7b21c; --d-band: #d8261b; --d-ring: #e8551b; --d-rim: #3aa655; }
+.diya.unlit svg { filter: grayscale(.85) opacity(.45); }
+.diya.unlit .d-wick { stroke: #b9a98c; }
+/* the flame sits on the spout wick */
+.diya .clay-flame { top: auto; left: 94%; bottom: 66%; transform: none; margin-left: -9px; }
+
+/* steps: diya in place of the round lamp; number on a small red seal under it */
+.evs-lamp { width: 92px; height: auto; border: 0; border-radius: 0; background: none; box-shadow: none; display: block; padding-top: 18px; }
+.evs-lamp b { position: absolute; left: 50%; bottom: -16px; margin: 0 0 0 -13px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font-size: .82rem; color: #fff; background: radial-gradient(circle at 35% 30%, #c41a10, #6e0904); border: 2px solid #FBC158; z-index: 2; }
+.evs-lamp .clay-flame { top: auto; }
+.evs-step:hover .evs-lamp { box-shadow: none; transform: translateY(-4px) scale(1.08); }
+.evs-step:hover .diya svg { filter: drop-shadow(0 0 14px rgba(255,170,60,.7)) drop-shadow(0 5px 6px rgba(90,30,5,.28)); }
+@media (max-width: 760px) { .evs-lamp { width: 62px; padding-top: 14px; } .evs-lamp b { width: 22px; height: 22px; margin-left: -11px; font-size: .74rem; bottom: -12px; } }
+
+/* week strip: small diyas – lit and coloured on chanting days, plain clay on the others */
+.mnd-diya, .page-mantra-list .mnd-diya, .mnd-cell.on .mnd-diya, .page-mantra-list .mnd-cell.on .mnd-diya { width: 56px; height: auto; margin-top: 18px; background: none; box-shadow: none; border-radius: 0; }
+.mnd-diya .clay-flame { transform: none; }
+.mnd-cell.on:hover .diya svg { filter: drop-shadow(0 0 12px rgba(255,170,60,.75)) drop-shadow(0 5px 6px rgba(90,30,5,.28)); }
+@media (max-width: 760px) { .mnd-diya, .page-mantra-list .mnd-diya { width: 46px; margin-top: 12px; } }
+/* right-hand steps: the diya faces the other way (spout and flame to the left) */
+.evs-step.r .evs-lamp .diya { transform: scaleX(-1); }
+
+/* =====================================================================================================
+   MANTRAS – realistic olai suvadi: aged palm-leaf colour, lengthwise fibres and age spots (SVG noise),
+   darkened edges, inked text, leaves strung on a cord through their holes and held between wooden boards
+   ===================================================================================================== */
+.page-mantra-list {
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.42' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.40 0 0 0 0 0.24 0 0 0 0 0.07 0 0 0 1.15 -0.48'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --spots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='260'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.20 0 0 0 0 0.05 0 0 0 1.7 -1.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  --leaf: var(--fibre), var(--spots), linear-gradient(180deg, #d9b677 0%, #ead09a 22%, #eed8a8 48%, #e6c98e 74%, #d3ad6c 100%);
+  --leaf-edge: inset 0 0 0 1px rgba(105,58,16,.38), inset 0 0 24px rgba(128,74,20,.42), inset 0 -4px 7px rgba(105,58,14,.22),
+               0 1px 0 rgba(255,240,205,.6), 0 3px 2px rgba(70,38,8,.16), 0 12px 20px rgba(80,44,8,.16);
+  --leaf-lines: repeating-linear-gradient(180deg, transparent 0 3px, rgba(110,64,18,.055) 3px 4px);
+  --hole: radial-gradient(circle, #2b1405 0 3.5px, #5a3010 4.5px, rgba(90,48,12,.55) 6px, rgba(255,235,190,.5) 7px, transparent 8px);
+  --ink: #33200d; --ink-head: #4d1e07;
+}
+/* every leaf on the page */
+.page-mantra-list .mnb-leaf { background: var(--leaf); background-size: 700px 180px, 500px 260px, 100% 100%; box-shadow: var(--leaf-edge); }
+.page-mantra-list .mnb-leaf::before { background: var(--leaf-lines); }
+/* leaf shape: long strip with softly rounded ends, not a pill */
+.page-mantra-list .mnb-leaf { border-radius: 22px / 46%; }
+/* inked writing */
+.page-mantra-list .mnb-text h3 { color: var(--ink-head); }
+.page-mantra-list .mnb-text p { color: var(--ink); }
+.page-mantra-list .mnb-num { -webkit-text-stroke-color: rgba(77,30,7,.42); }
+
+/* holes show the dark cord passing through them */
+.page-mantra-list .mnb-hole { background: radial-gradient(circle, #2b1405 0 3.5px, #5a3010 4.5px, rgba(90,48,12,.55) 6px, rgba(255,235,190,.5) 7px, transparent 8px);
+  box-shadow: none; width: 16px; height: 16px; margin-top: -8px; }
+.page-mantra-list .mnb-thread { display: none; }
+
+/* Understanding Mantras: a real bundle – wooden boards top and bottom, a cord through every leaf */
+.page-mantra-list .mnb-stack { position: relative; padding: 30px 0; }
+.page-mantra-list .mnb-stack::before, .page-mantra-list .mnb-stack::after { content: ""; position: absolute; left: -10px; right: -10px; height: 20px; border-radius: 10px; z-index: 0;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 22px, rgba(40,15,0,.12) 22px 24px, rgba(0,0,0,0) 24px 61px), linear-gradient(180deg, #8a4a1c, #5e2c0c 60%, #4a2108);
+  box-shadow: inset 0 2px 0 rgba(255,200,140,.25), 0 6px 12px rgba(60,25,5,.3); }
+.page-mantra-list .mnb-stack::before { top: 0; } .page-mantra-list .mnb-stack::after { bottom: 0; }
+.page-mantra-list .mnb-leaf { z-index: 1; }
+.page-mantra-list .mn-basics .container { position: relative; }
+.page-mantra-list .mnb-stack > .mnb-leaf:first-child::after { content: ""; position: absolute; left: 32px; top: -30px; bottom: auto; width: 3px; height: calc(100% * 0 + 30px); background: #7a1e0a; }
+/* cord running down through the left and right holes (seen between leaves and through the holes) */
+.page-mantra-list .mnb-leaf { --cord: linear-gradient(#7a1e0a, #7a1e0a); }
+.page-mantra-list .mnb-stack { background: linear-gradient(#7a1e0a, #7a1e0a) 33px 10px / 3px calc(100% - 20px) no-repeat, linear-gradient(#7a1e0a, #7a1e0a) calc(100% - 33px) 10px / 3px calc(100% - 20px) no-repeat; }
+.page-mantra-list .mnb-stack > .mnb-leaf:first-child::after { display: none; }
+
+@media (max-width: 760px) {
+  .page-mantra-list .mnb-stack { background-position: 20px 10px, calc(100% - 20px) 10px; }
+  .page-mantra-list .mnb-leaf { border-radius: 16px / 30%; }
+}
+
+/* ---------- MANTRAS · How to Chant at Home: each step is an olai leaf that unrolls from its bead, one after another ---------- */
+.mns-mala[data-anim] { opacity: 1; filter: none; transform: none; }
+.page-mantra-list .mns-card { position: relative; background: var(--leaf); background-size: 700px 180px, 500px 260px, 100% 100%; border: 0; box-shadow: var(--leaf-edge); border-radius: 16px / 44%; padding: 14px 26px; }
+.page-mantra-list .mns-card h3 { color: var(--ink-head); }
+.page-mantra-list .mns-card p { color: var(--ink); }
+.page-mantra-list .mns-card > .ms { color: #7a3a10; }
+.page-mantra-list .mns-step:hover .mns-card { background: var(--leaf); background-size: 700px 180px, 500px 260px, 100% 100%; box-shadow: var(--leaf-edge), 0 16px 28px rgba(80,44,8,.2); }
+/* the rolled end of the leaf that travels across as it opens */
+.mns-step::after { content: ""; position: absolute; top: 3px; bottom: 3px; left: 80px; width: 14px; border-radius: 7px; opacity: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(90deg, #8a6026, #d8b678 30%, #f4e0b0 50%, #c9a05a 75%, #7d5520); box-shadow: 3px 0 6px rgba(70,38,8,.35); }
+/* waiting state (before the list is seen) */
+.mns-mala:not(.in) .mns-bead { transform: scale(0); }
+.mns-mala:not(.in) .mns-card { clip-path: inset(0 100% 0 0); }
+.mns-mala:not(.in) .mns-card > * { opacity: 0; }
+.mns-mala:not(.in)::before { transform: scaleY(0); }
+.mns-mala::before { transform-origin: top; }
+/* opening sequence */
+.mns-mala.in::before { animation: mnsThread calc(var(--n, 7) * .55s + .4s) ease-out both; }
+.mns-mala.in .mns-bead { animation: mnsBead .45s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(.15s + var(--i) * .55s); }
+.mns-mala.in .mns-card { animation: mnsUnroll .9s cubic-bezier(.45,.05,.25,1) both; animation-delay: calc(.35s + var(--i) * .55s); }
+.mns-mala.in .mns-step::after { animation: mnsRoll .9s cubic-bezier(.45,.05,.25,1) both; animation-delay: calc(.35s + var(--i) * .55s); }
+.mns-mala.in .mns-card > * { animation: mnsInk .6s ease both; animation-delay: calc(.95s + var(--i) * .55s); }
+@keyframes mnsThread { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes mnsBead { from { transform: scale(0) rotate(-120deg); } to { transform: scale(1) rotate(0); } }
+@keyframes mnsUnroll { from { clip-path: inset(0 100% 0 0 round 16px); } to { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes mnsRoll { 0% { left: 80px; opacity: 1; } 88% { left: calc(100% - 14px); opacity: 1; } 100% { left: calc(100% - 14px); opacity: 0; } }
+@keyframes mnsInk { from { opacity: 0; transform: translateY(4px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }

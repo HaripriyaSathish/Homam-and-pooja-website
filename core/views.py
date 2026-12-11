@@ -40,10 +40,20 @@ def about(request):
 
 
 def events(request):
+    from services.views import _tz_cities
+    from .forms import EventNotifyForm
     today = timezone.localdate()
     qs = Event.objects.filter(is_active=True).select_related("service")
     upcoming = [e for e in qs if not e.end_date or e.end_date >= today]
-    return render_page(request, "pages/events/index.html", "events", "Events", {"events": upcoming})
+    notify_form = EventNotifyForm(request.POST or None)
+    if request.method == "POST":
+        if notify_form.is_valid():
+            send_enquiry_email(notify_form.save())
+            messages.success(request, "Thank you! We will message you as soon as booking opens for our next event.")
+            return redirect(reverse("core:events") + "#notify")
+        messages.error(request, "Please add your name, a WhatsApp number or email, and your country.")
+    return render_page(request, "pages/events/index.html", "events", "Events",
+                       {"events": upcoming, "notify_form": notify_form, "tz_cities": _tz_cities()})
 
 
 def event_detail(request, slug):

@@ -7,7 +7,13 @@
       <div class="opt-text">
         {% if section.tag_line %}<span class="seo-tag light"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}
         <h2>{{ section.heading }}</h2>
-        <p>{{ section.description }}</p>
+        <p>{{ section.description|linebreaksbr }}</p>
+        {% if section.active_items %}
+        <ul class="opt-gaps">
+          {% for item in section.active_items %}<li><span>{{ item.title }}</span><b>{{ item.description }}</b></li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if section.extra_text %}<p class="opt-small"><span class="ms">info</span>{{ section.extra_text }}</p>{% endif %}
         {% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link light=True %}
       </div>
       <div class="opt-clock" id="opTime" data-ist-hour="7">

@@ -1,0 +1,31 @@
+{% load site_tags %}{% comment %} EVENTS – every visible event after the featured one. With no event at all, the “Extra text” note and
+   its button are shown instead. With exactly one event (already featured above) this section stays hidden. {% endcomment %}
+{% if events|length > 1 or not events %}
+<section class="section seo-sec ev-open"{% if not events %} id="events"{% endif %}>
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading|default:"Online Pooja Events Open for Booking" sub=section.sub_heading %}
+    {% if events %}
+    <div class="evo-grid">
+      {% for event in events|slice:"1:" %}
+      <article class="evo-card seo-tilt" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
+        <a href="{% url 'core:event_detail' event.slug %}" class="evo-img"><img src="{{ event.image.url }}" alt="{{ event.title }}" loading="lazy"></a>
+        <div class="evo-body">
+          <span class="evf-label"><span class="ms">live_tv</span>{{ event.event_type|default:"Online Pooja Event" }}{% if event.venue %} · {{ event.venue }}{% endif %}</span>
+          <h3><a href="{% url 'core:event_detail' event.slug %}">{{ event.title }}</a></h3>
+          {% if event.start_date %}<div class="evf-meta"><span><span class="ms">calendar_month</span>{{ event.start_date|date:"d M Y" }}{% if event.end_date %} – {{ event.end_date|date:"d M Y" }}{% endif %}</span></div>{% endif %}
+          {% if event.service and not event.service.price_hidden %}<div class="evf-price">{{ event.service.min_price|money }}</div>{% endif %}
+          <a href="{{ event.book_url }}" class="btn btn-red btn-sm">{{ event.button_text|default:"Book Now" }} <span class="ms">arrow_forward</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="evo-empty" data-anim="zoom-in">
+      <span class="ms">event_upcoming</span>
+      <p>{{ section.extra_text|default:"Our next event will be announced soon." }}</p>
+      {% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

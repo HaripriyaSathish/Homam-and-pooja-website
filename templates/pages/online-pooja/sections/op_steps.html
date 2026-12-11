@@ -11,5 +11,6 @@
       </li>
       {% endfor %}
     </ol>
+    {% if section.button_text %}<div class="text-center">{% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link %}</div>{% endif %}
   </div>
 </section>

@@ -1,30 +1,16 @@
 {% extends "base.html" %}
-{# EVENTS PAGE – events: admin → Upcoming Events; banner: admin → Website Pages → Events #}
-{% load static %}
-{% block body_class %}page-events{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6">{% endblock %}
+{% comment %} EVENTS PAGE – events: admin → Upcoming Events. Banner, buttons, SEO text and every section:
+   admin → Website Pages → Events. The event cards appear where the “Events – featured / open” sections sit. {% endcomment %}
+{% load static site_tags %}
+{% block body_class %}page-events page-seo{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/seo.css' %}?v=41">{% endblock %}
 {% block content %}
-  {% include "includes/page_banner.html" %}
-  <section class="section events-section">
-    <div class="container">
-      {% for event in events %}
-      <article class="event-card" data-anim="fade-up">
-        <a href="{% url 'core:event_detail' event.slug %}" class="event-img"><img src="{{ event.image.url }}" alt="{{ event.title }}" loading="lazy"></a>
-        <div class="event-body">
-          <h2><a href="{% url 'core:event_detail' event.slug %}">{{ event.title }}</a></h2>
-          <div class="event-meta">
-            {% if event.event_type %}<span><span class="ms">laptop_chromebook</span>{{ event.event_type }}</span>{% endif %}
-            {% if event.start_date %}<span><span class="ms">calendar_month</span>{{ event.start_date|date:"d M Y" }}{% if event.end_date %} – {{ event.end_date|date:"d M Y" }}{% endif %}</span>{% endif %}
-          </div>
-          <div class="event-om"><i></i><span>ॐ</span><i></i></div>
-          <p>{{ event.description|truncatewords:70 }}</p>
-          <a href="{{ event.book_url }}" class="btn-book">{{ event.button_text|upper }} <span class="ms">arrow_forward</span></a>
-        </div>
-      </article>
-      {% empty %}
-      <div class="empty-state" data-anim="fade-up"><span class="ms">event_busy</span><h3>No upcoming events right now</h3><p>Please check back soon or contact us for special poojas.</p><a href="{% url 'core:contact' %}" class="btn btn-red">Contact Us</a></div>
-      {% endfor %}
-    </div>
-  </section>
-  {% include "includes/sections_loop.html" %}
+  {% include "includes/page_banner.html" with show_crumbs=True banner_buttons=True %}
+  {% for section in page.active_sections %}
+    {% render_section section %}
+  {% empty %}
+    {% include "pages/events/sections/ev_featured.html" %}
+    {% include "pages/events/sections/ev_open.html" %}
+  {% endfor %}
 {% endblock %}
+{% block extra_js %}<script src="{% static 'js/seo.js' %}?v=2" defer></script><script src="{% static 'js/event-clocks.js' %}?v=1" defer></script>{% endblock %}

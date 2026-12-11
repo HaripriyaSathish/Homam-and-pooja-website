@@ -5,7 +5,7 @@ from django.template.loader import select_template
 register = template.Library()
 
 # Pages whose section designs can be reused on any other page (e.g. new pages made in admin)
-SECTION_HOMES = ["home", "about", "contact", "gallery"]
+SECTION_HOMES = ["home", "about", "contact", "gallery", "online-pooja"]
 
 
 @register.simple_tag(takes_context=True)
@@ -246,3 +246,16 @@ def is_external(link):
 def with_image(items):
     """Only the items that have a picture (sections that hide empty cards, e.g. Gallery – Preparing for the Fire)."""
     return [i for i in items if getattr(i, "image", None)]
+
+
+@register.filter
+def split(value, sep=","):
+    """“a,b,c”|split → ['a', 'b', 'c'] (used for fixed lists in templates, e.g. the days of the week)."""
+    return [p.strip() for p in str(value or "").split(sep)]
+
+
+@register.filter
+def item_for(items, title):
+    """The first section item whose title matches (case-insensitive), or None."""
+    t = str(title).strip().lower()
+    return next((i for i in items if i.title.strip().lower() == t), None)
