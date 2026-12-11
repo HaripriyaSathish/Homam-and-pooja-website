@@ -699,3 +699,40 @@ main .simple-cta { margin-top: 10px; }
 }
 /* the lamp itself stays still; motion lives on the left (mandala, halo, flames) and right (calendar badge) */
 .ope-banner .ope-lamp, .ope-flames { animation: none; }
+
+/* Online Pooja banner – fits the screen, fire picture shown in full, text in a gold-edged glass panel */
+@media (min-width: 901px) {
+  .page-online .page-banner { min-height: clamp(440px, calc(100vh - 210px), 600px); padding: 28px 0; }
+  .page-online .page-banner.has-image .page-banner-bg {
+    background: linear-gradient(90deg, rgba(92,8,4,.96) 0%, rgba(110,12,6,.88) 30%, rgba(140,14,7,.45) 52%, rgba(155,14,7,.05) 75%),
+                radial-gradient(ellipse at 78% 55%, transparent 40%, rgba(70,5,2,.45) 100%),
+                var(--banner) 62% center / cover no-repeat; }
+  .page-online .page-banner-inner { width: min(760px, 54%); margin-left: clamp(24px, 4.5vw, 86px); padding: 30px 38px 28px; border-radius: 26px;
+    background: linear-gradient(135deg, rgba(70,5,2,.42), rgba(70,5,2,.14)); border: 1px solid rgba(251,193,88,.38);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 30px 60px -30px rgba(0,0,0,.55); backdrop-filter: blur(3px); }
+  .page-online .page-banner-inner::before, .page-online .page-banner-inner::after { content: ""; position: absolute; width: 34px; height: 34px; border: 2px solid var(--gold, #FBC158); pointer-events: none; }
+  .page-online .page-banner-inner::before { left: 10px; top: 10px; border-right: 0; border-bottom: 0; border-radius: 14px 0 0 0; }
+  .page-online .page-banner-inner::after { right: 10px; bottom: 10px; border-left: 0; border-top: 0; border-radius: 0 0 14px 0; }
+  .page-online .page-banner h1 { font-size: clamp(1.9rem, 2.7vw, 2.9rem); line-height: 1.18; margin: 6px 0 12px; max-width: none; }
+  .page-online .page-banner h1 .hl { background: linear-gradient(90deg, #FBC158, #fff1c9 50%, #FBC158); background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: opeText 6s linear infinite; }
+  .page-online .page-banner p { font-size: clamp(.95rem, 1.05vw, 1.08rem); line-height: 1.65; max-width: 620px; }
+  .page-online .page-banner .crumbs { margin-bottom: 10px; }
+  .page-online .page-banner .seo-btns { margin-top: 14px; }
+  .page-online .page-banner .seo-btns .btn { padding: 12px 24px; font-size: .95rem; }
+  .op-world { margin-top: 16px; gap: 6px; }
+  .op-world a, .op-world > span:not(.op-world-label) { padding: 3px 11px; font-size: .76rem; }
+}
+/* gold line along the bottom of the banner */
+.page-online .page-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 3;
+  background: linear-gradient(90deg, transparent, #b8862e 15%, #fbe8b8 50%, #b8862e 85%, transparent); }
+@media (prefers-reduced-motion: reduce) { .page-online .page-banner h1 .hl { animation: none; } }
+/* banner revision: no glass panel; fire picture moved in from the right edge, the right side fades into deep red */
+@media (min-width: 901px) {
+  .page-online .page-banner-inner { background: none; border: 0; box-shadow: none; backdrop-filter: none; padding: 20px 0; width: min(780px, 52%); }
+  .page-online .page-banner-inner::before, .page-online .page-banner-inner::after { display: none; }
+  .page-online .page-banner.has-image .page-banner-bg {
+    background: linear-gradient(90deg, rgba(92,8,4,.97) 0%, rgba(110,12,6,.9) 28%, rgba(140,14,7,.4) 48%, rgba(155,14,7,0) 62%),
+                linear-gradient(270deg, rgba(110,9,4,.9) 0%, rgba(110,9,4,.55) 9%, rgba(120,10,5,.22) 18%, rgba(130,12,6,0) 30%),
+                var(--banner) right center / auto max(45vw, 112%) no-repeat, #7a0a05; }
+}
