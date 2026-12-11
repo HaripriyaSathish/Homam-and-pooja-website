@@ -1,0 +1,30 @@
+{% load static %}{% comment %} ONLINE POOJA – “Join Our Online Pooja Events”: a lamp-lit banner linking to the Events page. No items.
+   Moving parts: turning mandala + glowing halo behind the lamp, flickering flames, gold sheen, falling petals,
+   rising sparks, a running gold border and a floating calendar badge (all switch off for visitors who reduce motion). {% endcomment %}
+<section class="section seo-sec op-events">
+  <div class="container">
+    <div class="ope-banner" data-anim="fade-up">
+      <span class="ope-border" aria-hidden="true"></span>
+      <span class="ope-sheen" aria-hidden="true"></span>
+      <span class="ope-petals" aria-hidden="true">{% for i in "123456" %}<i></i>{% endfor %}</span>
+      <div class="ope-lamp-wrap" aria-hidden="true">
+        <span class="ope-mandala"></span>
+        <span class="ope-halo"></span>
+        <img class="ope-lamp" src="{% static 'img/footer-deepam.webp' %}" alt="" width="420" height="514" loading="lazy">
+        <span class="ope-flames"><i></i><i></i><i></i></span>
+      </div>
+      <div class="ope-text">
+        {% if section.tag_line %}<span class="seo-tag light"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}
+        <h2>{{ section.heading }}</h2>
+        <p>{{ section.description }}</p>
+        {% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link light=True %}
+      </div>
+      <div class="ope-badge" aria-hidden="true">
+        <span class="ope-ring"></span><span class="ope-ring r2"></span>
+        <span class="ope-cal"><span class="ms">event_available</span><b>Live</b></span>
+        <span class="ope-orbit"><i></i></span>
+      </div>
+      <span class="ope-sparks" aria-hidden="true">{% for i in "12345678" %}<i></i>{% endfor %}</span>
+    </div>
+  </div>
+</section>

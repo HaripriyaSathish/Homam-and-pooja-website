@@ -61,6 +61,9 @@ class Service(models.Model):
                                 help_text="One item per line. Empty = the standard list (Sankalpam, Pooja Samagri, Pandit Dakshina…).")
     ritual_details = models.TextField("Ritual details (steps)", blank=True,
                                       help_text="One step per line, in order. Empty = the standard steps for a Homam / Japam / Pooja.")
+    samagri = models.TextField("Pooja materials (samagri)", blank=True,
+                               help_text="One item per line. Empty = the standard list for a Homam / Japam / Pooja, "
+                                         "plus the usual offering for the deity.")
 
     price = models.DecimalField("Starting price (₹)", max_digits=10, decimal_places=2,
                                 validators=[min_price_rule], help_text="Minimum ₹11,000. Used when no packages are added below.")
@@ -91,6 +94,10 @@ class Service(models.Model):
     also_categories = models.ManyToManyField("ServiceCategory", blank=True, related_name="extra_services",
                                              verbose_name="Also show in",
                                              help_text="Other menu categories where this service should also appear.")
+    related_services = models.ManyToManyField("self", blank=True, symmetrical=False, related_name="+",
+                                              verbose_name="Related services (suggestions)",
+                                              help_text="Shown as “Related Homams & Poojas” at the bottom of this service page. "
+                                                        "Leave empty to pick them automatically (same deity first, then same category).")
     online_image = models.ImageField("Online Pooja card image", upload_to="services/online/", blank=True,
                                      help_text="Photo for the Online Pooja page card. Leave empty to use the main image.")
     online_order = models.PositiveIntegerField("Position on Online Pooja page", default=100)
@@ -177,18 +184,89 @@ class Service(models.Model):
     @property
     def kind(self):
         """homam / japam / pooja – picks the standard ritual steps and the “About This …” label."""
-        text = f"{self.name} {self.category.name if self.category else ''}".lower()
-        if "japam" in text or "parayanam" in text:
+        name = self.name.lower()
+        if "homam" in name or "havan" in name:        # “Chandi Homam – Chandi Japam” is a Homam
+            return "homam"
+        if "japam" in name or "parayanam" in name:
             return "japam"
-        if "homam" in text or "havan" in text:
+        if "pooja" in name or "puja" in name:
+            return "pooja"
+        text = (self.category.name if self.category else "").lower()
+        if "japam" in text:
+            return "japam"
+        if "homam" in text:
             return "homam"
         return "pooja"
 
     @property
+    def deity_label(self):
+        """“Maha Ganapathi Homam” → “Maha Ganapathi”, used inside the standard ritual steps."""
+        import re
+        name = re.sub(r"\(.*?\)|–.*$", "", self.name)
+        name = re.sub(r"\b(homam|japam|mantra|pooja|puja|parayanam)\b", "", name, flags=re.I)
+        return " ".join(name.split()) or self.name
+
+    GENERIC_WORDS = {"sri", "maha", "homam", "japam", "pooja", "puja", "mantra", "shanthi", "shanti", "special",
+                     "monthly", "the", "and", "of", "in", "chennai", "online", "days", "day", "devi"}
+
+    def deity_words(self):
+        import re
+        words = re.findall(r"[a-z]+", self.name.lower())
+        return {w[:6] for w in words if w not in self.GENERIC_WORDS and len(w) > 2}
+
+    def suggested_services(self, limit=4):
+        """Admin's own picks first; otherwise same deity (Ganapathi Homam ↔ Ganapathi Japam), then same category."""
+        base = Service.objects.filter(is_active=True).exclude(pk=self.pk).select_related("category")
+        picked = list(self.related_services.filter(is_active=True)[:limit])
+        if len(picked) >= limit:
+            return picked
+        mine, cats = self.deity_words(), {self.category_id, *self.also_categories.values_list("pk", flat=True)}
+        scored = []
+        for s in base.exclude(pk__in=[p.pk for p in picked]).prefetch_related("packages"):
+            score = 3 * len(mine & s.deity_words()) + (2 if s.category_id in cats else 0) + (1 if s.kind == self.kind else 0)
+            if score:
+                scored.append((-score, s.order, s.name, s))
+        scored.sort(key=lambda t: t[:3])
+        return picked + [t[3] for t in scored[:limit - len(picked)]]
+
+    @property
+    def pandit_summary(self):
+        """“1 to 6 Pandits – you choose” from package names such as “2 Pandits”."""
+        import re
+        counts = sorted({int(m.group(1)) for p in self.active_packages for m in [re.match(r"\s*(\d+)\s*pandit", p.name, re.I)] if m})
+        if not counts:
+            return ""
+        if len(counts) == 1:
+            return f"{counts[0]} Pandit{'s' if counts[0] > 1 else ''}"
+        return f"{counts[0]} to {counts[-1]} Pandits – you choose"
+
+    @property
+    def display_duration(self):
+        from .content import CEREMONY_DURATIONS, STANDARD_DURATION, match
+        return self.duration or match(self.name, CEREMONY_DURATIONS) or STANDARD_DURATION[self.kind]
+
+    @property
+    def samagri_list(self):
+        from .content import DEITY_SAMAGRI, STANDARD_SAMAGRI, TEMPLE_SAMAGRI, match
+        own = [b.strip() for b in self.samagri.splitlines() if b.strip()]
+        if own:
+            return own
+        name = self.name.lower()
+        if "kumbabhishekam" in name or "prana pradishtai" in name:
+            return TEMPLE_SAMAGRI
+        extra = match(self.name, DEITY_SAMAGRI)
+        return ([extra] if extra else []) + STANDARD_SAMAGRI[self.kind]
+
+    @property
     def ritual_steps(self):
-        from .content import RITUAL_STEPS
+        from .content import CEREMONY_STEPS, RITUAL_STEPS, match
         own = [b.strip() for b in self.ritual_details.splitlines() if b.strip()]
-        return own or RITUAL_STEPS[self.kind]
+        if own:
+            return own
+        steps = match(self.name, CEREMONY_STEPS)
+        if steps:
+            return steps
+        return [step.format(deity=self.deity_label) for step in RITUAL_STEPS[self.kind]]
 
     @property
     def inclusion_list(self):
@@ -279,3 +357,68 @@ class ServiceImage(models.Model):
         ordering = ["order", "id"]
         verbose_name = "Extra photo"
         verbose_name_plural = "Extra photos for this service"
+
+
+class FestivalOfferQuerySet(models.QuerySet):
+    def live(self):
+        """Switched on, and today is between the start and end dates (an empty date means no limit)."""
+        from django.db.models import Q
+        from django.utils import timezone
+        today = timezone.localdate()
+        return self.filter(is_active=True).filter(Q(start_date__isnull=True) | Q(start_date__lte=today)).filter(
+            Q(end_date__isnull=True) | Q(end_date__gte=today))
+
+
+class FestivalOffer(models.Model):
+    title = models.CharField("Offer heading", max_length=150, help_text="e.g. “Diwali Special – Lakshmi Kubera Homam”")
+    festival = models.CharField("Festival / occasion", max_length=100, blank=True, help_text="e.g. Diwali, Navaratri, New Year")
+    offer_text = models.TextField("Offer details", help_text="What the devotee gets, e.g. “Free Prasadam courier within India for "
+                                                             "bookings made before 30 October.” Keep it true and specific.")
+    image = models.ImageField("Picture (optional)", upload_to="offers/", blank=True)
+    image_alt = models.CharField("Picture description (alt text)", max_length=250, blank=True)
+    services = models.ManyToManyField(Service, blank=True, related_name="festival_offers", verbose_name="Services in this offer",
+                                      help_text="The offer is shown on these service pages.")
+    categories = models.ManyToManyField(ServiceCategory, blank=True, related_name="festival_offers",
+                                        verbose_name="Or whole categories",
+                                        help_text="The offer is shown on every service page in these categories.")
+    button_text = models.CharField("Button text", max_length=40, blank=True, default="Book Now")
+    button_link = models.CharField("Button link", max_length=300, blank=True,
+                                   help_text="e.g. /services/lakshmi-kubera-homam/ – empty = the first service in this offer.")
+    start_date = models.DateField("Show from", null=True, blank=True, help_text="Empty = from today.")
+    end_date = models.DateField("Show until (last day)", null=True, blank=True, help_text="Empty = until you switch it off.")
+    show_in_top_bar = models.BooleanField("Show as a strip at the top of every page", default=False,
+                                          help_text="Only one strip is shown – the newest live offer with this ticked.")
+    is_active = models.BooleanField("Switched on", default=True)
+    created_at = models.DateTimeField("Added on", auto_now_add=True)
+
+    objects = FestivalOfferQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["-start_date", "-created_at"]
+        verbose_name = "Festival Offer"
+        verbose_name_plural = "Festival Offers"
+
+    def __str__(self):
+        return self.title
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if self.start_date and self.end_date and self.end_date < self.start_date:
+            raise ValidationError("“Show until” must be on or after “Show from”.")
+
+    @property
+    def link(self):
+        if self.button_link:
+            return self.button_link
+        first = self.services.filter(is_active=True).first()
+        return first.get_absolute_url() if first else reverse("services:list")
+
+    @property
+    def is_live(self):
+        return FestivalOffer.objects.live().filter(pk=self.pk).exists()
+
+
+def offers_for(service):
+    """Live offers for one service page: the service itself or any of its categories."""
+    cats = [service.category_id, *service.also_categories.values_list("pk", flat=True)]
+    return FestivalOffer.objects.live().filter(models.Q(services=service) | models.Q(categories__in=cats)).distinct()

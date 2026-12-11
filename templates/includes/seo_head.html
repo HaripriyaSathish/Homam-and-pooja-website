@@ -1,0 +1,7 @@
+{% comment %} Heading block for the SEO sections: tag pill, heading, sub text. with: tag heading sub [light] {% endcomment %}
+<div class="seo-head{% if light %} light{% endif %}" data-anim="fade-up">
+  {% if tag %}<span class="seo-tag"><i></i>{{ tag }}<i></i></span>{% endif %}
+  <h2>{{ heading }}</h2>
+  <div class="seo-orn" aria-hidden="true"><i></i><b></b><span class="ms">spa</span><b></b><i></i></div>
+  {% if sub %}<p>{{ sub }}</p>{% endif %}
+</div>

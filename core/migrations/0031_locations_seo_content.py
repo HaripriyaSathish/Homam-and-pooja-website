@@ -244,5 +244,5 @@ def backwards(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [("core", "0030_locations_sections"), ("services", "__latest__")]
+    dependencies = [("core", "0030_locations_sections"), ("services", "0038_service_card_crop")]
     operations = [migrations.RunPython(forwards, backwards)]

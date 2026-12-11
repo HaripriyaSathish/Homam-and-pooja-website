@@ -1,8 +1,11 @@
 {% extends "base.html" %}
-{# GALLERY PAGE – photos: admin → Gallery Photos; videos: admin → Videos; sections: pages/gallery/sections/ #}
+{% load static %}
+{# GALLERY PAGE – photos: admin → Gallery Photos; videos: admin → Videos; sections: admin → Pages → Gallery (templates in pages/gallery/sections/) #}
 {% block body_class %}page-gallery{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/seo.css' %}?v=17">{% endblock %}
 {% block content %}
   {% include "pages/about/hero.html" %}
   {% include "includes/sections_loop.html" %}
-  <div class="lightbox" id="lightbox"><button class="lb-close" aria-label="Close"><span class="ms">close</span></button><button class="lb-prev" aria-label="Previous"><span class="ms">chevron_left</span></button><img alt=""><button class="lb-next" aria-label="Next"><span class="ms">chevron_right</span></button></div>
+  <div class="lightbox" id="lightbox"><button class="lb-close" aria-label="Close"><span class="ms">close</span></button><button class="lb-prev" aria-label="Previous"><span class="ms">chevron_left</span></button><figure class="lb-fig"><img alt=""><figcaption class="lb-cap"></figcaption></figure><button class="lb-next" aria-label="Next"><span class="ms">chevron_right</span></button></div>
 {% endblock %}
+{% block extra_js %}<script src="{% static 'js/seo.js' %}?v=2" defer></script>{% endblock %}

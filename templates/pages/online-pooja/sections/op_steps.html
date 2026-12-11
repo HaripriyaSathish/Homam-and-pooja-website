@@ -1,0 +1,15 @@
+{% comment %} ONLINE POOJA – “How Your Online Pooja Works”: numbered medallions on a golden path. Items in order: icon, title, short text. {% endcomment %}
+<section class="section seo-sec op-steps">
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <ol class="ops-path">
+      <span class="ops-line" aria-hidden="true"><i></i></span>
+      {% for item in section.active_items %}
+      <li class="ops-step" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 130 %}">
+        <span class="ops-medal"><span class="ms">{{ item.icon|default:'spa' }}</span><b>{{ forloop.counter }}</b></span>
+        <div class="ops-card seo-tilt"><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

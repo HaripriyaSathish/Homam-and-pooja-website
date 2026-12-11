@@ -1,0 +1,16 @@
+{% comment %} ONLINE POOJA – “Prepare for Your Online Pooja”: checklist cards with a hexagon icon. Items: icon, title, short text. {% endcomment %}
+<section class="section seo-sec op-prepare">
+  <span class="seo-shape mandala s3" aria-hidden="true"></span>
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="opp-grid">
+      {% for item in section.active_items %}
+      <article class="opp-card seo-tilt" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 90 %}">
+        <span class="opp-hex"><span class="ms">{{ item.icon|default:'spa' }}</span></span>
+        <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+        <span class="opp-check" aria-hidden="true"><span class="ms">check</span></span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

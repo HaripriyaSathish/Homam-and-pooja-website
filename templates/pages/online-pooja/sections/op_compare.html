@@ -1,0 +1,18 @@
+{% comment %} ONLINE POOJA – “Online or In Person?”: two columns, row by row. Items: title = row name; short text = online answer
+   on the first line, in-person answer on the second. Buttons: admin. {% endcomment %}
+<section class="section seo-sec op-compare">
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="opc-table" data-anim="fade-up">
+      <div class="opc-head"><span></span><b class="opc-on"><span class="ms">play_circle</span>Online pooja</b><b><span class="ms">temple_hindu</span>In person</b></div>
+      {% for item in section.active_items %}{% with parts=item.description.splitlines %}
+      <div class="opc-row" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 90 %}">
+        <span class="opc-label">{{ item.title }}</span>
+        <p class="opc-on" data-label="Online pooja">{{ parts.0 }}</p>
+        <p data-label="In person">{{ parts.1|default:"" }}</p>
+      </div>
+      {% endwith %}{% endfor %}
+    </div>
+    <div class="text-center">{% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link t2=section.button2_text l2=section.button2_link %}</div>
+  </div>
+</section>

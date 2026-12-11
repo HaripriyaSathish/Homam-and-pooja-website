@@ -1,0 +1,49 @@
+{% comment %} Online participation, Sankalpam, payment and Prasadam – for customers outside India.
+   Used on country pages, city pages and the Online Pooja page. Payment & Prasadam text: admin → Website Settings → Overseas Customers.
+   Needs: online_steps, sankalpam_details (core/overseas.py); optional: ships_prasadam, place (e.g. "the USA") {% endcomment %}
+<section class="section ovs-section ovs-has-shapes">
+  <svg class="ovs-shape ovs-shape-dots" viewBox="0 0 200 200" aria-hidden="true"><g fill="currentColor">{% for i in "0123456789" %}{% for j in "0123456789" %}<circle cx="{% widthratio forloop.parentloop.counter0 1 20 %}" cy="{% widthratio forloop.counter0 1 20 %}" r="2"/>{% endfor %}{% endfor %}</g></svg>
+  <div class="container">
+    {% include "includes/section_title.html" with heading="How Online Participation Works" sub="Performed by our Shastrigal in Chennai – you join live on Zoom or Google Meet" %}
+    <ol class="ovs-steps"><span class="ovs-steps-line" aria-hidden="true"><i></i></span>
+      {% for icon, title, text in online_steps %}{% if icon != "local_shipping" or ships_prasadam %}
+      <li data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 110 %}"><span class="ovs-step-ic"><span class="ms">{{ icon }}</span></span><b>{{ title }}</b><p>{{ text }}</p></li>
+      {% endif %}{% endfor %}
+    </ol>
+
+    <div class="ovs-boxes">
+      <div class="ovs-box" data-anim="fade-up" data-delay="100">
+        <h3><span class="ms">edit_note</span>Details Needed for the Sankalpam</h3>
+        <ul class="ovs-list">{% for icon, text in sankalpam_details %}<li><span class="ms">{{ icon }}</span>{{ text }}</li>{% endfor %}</ul>
+        <p class="ovs-small">Send them after booking on WhatsApp{% if site.email %} or by email to {{ site.email }}{% endif %}, at least a day before the ritual.</p>
+      </div>
+
+      <div class="ovs-box" data-anim="fade-up" data-delay="220">
+        <h3><span class="ms">payments</span>Payment Methods</h3>
+        {% with methods=site.payment_methods %}
+        {% if methods %}<ul class="ovs-list">{% for icon, label in methods %}<li><span class="ms">{{ icon }}</span>{{ label }}</li>{% endfor %}</ul>{% endif %}
+        {% endwith %}
+        {% if site.payment_note %}<p class="ovs-small"><span class="ms">info</span>{{ site.payment_note }}</p>{% endif %}
+      </div>
+
+      {% if ships_prasadam %}
+      <div class="ovs-box" data-anim="fade-up" data-delay="340">
+        <h3><span class="ms">local_shipping</span>Prasadam Delivery{% if place %} to {{ place }}{% endif %}</h3>
+        <ul class="ovs-facts">
+          {% if site.prasadam_items %}<li><b>What we send</b><span>{{ site.prasadam_items }}</span></li>{% endif %}
+          {% if site.prasadam_countries %}<li><b>Countries</b><span>{{ site.prasadam_countries }}</span></li>{% endif %}
+          {% if site.prasadam_days_india or site.prasadam_days_abroad %}<li><b>Delivery time</b><span>{% if site.prasadam_days_india %}India: {{ site.prasadam_days_india }}{% endif %}{% if site.prasadam_days_india and site.prasadam_days_abroad %} · {% endif %}{% if site.prasadam_days_abroad %}Other countries: {{ site.prasadam_days_abroad }}{% endif %}</span></li>{% endif %}
+          {% if site.prasadam_cost %}<li><b>Cost</b><span>{{ site.prasadam_cost }}</span></li>{% endif %}
+          {% if site.prasadam_abroad_text %}<li><b>Outside India</b><span>{{ site.prasadam_abroad_text }}</span></li>{% endif %}
+        </ul>
+        {% if site.prasadam_note %}<p class="ovs-small"><span class="ms">info</span>{{ site.prasadam_note }}</p>{% endif %}
+      </div>
+      {% elif site.prasadam_abroad_text %}
+      <div class="ovs-box" data-anim="fade-up" data-delay="340">
+        <h3><span class="ms">volunteer_activism</span>Prasadam &amp; Blessings</h3>
+        <p>{{ site.prasadam_abroad_text }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

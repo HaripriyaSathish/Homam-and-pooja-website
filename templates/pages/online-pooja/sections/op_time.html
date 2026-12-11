@@ -1,0 +1,30 @@
+{% comment %} ONLINE POOJA – “Find Your Time”: pick a city to see its live time and when a 7:00 AM IST ritual falls there.
+   Cities and time zones: admin → Locations → Cities. Button: admin (links to the time guide on the Locations page). {% endcomment %}
+<section class="section seo-sec op-time">
+  <div class="container">
+    <div class="opt-panel" data-anim="fade-up">
+      <span class="help-mandala" aria-hidden="true"></span>
+      <div class="opt-text">
+        {% if section.tag_line %}<span class="seo-tag light"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}
+        <h2>{{ section.heading }}</h2>
+        <p>{{ section.description }}</p>
+        {% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link light=True %}
+      </div>
+      <div class="opt-clock" id="opTime" data-ist-hour="7">
+        <label class="opt-pick"><span class="ms">location_on</span>
+          <select id="opTimeCity" aria-label="Choose your city">
+            <option value="">Choose your city</option>
+            {% regroup tz_cities by country__name as by_country %}
+            {% for g in by_country %}<optgroup label="{{ g.grouper }}">{% for c in g.list %}<option value="{{ c.time_zone }}">{{ c.name }}</option>{% endfor %}</optgroup>{% endfor %}
+          </select>
+        </label>
+        <div class="opt-faces">
+          <div class="opt-face"><small>India (IST)</small><b id="opTimeIst">--:--</b></div>
+          <span class="opt-arrow ms" aria-hidden="true">sync_alt</span>
+          <div class="opt-face you"><small id="opTimeYouLbl">Your time</small><b id="opTimeYou">--:--</b></div>
+        </div>
+        <p class="opt-note" id="opTimeNote">A homam at 7:00 AM in India is shown here in your time.</p>
+      </div>
+    </div>
+  </div>
+</section>

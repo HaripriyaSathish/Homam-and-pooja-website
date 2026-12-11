@@ -16,6 +16,7 @@
           <div class="loc-region-text">
             <h3>{{ country.name }}</h3>
             {% if country.intro %}<p>{{ country.intro }}</p>{% endif %}
+            {% if country.slug %}<a class="loc-region-link" href="{{ country.get_absolute_url }}">Booking from {{ country.name }} – times, payment &amp; Prasadam <span class="ms">arrow_forward</span></a>{% endif %}
           </div>
           <span class="loc-region-count"><b>{{ country.active_cities|length }}</b> location{{ country.active_cities|length|pluralize }}</span>
         </div>

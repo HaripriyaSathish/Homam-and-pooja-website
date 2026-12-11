@@ -1,0 +1,31 @@
+{% comment %} ONLINE POOJA – “What You Will Receive”: rows on the left, a gold box for families outside India on the right.
+   Items: icon, title, short text. Box: “Extra text” = heading, “Description” = one point per line; the Prasadam line comes from
+   Website Settings → Overseas Customers (“Families outside India”). {% endcomment %}
+<section class="section seo-sec op-receive">
+  <span class="seo-shape lotus s1" aria-hidden="true"></span>
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="opr-wrap">
+      <ul class="opr-list">
+        {% for item in section.active_items %}
+        <li class="opr-row" data-anim="fade-right" data-delay="{% widthratio forloop.counter0 1 110 %}">
+          <span class="opr-ic"><span class="ms">{{ item.icon|default:'check_circle' }}</span></span>
+          <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+          <span class="opr-tick" aria-hidden="true"><span class="ms">check</span></span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% if section.extra_text or section.description %}
+      <aside class="opr-abroad" data-anim="fade-left" data-delay="150">
+        <span class="opr-globe" aria-hidden="true"><span class="ms">public</span></span>
+        {% if section.extra_text %}<h3>{{ section.extra_text }}</h3>{% endif %}
+        <ul>
+          {% for line in section.description.splitlines %}{% if line.strip %}<li><span class="ms">check_circle</span>{{ line }}</li>{% endif %}{% endfor %}
+          {% if site.prasadam_abroad_text %}<li><span class="ms">volunteer_activism</span>{{ site.prasadam_abroad_text }}</li>{% endif %}
+        </ul>
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-gold btn-sm magnetic"><span class="ms">chat</span>Message Us on WhatsApp</a>{% endif %}
+      </aside>
+      {% endif %}
+    </div>
+  </div>
+</section>

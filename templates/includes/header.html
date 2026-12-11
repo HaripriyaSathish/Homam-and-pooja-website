@@ -1,5 +1,12 @@
 {% load static %}
 <header class="site-header" id="siteHeader">
+  {% if top_offer %}
+  <a class="offer-strip" href="{{ top_offer.link }}">
+    <span class="ms">celebration</span>
+    <span class="offer-strip-text">{% if top_offer.festival %}<b>{{ top_offer.festival }}:</b> {% endif %}{{ top_offer.title }}</span>
+    <span class="offer-strip-btn">{{ top_offer.button_text|default:"View offer" }} <span class="ms">arrow_forward</span></span>
+  </a>
+  {% endif %}
   {% if site.show_clock or currency_config %}
   {# Top bar: live Indian time + the visitor's own time, and the currency switcher (admin → Website Settings → Top Bar) #}
   <div class="top-bar notranslate" translate="no">
@@ -14,13 +21,14 @@
       <label class="tb-currency" title="Show prices in">
         <span class="ms">currency_exchange</span>
         <select id="currencySelect" class="js-dropdown" aria-label="Show prices in">
-          {% for c in currency_config.currencies %}<option value="{{ c.code }}">{{ c.symbol }} {{ c.code }}</option>{% endfor %}
+          {% for c in currency_config.currencies %}<option value="{{ c.code }}">{% if c.code != "INR" %}≈ {% endif %}{{ c.symbol }} {{ c.code }}</option>{% endfor %}
         </select>
       </label>
       {% endif %}
     </div>
   </div>
   {% endif %}
+  {% if currency_config %}<p class="inr-note fx-bar" hidden><span class="ms">info</span><span>Prices in <b class="cur-name"></b> are approximate. Payment is charged in Indian Rupees (₹){% if site.pay_international_cards %} – international cards are accepted{% endif %}.</span></p>{% endif %}
   <div class="container header-inner">
     <a href="{% url 'core:home' %}" class="brand" aria-label="{{ site.site_name }}">
       {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.logo_alt|default:site.site_name }}">{% else %}<span class="brand-text">{{ site.site_name }}</span>{% endif %}

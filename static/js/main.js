@@ -199,10 +199,13 @@
   /* ---------- Gallery lightbox ---------- */
   var lb = $("#lightbox");
   if (lb) {
-    var items = $$(".gallery-item"), img = $("img", lb), cur = 0;
-    function show(i) { cur = (i + items.length) % items.length; img.src = items[cur].getAttribute("href"); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+    var all = $$(".gallery-item"), items = all, img = $("img", lb), cap = $(".lb-cap", lb), cur = 0;
+    // only the photos left visible by the gallery filter, with their caption
+    function show(i) { cur = (i + items.length) % items.length; img.src = items[cur].getAttribute("href"); img.alt = ($("img", items[cur]) || {}).alt || "";
+      if (cap) cap.textContent = items[cur].getAttribute("data-caption") || ""; lb.classList.add("open"); document.body.style.overflow = "hidden"; }
     function close() { lb.classList.remove("open"); document.body.style.overflow = ""; }
-    items.forEach(function (a, i) { a.addEventListener("click", function (e) { e.preventDefault(); show(i); }); });
+    all.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault();
+      items = all.filter(function (x) { return !x.closest("[hidden]"); }); show(items.indexOf(a)); }); });
     $(".lb-close", lb).addEventListener("click", close);
     $(".lb-prev", lb).addEventListener("click", function () { show(cur - 1); });
     $(".lb-next", lb).addEventListener("click", function () { show(cur + 1); });

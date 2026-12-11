@@ -1,0 +1,16 @@
+{% load static %}{% load site_tags %}{% comment %} SERVICES – “Not Sure Which Ritual to Choose?” red panel with turning mandala + two buttons. {% endcomment %}
+<section class="section seo-sec svc-help">
+  <div class="container">
+    <div class="help-panel" data-anim="zoom-in">
+      <span class="help-mandala" aria-hidden="true"></span>
+      <span class="help-petals" aria-hidden="true">{% for i in "123456" %}<i></i>{% endfor %}</span>
+      <div class="help-icon" data-anim="zoom-in" data-delay="150" aria-hidden="true"><img class="help-lamp" src="{% static 'img/footer-deepam.webp' %}" alt="" width="420" height="514"></div>
+      <div class="help-text">
+        {% if section.tag_line %}<span class="seo-tag light"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}
+        <h2 data-anim="fade-up">{{ section.heading }}</h2>
+        {% for p in section.paragraphs %}<p data-anim="fade-up" data-delay="100">{{ p }}</p>{% endfor %}
+        {% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link t2=section.button2_text l2=section.button2_link light=True %}
+      </div>
+    </div>
+  </div>
+</section>

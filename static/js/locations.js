@@ -512,6 +512,20 @@
           ctx.fillStyle = mg; ctx.fill(); ctx.restore();
           ctx.beginPath(); ctx.arc(fp.x, top, mr * .42, 0, TAU); ctx.fillStyle = "#8f0202"; ctx.fill();
           self.marker = { x: fp.x, y: top - mr, z: fp.z };
+          if (opt.focusLabel && k2 > .6) {   // country page banner: the country's name in a gold pill above the marker
+            var label = pins[self.focus].name, fs = Math.max(12, size * .036);
+            ctx.font = "700 " + fs + "px Poppins, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            var tw = ctx.measureText(label).width + fs * 1.4, th = fs * 1.9, lx = fp.x, ly = top - mr - th * .9;
+            var la = Math.min(1, (k2 - .6) / .4);
+            ctx.globalAlpha = la;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(lx - tw / 2, ly - th / 2, tw, th, th / 2); else ctx.rect(lx - tw / 2, ly - th / 2, tw, th);
+            var lg = ctx.createLinearGradient(lx - tw / 2, 0, lx + tw / 2, 0);
+            lg.addColorStop(0, "#FFE3A3"); lg.addColorStop(1, "#E9A93C");
+            ctx.fillStyle = lg; ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
+            ctx.fillStyle = "#6e0904"; ctx.fillText(label, lx, ly + 1);
+            ctx.globalAlpha = 1; ctx.textBaseline = "alphabetic";
+          }
         }
       }
       var rim = ctx.createRadialGradient(cx, cy, R * .82, cx, cy, R * 1.04);
@@ -539,7 +553,17 @@
 
   var globes = [];
   var small = document.getElementById("locGlobe");
-  if (small && small.getContext) globes.push(new Globe(small, { spin: .00012, labels: true }));
+  if (small && small.getContext) {
+    /* country page: data-focus = that country's id → the globe turns to it and drops the marker; otherwise it spins */
+    var focusIdx = -1, fid = small.getAttribute("data-focus");
+    if (fid) pins.forEach(function (p, i) { if (String(p.id) === fid) focusIdx = i; });
+    var bannerGlobe = new Globe(small, { spin: focusIdx >= 0 ? 0 : .00012, labels: true, pointer: focusIdx >= 0, focusLabel: focusIdx >= 0 });
+    if (focusIdx >= 0) {
+      bannerGlobe.rot = pins[focusIdx].lon * D2R - (reduce ? 0 : 2.4);   // start turned away, then roll round to the country
+      bannerGlobe.setFocus(focusIdx, performance.now() + (reduce ? 0 : 1300));
+    }
+    globes.push(bannerGlobe);
+  }
 
   /* ---- big pointing globe ---- */
   var big = document.getElementById("locGlobeBig"), stage = document.querySelector(".loc-globe-stage");

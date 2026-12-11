@@ -1,0 +1,23 @@
+{% comment %} SERVICES – “What Is Included With Every Ritual”: leaf cards with hexagon icons + pricing note. {% endcomment %}
+<section class="section seo-sec svc-included section-cream">
+  <span class="seo-shape mandala s3" aria-hidden="true"></span>
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="incl-grid">
+      {% for item in section.active_items %}
+      <article class="incl-card seo-tilt" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 90 %}">
+        <span class="incl-hex"><span class="ms">{{ item.icon|default:'check_circle' }}</span></span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <span class="incl-no">{{ forloop.counter|stringformat:"02d" }}</span>
+      </article>
+      {% endfor %}
+    </div>
+    {% if section.description %}
+    <div class="price-scroll" data-anim="zoom-in">
+      <span class="ps-icon"><span class="ms">currency_rupee</span></span>
+      <div><h3>{{ section.extra_text|default:"Pricing guide" }}</h3>{% for p in section.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+    </div>
+    {% endif %}
+  </div>
+</section>

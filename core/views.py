@@ -7,7 +7,7 @@ from bookings.emails import send_enquiry_email
 from services.models import Service
 
 from .forms import ContactForm
-from .models import City, Country, Event, GalleryImage, HeroSlide, Mantra, Page
+from .models import City, Country, Event, GalleryImage, HeroSlide, Mantra, Page, SiteSettings
 
 # enquiry form messages (Contact page SEO document)
 ENQUIRY_THANKS = "Thank you for contacting Shastrigal. Our team will reach out soon about your Homam or Pooja enquiry."
@@ -67,8 +67,8 @@ def gallery(request):
                        {"photos": GalleryImage.objects.filter(is_active=True)})
 
 
-def locations(request):
-    """Every block on this page is a Page Section (loc_* designs); this only hands them the location data."""
+def _globe_data():
+    """Countries with their visible cities, the in-person home city, and the pins for the gold globes."""
     countries = list(Country.objects.filter(is_active=True).prefetch_related("cities"))
     home, regions, total = None, [], 0
     for country in countries:
@@ -82,6 +82,12 @@ def locations(request):
     globe_pins = [{"id": c.pk, "name": c.name, "lon": c.map_longitude, "lat": c.map_latitude,
                    "hub": bool(home and c.pk == home.country_id), "count": len(c.active_cities),
                    "cities": " · ".join(x.name for x in c.active_cities)} for c in regions]
+    return countries, regions, home, total, globe_pins
+
+
+def locations(request):
+    """Every block on this page is a Page Section (loc_* designs); this only hands them the location data."""
+    countries, regions, home, total, globe_pins = _globe_data()
 
     page_sections = list(get_page("locations", "Locations").active_sections)
     services = next((s for s in page_sections if s.layout == "loc_services"), None)
@@ -98,21 +104,78 @@ def locations(request):
     })
 
 
+def country_detail(request, country):
+    """Country page (/locations/usa/): its own text, time zones of its cities, how online pooja works, Sankalpam details,
+    payment methods, Prasadam delivery, popular online services and an FAQ."""
+    from services.models import Service
+    from .overseas import ONLINE_STEPS, SANKALPAM_DETAILS, country_faq, time_rows
+    site = SiteSettings.load()
+    cities = list(country.cities.filter(is_active=True))
+    rows, seen = [], set()
+    for row in time_rows(cities):   # one row per different time difference (New York and Miami say the same)
+        if row["offset"] not in seen:
+            seen.add(row["offset"])
+            rows.append(row)
+    chosen = country.services.filter(is_active=True)
+    services = chosen if chosen.exists() else Service.objects.filter(is_active=True)
+    if not any(c.in_person_available for c in cities):
+        services = services.filter(online_enabled=True)
+    online_count = services.filter(online_enabled=True).count()
+    services = services.select_related("category").prefetch_related("packages").order_by("-is_featured", "order", "name")[:8]
+    others = Country.objects.filter(is_active=True).exclude(pk=country.pk).exclude(slug__isnull=True).exclude(slug="")
+    return render_page(request, "pages/locations/country.html", "locations", "Locations", {
+        "country": country, "cities": cities,
+        "globe_pins": _globe_data()[4], "globe_focus": country.pk if country.map_longitude is not None else "",
+        "banner_url": country.banner_image.url if country.banner_image else "", "banner_alt": country.banner_image_alt,
+        "main_city": next((c for c in cities if c.time_zone), None), "online_count": online_count,
+        "banner_crumbs": [("Locations", reverse("core:locations")), (country.name, "")], "time_rows": rows, "services": services, "other_countries": others,
+        "online_steps": ONLINE_STEPS, "sankalpam_details": SANKALPAM_DETAILS,
+        "ships_prasadam": site.ships_prasadam_to(country),
+        "faq": country_faq(country, site, rows),
+        "in_person": any(c.in_person_available for c in cities),
+        "show_whatsapp_cta": True,
+    })
+
+
 def location_detail(request, slug):
-    """City page – Figma shows it as the services shop (filters + grid) for that city."""
+    """City page – Figma shows it as the services shop (filters + grid) for that city. A country's web address name
+    (e.g. usa) opens the country page instead."""
     from services.views import service_listing
-    city = get_object_or_404(City.objects.select_related("country"), slug=slug, is_active=True)
+    from .overseas import ONLINE_STEPS, SANKALPAM_DETAILS, time_difference
+    city = City.objects.select_related("country").filter(slug=slug, is_active=True).first()
+    if city is None:
+        country = get_object_or_404(Country, slug=slug, is_active=True)
+        return country_detail(request, country)
     from bookings.cart import set_location
     set_location(request, city)   # services added to the cart from here are booked for this city
     # nothing ticked under "Services available here" = every active service; tick some to limit this city
     services = city.available_services()
     # banner picture: the Services page banner, so a city page looks like the Services page
     banner = get_page("services", "Services").banner_image
+    tz = time_difference(city.time_zone) if city.time_zone else None
+    if city.in_person_available:
+        subtitle = (f"Our Shastrigal perform Homams and Poojas in person across {city.name}, at your home, office or a temple – "
+                    "and every online service is available too.")
+    elif tz:
+        subtitle = (f"Performed by our Shastrigal in Chennai and joined live on Zoom or Google Meet. {city.name} is "
+                    f"{tz['diff_phrase']} – a 7:00 AM Homam in Chennai is {tz['local_start']} for you.")
+    else:
+        subtitle = f"Performed by our Shastrigal in Chennai and joined live from {city.name} on Zoom or Google Meet."
+    site = SiteSettings.load()
+    country = city.country
+    crumbs = [("Locations", reverse("core:locations"))]
+    if country.slug:
+        crumbs.append((country.name, country.get_absolute_url()))
     return service_listing(request, services, page=get_page("locations", "Locations"), extra={
         "city": city,
+        "city_tz": tz,
         "banner_url": banner.url if banner else "",
         "banner_title": city.heading or (f"Services in {city.name}" if city.in_person_available else f"Online Homam & Pooja in {city.name}"),
-        "banner_crumbs": [("Locations", reverse("core:locations")), (city.name, "")],
+        "banner_subtitle": subtitle,
+        "banner_crumbs": crumbs + [(city.name, "")],
+        "online_steps": ONLINE_STEPS, "sankalpam_details": SANKALPAM_DETAILS,
+        "ships_prasadam": site.ships_prasadam_to(country),
+        "nearby": city.country.cities.filter(is_active=True).exclude(pk=city.pk),
     })
 
 

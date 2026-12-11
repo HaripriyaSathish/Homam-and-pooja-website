@@ -1,0 +1,17 @@
+{% load site_tags %}{% comment %} SERVICES – spotlight (Monthly Homam): arch photo with orbiting dots, text, month chips lighting up in turn. {% endcomment %}
+<section class="section seo-sec svc-spot">
+  <div class="container spot-grid">
+    <div class="spot-photo" data-anim="fade-right">
+      <span class="spot-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+      {% if section.image %}<img src="{{ section.image.url }}" alt="{{ section.image_alt|default:section.heading }}" loading="lazy">{% endif %}
+      <span class="spot-badge"><span class="ms">calendar_month</span>12×</span>
+    </div>
+    <div class="spot-text">
+      {% if section.tag_line %}<span class="seo-tag" data-anim="fade-up"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}
+      <h2 data-anim="fade-up">{{ section.heading }}</h2>
+      {% for p in section.paragraphs %}<p data-anim="fade-up" data-delay="100">{{ p }}</p>{% endfor %}
+      {% if section.active_items %}<div class="spot-chips" data-anim="fade-up" data-delay="150">{% for item in section.active_items %}<span style="--i:{{ forloop.counter0 }}">{{ item.title }}</span>{% endfor %}</div>{% endif %}
+      {% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link %}
+    </div>
+  </div>
+</section>

@@ -56,7 +56,8 @@
   (cfg.currencies || []).forEach(function (c) { symbols[c.code] = c.symbol; names[c.code] = c.label; });
   var KEY = "hp_currency";
 
-  function guess() {   /* first visit: pick from the visitor's time zone */
+  function guess() {   /* first visit: ₹, unless admin turned on “pick the currency from the visitor's location” */
+    if (!cfg.auto_pick) return "INR";
     if (/^Asia\/(Kolkata|Calcutta)$/.test(tz)) return "INR";
     if (/^Europe\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)$/.test(tz)) return "GBP";
     if (tz === "Asia/Singapore") return "SGD";
@@ -72,7 +73,7 @@
   function format(inr, code, dec) {
     var v = Number(inr) * (rates[code] || 1), places = dec ? 2 : 0;
     if (code === "INR") return "₹" + v.toLocaleString("en-IN", { minimumFractionDigits: places, maximumFractionDigits: places });
-    return (symbols[code] || code + " ") + v.toLocaleString("en-US", { minimumFractionDigits: places, maximumFractionDigits: places });
+    return "≈ " + (symbols[code] || code + " ") + v.toLocaleString("en-US", { minimumFractionDigits: places, maximumFractionDigits: places });
   }
   function render(root) {
     var list = (root || document).querySelectorAll(".money");
@@ -80,7 +81,7 @@
     Array.prototype.forEach.call(list, function (el) {
       var inr = el.getAttribute("data-inr"); if (inr === null || inr === "") return;
       el.textContent = format(inr, cur, el.getAttribute("data-dec"));
-      if (cur === "INR") el.removeAttribute("title"); else el.title = "≈ " + format(inr, "INR", el.getAttribute("data-dec")) + " (approx. conversion)";
+      if (cur === "INR") el.removeAttribute("title"); else el.title = "You pay " + format(inr, "INR", el.getAttribute("data-dec")) + " – the foreign amount is approximate";
     });
     Array.prototype.forEach.call(document.querySelectorAll(".inr-note"), function (n) {
       n.hidden = cur === "INR";

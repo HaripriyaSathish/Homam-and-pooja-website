@@ -3,7 +3,7 @@
 {% block title %}{{ mantra.name }} | {{ site.site_name }}{% endblock %}
 {% block body_class %}page-mantras page-mantra-detail{% endblock %}
 {% block meta_description %}{{ mantra.short_description|truncatechars:160 }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.1"><link rel="stylesheet" href="{% static 'css/pages/mantras.css' %}?v=1">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/mantras.css' %}?v=1">{% endblock %}
 {% block content %}
   {% include "includes/page_banner.html" with title=mantra.name %}
 

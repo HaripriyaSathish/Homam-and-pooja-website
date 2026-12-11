@@ -54,6 +54,7 @@ def get_rates(site):
 
 def currency_config(site):
     return {
+        "auto_pick": site.currency_auto_pick,
         "rates": get_rates(site),
         "currencies": [{"code": c, "symbol": s, "label": l} for c, s, l in CURRENCIES],
     }

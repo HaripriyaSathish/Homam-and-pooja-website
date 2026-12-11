@@ -1,0 +1,18 @@
+{% comment %} GALLERY – “Be There in Person or Online”: two ticket-shaped cards + two buttons (Services / Locations). {% endcomment %}
+<section class="section seo-sec gal-modes">
+  <span class="seo-shape mandala s3" aria-hidden="true"></span>
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.description %}
+    <div class="ticket-row">
+      {% for item in section.active_items %}
+      <article class="ticket seo-tilt" data-anim="{% cycle 'fade-right' 'fade-left' %}" data-delay="{% widthratio forloop.counter0 1 140 %}">
+        <span class="ticket-icon"><span class="ms">{{ item.icon|default:'spa' }}</span></span>
+        <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+        <span class="ticket-stub" aria-hidden="true"><span class="ms">{{ item.icon|default:'spa' }}</span></span>
+      </article>
+      {% if forloop.first and not forloop.last %}<span class="ticket-or" data-anim="zoom-in" data-delay="120">or</span>{% endif %}
+      {% endfor %}
+    </div>
+    <div class="text-center">{% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link t2=section.button2_text l2=section.button2_link %}</div>
+  </div>
+</section>

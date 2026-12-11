@@ -1,0 +1,19 @@
+{% load site_tags %}{% comment %} SERVICES – “How Booking Works”: zig-zag steps joined by a moving dashed line. {% endcomment %}
+<section class="section seo-sec svc-booking">
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <ol class="bk-steps">
+      {% for item in section.active_items %}
+      <li class="bk-step" data-anim="{% cycle 'fade-down' 'fade-up' %}" data-delay="{% widthratio forloop.counter0 1 160 %}">
+        <span class="bk-num"><b>{{ forloop.counter }}</b></span>
+        <div class="bk-card seo-tilt">
+          <span class="ms bk-icon">{{ item.icon|default:'check_circle' }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% if section.button_text %}<div class="text-center">{% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link %}</div>{% endif %}
+  </div>
+</section>

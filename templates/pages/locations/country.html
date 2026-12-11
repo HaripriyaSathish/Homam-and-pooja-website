@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% comment %} COUNTRY PAGE (/locations/<country web address>/) – text & banner picture: admin → Locations – Countries → Country page.
+   Payment & Prasadam: admin → Website Settings → Overseas Customers. Time zones come from each city's time zone.
+   The banner globe turns to this country (its map pin) and drops the gold marker on it. {% endcomment %}
+{% load static site_tags %}
+{% block title %}{% if country.meta_title %}{{ country.meta_title }}{% else %}{{ country.display_heading }} | {{ site.site_name }}{% endif %}{% endblock %}
+{% block meta_description %}{% firstof country.meta_description country.banner_subtitle %}{% endblock %}
+{% block body_class %}page-locations page-country{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/locations.css' %}?v=15">{% endblock %}
+{% block content %}
+  {# shapes used across the page: a lotus mandala and a lotus #}
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ovsMandala" viewBox="-100 -100 200 200">
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle r="96"/><circle r="84" stroke-dasharray="2 5"/><circle r="30"/><circle r="18"/>
+          {% for a in "012345678901" %}<path transform="rotate({% widthratio forloop.counter0 1 30 %})" d="M0-30 C14-48 14-66 0-82 C-14-66 -14-48 0-30Z"/>{% endfor %}
+          {% for a in "012345678901" %}<path transform="rotate({% widthratio forloop.counter0 1 30 %} ) rotate(15)" d="M0-34 C8-46 8-58 0-68 C-8-58 -8-46 0-34Z"/>{% endfor %}
+          {% for a in "0123456789012345678901234" %}<circle transform="rotate({% widthratio forloop.counter0 1 15 %})" cy="-90" r="2.2" fill="currentColor"/>{% endfor %}
+        </g>
+      </symbol>
+      <symbol id="ovsLotus" viewBox="0 0 120 70">
+        <g fill="currentColor"><path d="M60 4c10 14 12 30 0 52C48 34 50 18 60 4z"/><path d="M60 56C46 46 36 30 34 12c14 6 24 20 26 44z" opacity=".75"/>
+        <path d="M60 56c14-10 24-26 26-44-14 6-24 20-26 44z" opacity=".75"/><path d="M60 58C42 54 22 42 10 26c18 0 36 12 50 32z" opacity=".5"/>
+        <path d="M60 58c18-4 38-16 50-32-18 0-36 12-50 32z" opacity=".5"/><rect x="18" y="60" width="84" height="4" rx="2" opacity=".6"/></g>
+      </symbol>
+    </defs>
+  </svg>
+
+  {% include "includes/page_banner.html" with title=country.display_heading subtitle=country.banner_subtitle show_crumbs=True crumbs=banner_crumbs banner_globe=True %}
+  {{ globe_pins|json_script:"locGlobePins" }}
+
+  {# live clocks ribbon #}
+  <div class="ovs-ribbon" data-anim="fade-up">
+    <div class="container ovs-ribbon-inner">
+      {% if main_city %}<span class="ovs-clock"><i class="ovs-dot"></i>Now in {{ main_city.name }} <time data-clock-tz="{{ main_city.time_zone }}">--:--</time></span>{% endif %}
+      <span class="ovs-clock"><span class="ms">temple_hindu</span>In Chennai <time data-ist-clock>--:--</time></span>
+      <span class="ovs-clock"><span class="ms">smart_display</span>Live on Zoom / Google Meet</span>
+      {% if ships_prasadam %}<span class="ovs-clock"><span class="ms">local_shipping</span>Prasadam to {{ country.name }}</span>{% endif %}
+    </div>
+  </div>
+
+  <section class="section ovs-intro ovs-has-shapes">
+    <svg class="ovs-shape ovs-shape-mandala s1" aria-hidden="true"><use href="#ovsMandala"/></svg>
+    <svg class="ovs-shape ovs-shape-lotus s2" aria-hidden="true"><use href="#ovsLotus"/></svg>
+    <div class="container ovs-intro-grid">
+      <div class="ovs-intro-text">
+        <nav class="ovs-back" data-anim="fade-right"><a href="{% url 'core:locations' %}"><span class="ms">arrow_back</span>All locations</a></nav>
+        {% for p in country.intro|paragraphs %}<p class="lead" data-anim="fade-up">{{ p }}</p>{% endfor %}
+        {% for p in country.content|paragraphs %}<p data-anim="fade-up" data-delay="{% widthratio forloop.counter 1 100 %}">{{ p }}</p>{% endfor %}
+        <div class="ovs-stats">
+          <div class="ovs-stat" data-anim="zoom-in"><b data-count="{{ cities|length }}">{{ cities|length }}</b><span>{{ cities|length|pluralize:"city,cities" }} we serve in {{ country.name }}</span></div>
+          <div class="ovs-stat" data-anim="zoom-in" data-delay="100"><b data-count="{{ online_count }}">{{ online_count }}</b><span>services you can book online</span></div>
+          {% if time_rows %}<div class="ovs-stat" data-anim="zoom-in" data-delay="200"><b class="ovs-stat-text">{{ time_rows.0.short }}</b><span>{% if time_rows.0.offset < 0 %}behind{% elif time_rows.0.offset > 0 %}ahead of{% else %}same as{% endif %} India{% if time_rows|length > 1 %} ({{ time_rows.0.city.name }}){% endif %}</span></div>{% endif %}
+        </div>
+      </div>
+      <aside class="ovs-glance tilt" data-anim="fade-left" data-delay="100">
+        <span class="ovs-glance-ring" aria-hidden="true"></span>
+        <h3><span class="ms">auto_awesome</span>At a Glance</h3>
+        <ul>
+          <li data-anim="fade-left" data-delay="200"><span class="ms">temple_hindu</span><div><b>Performed by</b><span>{% if in_person %}Our Shastrigal – in person in Chennai, or online{% else %}Our Shastrigal in Chennai, India{% endif %}</span></div></li>
+          <li data-anim="fade-left" data-delay="280"><span class="ms">smart_display</span><div><b>How you take part</b><span>Live on Zoom or Google Meet</span></div></li>
+          <li data-anim="fade-left" data-delay="360"><span class="ms">edit_note</span><div><b>Sankalpam</b><span>In your family's names, gotram and nakshatram</span></div></li>
+          <li data-anim="fade-left" data-delay="440"><span class="ms">currency_rupee</span><div><b>Payment</b><span>Online, charged in Indian Rupees (₹){% if site.pay_international_cards %} – international cards accepted{% endif %}</span></div></li>
+          <li data-anim="fade-left" data-delay="520"><span class="ms">local_shipping</span><div><b>Prasadam</b><span>{% if ships_prasadam %}Couriered to {{ country.name }}{% if site.prasadam_days_abroad and country.name != "India" %} in about {{ site.prasadam_days_abroad }}{% elif site.prasadam_days_india and country.name == "India" %} in about {{ site.prasadam_days_india }}{% endif %}{% else %}Not couriered outside India – you receive the divine blessings{% endif %}</span></div></li>
+        </ul>
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I am in '|urlencode }}{{ country.name|urlencode }}{{ ' and would like to book a Homam / Pooja.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-red btn-sm btn-block magnetic"><span class="ms">chat</span>Ask on WhatsApp</a>{% endif %}
+      </aside>
+    </div>
+  </section>
+
+  {% if time_rows %}
+  <section class="section section-cream ovs-has-shapes ovs-wave-top">
+    <svg class="ovs-shape ovs-shape-mandala s3" aria-hidden="true"><use href="#ovsMandala"/></svg>
+    <div class="container narrow">
+      {% include "includes/section_title.html" with heading="What Time Will It Be for You?" sub="Today's time difference – summer time is already counted. The clocks are live." %}
+      <div class="ovs-tz">
+        <div class="ovs-tz-row ovs-tz-head ovs-tz-4"><span>Where you are</span><span>Time now</span><span>Time difference</span><span>A 7:00 AM Homam in Chennai is</span></div>
+        {% for r in time_rows %}
+        <div class="ovs-tz-row ovs-tz-4" data-anim="fade-left" data-delay="{% widthratio forloop.counter0 1 90 %}"><span><span class="ms">location_on</span>{{ r.city.name }}</span><span class="ovs-tz-now"><i class="ovs-dot"></i><time data-clock-tz="{{ r.zone }}">--:--</time></span><span>{{ r.diff_text }}</span><span><b>{{ r.local_start }}</b></span></div>
+        {% endfor %}
+      </div>
+      <p class="ovs-small text-center mt-20" data-anim="fade-up">The start time is fixed with you – we can begin earlier or later in the Chennai day so it suits your family.</p>
+    </div>
+  </section>
+  {% endif %}
+
+  {% include "includes/overseas_info.html" with place=country.name %}
+
+  {% if services %}
+  <section class="section section-cream ovs-has-shapes ovs-cards-anim">
+    <svg class="ovs-shape ovs-shape-lotus s4" aria-hidden="true"><use href="#ovsLotus"/></svg>
+    <div class="container">
+      {% include "includes/section_title.html" with heading="Popular with Families in "|add:country.name sub="Book online – performed with your name, gotram and nakshatram" %}
+      <div class="service-grid">{% for service in services %}{% include "includes/service_card.html" with delay=forloop.counter0 %}{% endfor %}</div>
+      <div class="text-center mt-30" data-anim="fade-up"><a href="{% url 'services:list' %}?mode=online" class="btn btn-gold magnetic">See All Online Services <span class="ms">arrow_forward</span></a></div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if cities %}
+  <section class="section ovs-has-shapes">
+    <svg class="ovs-shape ovs-shape-mandala s5" aria-hidden="true"><use href="#ovsMandala"/></svg>
+    <div class="container">
+      {% include "includes/section_title.html" with heading="Cities in "|add:country.name %}
+      <div class="ovs-city-grid">
+        {% for c in cities %}<a href="{{ c.get_absolute_url }}" class="ovs-city tilt" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 70 %}">
+          <span class="ovs-city-badge">{{ c.code|default:c.name|slice:':2'|upper }}</span>
+          <span class="ovs-city-txt"><b>{{ c.name }}</b>{% if c.time_zone %}<small><span class="ms">schedule</span><time data-clock-tz="{{ c.time_zone }}">--:--</time> now</small>{% endif %}</span>
+          <span class="ms ovs-city-go">arrow_forward</span>
+        </a>{% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if faq %}
+  <section class="section section-cream ovs-has-shapes ovs-wave-top">
+    <svg class="ovs-shape ovs-shape-lotus s6" aria-hidden="true"><use href="#ovsLotus"/></svg>
+    <div class="container narrow">
+      {% include "includes/section_title.html" with heading="Questions from "|add:country.name %}
+      <div class="faq-list">
+        {% for q, a in faq %}<details class="faq-item" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 80 %}"{% if forloop.first %} open{% endif %}><summary><span class="faq-q">{{ q }}</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary><div class="faq-a"><p>{{ a }}</p></div></details>{% endfor %}
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{% for q, a in faq %}{"@type": "Question", "name": "{{ q|escapejs }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ a|escapejs }}"}}{% if not forloop.last %}, {% endif %}{% endfor %}]}</script>
+  {% endif %}
+
+  {% if other_countries %}
+  <section class="section ovs-others-sec">
+    <div class="container text-center">
+      <h3 class="ovs-others-title" data-anim="fade-up">Other Countries</h3>
+      <div class="ovs-others">{% for c in other_countries %}<a href="{{ c.get_absolute_url }}" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 50 %}"><span class="ms">public</span>{{ c.name }}</a>{% endfor %}</div>
+    </div>
+  </section>
+  {% endif %}
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/locations.js' %}?v=7" defer></script>
+<script>
+/* country page: numbers count up when they come into view */
+(function () {
+  var els = document.querySelectorAll(".ovs-stat b[data-count]");
+  if (!els.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, end = +el.getAttribute("data-count") || 0, t0 = null;
+      (function step(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(performance.now());
+    });
+  }, { threshold: .6 });
+  els.forEach(function (el) { el.textContent = "0"; io.observe(el); });
+})();
+</script>{% endblock %}

@@ -1,0 +1,76 @@
+{% load site_tags %}
+{% comment %} ONLINE POOJA – the pooja list: heading, search / category / sort bar, category chips, cards and pages.
+   Cards come from admin → Services (Online or Online & In person). Card line = the service's “Short description”.
+   Heading text: admin → Website Pages → Online Pooja → “Online Pooja – the pooja list” section (works without it too). {% endcomment %}
+<section class="op-section seo-sec" id="online-poojas">
+  <span class="seo-shape mandala s1" aria-hidden="true"></span>
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading|default:"Choose Your Online Pooja" sub=section.sub_heading %}
+  </div>
+  <form method="get" action="#online-poojas" class="op-bar" id="opBar" data-anim="fade-up">
+    <div class="op-search">
+      <input type="search" name="q" value="{{ q }}" placeholder="Search poojas, e.g. Ganapathi, Navagraha" aria-label="Search poojas">
+      <button type="submit" aria-label="Search"><span class="ms">search</span></button>
+    </div>
+    <label class="op-select"><span>Filter by Category:</span>
+      <select name="category" class="js-dropdown" onchange="this.form.submit()">
+        <option value="">All Categories</option>
+        {% for cat in categories %}<option value="{{ cat.slug }}" {% if cat.slug in selected %}selected{% endif %}>{{ cat.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="op-select"><span>Sort By:</span>
+      <select name="sort" class="js-dropdown" onchange="this.form.submit()">
+        {% for val, label in sorts %}<option value="{{ val }}" {% if sort == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+  </form>
+
+  {% if categories %}
+  <div class="op-chips" data-anim="fade-up" data-delay="100">
+    <a href="?#online-poojas" class="{% if not selected %}on{% endif %}">All</a>
+    {% for cat in categories %}{% if cat.n %}<a href="?category={{ cat.slug }}#online-poojas" class="{% if cat.slug in selected %}on{% endif %}">{{ cat.name }} <small>{{ cat.n }}</small></a>{% endif %}{% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="op-grid">
+    {% for service in page_obj %}
+      <article class="op-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 80 %}">
+        <a href="{{ service.get_absolute_url }}" class="op-img">
+          <img src="{% if service.online_image %}{{ service.online_image.url }}{% else %}{{ service.image.url }}{% endif %}" alt="{{ service.name }}" loading="lazy">
+          <span class="op-live"><i></i>Live Online</span>
+        </a>
+        <h3><a href="{{ service.get_absolute_url }}">{{ service.name }}</a></h3>
+        {% if service.category %}<span class="op-badge">{{ service.category.name }}</span>{% endif %}
+        {% if service.short_description %}<p class="op-line">{{ service.short_description|truncatewords:16 }}</p>{% endif %}
+        {% if service.price_hidden %}
+        <div class="op-price">{% if service.price_on_call %}On-Call Cost{% else %}Price on Request{% endif %}<small>{{ section.extra_text|default:"Contact us for your price." }}</small></div>
+        <div class="op-actions">
+          <a href="{{ service.get_absolute_url }}" class="op-know">Know More</a>
+          <a href="{{ service.get_absolute_url }}" class="op-cart"><span class="ms">call</span>Contact for Price</a>
+        </div>
+        {% else %}
+        <div class="op-price">{{ service.min_price|money2 }}{% if service.has_range %} - {{ service.top_price|money2 }}{% endif %}</div>
+        <div class="op-actions">
+          <a href="{{ service.get_absolute_url }}" class="op-know">Know More</a>
+          <form method="post" action="{% url 'bookings:cart_add' service.id %}" class="js-add-cart">
+            {% csrf_token %}
+            <button type="submit" class="op-cart"><span class="ms">shopping_cart</span>Add to Cart</button>
+          </form>
+        </div>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="empty-state full"><span class="ms">search_off</span><h3>No online poojas match your search</h3><p>Tell us the ritual you need and our team will help.</p><a href="{% url 'online_pooja' %}" class="btn btn-red btn-sm">Show all</a></div>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <nav class="op-pages" aria-label="Pages">
+    {% if page_obj.has_previous %}<a class="op-step" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}#online-poojas"><span class="ms">chevron_left</span> Prev</a>{% endif %}
+    {% for n in page_range|default:page_obj.paginator.page_range %}
+      {% if n == page_obj.number %}<span class="current">{{ n }}</span>{% elif n == page_obj.paginator.ELLIPSIS %}<span class="dots">…</span>{% else %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ n }}#online-poojas">{{ n }}</a>{% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}<a class="op-step" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}#online-poojas">Next <span class="ms">chevron_right</span></a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

@@ -3,14 +3,17 @@ from decimal import Decimal, InvalidOperation
 from django.core.paginator import Paginator
 from django.db.models import Max, Min, Q
 from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
 
 from core.views import get_page
 
 from .content import ONLINE_STEPS
+from .models import offers_for
 from .models import Service, ServiceCategory
 
 SORTS = {
     "default": ("order", "name"),
+    "popular": ("-is_featured", "order", "name"),
     "price_low": ("price",),
     "price_high": ("-price",),
     "name": ("name",),
@@ -35,6 +38,11 @@ def service_list(request):
 def service_listing(request, base_qs, extra=None, page=None, default_sort=SORTS["default"]):
     """Shared shop view: the Services page and every city page (Figma: same filter + grid layout)."""
     qs = base_qs.select_related("category").prefetch_related("packages")
+    # rituals per category for the filter list, e.g. “Navagraha Homams (10)” (main + extra categories, counted once)
+    cat_counts = {}
+    for sid, slug in list(qs.values_list("id", "category__slug")) + list(qs.values_list("id", "also_categories__slug")):
+        if slug:
+            cat_counts.setdefault(slug, set()).add(sid)
     bounds = qs.aggregate(lo=Min("price"), hi=Max("price"), hi2=Max("max_price"))
     price_floor = int(bounds["lo"] or 0)
     price_ceiling = int(max(bounds["hi"] or 0, bounds["hi2"] or 0) or 50000)
@@ -65,7 +73,9 @@ def service_listing(request, base_qs, extra=None, page=None, default_sort=SORTS[
     params = request.GET.copy()
     params.pop("page", None)
 
-    categories = ServiceCategory.objects.filter(is_active=True)
+    categories = list(ServiceCategory.objects.filter(is_active=True))
+    for cat in categories:
+        cat.n = len(cat_counts.get(cat.slug, ()))
     ctx = {
         "page": page or get_page("services", "Services"),
         "selected_names": [c.name for c in categories if c.slug in selected],
@@ -78,7 +88,7 @@ def service_listing(request, base_qs, extra=None, page=None, default_sort=SORTS[
         "max_price": int(max_price) if max_price is not None else price_ceiling,
         "price_floor": price_floor, "price_ceiling": price_ceiling,
         "querystring": params.urlencode(),
-        "sorts": [("default", "Default Sorting"), ("price_low", "Price: Low to High"),
+        "sorts": [("default", "Default Sorting"), ("popular", "Popular"), ("price_low", "Price: Low to High"),
                   ("price_high", "Price: High to Low"), ("name", "Name A–Z"), ("newest", "Newest")],
     }
     ctx.update(extra or {})
@@ -88,18 +98,38 @@ def service_listing(request, base_qs, extra=None, page=None, default_sort=SORTS[
 def service_detail(request, slug):
     service = get_object_or_404(
         Service.objects.select_related("category").prefetch_related("packages", "gallery"), slug=slug, is_active=True)
-    related = Service.objects.filter(is_active=True, category=service.category).exclude(pk=service.pk).prefetch_related("packages")[:3]
+    related = service.suggested_services(4)
     return render(request, "pages/services/detail.html", {
         "page": get_page("services", "Services"), "service": service, "related": related,
-        "online_steps": ONLINE_STEPS,
+        "online_steps": ONLINE_STEPS, "offers": offers_for(service),
+        "posts": service.blog_posts.filter(is_published=True, published_on__lte=timezone.localdate())[:3],
     })
 
 
 def online_pooja(request):
     """Online Pooja page (Figma): services that can be done online, with search, category & sort on one bar."""
     from bookings.cart import clear_location
+    from core.models import SiteSettings
+    from core.overseas import ONLINE_STEPS, SANKALPAM_DETAILS
     from core.views import get_page
     clear_location(request)   # online pooja is not tied to a city
     page = get_page("online-pooja", "Online Pooja")
     return service_listing(request, Service.objects.filter(is_active=True, mode__in=["online", "both"]), page=page, default_sort=("online_order", "order", "name"),
-                           extra={"template": "pages/services/online.html", "sections": page.active_sections})
+                           extra={"template": "pages/services/online.html", "sections": page.active_sections,
+                                  "online_steps": ONLINE_STEPS, "sankalpam_details": SANKALPAM_DETAILS,
+                                  "ships_prasadam": SiteSettings.load().prasadam_shipping,
+                                  "tz_cities": _tz_cities(), "abroad_countries": _abroad_countries()})
+
+
+def _tz_cities():
+    """Cities with a time zone, for the “Find Your Time” clock (admin → Locations → Cities)."""
+    from core.models import City
+    return list(City.objects.filter(is_active=True, country__is_active=True).exclude(time_zone="")
+                .select_related("country").order_by("country__order", "order", "name")
+                .values("name", "time_zone", "country__name"))
+
+
+def _abroad_countries():
+    """Country pages outside India, linked from the Online Pooja banner (admin → Locations → Countries)."""
+    from core.models import Country
+    return [c for c in Country.objects.filter(is_active=True).order_by("order", "name") if c.name.lower() != "india"]

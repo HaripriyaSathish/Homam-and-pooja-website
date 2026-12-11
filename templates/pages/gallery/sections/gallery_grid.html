@@ -1,16 +1,26 @@
 {% load site_tags %}
-{# GALLERY – “Captured Moments” masonry grid with lightbox #}
+{% comment %} GALLERY – “Captured Moments”: the original photo tile grid with lightbox, plus filter buttons and Load More (after 12).
+   Photos, captions, alt text and ritual type: admin → Gallery Photos. A filter button only shows when a photo has that ritual type.
+   The caption shows on hover and in the larger view. {% endcomment %}
 {% get_gallery as photos %}
-<section class="section gallery-section">
+<section class="section gallery-section" id="photos">
   <div class="container container-wide">
     {% include "includes/section_title.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
-    <div class="gallery-grid">
+    {% regroup photos|dictsort:"category" by get_category_display as cats %}
+    {% if cats|length > 1 %}
+    <div class="gal-chips" role="group" aria-label="Filter photos" data-anim="fade-up">
+      <button type="button" class="on" data-filter="all">All <small>{{ photos|length }}</small></button>
+      {% for c in cats %}<button type="button" data-filter="{{ c.list.0.category }}">{{ c.grouper }} <small>{{ c.list|length }}</small></button>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="gallery-grid gal-photos" data-page-size="12">
       {% for photo in photos %}
-      <a href="{{ photo.image.url }}" class="gallery-item {% if photo.is_large %}large{% endif %}" data-anim="zoom-in">
-        <img src="{{ photo.image.url }}" alt="{{ photo.title }}" loading="lazy">
+      <a href="{{ photo.image.url }}" class="gallery-item {% if photo.is_large %}large{% endif %}" data-cat="{{ photo.category }}" data-caption="{{ photo.title }}" data-anim="zoom-in">
+        <img src="{{ photo.image.url }}" alt="{{ photo.alt_text|default:photo.title }}" loading="lazy">
         <span class="gi-overlay"><span class="ms">zoom_in</span>{% if photo.title %}<small>{{ photo.title }}</small>{% endif %}</span>
       </a>
       {% endfor %}
     </div>
+    {% if photos|length > 12 %}<div class="text-center mt-30"><button type="button" class="btn btn-gold gal-more">{{ section.button_text|default:"Load More Photos" }} <span class="ms">expand_more</span></button></div>{% endif %}
   </div>
 </section>

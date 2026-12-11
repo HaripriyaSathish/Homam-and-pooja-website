@@ -1,0 +1,23 @@
+{% comment %} GALLERY – “Moments From Our Rituals”: text beside diamond counters (numbers count up when seen).
+   Counters: the section's items (keep them the same as the Home page counters). {% endcomment %}
+<section class="section seo-sec gal-moments">
+  <span class="seo-shape mandala s1" aria-hidden="true"></span>
+  <div class="container moments-grid">
+    <div class="moments-text">
+      {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading %}
+      {% for p in section.paragraphs %}<p data-anim="fade-up" data-delay="100">{{ p }}</p>{% endfor %}
+    </div>
+    <div class="moments-stats">
+      {% for item in section.active_items %}{% if item.value %}
+      <div class="diamond-wrap" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 140 %}"><div class="diamond">
+        <div class="diamond-in">
+          <span class="ms">{{ item.icon|default:'spa' }}</span>
+          <strong class="counter" data-target="{{ item.value }}">{{ item.value }}</strong>
+          <small>{{ item.title }}</small>
+        </div>
+      </div></div>
+      {% endif %}{% endfor %}
+      {% if section.extra_text %}<p class="moments-note">{{ section.extra_text }}</p>{% endif %}
+    </div>
+  </div>
+</section>

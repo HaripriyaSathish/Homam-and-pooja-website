@@ -1,0 +1,13 @@
+{# Blog post card: picture, category, title, summary, Read More #}
+<article class="post-card" data-anim="fade-up" data-delay="{% widthratio delay|default:0 1 80 %}">
+  <a href="{{ post.get_absolute_url }}" class="post-card-img">
+    {% if post.picture_url %}<img src="{{ post.picture_url }}" alt="{{ post.image_alt|default:post.title }}" loading="lazy">{% else %}<span class="post-card-noimg"><span>ॐ</span></span>{% endif %}
+    {% if post.category %}<span class="post-card-cat">{{ post.category.name }}</span>{% endif %}
+  </a>
+  <div class="post-card-body">
+    <p class="post-meta"><span class="ms">calendar_month</span>{{ post.published_on|date:"j M Y" }} <span class="ms">schedule</span>{{ post.reading_minutes }} min read</p>
+    <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+    <p class="post-card-sum">{{ post.summary|truncatewords:26 }}</p>
+    <a href="{{ post.get_absolute_url }}" class="post-more">Read More <span class="ms">arrow_forward</span></a>
+  </div>
+</article>

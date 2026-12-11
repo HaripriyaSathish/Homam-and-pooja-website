@@ -1,0 +1,33 @@
+{% load site_tags %}{% comment %} GALLERY – “Featured Ritual Albums”: stacked-photo cards that fan out on hover; each “Book” button goes to the
+   matching service page. “Extra text” = the last “More albums soon” card. {% endcomment %}
+<section class="section seo-sec gal-albums section-cream">
+  <span class="seo-shape lotus s4" aria-hidden="true"></span>
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="album-grid">
+      {% for item in section.active_items %}
+      <article class="album-card" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 100 %}">
+        <div class="album-stack">
+          <span class="album-sheet a" aria-hidden="true"></span><span class="album-sheet b" aria-hidden="true"></span>
+          <div class="album-photo">
+            {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }}" loading="lazy">{% endif %}
+            {% if item.value %}<span class="album-chip"><span class="ms">photo_library</span>{{ item.value }}</span>{% endif %}
+          </div>
+        </div>
+        <div class="album-body">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          {% if item.button_text and item.link %}<a href="{% btn_href item.link %}" class="album-link">{{ item.button_text }} <span class="ms">arrow_forward</span></a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+      {% if section.extra_text %}
+      <article class="album-card album-soon" data-anim="flip-up" data-delay="{% widthratio section.active_items|length 1 100 %}">
+        <span class="soon-ring"><span class="ms">add_photo_alternate</span></span>
+        <h3>More albums soon</h3>
+        <p>{{ section.extra_text }}</p>
+      </article>
+      {% endif %}
+    </div>
+  </div>
+</section>

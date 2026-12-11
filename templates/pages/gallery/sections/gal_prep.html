@@ -1,0 +1,18 @@
+{% load site_tags %}{% comment %} GALLERY – “Preparing for the Fire”: a card shows only once it has a photo; with no photos the section stays hidden.
+   Photos: admin → Page Sections → “Gallery – Preparing for the Fire” → items → Image. {% endcomment %}
+{% with items=section.active_items|with_image %}{% if items %}
+<section class="section seo-sec gal-prep">
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading %}
+    {% for p in section.paragraphs %}<p class="prep-intro" data-anim="fade-up">{{ p }}</p>{% endfor %}
+    <div class="prep-grid">
+      {% for item in items %}
+      <figure class="prep-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
+        <div class="prep-arch"><img src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }}" loading="lazy"></div>
+        <figcaption><span class="ms">local_fire_department</span>{{ item.title }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}{% endwith %}

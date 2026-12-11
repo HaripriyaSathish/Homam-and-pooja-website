@@ -163,6 +163,51 @@ class SiteSettings(models.Model):
     rate_gbp = models.DecimalField("₹ for 1 British Pound (£)", max_digits=8, decimal_places=2, default=Decimal("117.00"))
     rate_sgd = models.DecimalField("₹ for 1 Singapore Dollar (S$)", max_digits=8, decimal_places=2, default=Decimal("68.00"))
     show_clock = models.BooleanField("Show IST & local time clock in the top bar", default=True)
+    currency_auto_pick = models.BooleanField(
+        "Pick the currency from the visitor's location", default=False,
+        help_text="Off = every visitor first sees ₹ (what Razorpay really charges) and can choose $ / £ / S$ themselves. "
+                  "Foreign prices are always marked “≈” and a note says payment is in ₹.")
+
+    # Overseas customers – shown on country, city, Online Pooja and service pages
+    pay_upi = models.BooleanField("UPI (Google Pay, PhonePe, Paytm, BHIM)", default=True)
+    pay_indian_cards = models.BooleanField("Indian credit & debit cards", default=True)
+    pay_netbanking = models.BooleanField("Net banking & wallets", default=True)
+    pay_international_cards = models.BooleanField(
+        "International credit & debit cards (Visa, Mastercard, Amex)", default=True,
+        help_text="TO CONFIRM: tick only if “International payments” is switched on in your Razorpay dashboard "
+                  "(Razorpay → Account & Settings → International payments).")
+    pay_paypal = models.BooleanField("PayPal", default=False,
+                                     help_text="Tick only if PayPal is connected to your Razorpay account.")
+    payment_note = models.TextField(
+        "Payment note", blank=True,
+        default="All payments are charged in Indian Rupees (₹) through Razorpay. If you pay with a card from outside India, "
+                "your bank converts the amount to your own currency and may add a small conversion fee.")
+    prasadam_shipping = models.BooleanField("We courier Prasadam", default=True,
+                                            help_text="Untick to hide every Prasadam delivery note on the website.")
+    prasadam_countries = models.CharField(
+        "Countries we send Prasadam to", max_length=300, blank=True,
+        default="India, USA, United Kingdom, Canada, Australia, Singapore, Malaysia, UAE",
+        help_text="Comma separated. Client (Dec 2026): India only – no courier for international clients. "
+                  "A country or city page shows the Prasadam delivery note only for these countries.")
+    prasadam_items = models.CharField(
+        "What is sent", max_length=300, blank=True,
+        default="Vibhuti, kumkum, akshatha, raksha (sacred thread) and other dry prasadam from your Homam")
+    prasadam_days_india = models.CharField("Delivery time – within India", max_length=60, blank=True, default="3 – 7 days",
+                                           help_text="TO CONFIRM with the client. Leave empty to hide.")
+    prasadam_days_abroad = models.CharField("Delivery time – outside India", max_length=60, blank=True, default="",
+                                            help_text="Leave empty while Prasadam is not sent outside India.")
+    prasadam_cost = models.TextField(
+        "Prasadam courier cost", blank=True,
+        default="",
+        help_text="TO CONFIRM with the client (within India). Leave empty to hide.")
+    prasadam_note = models.TextField(
+        "Prasadam note", blank=True,
+        default="")
+    prasadam_abroad_text = models.TextField(
+        "Families outside India", blank=True,
+        default="Prasadam is not couriered outside India. The ritual is performed in your family's names, "
+                "and you receive its divine blessings.",
+        help_text="Shown on country and city pages outside India, and in the online pooja Prasadam box.")
 
     meta_title = models.CharField("Default SEO title", max_length=200, blank=True,
                                   help_text="Browser tab / Google title for the home page and any page without its own. "
@@ -183,6 +228,30 @@ class SiteSettings(models.Model):
 
     def __str__(self):
         return "Website Settings"
+
+    @property
+    def payment_methods(self):
+        """[(icon, label)] for the payment boxes, in the order customers look for them."""
+        rows = [("pay_international_cards", "credit_card", "International credit & debit cards (Visa, Mastercard, Amex)"),
+                ("pay_upi", "qr_code_2", "UPI – Google Pay, PhonePe, Paytm, BHIM"),
+                ("pay_indian_cards", "credit_card", "Indian credit & debit cards"),
+                ("pay_netbanking", "account_balance", "Net banking & wallets"),
+                ("pay_paypal", "account_balance_wallet", "PayPal")]
+        return [(icon, label) for field, icon, label in rows if getattr(self, field)]
+
+    @property
+    def prasadam_country_list(self):
+        return [c.strip() for c in (self.prasadam_countries or "").split(",") if c.strip()]
+
+    def ships_prasadam_to(self, country):
+        """country: a Country, or its name. True when Prasadam goes there (names compared loosely: UK = United Kingdom)."""
+        if not self.prasadam_shipping:
+            return False
+        names = {country.name, country.code} if hasattr(country, "code") else {country}
+        alias = {"uk": "united kingdom", "usa": "united states", "us": "united states", "uae": "united arab emirates"}
+        norm = lambda n: alias.get((n or "").strip().lower(), (n or "").strip().lower())
+        wanted = {norm(n) for n in names if n}
+        return bool(wanted & {norm(n) for n in self.prasadam_country_list})
 
     def save(self, *args, **kwargs):
         self.pk = 1
@@ -208,11 +277,12 @@ class Page(TimeStamped):
         "home": "core:home", "events": "core:events", "services": "services:list",
         "locations": "core:locations", "mantras": "core:mantras", "gallery": "core:gallery",
         "about": "core:about", "contact": "core:contact", "cart": "bookings:cart", "online-pooja": "online_pooja",
+        "blog": "blog:list",
     }
 
     title = models.CharField("Page name", max_length=120)
     slug = models.SlugField("Web address name", max_length=120, unique=True,
-                            help_text="Used in the link. Built-in pages: home, events, services, locations, online-pooja, mantras, gallery, about, contact, cart. "
+                            help_text="Used in the link. Built-in pages: home, events, services, locations, online-pooja, mantras, gallery, about, contact, cart, blog. "
                                       "Any other name creates a new page at /page/<name>/.")
     menu_title = models.CharField("Name in top menu", max_length=60, blank=True)
     show_in_menu = models.BooleanField("Show in top menu", default=True)
@@ -227,6 +297,9 @@ class Page(TimeStamped):
     banner_button_text = models.CharField("Banner button text", max_length=60, blank=True,
                                           help_text="Optional button under the banner text (About Us page), e.g. “Explore Our Homams”.")
     banner_button_link = models.CharField("Banner button link", max_length=300, blank=True, help_text="e.g. /page/homam/")
+    banner_button2_text = models.CharField("Banner second button text", max_length=60, blank=True)
+    banner_button2_link = models.CharField("Banner second button link", max_length=300, blank=True,
+                                           help_text="e.g. #videos to jump down the page, or whatsapp to open a WhatsApp chat.")
     banner_image = models.ImageField("Banner background image", upload_to="banners/", blank=True)
     banner_image_alt = models.CharField("Banner picture description (alt text)", max_length=250, blank=True,
                                         help_text="Describes the banner picture for Google and screen readers.")
@@ -297,6 +370,25 @@ class Section(TimeStamped):
         ("loc_steps", "Locations – numbered steps with progress line (e.g. How Booking Works)"),
         ("loc_events", "Locations – upcoming event cards from Events (e.g. Plan Ahead for Auspicious Days)"),
         ("loc_contact", "Locations – contact panel with call / WhatsApp / email (e.g. Talk to Our Team)"),
+        ("svc_needs", "Services – arch tiles by need that filter the list (e.g. Find the Right Ritual for Your Need)"),
+        ("svc_help", "Services – help panel with two buttons (e.g. Not Sure Which Ritual to Choose?)"),
+        ("svc_included", "Services – what's included cards + pricing note (e.g. What Is Included With Every Ritual)"),
+        ("svc_steps", "Services – zig-zag numbered booking steps (e.g. How Booking Works)"),
+        ("svc_spotlight", "Services – spotlight banner with photo, month chips & button (e.g. Monthly Homam)"),
+        ("gal_moments", "Gallery – text with diamond counters (e.g. Moments From Our Rituals)"),
+        ("gal_albums", "Gallery – stacked-photo album cards (e.g. Featured Ritual Albums)"),
+        ("gal_prep", "Gallery – preparation photo cards; only cards with a photo are shown (e.g. Preparing for the Fire)"),
+        ("gal_share", "Gallery – share-your-moments strip with WhatsApp button"),
+        ("gal_modes", "Gallery – two ticket cards + two buttons (e.g. Be There in Person or Online)"),
+        ("gal_social", "Gallery – social links from Site Settings (e.g. Follow Our Journey)"),
+        ("op_what", "Online Pooja – three arch cards explaining online pooja (e.g. What Is an Online Pooja?)"),
+        ("op_steps", "Online Pooja – numbered steps on a golden path (e.g. How Your Online Pooja Works)"),
+        ("op_grid", "Online Pooja – the pooja list with search, category chips and cards (place it where the list should appear)"),
+        ("op_receive", "Online Pooja – what you receive + a box for families outside India (e.g. What You Will Receive)"),
+        ("op_time", "Online Pooja – live local time for your city + link to the time guide (e.g. Find Your Time)"),
+        ("op_prepare", "Online Pooja – preparation checklist cards (e.g. Prepare for Your Online Pooja)"),
+        ("op_compare", "Online Pooja – online vs in person comparison (e.g. Online or In Person?)"),
+        ("op_events", "Online Pooja – events banner with button (e.g. Join Our Online Pooja Events)"),
     ]
     IMAGE_POSITIONS = [("left", "Image on the left"), ("right", "Image on the right")]
 
@@ -322,7 +414,9 @@ class Section(TimeStamped):
     image_alt = models.CharField("Picture description (alt text)", max_length=250, blank=True, help_text="Describes the picture for Google and screen readers. Leave empty to use the heading.")
 
     button_text = models.CharField("Button text", max_length=60, blank=True)
-    button_link = models.CharField("Button link", max_length=300, blank=True, help_text="e.g. /services/ or /contact/ or a full https:// link")
+    button_link = models.CharField("Button link", max_length=300, blank=True, help_text="e.g. /services/ or /contact/ or a full https:// link. Type whatsapp to open a WhatsApp chat.")
+    button2_text = models.CharField("Second button text", max_length=60, blank=True)
+    button2_link = models.CharField("Second button link", max_length=300, blank=True, help_text="Same as above – whatsapp opens a WhatsApp chat.")
 
     service_category = models.ForeignKey("services.ServiceCategory", on_delete=models.SET_NULL, null=True, blank=True,
                                          verbose_name="Services category to show",
@@ -476,8 +570,16 @@ class VideoSection(Section):
 
 
 class GalleryImage(models.Model):
-    title = models.CharField("Caption", max_length=150, blank=True)
+    CATEGORIES = [("homam", "Homam"), ("pooja", "Poojas"), ("ceremony", "Ceremonies"),
+                  ("kumbabhishekam", "Kumbabhishekam"), ("preparation", "Preparation")]
+    title = models.CharField("Caption", max_length=150, blank=True, help_text="One line that says what the photo shows.")
     image = models.ImageField("Photo", upload_to="gallery/")
+    category = models.CharField("Ritual type", max_length=20, choices=CATEGORIES, default="homam",
+                                help_text="Used for the filter buttons above the gallery.")
+    alt_text = models.CharField("Picture description (alt text)", max_length=250, blank=True,
+                                help_text="A different description for every photo. Leave empty to use the caption.")
+    book_link = models.CharField("“Book this ritual” link (optional)", max_length=300, blank=True,
+                                 help_text="e.g. /services/maha-ganapathi-homam/ when the photo belongs to a service.")
     is_large = models.BooleanField("Show as a big tile", default=False)
     order = models.PositiveIntegerField("Position", default=0)
     is_active = models.BooleanField("Visible", default=True)
@@ -603,6 +705,21 @@ class Country(models.Model):
                                                 "Tick services only to limit this country to them. "
                                                 "A city with its own ticked services uses the city's list instead.")
 
+    # Country page (/locations/<web address name>/)
+    slug = models.SlugField("Web address name", max_length=60, blank=True, null=True, unique=True,
+                            help_text="The country page's address, e.g. usa → /locations/usa/. Empty = no country page.")
+    page_heading = models.CharField("Country page heading", max_length=200, blank=True,
+                                    help_text="Empty = “Online Homam & Pooja for Families in <country>”")
+    banner_subtitle = models.CharField("Country page – line under the heading", max_length=300, blank=True)
+    banner_image = models.ImageField("Country page – banner picture", upload_to="locations/", blank=True,
+                                     help_text="Wide picture, about 1920 × 640. It sits on the left behind the heading; "
+                                               "the turning globe pointing at this country is drawn on the right.")
+    banner_image_alt = models.CharField("Banner picture description (for Google)", max_length=200, blank=True)
+    content = models.TextField("Country page text", blank=True,
+                               help_text="A blank line starts a new paragraph. Shown under the banner, after the region intro.")
+    meta_title = models.CharField("SEO title", max_length=200, blank=True)
+    meta_description = models.CharField("SEO description", max_length=300, blank=True)
+
     class Meta:
         ordering = ["order", "name"]
         verbose_name = "Country"
@@ -610,6 +727,19 @@ class Country(models.Model):
 
     def __str__(self):
         return self.name
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if self.slug and City.objects.filter(slug=self.slug).exists():
+            raise ValidationError({"slug": "A city page already uses this web address name."})
+
+    def get_absolute_url(self):
+        return reverse("core:location_detail", args=[self.slug]) if self.slug else reverse("core:locations")
+
+    @property
+    def display_heading(self):
+        the = "the " if self.name in ("USA", "UAE", "United Kingdom", "Netherlands") else ""
+        return self.page_heading or f"Online Homam & Pooja for Families in {the}{self.name}"
 
 
 class City(TimeStamped):
@@ -651,6 +781,11 @@ class City(TimeStamped):
 
     def get_absolute_url(self):
         return reverse("core:location_detail", args=[self.slug])
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if self.slug and Country.objects.filter(slug=self.slug).exists():
+            raise ValidationError({"slug": "A country page already uses this web address name."})
 
     @property
     def display_heading(self):

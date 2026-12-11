@@ -75,10 +75,18 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Language Switcher", {"fields": ("translate_enabled", "translate_languages"),
                                "description": "Shown in the footer. Pages are translated live by Google, so new services, cards "
                                               "and text added in English are translated too."}),
-        ("Top Bar: Clock & Currency", {"fields": ("show_clock", "currency_switcher_enabled", "currency_auto_rates",
+        ("Top Bar: Clock & Currency", {"fields": ("show_clock", "currency_switcher_enabled", "currency_auto_pick", "currency_auto_rates",
                                                   ("rate_usd", "rate_gbp", "rate_sgd")),
                                        "description": "Prices are entered in ₹. Visitors can switch to $, £ or S$ in the top bar; "
                                                       "payment is always taken in ₹ (INR)."}),
+        ("Overseas Customers: Payment Methods", {
+            "fields": ("pay_international_cards", "pay_upi", "pay_indian_cards", "pay_netbanking", "pay_paypal", "payment_note"),
+            "description": "Shown on country pages, city pages, the Online Pooja page and service pages. "
+                           "Tick only what your Razorpay account really accepts."}),
+        ("Overseas Customers: Prasadam Delivery", {
+            "fields": ("prasadam_shipping", "prasadam_countries", "prasadam_items", ("prasadam_days_india", "prasadam_days_abroad"),
+                       "prasadam_cost", "prasadam_note", "prasadam_abroad_text"),
+            "description": "Fields marked TO CONFIRM hold rough values for now. Please check them before the website goes live."}),
         ("Google Reviews Badge", {"fields": ("google_rating_label", "google_review_count", "google_reviews_url")}),
         ("Booking & Payment", {"fields": ("booking_notification_email", "additional_charges",
                                           "invoice_prefix", "invoice_business_name", ("gstin", "pan"), "invoice_terms"),
@@ -176,10 +184,10 @@ SECTION_FIELDS = {
     "videos": ["tag_line", "heading", "sub_heading", "button_text", "button_link"],
     "reviews": ["heading", "sub_heading"],
     "cta_banner": ["heading", "description", "image", "background_image", "button_text", "button_link"],
-    "simple_cta": ["heading", "description", "button_text", "button_link"],
+    "simple_cta": ["heading", "description", "button_text", "button_link", "button2_text", "button2_link"],
     "who_we_are": ["heading", "description"],
     "checklist_split": ["heading", "description", "image", "image_position", "button_text", "button_link"],
-    "gallery_grid": ["tag_line", "heading", "sub_heading"],
+    "gallery_grid": ["tag_line", "heading", "sub_heading", "button_text"],
     "contact_cards": [],
     "contact_form": ["heading", "highlight", "description", "image", "button_text"],
     "map": ["heading", "button_text"],
@@ -201,6 +209,25 @@ SECTION_FIELDS = {
     "loc_steps": ["tag_line", "heading", "highlight", "description", "button_text", "button_link"],
     "loc_events": ["tag_line", "heading", "highlight", "description", "button_text", "item_limit"],
     "loc_contact": ["tag_line", "heading", "highlight", "description", "extra_text"],
+    "svc_needs": ["tag_line", "heading", "sub_heading"],
+    "svc_help": ["tag_line", "heading", "description", "image", "button_text", "button_link", "button2_text", "button2_link"],
+    "svc_included": ["tag_line", "heading", "sub_heading", "extra_text", "description"],
+    "svc_steps": ["tag_line", "heading", "sub_heading", "button_text", "button_link"],
+    "svc_spotlight": ["tag_line", "heading", "description", "image", "image_alt", "button_text", "button_link"],
+    "gal_moments": ["tag_line", "heading", "description", "extra_text"],
+    "gal_albums": ["tag_line", "heading", "sub_heading", "extra_text"],
+    "gal_prep": ["tag_line", "heading", "description"],
+    "gal_share": ["heading", "description", "button_text", "button_link"],
+    "gal_modes": ["tag_line", "heading", "description", "button_text", "button_link", "button2_text", "button2_link"],
+    "gal_social": ["tag_line", "heading", "sub_heading"],
+    "op_what": ["tag_line", "heading", "sub_heading"],
+    "op_steps": ["tag_line", "heading", "sub_heading"],
+    "op_grid": ["tag_line", "heading", "sub_heading", "extra_text"],
+    "op_receive": ["tag_line", "heading", "sub_heading", "extra_text", "description"],
+    "op_time": ["tag_line", "heading", "description", "button_text", "button_link"],
+    "op_prepare": ["tag_line", "heading", "sub_heading"],
+    "op_compare": ["tag_line", "heading", "sub_heading", "button_text", "button_link", "button2_text", "button2_link"],
+    "op_events": ["tag_line", "heading", "description", "button_text", "button_link"],
 }
 # What the "items" list means for designs that have one.
 SECTION_ITEM_HINTS = {
@@ -243,6 +270,35 @@ SECTION_CONTENT_NOTES = {
     "loc_events": "Cards come from the Events menu. “Button text” is shown on each card. “Maximum items” limits the cards.",
     "loc_contact": "Phones, WhatsApp, email and address come from Website Settings. “Extra text” = label above the "
                    "address (empty = address not shown).",
+    "svc_needs": "One item per tile: icon, title, short text, “Button text” = category name shown on the tile, "
+                 "link = the list filtered by that category, e.g. ?category=navagraha-homams#all-services",
+    "svc_help": "No items. Buttons: type whatsapp as a link to open a WhatsApp chat.",
+    "svc_included": "One item per card: icon, title, short text. “Extra text” = heading of the pricing box, "
+                    "“Paragraph text” = the pricing box text.",
+    "svc_steps": "One item per step: icon, title, short text (numbered automatically).",
+    "svc_spotlight": "Items = the small chips under the text (e.g. months). Leave empty for none.",
+    "gal_moments": "One item per counter: icon, title (label), “Number / value” (e.g. 2585 or 50+). "
+                   "“Extra text” = small note under the counters.",
+    "gal_albums": "One item per album card: image, title, short text, alt text, “Button text” + link (the matching "
+                  "service page). “Number / value” = chip on the photo (e.g. Album). “Extra text” = text on the last "
+                  "“more albums soon” card (empty = no such card).",
+    "gal_prep": "One item per card: image, title, alt text. A card is only shown once it has a photo; with no photos "
+                "the whole section stays hidden.",
+    "gal_share": "No items. Type whatsapp as the button link to open a WhatsApp chat.",
+    "gal_modes": "Two items, one per card: icon, title, short text.",
+    "gal_social": "No items: the links come from Website Settings → Social Media Links.",
+    "op_what": "Three items, one per card: icon, title, short text.",
+    "op_steps": "One item per step, in order: icon, title, short text. The step number is added for you.",
+    "op_grid": "No items. “Extra text” = the small line under a “Price on Request” card. The pooja cards come from admin → Services "
+               "(services set to Online or Online & In person).",
+    "op_receive": "One item per row: icon, title, short text. “Extra text” = heading of the side box for families outside India, "
+                  "“Description” = its text (one point per line). The Prasadam line in that box comes from Website Settings.",
+    "op_time": "No items. The city list comes from admin → Locations → Cities (each city's time zone).",
+    "op_prepare": "One item per card: icon, title, short text.",
+    "op_compare": "One item per row: title = the row name; short text = two lines, the ONLINE answer on the first line "
+                  "and the IN PERSON answer on the second.",
+    "op_events": "No items.",
+    "simple_cta": "Optional second button (e.g. Chat on WhatsApp – type whatsapp as its link).",
 }
 
 
@@ -289,7 +345,7 @@ class PageAdmin(admin.ModelAdmin):
     fieldsets = (
         ("Page", {"fields": ("title", "slug", "is_active")}),
         ("Top Banner", {"fields": ("banner_tag", "banner_title", "banner_highlight", "banner_subtitle", ("banner_button_text", "banner_button_link"),
-                                   ("banner_image", "banner_preview"), "banner_image_alt")}),
+                                   ("banner_button2_text", "banner_button2_link"), ("banner_image", "banner_preview"), "banner_image_alt")}),
         ("Menu", {"fields": ("menu_title", "show_in_menu", "show_in_footer", "menu_order"), "classes": ("collapse",)}),
         ("SEO (Google search)", {"fields": ("meta_title", "meta_description", "meta_keywords"), "classes": ("collapse",)}),
     )
@@ -343,7 +399,7 @@ class SectionAdmin(admin.ModelAdmin):
         ("Where is this section shown?", {"fields": ("page", "layout", ("order", "is_active"), "admin_label")}),
         ("Headings & Text", {"fields": ("tag_line", "heading", "highlight", "sub_heading", "description", "extra_text")}),
         ("Images", {"fields": (("image", "image_preview"), "image_alt", "image_2", "background_image", "image_position")}),
-        ("Button", {"fields": (("button_text", "button_link"),)}),
+        ("Buttons", {"fields": (("button_text", "button_link"), ("button2_text", "button2_link"))}),
         ("Services list options", {"fields": ("service_category", "item_limit")}),
     )
     readonly_fields = ("image_preview",)
@@ -478,8 +534,10 @@ class VideoAdmin(admin.ModelAdmin):
 
 @admin.register(GalleryImage)
 class GalleryImageAdmin(admin.ModelAdmin):
-    list_display = ("__str__", "image_thumb", "is_large", "order", "is_active")
-    list_editable = ("is_large", "order", "is_active")
+    list_display = ("__str__", "image_thumb", "category", "is_large", "order", "is_active")
+    list_editable = ("category", "is_large", "order", "is_active")
+    list_filter = ("category", "is_active")
+    fields = ("image", "title", "alt_text", "category", "book_link", ("is_large", "order", "is_active"))
 
     @admin.display(description="Photo")
     def image_thumb(self, obj):
@@ -554,7 +612,7 @@ TIME_ZONE_CHOICES = [("", "— No clock —")] + [(tz, label) for label, tz in [
 # Dropdown that places a region's pin on the Locations map (fills longitude / latitude)
 MAP_PIN_PRESETS = {
     "USA": ("USA", -96, 39), "CA": ("Canada", -98, 56), "UK": ("United Kingdom", -2, 53.5), "EU": ("Europe", 9, 48),
-    "IN": ("India – Chennai", 80.3, 13.1), "UAE": ("UAE & Gulf", 54.4, 24.5), "SG": ("Singapore & Malaysia", 103.8, 1.4),
+    "IN": ("India – Chennai", 80.3, 13.1), "UAE": ("UAE", 54.4, 24.5), "QA": ("Qatar", 51.2, 25.3), "SG": ("Singapore", 103.8, 1.4), "MY": ("Malaysia", 101.7, 3.6),
     "AU": ("Australia", 134, -26), "NZ": ("New Zealand", 174, -41), "LK": ("Sri Lanka", 80.7, 7.9),
     "ZA": ("South Africa", 25, -29), "KE": ("East Africa", 37, -1), "MU": ("Mauritius", 57.5, -20.2),
     "JP": ("Japan", 138, 36), "HK": ("Hong Kong", 114.2, 22.3), "FJ": ("Fiji", 178, -18), "BR": ("South America", -55, -12),
@@ -614,12 +672,17 @@ class CityInline(admin.TabularInline):
 @admin.register(Country)
 class CountryAdmin(admin.ModelAdmin):
     form = CountryAdminForm
-    list_display = ("name", "code", "city_count", "service_count", "order", "is_active")
+    list_display = ("name", "code", "page_link", "city_count", "service_count", "order", "is_active")
     list_editable = ("order", "is_active")
     inlines = [CityInline]
     filter_horizontal = ("services",)
     fieldsets = (
         ("Country", {"fields": ("name", "code", "intro", "map_pin", ("map_longitude", "map_latitude"), ("order", "is_active"))}),
+        ("Country page", {
+            "fields": ("slug", "page_heading", "banner_subtitle", "banner_image", "banner_image_alt", "content",
+                       "meta_title", "meta_description"),
+            "description": "The country's own page, e.g. /locations/usa/. It also shows the time zones of this country's cities, "
+                           "how online pooja works, Sankalpam details, payment methods and Prasadam delivery (from Website Settings)."}),
         ("Services available in this country", {
             "fields": ("services",),
             "description": "Move services to the right box to show only those in this country. "
@@ -627,6 +690,10 @@ class CountryAdmin(admin.ModelAdmin):
                            "You can also choose countries on each service's own edit page.",
         }),
     )
+
+    @admin.display(description="Country page")
+    def page_link(self, obj):
+        return format_html('<a href="{0}" target="_blank">{0}</a>', obj.get_absolute_url()) if obj.slug else "—"
 
     @admin.display(description="Cities")
     def city_count(self, obj):

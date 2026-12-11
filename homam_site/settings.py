@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "core.apps.CoreConfig",
     "services.apps.ServicesConfig",
     "bookings.apps.BookingsConfig",
+    "blog.apps.BlogConfig",
 ]
 
 MIDDLEWARE = [

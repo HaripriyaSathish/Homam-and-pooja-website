@@ -1,0 +1,19 @@
+{% load site_tags %}{% comment %} SERVICES – “Find the Right Ritual for Your Need”: arch tiles; each tile filters the list below.
+   Admin → Page Sections → “Services – Find the Right Ritual”. {% endcomment %}
+<section class="section seo-sec svc-needs">
+  <span class="seo-shape mandala s1" aria-hidden="true"></span><span class="seo-shape lotus s2" aria-hidden="true"></span>
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="needs-grid">
+      {% for item in section.active_items %}
+      <a href="{% btn_href item.link %}" class="need-tile seo-tilt" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 90 %}">
+        <span class="need-ring"><span class="ms">{{ item.icon|default:'spa' }}</span></span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        {% if item.button_text %}<span class="need-cat">{{ item.button_text }} <span class="ms">arrow_forward</span></span>{% endif %}
+        <span class="seo-shine" aria-hidden="true"></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+{% comment %} ONLINE POOJA – “What Is an Online Pooja?”: three arch cards with a flame-shaped icon. Items: icon, title, short text. {% endcomment %}
+<section class="section seo-sec op-what">
+  <span class="seo-shape mandala s2" aria-hidden="true"></span>
+  <div class="container">
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
+    <div class="opw-row">
+      {% for item in section.active_items %}
+      <article class="opw-card seo-tilt" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 140 %}">
+        <span class="opw-flame"><span class="ms">{{ item.icon|default:'spa' }}</span></span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <span class="opw-arch" aria-hidden="true"></span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

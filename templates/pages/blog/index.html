@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{# BLOG LIST – posts: admin → Blog Posts. Banner text: admin → Website Pages → Blog. #}
+{% load static %}
+{% block body_class %}page-blog{% endblock %}
+{% block title %}{{ page.meta_title|default:"Blog – Homam, Pooja & Festival Guides" }}{% if not page.meta_title %} | {{ site.site_name }}{% endif %}{% endblock %}
+{% block meta_description %}{{ page.meta_description|default:"Articles on Homams, Poojas, mantras and Hindu festivals from Shastrigal – what each ritual means, when it is performed and how to take part online." }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/blog.css' %}?v=3">{% endblock %}
+{% block content %}
+  {% include "includes/page_banner.html" with show_crumbs=True %}
+  <section class="section blog-section">
+    <div class="container">
+      <form class="blog-filter" method="get" data-anim="fade-up">
+        <div class="blog-cats">
+          <a href="{% url 'blog:list' %}" class="{% if not category %}active{% endif %}">All <small>{{ all_count }}</small></a>
+          {% for c in categories %}<a href="?category={{ c.slug }}" class="{% if category == c.slug %}active{% endif %}">{{ c.name }} <small>{{ c.n }}</small></a>{% endfor %}
+        </div>
+        <label class="blog-search"><span class="ms">search</span><input type="search" name="q" value="{{ q }}" placeholder="Search articles" aria-label="Search articles">{% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}</label>
+      </form>
+      {% if page_obj.object_list %}
+      <div class="post-grid">
+        {% for post in page_obj %}{% include "includes/post_card.html" with delay=forloop.counter0 %}{% endfor %}
+      </div>
+      {% include "includes/pagination.html" %}
+      {% else %}
+      <p class="blog-empty">No articles found{% if q %} for “{{ q }}”{% endif %}.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

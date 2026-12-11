@@ -1,7 +1,7 @@
 from django.urls import reverse
 
 from bookings.cart import Cart
-from services.models import ServiceCategory
+from services.models import FestivalOffer, ServiceCategory
 
 from .currency import currency_config
 from .models import Country, Page, PolicyPage, SiteSettings
@@ -25,4 +25,5 @@ def site_context(request):
         "menu_categories": categories,
         "menu_countries": Country.objects.filter(is_active=True).prefetch_related("cities"),
         "cart_count": len(Cart(request)),
+        "top_offer": FestivalOffer.objects.live().filter(show_in_top_bar=True).first(),
     }

@@ -7,7 +7,7 @@
 {% block title %}{{ service.meta_title|default:service.name }}{% if not service.meta_title %} | {{ site.site_name }}{% endif %}{% endblock %}
 {% block meta_keywords %}{{ service.meta_keywords|default:site.meta_keywords }}{% endblock %}
 {% block meta_description %}{{ service.meta_description|default:service.short_description }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.1">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/blog.css' %}?v=3">{% endblock %}
 {% block content %}
   {% with kind_label=service.kind|title %}
   <section class="section svc-detail">
@@ -29,9 +29,17 @@
         <p class="svc-meta svc-modes">
           {% if service.online_enabled %}<span class="svc-mode"><span class="ms">smart_display</span>Online – watch live from anywhere</span>{% endif %}
           {% if service.offline_enabled %}<span class="svc-mode"><span class="ms">temple_hindu</span>In person</span>{% endif %}
-          {% if service.duration %}<span class="svc-mode"><span class="ms">schedule</span>{{ service.duration }}</span>{% endif %}
+          <span class="svc-mode"><span class="ms">schedule</span>{{ service.display_duration }}</span>
         </p>
         <div class="svc-om"><i></i><span>ॐ</span><i></i></div>
+        {% for offer in offers %}
+        <div class="svc-offer">
+          <span class="svc-offer-tag"><span class="ms">celebration</span>{{ offer.festival|default:"Festival Offer" }}</span>
+          <strong>{{ offer.title }}</strong>
+          <p>{{ offer.offer_text|linebreaksbr }}</p>
+          {% if offer.end_date %}<small>Offer ends {{ offer.end_date|date:"j F Y" }}</small>{% endif %}
+        </div>
+        {% endfor %}
         {% if service.price_hidden %}
         <div class="svc-price svc-price-call" id="productPrice">{% if service.price_on_call %}On-Call Cost{% else %}Price on Request{% endif %} <small>Contact for Pricing</small></div>
         {% if service.price_note %}<p class="svc-price-note"><span class="ms">verified</span>{{ service.price_note }}</p>{% endif %}
@@ -63,7 +71,7 @@
           {% endif %}
           {% endwith %}
           <div class="svc-call-btns">
-            <button type="submit" name="buy_now" value="1" class="btn-book-now">Book Now <span class="ms">arrow_forward</span></button>
+            <button type="submit" name="buy_now" value="1" class="btn-book-now">Book This {{ kind_label }} <span class="ms">arrow_forward</span></button>
             {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I would like to book '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa js-wa-book" data-service="{{ service.name }}"><span class="ms">chat</span> Book on WhatsApp</a>{% endif %}
           </div>
         </form>
@@ -99,6 +107,26 @@
         <span class="svc-ribbon">Package Inclusions</span>
         <ul class="svc-includes">
           {% for item in service.inclusion_list %}<li><span class="ms">check_circle</span>{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc-wrap svc-boxes svc-boxes-2">
+      <div class="svc-box svc-samagri-box" data-anim="fade-up">
+        <span class="svc-ribbon">Pooja Materials (Samagri)</span>
+        <ul class="svc-includes">
+          {% for item in service.samagri_list %}<li><span class="ms">spa</span>{{ item }}</li>{% endfor %}
+        </ul>
+        <p class="svc-small">For online bookings all materials are arranged by us. For in-person bookings our team confirms the full list with you.</p>
+      </div>
+      <div class="svc-box svc-facts-box" data-anim="fade-up" data-delay="120">
+        <span class="svc-ribbon">At a Glance</span>
+        <ul class="svc-facts">
+          <li><span class="ms">schedule</span><div><strong>Duration</strong><span>{{ service.display_duration }}</span></div></li>
+          {% if service.pandit_summary %}<li><span class="ms">groups</span><div><strong>Priests</strong><span>{{ service.pandit_summary }}</span></div></li>{% endif %}
+          <li><span class="ms">smart_display</span><div><strong>How you take part</strong><span>{% if service.online_enabled and service.offline_enabled %}Online on Zoom / Google Meet, or in person{% elif service.online_enabled %}Online on Zoom / Google Meet{% else %}In person{% endif %}</span></div></li>
+          {% if service.location_label %}<li><span class="ms">location_on</span><div><strong>Performed at</strong><span>{{ service.location_label }}</span></div></li>{% endif %}
+          <li><span class="ms">edit_note</span><div><strong>Sankalpam</strong><span>In your name, gotram and nakshatram</span></div></li>
         </ul>
       </div>
     </div>
@@ -140,13 +168,74 @@
       {% endif %}
     </div>
 
+    <div class="svc-wrap svc-boxes svc-boxes-2">
+      <div class="svc-box svc-sankalpam-box" data-anim="fade-up">
+        <span class="svc-ribbon">Details Needed for the Sankalpam</span>
+        <ul class="svc-includes">
+          <li><span class="ms">badge</span>Full names of the family members to be included</li>
+          <li><span class="ms">family_restroom</span>Gotram (family lineage) – if you don't know it, the priest uses Shiva Gotram</li>
+          <li><span class="ms">star</span>Nakshatram (birth star) and Rasi of each person, if known</li>
+          <li><span class="ms">volunteer_activism</span>Your prayer or purpose for the {{ kind_label|lower }}</li>
+          <li><span class="ms">event</span>Preferred date, and your city / time zone for online bookings</li>
+        </ul>
+        <p class="svc-small">Share them on WhatsApp or in the booking form. The priest recites them during the Sankalpam.</p>
+      </div>
+      <div class="svc-box svc-faq-box" data-anim="fade-up" data-delay="120">
+        <span class="svc-ribbon">{{ service.name }} – Questions</span>
+        <div class="faq-list">
+          <details class="faq-item" open><summary><span class="faq-q">How long does the {{ service.name }} take?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>{{ service.display_duration }}. The exact time depends on the number of Pandits and the rituals you choose; we confirm it when we fix the date.</p></div></details>
+          {% if service.pandit_summary %}<details class="faq-item"><summary><span class="faq-q">How many priests perform it?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>{{ service.pandit_summary }}. More Pandits means more mantra repetitions in the same time.</p></div></details>{% endif %}
+          <details class="faq-item"><summary><span class="faq-q">How much does it cost?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>{% if service.price_hidden %}The cost depends on your requirements and the number of Pandits. Call or WhatsApp us for the exact cost.{% else %}{{ service.min_price|money }}{% if service.has_range %} to {{ service.top_price|money }}{% endif %}, depending on the package. The price includes everything listed under Package Inclusions.{% endif %}</p></div></details>
+          {% if service.online_enabled %}<details class="faq-item"><summary><span class="faq-q">Can I take part from outside India?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>Yes. The {{ kind_label|lower }} is performed by our Shastrigal in India and you join live on Zoom or Google Meet. The Sankalpam is recited in your names, gotram and nakshatram.</p></div></details>{% endif %}
+          {% with methods=site.payment_methods %}{% if methods %}<details class="faq-item"><summary><span class="faq-q">How can I pay?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>Online, by {% for icon, label in methods %}{{ label }}{% if not forloop.last %}{% if forloop.revcounter == 2 %} or {% else %}, {% endif %}{% endif %}{% endfor %}. {{ site.payment_note }}</p></div></details>{% endif %}{% endwith %}
+          <details class="faq-item"><summary><span class="faq-q">Do I need to arrange the pooja materials?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>No, not for online bookings – we arrange all the materials. For in-person bookings our team confirms the list with you.</p></div></details>
+        </div>
+      </div>
+    </div>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+      {"@type": "Question", "name": "How long does the {{ service.name|escapejs }} take?", "acceptedAnswer": {"@type": "Answer", "text": "{{ service.display_duration|escapejs }}. The exact time depends on the number of Pandits and the rituals you choose."}},
+      {% if service.pandit_summary %}{"@type": "Question", "name": "How many priests perform the {{ service.name|escapejs }}?", "acceptedAnswer": {"@type": "Answer", "text": "{{ service.pandit_summary|escapejs }}."}},{% endif %}
+      {% if service.online_enabled %}{"@type": "Question", "name": "Can I take part in the {{ service.name|escapejs }} from outside India?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is performed by our Shastrigal in India and you join live on Zoom or Google Meet, with the Sankalpam in your names, gotram and nakshatram."}},{% endif %}
+      {"@type": "Question", "name": "Do I need to arrange the pooja materials?", "acceptedAnswer": {"@type": "Answer", "text": "No, not for online bookings. For in-person bookings our team confirms the list with you."}}
+    ]}
+    </script>
+
     {% if site.whatsapp_number %}
     <div class="svc-wrap svc-wa-strip" data-anim="fade-up">
       <div>
         <h2>Book {{ service.name }} on WhatsApp</h2>
-        <p>Message us with your preferred date and the number of Pandits – our team will reply with the details{% if service.online_enabled %} and the live video link{% endif %}.</p>
+        <p>Message us with your preferred date and the number of Pandits – our team will reply with the details{% if service.online_enabled %} and the Zoom / Google Meet link{% endif %}.</p>
       </div>
       <a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I would like to book '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms">chat</span> Book on WhatsApp</a>
+    </div>
+    {% endif %}
+    {% if posts %}
+    <div class="svc-wrap svc-related svc-posts" data-anim="fade-up">
+      <div class="svc-related-head">
+        <h2>Read More About {{ service.name }}</h2>
+        <p>Articles from our blog.</p>
+      </div>
+      <div class="post-grid">
+        {% for post in posts %}{% include "includes/post_card.html" with delay=forloop.counter0 %}{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if related %}
+    <div class="svc-wrap svc-related" data-anim="fade-up">
+      <div class="svc-related-head">
+        <h2>Related Homams &amp; Poojas</h2>
+        <p>Devotees who book {{ service.name }} also look at these.</p>
+      </div>
+      <div class="services-grid svc-related-grid">
+        {% for service in related %}{% include "includes/service_card.html" with delay=forloop.counter0 %}{% endfor %}
+      </div>
     </div>
     {% endif %}
   </section>

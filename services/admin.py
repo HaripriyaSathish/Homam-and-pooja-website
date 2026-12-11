@@ -4,7 +4,7 @@ from django.contrib.admin.widgets import FilteredSelectMultiple
 
 from core.admin import thumb
 
-from .models import Service, ServiceCategory, ServiceImage, ServicePackage
+from .models import FestivalOffer, Service, ServiceCategory, ServiceImage, ServicePackage
 
 
 @admin.register(ServiceCategory)
@@ -78,17 +78,19 @@ class ServiceAdmin(admin.ModelAdmin):
     search_fields = ("name", "short_description")
     prepopulated_fields = {"slug": ("name",)}
     inlines = [PackageInline, ServiceImageInline]
-    filter_horizontal = ("also_categories",)
+    filter_horizontal = ("also_categories", "related_services")
     save_on_top = True
     fieldsets = (
         ("Service", {"fields": ("name", "slug", "sku", "category", "also_categories", "image", "card_crop", "short_description")}),
         ("Price", {"fields": (("price", "max_price"), "price_confirmed", "price_on_call", "price_note"),
                    "description": "Add price packages (e.g. 1 / 2 / 3 Pandits) at the bottom of this page. "
                                   "The price is shown on the website only when “Price confirmed” is ticked."}),
-        ("Details", {"fields": ("description", "benefits", "ritual_details", "includes", "package_label", "duration", "location_label")}),
+        ("Details", {"fields": ("description", "benefits", "ritual_details", "samagri", "includes", "package_label", "duration", "location_label")}),
         ("Service mode", {"fields": (("online_enabled", "offline_enabled"),),
                           "description": "Switch Online and / or Offline on for this service. Keep at least one on."}),
         ("Display", {"fields": (("is_featured", "is_active", "order"), "show_on_services")}),
+        ("Related services", {"fields": ("related_services",), "classes": ("collapse",),
+                              "description": "Pick up to 4. Leave empty to choose automatically."}),
         ("Countries", {"fields": ("countries",)}),
         ("Online Pooja page", {"fields": ("online_image", "online_order"),
                                "description": "Used when “Online / Offline” is Online or Both."}),
@@ -166,3 +168,26 @@ class ServiceAdmin(admin.ModelAdmin):
         if obj.has_range:
             return f"₹{obj.min_price:,.0f} – ₹{obj.top_price:,.0f}"
         return f"₹{obj.min_price:,.0f}"
+
+
+@admin.register(FestivalOffer)
+class FestivalOfferAdmin(admin.ModelAdmin):
+    list_display = ("title", "festival", "start_date", "end_date", "show_in_top_bar", "is_active", "live_now")
+    list_editable = ("show_in_top_bar", "is_active")
+    list_filter = ("is_active", "show_in_top_bar", "festival")
+    search_fields = ("title", "festival", "offer_text")
+    filter_horizontal = ("services", "categories")
+    fieldsets = (
+        ("Offer", {"fields": ("title", "festival", "offer_text", "image", "image_alt")}),
+        ("Where it shows", {"fields": ("services", "categories", "show_in_top_bar"),
+                            "description": "Shown on the chosen service pages (next to the price). Tick the strip box to "
+                                           "also show it at the top of every page."}),
+        ("Dates", {"fields": (("start_date", "end_date"), "is_active"),
+                   "description": "The offer appears and disappears on these dates by itself."}),
+        ("Button", {"fields": ("button_text", "button_link")}),
+    )
+
+    @admin.display(boolean=True, description="Showing now")
+    def live_now(self, obj):
+        return obj.is_live
+

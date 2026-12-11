@@ -1122,3 +1122,14 @@
 /* fewer than three cards: keep them centred instead of stuck to the left */
 .service-grid:has(> :only-child) { grid-template-columns: minmax(0, 400px); justify-content: center; }
 .service-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 400px)); justify-content: center; }
+
+/* Festival offer strip at the very top (admin → Festival Offers → “Show as a strip”) */
+.offer-strip { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 16px; text-decoration: none;
+  background: linear-gradient(90deg, #8a1208, #b5260f 50%, #8a1208); color: #fff6dd; font-size: .9rem; line-height: 1.35; text-align: center; }
+.offer-strip .ms { font-size: 19px; color: #ffd36b; }
+.offer-strip b { color: #ffd36b; font-weight: 600; }
+.offer-strip-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 12px; border-radius: 30px; background: #ffd36b; color: #6e0904;
+  font-weight: 600; font-size: .82rem; white-space: nowrap; }
+.offer-strip-btn .ms { font-size: 16px; color: inherit; }
+.offer-strip:hover .offer-strip-btn { background: #fff; }
+@media (max-width: 600px) { .offer-strip { font-size: .82rem; gap: 8px; flex-wrap: wrap; } }

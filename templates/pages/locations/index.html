@@ -6,10 +6,10 @@
    regions & cities (intro, map pin, in-person tick, time zone) → admin → Locations. {% endcomment %}
 {% load static %}
 {% block body_class %}page-locations{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.1"><link rel="stylesheet" href="{% static 'css/pages/locations.css' %}?v=15">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/locations.css' %}?v=15">{% endblock %}
 {% block content %}
   {% include "includes/page_banner.html" with show_crumbs=True banner_globe=True %}
   {{ globe_pins|json_script:"locGlobePins" }}
   {% include "includes/sections_loop.html" %}
 {% endblock %}
-{% block extra_js %}<script src="{% static 'js/locations.js' %}?v=6" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/locations.js' %}?v=7" defer></script>{% endblock %}

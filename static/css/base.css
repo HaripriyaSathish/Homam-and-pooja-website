@@ -563,3 +563,15 @@ body.has-topbar { --topbar-h: 34px; }
   .tb-clock .ms, .tb-currency .ms, .tb-date, .tb-place { display: none; }
   .tb-currency select { font-size: 11px; padding: 2px 20px 2px 8px; }
 }
+/* top-of-page note while a foreign currency is chosen: those prices are only approximate, payment is in ₹ */
+.inr-note.fx-bar { margin: 0; border: 0; border-bottom: 1px dashed var(--gold-dark); border-radius: 0; justify-content: center; text-align: center; padding: 6px 14px; font-size: 12.5px; }
+.inr-note.fx-bar[hidden] { display: none; }
+/* very small phones (320–359 px): the currency box sat over the local clock – show the seconds-free label only and tighten */
+@media (max-width: 359px) {
+  .top-bar-inner { padding: 0 6px; gap: 4px; }
+  .tb-clocks { gap: 6px; }
+  .tb-clock + .tb-clock { padding-left: 6px; }
+  .tb-clock { font-size: 10.5px; gap: 3px; letter-spacing: -.1px; }
+  .tb-clock:first-child b { padding-left: 9px; }
+  .tb-currency select { font-size: 10.5px; padding: 2px 16px 2px 6px; background-position: right 5px center; }
+}

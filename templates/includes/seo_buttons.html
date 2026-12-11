@@ -1,0 +1,6 @@
+{% load site_tags %}{% comment %} Two section buttons (admin → section → Buttons). “whatsapp” as a link opens a WhatsApp chat.
+   with: t1 l1 t2 l2 [light] {% endcomment %}
+{% if t1 or t2 %}<div class="seo-btns" data-anim="fade-up" data-delay="200">
+  {% if t1 %}<a href="{% btn_href l1 %}" class="btn {% if light %}btn-gold{% else %}btn-red{% endif %} magnetic"{% if l1|is_external %} target="_blank" rel="noopener"{% endif %}>{% if l1 == 'whatsapp' %}<span class="ms">chat</span>{% endif %}{{ t1 }}{% if l1 != 'whatsapp' %} <span class="ms">arrow_forward</span>{% endif %}</a>{% endif %}
+  {% if t2 %}<a href="{% btn_href l2 %}" class="btn {% if light %}btn-outline-light{% else %}btn-outline{% endif %} magnetic"{% if l2|is_external %} target="_blank" rel="noopener"{% endif %}>{% if l2 == 'whatsapp' %}<span class="ms">chat</span>{% endif %}{{ t2 }}{% if l2 != 'whatsapp' %} <span class="ms">arrow_forward</span>{% endif %}</a>{% endif %}
+</div>{% endif %}

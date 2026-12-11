@@ -1,0 +1,14 @@
+{% load site_tags %}{% comment %} GALLERY – “Share Your Moments With Us”: strip with floating photo frames and a WhatsApp button. {% endcomment %}
+<section class="seo-sec gal-share">
+  <div class="container">
+    <div class="share-strip" data-anim="zoom-in">
+      <span class="share-frames" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="share-icon"><span class="ms">photo_camera</span></span>
+      <div class="share-text">
+        <h2>{{ section.heading }}</h2>
+        {% for p in section.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      </div>
+      {% if section.button_text %}<a href="{% btn_href section.button_link %}" class="btn btn-gold share-btn magnetic"{% if section.button_link|is_external %} target="_blank" rel="noopener"{% endif %}><span class="ms">chat</span>{{ section.button_text }}</a>{% endif %}
+    </div>
+  </div>
+</section>

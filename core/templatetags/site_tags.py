@@ -223,3 +223,26 @@ def loc_count(value, counts):
     if value.startswith("{") and value.endswith("}") and counts:
         return counts.get(value[1:-1], "")
     return value
+
+
+@register.simple_tag(takes_context=True)
+def btn_href(context, link):
+    """Button links typed in admin: “whatsapp” opens a WhatsApp chat with the site number, anything else is used as is."""
+    link = (link or "").strip()
+    if link.lower() == "whatsapp":
+        site = context.get("site")
+        num = getattr(site, "whatsapp_number", "") if site else ""
+        return f"https://wa.me/{num}" if num else "/contact/"
+    return link or "#"
+
+
+@register.filter
+def is_external(link):
+    link = (link or "").strip().lower()
+    return link == "whatsapp" or link.startswith("http")
+
+
+@register.filter
+def with_image(items):
+    """Only the items that have a picture (sections that hide empty cards, e.g. Gallery – Preparing for the Fire)."""
+    return [i for i in items if getattr(i, "image", None)]
