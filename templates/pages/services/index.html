@@ -4,7 +4,7 @@
 {% block body_class %}page-services{% endblock %}
 {% block title %}{% if city %}{% if city.heading %}{{ city.heading }}{% elif city.in_person_available %}Homam & Pooja Services in {{ city.name }}{% else %}Online Homam & Pooja for Devotees in {{ city.name }}{% endif %} | {{ site.site_name }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block meta_description %}{% if city %}{% if city.in_person_available %}Book Vedic Homam and Pooja in {{ city.name }}, {{ city.country.name }} – in person or online live with experienced Shastrigal.{% else %}Online Vedic Homam and Pooja for devotees in {{ city.name }}, {{ city.country.name }} – performed by our priests in India and streamed live to you, with Sankalpam in your family's name.{% endif %}{% else %}{{ block.super }}{% endif %}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6">{% if not city %}<link rel="stylesheet" href="{% static 'css/pages/seo.css' %}?v=23">{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6">{% if not city %}<link rel="stylesheet" href="{% static 'css/pages/seo.css' %}?v=26">{% endif %}{% endblock %}
 {% block content %}
   {% if city %}
     {% include "includes/page_banner.html" with title=banner_title crumbs=banner_crumbs show_crumbs=True subtitle=banner_subtitle %}

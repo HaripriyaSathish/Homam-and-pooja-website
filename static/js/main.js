@@ -106,8 +106,22 @@
         setTimeout(function () { el.style.transitionDelay = ""; }, d + 1000);
         io.unobserve(el);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.2, rootMargin: "0px 0px -14% 0px" });
     animated.forEach(function (el) { io.observe(el); });
+    /* safety pass: a jump (anchor link, fast scroll, reload mid-page) can skip an element past the view without
+       it ever counting as “in view” – reveal anything that is already in or above the view */
+    var sweepQueued = false;
+    function sweep() {
+      sweepQueued = false;
+      var line = window.innerHeight * 0.6;
+      animated.forEach(function (el) {
+        if (!el.classList.contains("in") && el.getBoundingClientRect().top < line) { el.classList.add("in"); io.unobserve(el); }
+      });
+    }
+    window.addEventListener("scroll", function () {
+      if (!sweepQueued) { sweepQueued = true; setTimeout(sweep, 180); }
+    }, { passive: true });
+    window.addEventListener("load", function () { setTimeout(sweep, 400); });
   } else {
     animated.forEach(function (el) { el.classList.add("in"); });
   }
