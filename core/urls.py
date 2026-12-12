@@ -16,4 +16,6 @@ urlpatterns = [
     path("locations/<slug:slug>/", views.location_detail, name="location_detail"),
     path("contact/", views.contact, name="contact"),
     path("page/<slug:slug>/", views.custom_page, name="custom_page"),
+    # Policy pages (admin → Policy Pages) at the top level: /privacy-policy/, /terms-and-conditions/ …  Keep last.
+    path("<slug:slug>/", views.policy_page, name="policy_page"),
 ]

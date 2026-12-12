@@ -483,28 +483,12 @@
   window.addEventListener("scroll", function () { if (openOne) close(); }, { passive: true });
 })();
 
-/* Terms, Privacy … popups. Footer links point at #<name>; the text lives in <dialog id="policy-<name>">. */
+/* Old shared links to the former policy popups (…/#privacy-policy) open the policy's own page (/privacy-policy/) */
 (function () {
-  function openPolicy(slug) {
-    var dlg = document.getElementById("policy-" + slug);
-    if (!dlg || dlg.open) return false;
-    dlg.showModal(); document.body.classList.add("policy-open");
-    dlg.querySelector(".policy-dialog-body").scrollTop = 0;
-    return true;
-  }
-  document.querySelectorAll(".policy-dialog").forEach(function (dlg) {
-    dlg.querySelector(".policy-close").addEventListener("click", function () { dlg.close(); });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });   // click on the dark backdrop
-    dlg.addEventListener("close", function () {
-      document.body.classList.remove("policy-open");
-      if (location.hash === "#" + dlg.id.replace("policy-", "")) history.replaceState(null, "", location.pathname + location.search);
-    });
-  });
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest("a[href^='#']");
-    if (a && a.getAttribute("href").length > 1 && openPolicy(a.getAttribute("href").slice(1))) e.preventDefault();
-  });
-  if (location.hash.length > 1) openPolicy(location.hash.slice(1));   // e.g. a shared link …/#privacy-policy
+  var slug = location.hash.slice(1);
+  if (!/^[a-z0-9-]+$/.test(slug)) return;
+  var link = document.querySelector(".site-footer a[href='/" + slug + "/']");
+  if (link) location.replace(link.getAttribute("href"));
 })();
 
 /* Language switcher: icon names (Material Symbols ligatures like “call”, “event”) must not be translated */

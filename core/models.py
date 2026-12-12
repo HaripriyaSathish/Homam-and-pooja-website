@@ -845,11 +845,11 @@ class ContactEnquiry(models.Model):
 
 
 class PolicyPage(TimeStamped):
-    """Terms & Conditions, Privacy Policy, Refund Policy … – linked in the footer, each opens in a popup."""
+    """Terms & Conditions, Privacy Policy, Refund Policy … – each has its own page (/privacy-policy/), linked in the footer."""
 
     title = models.CharField("Page heading", max_length=150)
     slug = models.SlugField("Web address name", max_length=120, unique=True,
-                            help_text="Short name used inside the website, e.g. privacy-policy. A link to #privacy-policy opens this popup.")
+                            help_text="The page's address, e.g. privacy-policy → /privacy-policy/.")
     intro = models.TextField("Short line under the heading", blank=True)
     content = models.TextField(
         "Page text",
@@ -867,4 +867,7 @@ class PolicyPage(TimeStamped):
 
     def __str__(self):
         return self.title
+
+    def get_absolute_url(self):
+        return reverse("core:policy_page", args=[self.slug])
 

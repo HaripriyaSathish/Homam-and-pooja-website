@@ -7,7 +7,7 @@ from bookings.emails import send_enquiry_email
 from services.models import Service
 
 from .forms import ContactForm
-from .models import City, Country, Event, GalleryImage, HeroSlide, Mantra, Page, SiteSettings
+from .models import City, Country, Event, GalleryImage, HeroSlide, Mantra, Page, PolicyPage, SiteSettings
 
 # enquiry form messages (Contact page SEO document)
 ENQUIRY_THANKS = "Thank you for contacting Shastrigal. Our team will reach out soon about your Homam or Pooja enquiry."
@@ -225,6 +225,12 @@ def custom_page(request, slug):
         "page": page, "sections": sections, "contact_form": form, "category": category,
         "nav_active": "locations" if category else "",
     })
+
+
+def policy_page(request, slug):
+    """Terms & Conditions, Privacy Policy … – text from admin → Policy Pages."""
+    policy = get_object_or_404(PolicyPage, slug=slug, is_active=True)
+    return render(request, "pages/policy/detail.html", {"policy": policy})
 
 
 def page_not_found(request, exception=None):
