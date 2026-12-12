@@ -121,7 +121,7 @@ def checkout(request):
     return render(request, "pages/cart/checkout.html", {
         "page": get_page("cart", "Cart"), "form": form, "lines": lines,
         "subtotal": subtotal, "additional": extra, "total": total, "chosen_location": loc,
-        "phone_lookup": phone_codes.js_lookup(),
+        "phone_lookup": phone_codes.js_lookup(), "phone_lengths": phone_codes.LENGTHS,
     })
 
 

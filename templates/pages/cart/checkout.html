@@ -45,6 +45,119 @@
 {% endblock %}
 {% block extra_js %}
 {{ phone_lookup|json_script:"phoneLookup" }}
+{{ phone_lengths|json_script:"phoneLengths" }}
+<script>
+/* Checks each field as the customer leaves it and again on "Continue to Payment", with the same rules as
+   bookings/forms.py (the server checks again – these only save a round trip). */
+(function () {
+  var form = document.querySelector("form.cart-layout");
+  if (!form) return;
+  var lengths = JSON.parse(document.getElementById("phoneLengths").textContent);
+  var el = function (n) { return form.elements[n]; };
+  var val = function (n) { var f = el(n); return f ? f.value.trim().replace(/[ \t]+/g, " ") : ""; };
+  var LETTERS = /[\p{L}]/gu;
+  var only = function (s, punct) { return new RegExp("^[\\p{L}\\p{M}" + punct + "]*$", "u").test(s); };
+  var letters = function (s) { return (s.match(LETTERS) || []).length; };
+  var TYPOS = {"gmial.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com",
+    "gmail.cm":"gmail.com","gmail.om":"gmail.com","gmail.in":"gmail.com","gmaill.com":"gmail.com","gnail.com":"gmail.com",
+    "yahoo.con":"yahoo.com","yaho.com":"yahoo.com","yahooo.com":"yahoo.com","hotmail.con":"hotmail.com","hotmial.com":"hotmail.com",
+    "outlook.con":"outlook.com","outlok.com":"outlook.com","rediffmail.con":"rediffmail.com"};
+  var PLACEHOLDERS = ["example.com", "example.org", "test.com", "domain.com", "email.com"];
+  var LINK = /(https?:\/\/|www\.)/i;
+  var offline = function () { return val("mode") === "offline"; };
+  var place = function (s, label) { return s && (!only(s, " .'\\-,()") || letters(s) < 2) ? "Please enter a valid " + label + " (letters only)." : ""; };
+  var word = function (s, label) { return s && !only(s, " .'\\-\\/,") ? label + " can have letters only." : ""; };
+
+  var rules = {
+    full_name: function (s) {
+      if (!s) return "Please enter your name.";
+      if (!only(s, " .'\\-")) return "Name can have letters, spaces, dots and hyphens only – no numbers or symbols.";
+      if (letters(s) < 2 || s.length > 80) return "Please enter your full name (2 to 80 letters).";
+    },
+    email: function (s) {
+      s = s.toLowerCase();
+      if (!s) return "Please enter your email address.";
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(s)) return "Please enter a valid email address, e.g. name@gmail.com.";
+      var parts = s.split("@"), d = parts[1];
+      if (TYPOS[d]) return "Did you mean " + parts[0] + "@" + TYPOS[d] + "? Please check the email address.";
+      if (PLACEHOLDERS.indexOf(d) > -1) return "Please enter your own email address – your booking confirmation is sent there.";
+    },
+    phone: function (s) {
+      if (!s) return "Please enter your mobile number.";
+      if (/[^\d\s()+-]/.test(s) || s.indexOf("+", 1) > -1) return "Phone number can have digits only.";
+      var digits = s.replace(/\D/g, "");
+      if (/^(\d)\1*$/.test(digits)) return "Please enter a real mobile number.";
+      if (s.charAt(0) === "+") return digits.length < 7 || digits.length > 15 ? "Please enter a valid phone number." : "";
+      digits = digits.replace(/^0+/, "");
+      var iso = val("phone_code") || "IN", r = lengths[iso] || [6, 13];
+      if (digits.length < r[0] || digits.length > r[1]) {
+        var opt = el("phone_code") && el("phone_code").selectedOptions[0];
+        var need = r[0] === r[1] ? r[0] : r[0] + " to " + r[1];
+        return (opt ? opt.text.trim().replace(/\s+/, " ") : "These") + " mobile numbers have " + need + " digits – you entered " + digits.length + ".";
+      }
+      if (iso === "IN" && "6789".indexOf(digits.charAt(0)) < 0) return "Indian mobile numbers start with 6, 7, 8 or 9. Please check the number.";
+    },
+    country: function (s) { return s ? place(s, "country") : "Please enter your country."; },
+    city: function (s) { return place(s, "city") || (!s && offline() ? "City is required for offline (in-person) service." : ""); },
+    address: function (s) {
+      if (!s) return offline() ? "Address is required for offline (in-person) service." : "";
+      if (s.length < 10 || letters(s) < 5) return "Please enter the full address – door number, street and area.";
+      if (LINK.test(s)) return "Please remove the web link from the address.";
+    },
+    preferred_date: function (s) {
+      var f = el("preferred_date");
+      if (!s) return f && f.validity && f.validity.badInput ? "Please choose a valid date." : "";
+      if (f.min && s < f.min) return "Please choose today or a future date.";
+      if (f.max && s > f.max) return "Please choose a date within the next 12 months.";
+    },
+    gotra: function (s) { return word(s, "Gotram"); },
+    nakshatra: function (s) { return word(s, "Nakshatram"); },
+    rashi: function (s) { return word(s, "Rasi"); },
+    participant_names: function (s) { return s && !only(s, " .'\\-,&\\/()\\n\\r") ? "Names can have letters only – separate them with commas or new lines." : ""; },
+    notes: function (s) { return LINK.test(s) ? "Please remove web links from the instructions." : ""; },
+    agree: function () { return el("agree").checked ? "" : "Please tick this box to confirm your details."; }
+  };
+
+  function show(name, msg) {
+    var f = el(name); if (!f) return;
+    var box = (f.length && !f.tagName ? f[0] : f).closest(".field"); if (!box) return;
+    box.querySelectorAll(".errorlist").forEach(function (u) { u.remove(); });   // server or earlier message
+    box.classList.toggle("has-error", !!msg);
+    if (msg) { var ul = document.createElement("ul"); ul.className = "errorlist"; ul.innerHTML = "<li></li>"; ul.firstChild.textContent = msg; box.appendChild(ul); }
+  }
+  function check(name) { var msg = rules[name](val(name)) || ""; show(name, msg); return !msg; }
+
+  Object.keys(rules).forEach(function (name) {
+    var f = el(name); if (!f) return;
+    var again = function () { if (f.closest && f.closest(".field.has-error")) check(name); };   // clear the message once fixed
+    f.addEventListener("blur", function () { if (name === "agree" || f.value.trim()) check(name); });
+    f.addEventListener("input", again);
+    f.addEventListener("change", name === "agree" ? function () { check(name); } : again);
+  });
+  // phone: keep only digits (and a leading +) while typing
+  var phone = el("phone");
+  if (phone) phone.addEventListener("input", function () {
+    var v = phone.value, clean = v.replace(/[^\d+\s-]/g, "").replace(/(?!^)\+/g, "");
+    if (clean !== v) phone.value = clean;
+  });
+  ["phone_code", "mode"].forEach(function (n) {
+    var f = el(n); if (f) f.addEventListener("change", function () {
+      if (val("phone")) check("phone");
+      if (n === "mode") { check("city"); check("address"); }
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    var first = null;
+    Object.keys(rules).forEach(function (name) { if (el(name) && !check(name) && !first) first = el(name); });
+    if (first) {
+      e.preventDefault();
+      first.scrollIntoView({behavior: "smooth", block: "center"});
+      first.focus({preventScroll: true});
+    }
+  });
+})();
+</script>
 <script>
 /* typing a country (USA, United Kingdom, Dubai…) selects its phone code, until the customer picks one themselves */
 (function () {

@@ -34,7 +34,8 @@ def _public_url(path):
 class BrevoAPIBackend(BaseEmailBackend):
     def __init__(self, api_key=None, fail_silently=False, **kwargs):
         super().__init__(fail_silently=fail_silently)
-        self.api_key = api_key or getattr(settings, "BREVO_API_KEY", "")
+        # strip spaces, line breaks and quotes that sneak in when the key is pasted into Render
+        self.api_key = (api_key or getattr(settings, "BREVO_API_KEY", "")).strip().strip("'\"").strip()
 
     def send_messages(self, email_messages):
         sent = 0
@@ -94,5 +95,11 @@ class BrevoAPIBackend(BaseEmailBackend):
         r = requests.post(API_URL, json=self._payload(message), timeout=20,
                           headers={"api-key": self.api_key, "accept": "application/json", "content-type": "application/json"})
         if r.status_code >= 300:
-            raise RuntimeError(f"Brevo API {r.status_code}: {r.text[:300]}")
+            detail = r.text[:300]
+            if r.status_code == 401:  # show which key Render is using (prefix + length only, never the whole key)
+                kind = ("API key – correct type" if self.api_key.startswith("xkeysib-") else
+                        "SMTP key – wrong type, needs an xkeysib- API key" if self.api_key.startswith("xsmtpsib-") else
+                        "not a Brevo key")
+                detail += f" [Key in use: {self.api_key[:8]}… {len(self.api_key)} characters, {kind}]"
+            raise RuntimeError(f"Brevo API {r.status_code}: {detail}")
         log.info("Brevo email sent: %s → %s (%s)", message.subject, message.to, r.json().get("messageId", ""))
