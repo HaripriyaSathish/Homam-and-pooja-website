@@ -1,6 +1,7 @@
 {% load static site_tags %}<!DOCTYPE html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZ4VSTJ6"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date()); </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% if page.meta_title %}{{ page.meta_title }}{% elif page and page.slug != "home" %}{{ page.title }} | {{ site.site_name }}{% else %}{{ site.meta_title|default:site.site_name }}{% endif %}{% endblock %}</title>
