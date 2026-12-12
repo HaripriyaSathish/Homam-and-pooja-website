@@ -1,0 +1,21 @@
+# Shastrigal robots.txt
+
+# All other crawlers (includes Googlebot and Bingbot)
+User-agent: *
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /payment/
+Disallow: /booking/
+
+# AI search crawlers: allowed (private areas stay blocked)
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /payment/
+Disallow: /booking/
+
+Sitemap: https://www.shastrigal.net/sitemap.xml

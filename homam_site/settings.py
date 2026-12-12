@@ -108,6 +108,9 @@ USE_TZ = True
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# Files Google needs at the site root: /robots.txt, /sitemap.xml and the Search Console verification file.
+# Everything in root_files/ is served at / by WhiteNoise (replace the files there to update them).
+WHITENOISE_ROOT = BASE_DIR / "root_files"
 # Serve uploaded images (/media/) from Django itself when DEBUG is off – for the Render test site,
 # where the media folder is deployed with the code. (A big live site would use cloud storage instead.)
 SERVE_MEDIA = env_bool("SERVE_MEDIA", False)
