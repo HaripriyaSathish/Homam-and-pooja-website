@@ -1,0 +1,24 @@
+# Shastrigal – Homam & Pooja Services
+
+> Shastrigal (S.N. Homam & Pooja Services) arranges Homam, Pooja, Japam and Parihara rituals performed by experienced Vedic priests, online (live) or in person, for devotees in India, the USA, UK, Canada, Australia, Singapore, Malaysia and UAE.
+
+Based in Chennai, Tamil Nadu, India. Services include Sri Lakshmi Ganapathi Homam, Maha Ganapathi Homam, Chandi Homam, Varahi Homam, Maha Sudarshana Homam, Navagraha Homam, Griha Pravesam, Kumbabhishekam and Parihara (remedy) Poojas for doshas. Rituals are performed with the devotee's Sankalpam. 
+
+## Core Pages
+- [Services](https://www.shastrigal.net/services/): All Homam, Pooja, Parihara and ceremony services with pricing
+- [Online Pooja](https://www.shastrigal.net/online-pooja/): How to book live online Homam and Pooja from anywhere in the world
+- [Locations](https://www.shastrigal.net/locations/): Countries and cities where priests are available
+- [Events](https://www.shastrigal.net/events/): Upcoming Homams and special pooja events
+- [About Us](https://www.shastrigal.net/about/): Background on Shastrigal and its Vedic priests
+- [Contact Us](https://www.shastrigal.net/contact/): Phone, WhatsApp, email and enquiry form for booking
+
+## Resources
+- [Mantras](https://www.shastrigal.net/mantras/): Mantra guides and their meanings
+- [Blog](https://www.shastrigal.net/blog/): Articles on Homam, Pooja and Vedic traditions
+- [Gallery](https://www.shastrigal.net/gallery/): Photos of rituals and ceremonies
+- [YouTube Channel](https://www.youtube.com/@HomamPoojaService): Videos of Varahi, Maha Sudarshana and Ganapathi Homams
+
+## Optional
+- [Homam services](https://www.shastrigal.net/services/?category=homam): Homam listings only
+- [Pooja services](https://www.shastrigal.net/services/?category=poojas): Pooja listings only
+- [Parihara Poojas](https://www.shastrigal.net/services/?category=pariharam): Remedy rituals for horoscope doshas
