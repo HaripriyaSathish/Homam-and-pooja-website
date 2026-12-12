@@ -9,6 +9,9 @@
   <url><loc>https://www.shastrigal.net/page/ceremonies/</loc><priority>0.8</priority></url>
   <url><loc>https://www.shastrigal.net/page/kumbabhishekam/</loc><priority>0.8</priority></url>
   <url><loc>https://www.shastrigal.net/page/astrology-solutions/</loc><priority>0.8</priority></url>
+  <!-- Policy pages (2) -->
+  <url><loc>https://www.shastrigal.net/privacy-policy/</loc><priority>0.3</priority></url>
+  <url><loc>https://www.shastrigal.net/terms-and-conditions/</loc><priority>0.3</priority></url>
   <!-- Locations: countries and cities (42) -->
   <url><loc>https://www.shastrigal.net/locations/</loc><priority>0.9</priority></url>
   <url><loc>https://www.shastrigal.net/locations/usa/</loc><priority>0.8</priority></url>
