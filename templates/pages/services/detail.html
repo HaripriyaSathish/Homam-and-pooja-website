@@ -7,7 +7,7 @@
 {% block title %}{{ service.meta_title|default:service.name }}{% if not service.meta_title %} | {{ site.site_name }}{% endif %}{% endblock %}
 {% block meta_keywords %}{{ service.meta_keywords|default:site.meta_keywords }}{% endblock %}
 {% block meta_description %}{{ service.meta_description|default:service.short_description }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/blog.css' %}?v=3">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.9"><link rel="stylesheet" href="{% static 'css/pages/blog.css' %}?v=3">{% endblock %}
 {% block content %}
   {% with kind_label=service.kind|title %}
   <section class="section svc-detail">
@@ -79,7 +79,15 @@
       </div>
     </div>
 
-    <div class="svc-wrap svc-boxes">
+    <nav class="svc-wrap svc-jump" aria-label="On this page" data-anim="fade-down">
+      <a href="#overview" class="active">Overview</a>
+      {% if deity %}<a href="#deity">{{ deity.title }}</a>{% endif %}
+      <a href="#ritual">Ritual</a>
+      <a href="#plan">Plan &amp; Book</a>
+      <a href="#questions">Questions</a>
+    </nav>
+
+    <div class="svc-wrap svc-boxes svc-anchor" id="overview">
       <div class="svc-box svc-about" data-anim="fade-up">
         <span class="svc-ribbon">About This {{ kind_label }}</span>
         {% for p in service.paragraphs %}<p>{{ p }}</p>{% empty %}<p>{{ service.short_description }}</p>{% endfor %}
@@ -96,7 +104,68 @@
       {% endif %}
     </div>
 
+    {% if deity %}
+    {% if deity.for or deity.days %}
     <div class="svc-wrap svc-boxes svc-boxes-2">
+      {% if deity.for %}
+      <div class="svc-box svc-who-box" data-anim="fade-left">
+        <span class="svc-ribbon">Who Is the {{ service.name }} For?</span>
+        <p class="svc-lead">Devotees often choose this {{ kind_label|lower }} when they:</p>
+        <ul class="svc-who">
+          {% for line in deity.for %}<li data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 90 %}"><span class="ms">auto_awesome</span>{{ line }}</li>{% endfor %}
+          <li data-anim="fade-up" data-delay="{% widthratio deity.for|length 1 90 %}"><span class="ms">auto_awesome</span>Wish to mark a birthday, anniversary or new beginning with the blessings of {{ deity.title }}</li>
+        </ul>
+        <p class="svc-small">Every family's reasons are personal. Call or WhatsApp us and our Shastrigal will help you decide if this {{ kind_label|lower }} is right for you.</p>
+      </div>
+      {% endif %}
+      {% if deity.days %}
+      <div class="svc-box svc-days-box" data-anim="fade-right" data-delay="120">
+        <span class="svc-ribbon">Best Days to Perform This {{ kind_label }}</span>
+        <p class="svc-lead">Traditionally, devotees choose these days for the {{ service.name }}. Any day that matters to your family – a birthday, an anniversary or a new start – is also a good day.</p>
+        <div class="svc-days">
+          {% for label, value in deity.days %}
+          <div class="svc-day" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 100 %}"><small>{{ label }}</small><strong>{{ value }}</strong></div>
+          {% endfor %}
+        </div>
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, please share the available dates for '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa svc-days-btn"><span class="ms">event_available</span> Check Available Dates</a>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="svc-wrap svc-boxes svc-boxes-2 svc-anchor" id="deity">
+      <div class="svc-box svc-deity-box" data-anim="fade-up">
+        <span class="svc-ribbon">About {{ deity.title }}</span>
+        <div class="svc-deity">
+          <div class="svc-deity-img" data-anim="zoom-in"><img src="{{ deity.image.url }}" alt="{{ deity.title }}" loading="lazy"></div>
+          <div>
+            {% if deity.about %}<p>{{ deity.about }}</p>{% endif %}
+            <p>The {{ service.name }} is offered to {{ deity.title }}{% if service.benefit_items %} – devotees perform it to {% for icon, text in service.benefit_items|slice:":3" %}{{ text|lower }}{% if not forloop.last %}{% if forloop.revcounter == 2 %} and {% else %}, {% endif %}{% endif %}{% endfor %}{% endif %}.</p>
+          </div>
+        </div>
+        {% if deity.names %}
+        <p class="svc-names-label">{{ deity.names_label }}</p>
+        <div class="svc-names">
+          {% for n in deity.names %}<span class="svc-name" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 70 %}">{{ n }}</span>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% if deity_mantra %}
+      <div class="svc-box svc-mantra-box" data-anim="fade-up" data-delay="120">
+        <span class="svc-ribbon">Mantra of {{ deity.title }}</span>
+        <div class="svc-mantra" data-anim="flip-up">
+          <small>{{ deity_mantra.name }}</small>
+          {% for line in deity_mantra.content.splitlines|slice:":4" %}{% if line.strip %}<p>{{ line }}</p>{% endif %}{% endfor %}
+          <span class="svc-mantra-om">ॐ</span>
+        </div>
+        <p class="svc-small">{{ deity_mantra.card_text|default:deity_mantra.short_description|truncatewords:30 }}</p>
+        <a href="{{ deity_mantra.get_absolute_url }}" class="svc-link">Read the full mantra in English, Tamil &amp; Hindi <span class="ms">arrow_forward</span></a>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="svc-wrap svc-boxes svc-boxes-2 svc-anchor" id="ritual">
       <div class="svc-box svc-steps-box" data-anim="fade-up">
         <span class="svc-ribbon">Ritual Details</span>
         <ol class="svc-steps">
@@ -131,26 +200,50 @@
       </div>
     </div>
 
-    <div class="svc-wrap svc-boxes svc-boxes-2">
-      <div class="svc-box svc-pandits-box" data-anim="fade-up">
-        <span class="svc-ribbon">Pandit Options &amp; Pricing</span>
-        {% with pkgs=service.active_packages %}
-        {% if service.price_hidden %}
-          {% if pkgs %}
-          <ul class="svc-includes">{% for pk in pkgs %}<li><span class="ms">person</span>{{ pk.name }}{% if pk.description %} – {{ pk.description }}{% endif %}</li>{% endfor %}</ul>
-          {% endif %}
-          <p class="svc-small">{% if service.price_on_call %}On-Call Cost{% else %}Price on request{% endif %} – the cost depends on the number of Pandits and your requirements. Call or WhatsApp us for the exact cost.</p>
-        {% elif pkgs %}
-          <table class="svc-price-table">
-            <thead><tr><th>{{ service.package_label|default:"Package" }}</th><th>Price</th></tr></thead>
-            <tbody>{% for pk in pkgs %}<tr><td>{{ pk.name }}{% if pk.description %}<small>{{ pk.description }}</small>{% endif %}</td><td>{{ pk.price|money }}</td></tr>{% endfor %}</tbody>
-          </table>
-          {% if service.price_note %}<p class="svc-small">{{ service.price_note }}</p>{% endif %}
-        {% else %}
-          <table class="svc-price-table"><tbody><tr><td>{{ service.name }}</td><td>{{ service.min_price|money }}</td></tr></tbody></table>
-        {% endif %}
-        {% endwith %}
+    <div class="svc-wrap svc-pricing svc-anchor" id="plan">
+      <div class="svc-pricing-head" data-anim="fade-up">
+        <h2>Pandit Options &amp; Pricing</h2>
+        <div class="svc-divider"><i></i><span>✦</span><i></i></div>
+        <p>{{ service.price_note|default:"Prices include the Pooja Samagri (materials) and the Pandit Dakshina." }}</p>
       </div>
+      <div class="svc-pt-wrap" data-anim="zoom-in">
+        <table class="svc-pt{% if not service.price_hidden and service.active_packages %} svc-pt-pick{% endif %}">
+          <thead><tr><th>{{ service.package_label|default:"Package" }}</th><th>Price</th><th>Best for</th></tr></thead>
+          <tbody>
+            {% for pk, best in service.package_rows %}
+            <tr data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 110 %}" data-pkg="{{ pk.id }}"{% if not service.price_hidden %} tabindex="0" title="Choose {{ pk.name }}"{% endif %}>
+              <td><span class="ms">{% if forloop.first %}person{% elif forloop.last %}groups{% else %}group{% endif %}</span>{{ pk.name }}</td>
+              <td>{% if service.price_hidden %}<span class="svc-pt-call">{% if service.price_on_call %}On-Call Cost{% else %}On request{% endif %}</span>{% else %}{{ pk.price|money }}{% endif %}</td>
+              <td>{{ best }}</td>
+            </tr>
+            {% empty %}
+            <tr data-anim="fade-up"><td><span class="ms">person</span>{{ service.name }}</td>
+              <td>{% if service.price_hidden %}<span class="svc-pt-call">{% if service.price_on_call %}On-Call Cost{% else %}On request{% endif %}</span>{% else %}{{ service.min_price|money }}{% endif %}</td>
+              <td>A complete {{ kind_label|lower }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if service.pandit_summary %}
+      <div class="svc-pt-tip" data-anim="fade-up" data-delay="200">
+        <strong><span class="ms">lightbulb</span>Which number of Pandits should I choose?</strong>
+        <p>{{ service.first_package_name }} {% if service.first_package_name|slice:"-1:" == "s" %}perform{% else %}performs{% endif %} a complete {{ kind_label|lower }}. More Pandits share the chanting and offerings – more mantra repetitions in the same time – which many families prefer for important occasions. Not sure? Ask our team.</p>
+      </div>
+      {% endif %}
+      {% if service.price_hidden %}
+      <div class="svc-pt-cta" data-anim="fade-up" data-delay="250">
+        <p>The cost depends on the number of Pandits and your requirements. Call or WhatsApp us for the exact cost.</p>
+        <div class="svc-call-btns">
+          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I would like to know the cost of '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms">chat</span> WhatsApp</a>{% endif %}
+          {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="btn-book-now"><span class="ms">call</span> Call for Price</a>{% endif %}
+        </div>
+      </div>
+      {% else %}
+      <p class="svc-pt-hint" data-anim="fade-up" data-delay="250">Tap a row to choose it, then book.</p>
+      {% endif %}
+    </div>
+
+    <div class="svc-wrap svc-boxes svc-boxes-2">
       {% if service.online_enabled %}
       <div class="svc-box svc-online-box" data-anim="fade-up" data-delay="120">
         <span class="svc-ribbon">How Online Participation Works</span>
@@ -166,10 +259,30 @@
         <p class="svc-small">This {{ kind_label|lower }} is performed in person by our Shastrigal. Call or WhatsApp us with your date, place and requirements, and our team will confirm the arrangements and cost.</p>
       </div>
       {% endif %}
+      <div class="svc-box svc-journey-box" data-anim="fade-right" data-delay="120">
+        <span class="svc-ribbon">From Booking to Blessing</span>
+        <ol class="svc-journey">
+          <li data-anim="fade-up"><strong>Book</strong><span>Choose the number of Pandits and book online, or message us on WhatsApp. You receive a booking confirmation.</span></li>
+          <li data-anim="fade-up" data-delay="100"><strong>Share the Sankalpam details</strong><span>Our team contacts you for the names, gotram and nakshatram, and fixes the date with you.</span></li>
+          <li data-anim="fade-up" data-delay="200"><strong>Before the {{ kind_label|lower }}</strong><span>You receive the date and time{% if service.online_enabled %} in IST and your local time, with the Zoom / Google Meet link{% endif %}.</span></li>
+          <li data-anim="fade-up" data-delay="300"><strong>On the day</strong><span>Our Shastrigal perform the {{ kind_label|lower }} with the Sankalpam in your family's names{% if service.online_enabled %} – join live from wherever you are{% endif %}.</span></li>
+          <li data-anim="fade-up" data-delay="400"><strong>Afterwards</strong><span>Continue your prayers at home{% if deity %} with the blessings of {{ deity.title }}{% endif %}. Our team is a message away for any questions.</span></li>
+        </ol>
+      </div>
     </div>
 
     <div class="svc-wrap svc-boxes svc-boxes-2">
-      <div class="svc-box svc-sankalpam-box" data-anim="fade-up">
+      <div class="svc-box svc-prepare-box" data-anim="fade-left">
+        <span class="svc-ribbon">Prepare for Your {{ kind_label }}</span>
+        <ul class="svc-prepare">
+          <li data-anim="fade-up"><span class="ms">checkroom</span><div><strong>Clean clothes</strong><span>Bathe and wear clean clothes – traditional wear if you like.</span></div></li>
+          {% if service.online_enabled %}<li data-anim="fade-up" data-delay="90"><span class="ms">wifi</span><div><strong>A quiet space</strong><span>If you join online, choose a calm corner with good light and a steady internet connection, and keep the phone or laptop charged.</span></div></li>{% endif %}
+          <li data-anim="fade-up" data-delay="180"><span class="ms">emoji_objects</span><div><strong>A lamp and flowers</strong><span>Light a lamp at your pooja room or before the screen, with flowers and fruit if you wish.</span></div></li>
+          <li data-anim="fade-up" data-delay="270"><span class="ms">badge</span><div><strong>Your details</strong><span>Keep the names, gotram and nakshatram ready for the Sankalpam.</span></div></li>
+          <li data-anim="fade-up" data-delay="360"><span class="ms">restaurant</span><div><strong>Food and observances</strong><span>Many families keep to simple vegetarian food on the day – follow your family's custom, and ask us if you are unsure.</span></div></li>
+        </ul>
+      </div>
+      <div class="svc-box svc-sankalpam-box" data-anim="fade-right" data-delay="120">
         <span class="svc-ribbon">Details Needed for the Sankalpam</span>
         <ul class="svc-includes">
           <li><span class="ms">badge</span>Full names of the family members to be included</li>
@@ -180,8 +293,22 @@
         </ul>
         <p class="svc-small">Share them on WhatsApp or in the booking form. The priest recites them during the Sankalpam.</p>
       </div>
-      <div class="svc-box svc-faq-box" data-anim="fade-up" data-delay="120">
+    </div>
+
+    <div class="svc-wrap svc-boxes svc-boxes-2 svc-gift-row">
+      <div class="svc-box svc-gift-box" data-anim="fade-up" data-delay="120">
+        <span class="svc-ribbon">Book It for a Loved One</span>
+        <div class="svc-gift-icon" data-anim="zoom-in"><span class="ms">redeem</span></div>
+        <p>You can book the {{ service.name }} for your parents, children or a friend – on a birthday, an anniversary or any day that matters to them.</p>
+        <p class="svc-small">Give their names, gotram and nakshatram for the Sankalpam. The {{ kind_label|lower }} is performed in their names{% if service.online_enabled %}, and you can share the date and the live link with them so they can join from home{% endif %}.</p>
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I would like to book this for a family member: '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa svc-days-btn"><span class="ms">chat</span> Book for a Loved One</a>{% endif %}
+      </div>
+    </div>
+
+    <div class="svc-wrap svc-boxes svc-faq-row svc-anchor" id="questions">
+      <div class="svc-box svc-faq-box" data-anim="fade-up">
         <span class="svc-ribbon">{{ service.name }} – Questions</span>
+        <div class="svc-faq-cols">
         <div class="faq-list">
           <details class="faq-item" open><summary><span class="faq-q">How long does the {{ service.name }} take?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
             <div class="faq-a"><p>{{ service.display_duration }}. The exact time depends on the number of Pandits and the rituals you choose; we confirm it when we fix the date.</p></div></details>
@@ -196,6 +323,21 @@
           <details class="faq-item"><summary><span class="faq-q">Do I need to arrange the pooja materials?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
             <div class="faq-a"><p>No, not for online bookings – we arrange all the materials. For in-person bookings our team confirms the list with you.</p></div></details>
         </div>
+        <div class="faq-list">
+          {% if deity.days %}<details class="faq-item"><summary><span class="faq-q">Which day is best for the {{ service.name }}?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>Traditionally: {% for label, value in deity.days %}{{ label }} – {{ value }}{% if not forloop.last %}; {% endif %}{% endfor %}. A birthday, an anniversary or the start of something new is also a good day. Our Shastrigal can suggest a date for you.</p></div></details>{% endif %}
+          {% if deity %}<details class="faq-item"><summary><span class="faq-q">Which deity is this {{ kind_label|lower }} for?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>It is offered to {{ deity.title }}{% if deity.names %}, also known as {{ deity.names|slice:":4"|join:", " }}{% endif %}.</p></div></details>{% endif %}
+          <details class="faq-item"><summary><span class="faq-q">Can I book it for someone else?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>Yes. Give their names, gotram and nakshatram, and the Sankalpam is recited in their names. Many families book for parents or children living in another city or country.</p></div></details>
+          {% if service.online_enabled %}<details class="faq-item"><summary><span class="faq-q">Can the whole family take part?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>Yes. Everyone named in the Sankalpam is included, and family members in different places can join the same Zoom / Google Meet link.</p></div></details>{% endif %}
+          <details class="faq-item"><summary><span class="faq-q">Can I perform it on a birthday or anniversary?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>Yes – tell us the date when you book and we will try to fix the {{ kind_label|lower }} on that day.</p></div></details>
+          <details class="faq-item"><summary><span class="faq-q">What if I need to change the date?</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+            <div class="faq-a"><p>Call or WhatsApp us as early as you can and our team will help you with a new date.</p></div></details>
+        </div>
+        </div>
       </div>
     </div>
     <script type="application/ld+json">
@@ -203,6 +345,8 @@
       {"@type": "Question", "name": "How long does the {{ service.name|escapejs }} take?", "acceptedAnswer": {"@type": "Answer", "text": "{{ service.display_duration|escapejs }}. The exact time depends on the number of Pandits and the rituals you choose."}},
       {% if service.pandit_summary %}{"@type": "Question", "name": "How many priests perform the {{ service.name|escapejs }}?", "acceptedAnswer": {"@type": "Answer", "text": "{{ service.pandit_summary|escapejs }}."}},{% endif %}
       {% if service.online_enabled %}{"@type": "Question", "name": "Can I take part in the {{ service.name|escapejs }} from outside India?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is performed by our Shastrigal in India and you join live on Zoom or Google Meet, with the Sankalpam in your names, gotram and nakshatram."}},{% endif %}
+      {% if deity %}{"@type": "Question", "name": "Which deity is the {{ service.name|escapejs }} offered to?", "acceptedAnswer": {"@type": "Answer", "text": "{{ deity.title|escapejs }}{% if deity.names %}, also known as {{ deity.names|slice:':4'|join:', '|escapejs }}{% endif %}."}},{% endif %}
+      {% if deity.days %}{"@type": "Question", "name": "Which day is best for the {{ service.name|escapejs }}?", "acceptedAnswer": {"@type": "Answer", "text": "Traditionally: {% for label, value in deity.days %}{{ label|escapejs }} – {{ value|escapejs }}{% if not forloop.last %}; {% endif %}{% endfor %}."}},{% endif %}
       {"@type": "Question", "name": "Do I need to arrange the pooja materials?", "acceptedAnswer": {"@type": "Answer", "text": "No, not for online bookings. For in-person bookings our team confirms the list with you."}}
     ]}
     </script>
@@ -238,12 +382,62 @@
       </div>
     </div>
     {% endif %}
+    <div class="svc-sticky" id="svcSticky" aria-hidden="true">
+      <div><strong>{{ service.name }}</strong><span>{% if service.price_hidden %}{% if service.price_on_call %}On-Call Cost{% else %}Price on Request{% endif %}{% else %}From {{ service.min_price|money }}{% endif %}</span></div>
+      <a href="#productPrice" class="btn-book-now" tabindex="-1">{% if service.price_hidden %}Ask Price{% else %}Book Now{% endif %}</a>
+      {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I would like to book '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="svc-sticky-wa" tabindex="-1" aria-label="WhatsApp"><span class="ms">chat</span></a>{% endif %}
+    </div>
   </section>
   {% endwith %}
 {% endblock %}
 
 {% block extra_js %}
 <script>
+  (function () {
+    /* “On this page” bar: highlight the part being read */
+    var links = [].slice.call(document.querySelectorAll(".svc-jump a"));
+    var parts = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    /* mobile booking bar: shows once the price box has scrolled away */
+    var bar = document.getElementById("svcSticky"), info = document.querySelector(".svc-info");
+    var head = document.querySelector(".site-header");
+    function setHead() { if (head) document.documentElement.style.setProperty("--svc-head", head.offsetHeight + "px"); }
+    setHead(); window.addEventListener("resize", setHead);
+    function onScroll() {
+      var y = window.scrollY + window.innerHeight * 0.35, current = 0;
+      parts.forEach(function (el, i) { if (el && el.getBoundingClientRect().top + window.scrollY <= y) current = i; });
+      links.forEach(function (a, i) {
+        var on = i === current, was = a.classList.contains("active");
+        a.classList.toggle("active", on);
+        /* phones: slide the bar so the highlighted part stays in view */
+        if (on && !was) { var nav = a.parentNode; nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" }); }
+      });
+      if (bar && info) {
+        var show = info.getBoundingClientRect().bottom < 0;
+        bar.classList.toggle("show", show);
+        document.body.classList.toggle("svc-bar-on", show);
+        bar.setAttribute("aria-hidden", show ? "false" : "true");
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+<script>
+  (function () {
+    /* Pandit Options table: tapping a row picks that package in the booking box */
+    var sel = document.getElementById("pkgSelect");
+    document.querySelectorAll(".svc-pt-pick tbody tr[data-pkg]").forEach(function (tr) {
+      function pick() {
+        if (!sel) return;
+        sel.value = tr.getAttribute("data-pkg");
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        document.querySelectorAll(".svc-pt tbody tr").forEach(function (r) { r.classList.toggle("picked", r === tr); });
+        document.getElementById("productPrice").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      tr.addEventListener("click", pick);
+      tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  })();
   (function () {
     var sel = document.getElementById("pkgSelect"), total = document.getElementById("svcTotal"), price = document.getElementById("productPrice");
     if (!sel) return;

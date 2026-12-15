@@ -98,6 +98,19 @@ class Service(models.Model):
                                               verbose_name="Related services (suggestions)",
                                               help_text="Shown as “Related Homams & Poojas” at the bottom of this service page. "
                                                         "Leave empty to pick them automatically (same deity first, then same category).")
+    deity_name = models.CharField("Deity", max_length=120, blank=True,
+                                  help_text="e.g. Lord Ganesha – shown as “About Lord Ganesha”. Empty = filled in automatically "
+                                            "from the service name (Ganapathi → Lord Ganesha). Ceremonies with no single deity show no deity box.")
+    deity_about = models.TextField("About the deity", blank=True,
+                                   help_text="A short paragraph about the deity. Empty = the standard text for this deity.")
+    deity_names = models.CharField("Other names of the deity", max_length=400, blank=True,
+                                   help_text="Comma separated, e.g. Ganapathi, Vinayaka, Pillaiyar. Empty = the standard names.")
+    deity_image = models.ImageField("Deity picture", upload_to="services/deity/", blank=True,
+                                    help_text="Empty = the main image is used.")
+    who_for = models.TextField("Who is it for?", blank=True,
+                               help_text="One line each, e.g. “Families starting a new business”. Empty = the standard list for this deity.")
+    best_days = models.TextField("Best days to perform", blank=True,
+                                 help_text="One per line as “Label | Day”, e.g. “Weekday | Friday”. Empty = the traditional days for this deity.")
     online_image = models.ImageField("Online Pooja card image", upload_to="services/online/", blank=True,
                                      help_text="Photo for the Online Pooja page card. Leave empty to use the main image.")
     online_order = models.PositiveIntegerField("Position on Online Pooja page", default=100)
@@ -258,6 +271,28 @@ class Service(models.Model):
         return ([extra] if extra else []) + STANDARD_SAMAGRI[self.kind]
 
     @property
+    def deity(self):
+        """The deity box: the standard texts in services/deities.py, replaced by anything filled in admin."""
+        from .content import match
+        from .deities import DEITIES
+        base = match(self.name, DEITIES) or {}
+        own_names = [n.strip() for n in self.deity_names.split(",") if n.strip()]
+        own_days = [tuple(x.strip() for x in line.split("|", 1)) for line in self.best_days.splitlines() if "|" in line]
+        own_for = [line.strip() for line in self.who_for.splitlines() if line.strip()]
+        title = self.deity_name.strip() or base.get("title", "")
+        if not title:
+            return None
+        return {
+            "title": title,
+            "about": self.deity_about.strip() or base.get("about", ""),
+            "names": own_names or base.get("names", []),
+            "names_label": "Also known as" if own_names else base.get("names_label", "Also known as"),
+            "days": own_days or base.get("days", []),
+            "for": own_for or base.get("for", []),
+            "image": self.deity_image or self.image,
+        }
+
+    @property
     def ritual_steps(self):
         from .content import CEREMONY_STEPS, RITUAL_STEPS, match
         own = [b.strip() for b in self.ritual_details.splitlines() if b.strip()]
@@ -276,6 +311,29 @@ class Service(models.Model):
     @property
     def active_packages(self):
         return [p for p in self.packages.all() if p.is_active]
+
+    @property
+    def package_rows(self):
+        """[(package, best for)] for the Pandit Options & Pricing table. “Best for” = the package's own
+        “What's in this package” text, or the standard line for its place: smallest, middle, largest."""
+        pkgs, rows = self.active_packages, []
+        for i, pk in enumerate(pkgs):
+            if pk.description:
+                best = pk.description
+            elif i == 0:
+                best = f"A complete {self.kind}"
+            elif i == len(pkgs) - 1 and len(pkgs) > 2:
+                best = "Important occasions"
+            else:
+                best = "Shared chanting and offerings"
+            rows.append((pk, best))
+        return rows
+
+    @property
+    def first_package_name(self):
+        """“1 Pandit” / “2 Pandits” – used in “Which number of Pandits should I choose?”."""
+        pkgs = self.active_packages
+        return pkgs[0].name if pkgs else ""
 
     @property
     def min_price(self):

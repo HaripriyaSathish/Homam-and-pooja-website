@@ -86,6 +86,9 @@ class ServiceAdmin(admin.ModelAdmin):
                    "description": "Add price packages (e.g. 1 / 2 / 3 Pandits) at the bottom of this page. "
                                   "The price is shown on the website only when “Price confirmed” is ticked."}),
         ("Details", {"fields": ("description", "benefits", "ritual_details", "samagri", "includes", "package_label", "duration", "location_label")}),
+        ("Deity, who it is for & best days", {"fields": ("deity_name", "deity_about", "deity_names", "deity_image", "who_for", "best_days"),
+                                              "classes": ("collapse",),
+                                              "description": "Leave empty to use the standard texts for this deity (worked out from the service name)."}),
         ("Service mode", {"fields": (("online_enabled", "offline_enabled"),),
                           "description": "Switch Online and / or Offline on for this service. Keep at least one on."}),
         ("Display", {"fields": (("is_featured", "is_active", "order"), "show_on_services")}),

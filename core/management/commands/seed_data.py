@@ -280,9 +280,9 @@ class Command(BaseCommand):
         D = ("{name} is performed by our experienced Vedic priests strictly according to the Agama and Vedic "
              "traditions. Every step – sankalpam, kalasa sthapanam, mantra japam, homam and poornahuti – is done "
              "with devotion on your behalf.\n\nYou can take part live through a video call from anywhere in the "
-             "world, or invite our priests to perform it in person. Prasadam can be couriered after the ritual.")
+             "world, or invite our priests to perform it in person.")
         B = "spa | Remove Obstacles\nbalance | Bring Harmony\nsavings | Attract Prosperity\nverified_user | Divine Protection\nself_improvement | Enhance Well-being"
-        INC = "Sankalpam with your family details\nAll pooja samagri and homam materials\nExperienced priests\nPrasadam (courier on request)"
+        INC = "Sankalpam with your family details\nAll pooja samagri and homam materials\nExperienced priests"
         rows = [
             # name, category, image, price, max, mode, featured, short
             ("Maha Ganapathi Homam", "Homam", "ganesha_glow", 11000, 15500, "both", True, "Remove obstacles and bring prosperity with Lord Ganesha's divine blessings."),
@@ -329,7 +329,7 @@ class Command(BaseCommand):
                 mid = Decimal(round((price + top) / 2 / 500) * 500)
                 for j, (pname, pprice, pdesc) in enumerate([
                     ("Basic", price, "Homam with sankalpam, live video link"),
-                    ("Standard", mid, "Basic + archana, extra priests and prasadam courier"),
+                    ("Standard", mid, "Basic + archana and extra priests"),
                     ("Grand", top, "Standard + annadhanam and special alankaram"),
                 ], 1):
                     ServicePackage.objects.create(service=svc, name=pname, price=Decimal(pprice), description=pdesc, order=j)
@@ -617,7 +617,7 @@ class Command(BaseCommand):
                           f"done in your family's name, gotram and nakshatram.",
                     content="Choose your Homam or Pooja, pick a convenient date and pay securely online. You'll receive a "
                             "confirmation email with all the details, and our team will share the live video link before "
-                            "the ritual begins. Prasadam can be couriered to your address.")
+                            "the ritual begins.")
                 # no services ticked = the city shows every service (tick some in admin to limit a city)
 
     def seed_admin(self):

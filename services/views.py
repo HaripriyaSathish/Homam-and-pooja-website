@@ -99,11 +99,26 @@ def service_detail(request, slug):
     service = get_object_or_404(
         Service.objects.select_related("category").prefetch_related("packages", "gallery"), slug=slug, is_active=True)
     related = service.suggested_services(4)
+    deity = service.deity
     return render(request, "pages/services/detail.html", {
         "page": get_page("services", "Services"), "service": service, "related": related,
+        "deity": deity, "deity_mantra": _deity_mantra(deity),
         "online_steps": ONLINE_STEPS, "offers": offers_for(service),
         "posts": service.blog_posts.filter(is_published=True, published_on__lte=timezone.localdate())[:3],
     })
+
+
+def _deity_mantra(deity):
+    """A mantra from the Mantra Library for this deity (admin → Mantras, “Deity” field), e.g. Lord Ganesha."""
+    if not deity:
+        return None
+    from core.models import Mantra
+    words_here = " ".join([deity["title"], *deity["names"]]).lower()
+    for m in Mantra.objects.filter(is_active=True).exclude(deity=""):
+        words = [w for w in m.deity.lower().split() if w not in ("lord", "goddess", "sri", "devi")]
+        if words and all(w in words_here for w in words):
+            return m
+    return None
 
 
 def online_pooja(request):
