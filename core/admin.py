@@ -564,10 +564,11 @@ class VideoAdmin(admin.ModelAdmin):
 
 @admin.register(GalleryImage)
 class GalleryImageAdmin(admin.ModelAdmin):
-    list_display = ("__str__", "image_thumb", "category", "is_large", "order", "is_active")
-    list_editable = ("category", "is_large", "order", "is_active")
+    # no "big tile" choice: the Gallery page sets tile sizes itself (groups of 5, see static/js/seo.js)
+    list_display = ("__str__", "image_thumb", "category", "order", "is_active")
+    list_editable = ("category", "order", "is_active")
     list_filter = ("category", "is_active")
-    fields = ("image", "title", "alt_text", "category", "book_link", ("is_large", "order", "is_active"))
+    fields = ("image", "title", "alt_text", "category", "book_link", ("order", "is_active"))
 
     @admin.display(description="Photo")
     def image_thumb(self, obj):

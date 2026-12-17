@@ -442,6 +442,17 @@
 /* gallery tiles hidden by the filter / Load More */
 .gal-photos .gallery-item[hidden] { display: none; }
 .gal-photos .gallery-item.gal-pop { animation: seoPop .5s ease both; }
+/* tile places set by seo.js from the shown tiles (groups of 5; a short last group still fills the row) */
+.gal-photos .gallery-item[data-pos] { grid-row: span 1; }
+.gal-photos .gallery-item[data-pos^="l"] { grid-column: 1; }
+.gal-photos .gallery-item[data-pos="m"] { grid-column: 2; grid-row: span 2; }
+.gal-photos .gallery-item[data-pos^="r"] { grid-column: 3; }
+.gal-photos .gallery-item[data-pos="lm"] { grid-column: 1 / 3; }
+.gal-photos .gallery-item[data-pos$="t"], .gal-photos .gallery-item[data-pos="lm"] { grid-row: span 2; }
+@media (max-width: 860px) {
+  .gal-photos .gallery-item[data-mob] { grid-column: auto; grid-row: span 1; }
+  .gal-photos .gallery-item[data-mob="f"] { grid-column: 1 / -1; grid-row: span 2; }
+}
 
 /* tighter spacing between sections (this file loads only on Services and Gallery) */
 main > section.section, main > section.seo-sec, main > div > section.section { padding-top: clamp(28px, 3.2vw, 46px); padding-bottom: clamp(28px, 3.2vw, 46px); }

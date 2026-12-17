@@ -585,7 +585,9 @@ class GalleryImage(models.Model):
     CATEGORIES = [("homam", "Homam"), ("pooja", "Poojas"), ("ceremony", "Ceremonies"),
                   ("kumbabhishekam", "Kumbabhishekam"), ("preparation", "Preparation")]
     title = models.CharField("Caption", max_length=150, blank=True, help_text="One line that says what the photo shows.")
-    image = models.ImageField("Photo", upload_to="gallery/")
+    image = models.ImageField("Photo", upload_to="gallery/",
+                              help_text="Upload the photo as it is (any size): it is made smaller for the website automatically. "
+                                        "Tile sizes on the Gallery page are set automatically too.")
     category = models.CharField("Ritual type", max_length=20, choices=CATEGORIES, default="homam",
                                 help_text="Used for the filter buttons above the gallery.")
     alt_text = models.CharField("Picture description (alt text)", max_length=250, blank=True,
@@ -603,6 +605,27 @@ class GalleryImage(models.Model):
 
     def __str__(self):
         return self.title or f"Photo {self.pk}"
+
+    MAX_SIDE = 1400  # longest side, in pixels, of a gallery photo on the website
+
+    def save(self, *args, **kwargs):
+        """A newly uploaded photo is turned into a WebP at most 1400 px wide/tall, so a 10 MB phone photo
+        becomes about 100–300 KB. Photos already on the site are left as they are."""
+        f = self.image
+        if f and not getattr(f, "_committed", True):
+            import io, os
+            from django.core.files.base import ContentFile
+            from PIL import Image, ImageOps
+            try:
+                im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+                im.thumbnail((self.MAX_SIDE, self.MAX_SIDE), Image.LANCZOS)
+                buf = io.BytesIO()
+                im.save(buf, "WEBP", quality=72, method=6)
+                name = slugify(os.path.splitext(os.path.basename(f.name))[0])[:80] or "photo"
+                self.image = ContentFile(buf.getvalue(), name=f"{name}.webp")
+            except Exception:
+                pass  # not a picture Pillow can read: keep the upload as it is
+        super().save(*args, **kwargs)
 
 
 class Mantra(TimeStamped):

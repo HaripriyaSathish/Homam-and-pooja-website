@@ -3,14 +3,21 @@
   "use strict";
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ---------- Gallery: filter chips + Load More (12 at a time) ---------- */
+  /* ---------- Gallery: filter chips + Load More (10 at a time) ----------
+     Tiles are laid out in groups of 5 (2 left, 1 big middle, 2 right). Each shown tile gets data-pos (wide screens)
+     and data-mob (phones) from its place among the SHOWN tiles, so filters and a short last group still fill every row. */
+  var POS = { 1: ["m"], 2: ["lm", "rt"], 3: ["lt", "m", "rt"], 4: ["l", "l", "m", "rt"], 5: ["l", "l", "m", "r", "r"] },
+      MOB = { 1: ["f"], 2: ["h", "h"], 3: ["h", "f", "h"], 4: ["h", "h", "h", "h"], 5: ["h", "h", "f", "h", "h"] };
   $$(".gal-photos").forEach(function (grid) {
-    var sec = grid.closest("section"), cards = $$(".gallery-item", grid), size = +grid.getAttribute("data-page-size") || 12,
+    var sec = grid.closest("section"), cards = $$(".gallery-item", grid), size = +grid.getAttribute("data-page-size") || 10,
         shown = size, filter = "all", more = sec.querySelector(".gal-more");
     function apply(pop) {
       var match = cards.filter(function (c) { return filter === "all" || c.getAttribute("data-cat") === filter; });
       cards.forEach(function (c) { c.hidden = true; c.classList.toggle("gal-pop", false); });
-      match.slice(0, shown).forEach(function (c, i) {
+      var vis = match.slice(0, shown), n = vis.length;
+      vis.forEach(function (c, i) {
+        var g = i - i % 5, k = Math.min(5, n - g);
+        c.setAttribute("data-pos", POS[k][i - g]); c.setAttribute("data-mob", MOB[k][i - g]);
         c.hidden = false; c.classList.add("in");
         if (pop) { c.style.animationDelay = (i % size) * 50 + "ms"; c.classList.add("gal-pop"); }
       });
