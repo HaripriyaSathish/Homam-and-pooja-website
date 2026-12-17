@@ -547,12 +547,13 @@ class Command(BaseCommand):
             Video.objects.create(title=title, label=label, thumbnail=self.img(thumb, "videos/thumbs"),
                                  show_on_home=home, show_on_gallery=gal, order=i)
 
-        # Figma gallery shows these 5 (left, left, big centre, right, right); the rest stay hidden in admin
-        photos = ["shas", "shas1", "shas2", "shas3", "shas10", "priests_circle", "k2", "k3", "k4", "k5", "k7",
+        # shas10 is shown; the rest stay hidden in admin. The client's own photos come from migration 0046
+        # (shas, shas1, shas2, shas3 were small copies of those and are not seeded any more – see 0048)
+        photos = ["shas10", "priests_circle", "k2", "k3", "k4", "k5", "k7",
                   "priests_group", "homa_firelight", "priest_homam", "puja_setup", "havan_circle"]
-        for i, key in enumerate(photos, 1):
+        for i, key in enumerate(photos, 5):
             GalleryImage.objects.create(title=key.replace("_", " ").title(), image=self.img(key, "gallery"),
-                                        order=i, is_active=i <= 5)
+                                        order=i, is_active=key == "shas10")
 
         mantras = [
             ("Varahi Ashtothram Mantra", "Goddess Varahi", "varahi_mantra",
