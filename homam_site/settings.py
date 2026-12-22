@@ -26,6 +26,13 @@ ALLOWED_HOSTS = [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
 # Render (and most hosts) end HTTPS before Django: trust their header so links and Cashfree use https
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Live / Render (DEBUG off): cookies only over https, http → https, and browsers told to use https only.
+# HSTS starts at 1 day; raise DJANGO_HSTS_SECONDS (e.g. 31536000) once the real domain runs fine on https.
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = env_bool("DJANGO_SSL_REDIRECT", True)
+    SECURE_HSTS_SECONDS = int(os.getenv("DJANGO_HSTS_SECONDS", "86400"))
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -50,6 +57,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "core.middleware.OldAddressRedirectMiddleware",   # old shastrigal.net links → new pages (301)
+    "core.middleware.SeoHeadMiddleware",   # canonical, share preview tags; noindex on the Render test copy
 ]
 
 ROOT_URLCONF = "homam_site.urls"

@@ -998,8 +998,9 @@ class City(TimeStamped):
 class ContactEnquiry(models.Model):
     STATUS = [("new", "New"), ("contacted", "Contacted"), ("closed", "Closed")]
     name = models.CharField("Name", max_length=120)
-    phone = models.CharField("Phone", max_length=30)
+    phone = models.CharField("WhatsApp / phone (with country code)", max_length=30)
     email = models.EmailField("Email")
+    country = models.CharField("Country", max_length=60, blank=True)
     pooja_name = models.CharField("Pooja / Homam wanted", max_length=150, blank=True)
     preferred_date = models.DateField("Preferred date", null=True, blank=True)
     message = models.TextField("Message", blank=True)
@@ -1043,3 +1044,32 @@ class PolicyPage(TimeStamped):
     def get_absolute_url(self):
         return reverse("core:policy_page", args=[self.slug])
 
+
+
+class OldAddress(models.Model):
+    """An address from the old website (shastrigal.net) that now opens a page of this website (301 redirect)."""
+    old_path = models.CharField("Old address", max_length=300, unique=True,
+                                help_text="Only the part after the domain, e.g. /product/navagraha-homam/")
+    new_url = models.CharField("Opens this page", max_length=300,
+                               help_text="Address on this website, e.g. /services/navagraha-homam/")
+    is_active = models.BooleanField("Active", default=True)
+
+    class Meta:
+        ordering = ["old_path"]
+        verbose_name = "Old website address (redirect)"
+        verbose_name_plural = "Old website addresses (redirects)"
+
+    def __str__(self):
+        return f"{self.old_path} → {self.new_url}"
+
+    @staticmethod
+    def clean_path(path):
+        path = "/" + (path or "").split("?")[0].split("#")[0].strip().strip("/").lower()
+        return path if path == "/" else path + "/"
+
+    def save(self, *args, **kwargs):
+        if "://" in self.old_path:
+            from urllib.parse import urlparse
+            self.old_path = urlparse(self.old_path).path
+        self.old_path = self.clean_path(self.old_path)
+        super().save(*args, **kwargs)

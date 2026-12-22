@@ -262,13 +262,16 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 .back-to-top:hover { background: var(--red); color: #fff; }
 
 /* ---------------- Forms ---------------- */
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 .form-grid .full { grid-column: 1 / -1; }
 .field { position: relative; }
 .field label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
 .field .ms.field-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--red); font-size: 18px; pointer-events: none; }
 .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 12px 14px; outline: none; transition: border .25s, box-shadow .25s; }
 .field.with-icon input, .field.with-icon select { padding-left: 42px; }
+.tel-row { display: flex; gap: 8px; }
+.tel-row select.tel-code { flex: 0 0 118px; width: 118px; min-width: 0; text-overflow: ellipsis; }
+.tel-row input { flex: 1 1 auto; min-width: 0; padding-left: 14px !important; }
 .field textarea { resize: vertical; min-height: 90px; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold-dark); box-shadow: 0 0 0 4px rgba(251,193,88,.25); }
 .field .errorlist { list-style: none; padding: 0; margin: 4px 0 0; color: var(--red); font-size: .8rem; }

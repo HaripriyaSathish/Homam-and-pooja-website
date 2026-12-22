@@ -88,6 +88,7 @@ ADMIN_GROUPS = [
         ("HeroSlide", "Home banner slides", "The big sliding pictures and headlines at the top of the Home page."),
         ("Page", "Pages", "Every page with its banner, menu name and sections."),
         ("PolicyPage", "Policy pages", "Terms, Privacy, Refund and other policy pages."),
+        ("OldAddress", "Old website addresses", "Links from the old shastrigal.net that now open the matching page here (301 redirects)."),
     ]),
     ("Services & prices", [
         ("Service", "Services (Homam / Pooja)", "Each service: name, pictures, prices, Pandit options, description and FAQs."),

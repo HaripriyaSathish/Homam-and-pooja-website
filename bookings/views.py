@@ -260,7 +260,8 @@ def payment_webhook(request):
         return HttpResponseBadRequest("bad body")
     event = data.get("type", "")
     body = data.get("data") or {}
-    order_id = (body.get("order") or {}).get("order_id", "")
+    refund = body.get("refund") or {}
+    order_id = (body.get("order") or {}).get("order_id", "") or refund.get("order_id", "")
     pay = body.get("payment") or {}
     booking = Booking.objects.filter(cashfree_order_id=order_id).first() if order_id else None
     if not booking:
@@ -276,7 +277,23 @@ def payment_webhook(request):
         mark_paid(booking.pk, pay.get("cf_payment_id", ""))
     elif event in ("PAYMENT_FAILED_WEBHOOK", "PAYMENT_USER_DROPPED_WEBHOOK"):
         _mark_failed(booking)
+    elif event == "REFUND_STATUS_WEBHOOK" and refund.get("refund_status") == "SUCCESS":
+        mark_refunded(booking, refund.get("refund_amount"), refund.get("cf_refund_id") or refund.get("refund_id", ""))
     return JsonResponse({"ok": True})
+
+
+def mark_refunded(booking, amount=None, refund_id=""):
+    """A refund made in the Cashfree dashboard (or recorded by staff): payment Refunded, booking Cancelled,
+    and a line in “Your notes” with the amount and date."""
+    if booking.payment_status != "paid":
+        return False
+    booking.payment_status = "refunded"
+    booking.status = "cancelled"
+    line = f"Refunded {'₹' + str(amount) if amount else ''} on {timezone.localdate():%d-%m-%Y}" \
+           f"{' (Cashfree refund ' + str(refund_id) + ')' if refund_id else ''}."
+    booking.admin_notes = ((booking.admin_notes or "").rstrip() + "\n" + line).strip()
+    booking.save(update_fields=["payment_status", "status", "admin_notes", "updated_at"])
+    return True
 
 
 def success(request, booking_id):

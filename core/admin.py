@@ -6,7 +6,7 @@ from django.shortcuts import redirect
 from django.urls import path, reverse
 from django.utils.html import format_html
 
-from .models import (PolicyPage, City, ContactEnquiry, Country, Event, GalleryImage, HeroSlide, Mantra, Page, Section,
+from .models import (OldAddress, PolicyPage, City, ContactEnquiry, Country, Event, GalleryImage, HeroSlide, Mantra, Page, Section,
                      SectionItem, SiteSettings, Testimonial, Video, VideoSection)
 
 
@@ -1016,23 +1016,23 @@ class CityAdmin(admin.ModelAdmin):
 # --------------------------------------------------------------- Enquiries
 @admin.register(ContactEnquiry)
 class ContactEnquiryAdmin(admin.ModelAdmin):
-    list_display = ("name", "phone", "email", "pooja_name", "preferred_date", "status", "created_at")
+    list_display = ("name", "phone", "country", "email", "pooja_name", "preferred_date", "status", "created_at")
     list_editable = ("status",)
-    list_filter = ("status", "created_at")
+    list_filter = ("status", "country", "created_at")
     search_fields = ("name", "phone", "email", "pooja_name")
     actions = ["export_csv"]
-    readonly_fields = ("name", "phone", "email", "pooja_name", "preferred_date", "message", "created_at")
+    readonly_fields = ("name", "phone", "country", "email", "pooja_name", "preferred_date", "message", "created_at")
 
     @admin.action(description="Export selected enquiries to Excel (colour)")
     def export_csv(self, request, queryset):
         from .exports import excel_response, local
-        return excel_response("enquiries", ["Received on", "Name", "Phone", "Email", "Pooja / Homam wanted", "Preferred date",
+        return excel_response("enquiries", ["Received on", "Name", "WhatsApp / phone", "Country", "Email", "Pooja / Homam wanted", "Preferred date",
                                           "Message", "Status", "Your notes"],
-                            ([local(e.created_at), e.name, e.phone, e.email, e.pooja_name,
+                            ([local(e.created_at), e.name, e.phone, e.country, e.email, e.pooja_name,
                               e.preferred_date.strftime("%d-%m-%Y") if e.preferred_date else "", e.message,
                               e.get_status_display(), e.admin_notes] for e in queryset.order_by("-created_at")))
     fieldsets = (
-        ("Enquiry from website", {"fields": ("name", "phone", "email", "pooja_name", "preferred_date", "message", "created_at")}),
+        ("Enquiry from website", {"fields": ("name", "phone", "country", "email", "pooja_name", "preferred_date", "message", "created_at")}),
         ("Follow-up", {"fields": ("status", "admin_notes")}),
     )
 
@@ -1050,3 +1050,12 @@ class PolicyPageAdmin(admin.ModelAdmin):
         ("Footer", {"fields": ("show_in_footer", "footer_order", "is_active"),
                     "description": "Linked at the bottom of the footer; opens in a popup on the same page."}),
     )
+
+
+@admin.register(OldAddress)
+class OldAddressAdmin(admin.ModelAdmin):
+    list_display = ("old_path", "new_url", "is_active")
+    list_editable = ("new_url", "is_active")
+    list_filter = ("is_active",)
+    search_fields = ("old_path", "new_url")
+    list_per_page = 100

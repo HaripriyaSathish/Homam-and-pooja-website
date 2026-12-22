@@ -830,6 +830,10 @@
 .pricing-split .price-box strong { font-size: 3.25cqw; font-weight: 700; color: #FBC158; line-height: 1; }
 .pricing-split .price-box strong .money { font: inherit; letter-spacing: 0; color: inherit; }
 .pricing-split .ps-left .btn { font-size: 1.37cqw; height: 3.25cqw; padding: 0 2cqw; gap: .8cqw; color: #9B0E07; font-weight: 600; background: linear-gradient(180deg, #ffd889, #f6b347); }
+.pricing-split .ps-left p.has-link { margin-bottom: .7cqw; }
+.pricing-split .ps-online-link { display: flex; width: max-content; align-items: center; gap: .4cqw; color: #FBC158; font-size: 1.24cqw; font-weight: 600; text-decoration: underline; text-underline-offset: .3cqw; margin: 0 0 1.6cqw; }
+.pricing-split .ps-online-link .ms { font-size: 1.3cqw; }
+.pricing-split .ps-online-link:hover { color: #fff; }
 .pricing-split .ps-right { background: #fdf3e2 var(--img, none) center / cover no-repeat; padding: 8.5cqw 0 0 3.1cqw; justify-content: flex-start; }
 .pricing-split .ps-right::before { content: ""; position: absolute; top: 50%; left: -1px; width: 1.1cqw; height: 2.2cqw; transform: translateY(-50%);
   background: #fdf3e2; border: 2px solid #d9a54d; border-left: 0; clip-path: polygon(0 0, 100% 50%, 0 100%); z-index: 4; }
@@ -852,6 +856,8 @@
   .pricing-split .price-box { width: auto; height: auto; padding: 12px 20px; gap: 14px; border-radius: 12px; margin-bottom: 16px; }
   .pricing-split .price-box > span { font-size: .8rem; } .pricing-split .price-box strong { font-size: 1.8rem; }
   .pricing-split .ps-left .btn { font-size: .95rem; height: auto; padding: 12px 24px; gap: 8px; }
+  .pricing-split .ps-left p.has-link { margin-bottom: 10px; }
+  .pricing-split .ps-online-link { font-size: .95rem; gap: 6px; margin-bottom: 18px; } .pricing-split .ps-online-link .ms { font-size: 18px; }
   .pricing-split .ps-right { padding: 40px 24px 260px; background-position: right bottom; background-size: 160% auto; }
   .pricing-split .ps-right::before { display: none; }
   .pricing-split .ps-right h3 { font-size: 1.5rem; max-width: none; margin: 8px 0 12px; }

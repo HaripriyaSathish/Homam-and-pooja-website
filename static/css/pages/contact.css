@@ -51,7 +51,7 @@
 
 /* ---------------- Free consultation form (sharp image, no overlay) ---------------- */
 .page-contact .consult-section { padding: calc(50 * var(--s)) 0 0; }
-.page-contact .consult-section .container { width: calc(1740 * var(--s)); max-width: none; }
+.page-contact .consult-section .container { width: min(calc(1740 * var(--s)), 96%); max-width: none; }
 .page-contact .consult-box { position: relative; grid-template-columns: calc(775 * var(--s)) 1fr; min-height: calc(515 * var(--s));
   background: var(--red); border: 2px solid #E9B04F; border-radius: calc(36 * var(--s)); box-shadow: 0 16px 40px rgba(155,14,7,.18); overflow: hidden; }
 .page-contact .consult-left { display: block; min-height: 0; }
@@ -72,7 +72,7 @@
 .page-contact .consult-form { margin: calc(22 * var(--s)) calc(33 * var(--s)) calc(20 * var(--s)) calc(30 * var(--s)); padding: calc(25 * var(--s)) calc(40 * var(--s)) calc(24 * var(--s));
   background: #fff; border-radius: calc(30 * var(--s)); align-self: center; }
 .page-contact .form-grid { column-gap: calc(22 * var(--s)); row-gap: calc(20 * var(--s)); }
-.page-contact .field input, .page-contact .field textarea { height: calc(55 * var(--s)); min-height: 44px; padding: 0 calc(20 * var(--s)) 0 calc(56 * var(--s));
+.page-contact .field input, .page-contact .field select, .page-contact .field textarea { height: calc(55 * var(--s)); min-height: 44px; padding: 0 calc(20 * var(--s)) 0 calc(56 * var(--s));
   border: 1px solid #E3C7AB; border-radius: 8px; background: #FFF9F4; font-size: calc(19 * var(--s)); color: var(--ink); }
 .page-contact .field textarea { height: calc(108 * var(--s)); padding-top: calc(14 * var(--s)); resize: vertical; }
 .page-contact .field input::placeholder, .page-contact .field textarea::placeholder { color: #6d5650; }
@@ -81,14 +81,14 @@
 .page-contact .field input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .6; }
 .page-contact .field-error { display: block; min-height: 0; margin-top: 4px; font-size: calc(14 * var(--s)); font-weight: 500; color: #C41C12; }
 .page-contact .field-error:empty { display: none; }
-.page-contact .field.has-error input, .page-contact .field.has-error textarea { border-color: #C41C12; background: #FFF4F2; }
+.page-contact .field.has-error input, .page-contact .field.has-error select, .page-contact .field.has-error textarea { border-color: #C41C12; background: #FFF4F2; }
 .page-contact .consult-submit { height: calc(60 * var(--s)); margin-top: calc(10 * var(--s)); background: var(--red); font-size: calc(18 * var(--s));
   font-weight: 700; letter-spacing: calc(1.5 * var(--s)); text-transform: uppercase; border-radius: 40px; }
 
 /* ---------------- Visit our location ---------------- */
 .page-contact .map-section { padding: calc(90 * var(--s)) 0 calc(98 * var(--s)); }
 .page-contact .map-gopuram { left: calc(-22 * var(--s)); top: calc(7 * var(--s)); bottom: auto; width: auto; height: calc(525 * var(--s)); opacity: .45; filter: none; }
-.page-contact .map-grid { width: auto; max-width: none; margin: 0 0 0 calc(282 * var(--s)); grid-template-columns: calc(480 * var(--s)) calc(985 * var(--s)); gap: 0; }
+.page-contact .map-grid { width: auto; max-width: none; margin: 0 2% 0 calc(282 * var(--s)); grid-template-columns: calc(480 * var(--s)) minmax(0, calc(985 * var(--s))); gap: 0; }
 .map-orn { display: flex; align-items: center; gap: calc(15 * var(--s)); margin-bottom: calc(18 * var(--s)); color: #D9A54C; }
 .map-orn i { width: calc(113 * var(--s)); height: 1.5px; background: #E1BC7A; }
 .map-orn .ms { font-size: calc(26 * var(--s)); }

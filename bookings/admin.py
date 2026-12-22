@@ -24,7 +24,7 @@ class BookingAdmin(admin.ModelAdmin):
     list_filter = ("payment_status", "status", "mode", "created_at")
     search_fields = ("booking_id", "full_name", "email", "phone", "cashfree_payment_id", "chosen_location")
     inlines = [BookingItemInline]
-    actions = ["export_csv", "check_with_cashfree", "resend_confirmation"]
+    actions = ["export_csv", "check_with_cashfree", "resend_confirmation", "record_refund"]
     readonly_fields = ("booking_id", "subtotal", "additional_charges", "total", "payment_status",
                        "cashfree_order_id", "cashfree_payment_id", "paid_at",
                        "confirmation_email_sent", "invoice_number", "invoice_date", "invoice_link", "created_at", "updated_at")
@@ -98,6 +98,13 @@ class BookingAdmin(admin.ModelAdmin):
                 booking.save(update_fields=["confirmation_email_sent"])
                 sent += 1
         self.message_user(request, f"Confirmation email sent for {sent} booking(s).", messages.SUCCESS)
+
+    @admin.action(description="Mark as refunded (after you refund it in the Cashfree dashboard)")
+    def record_refund(self, request, queryset):
+        from .views import mark_refunded
+        done = sum(1 for b in queryset.filter(payment_status="paid") if mark_refunded(b))
+        self.message_user(request, f"{done} booking(s) marked Refunded and Cancelled. Cashfree refunds also update "
+                                   "bookings by themselves when the refund notification arrives.", messages.SUCCESS)
 
     def get_queryset(self, request):
         return super().get_queryset(request).prefetch_related("items")

@@ -324,9 +324,9 @@
       if (v.replace(/ /g, "").length < 2) return "Name must be at least 2 letters.";
     },
     phone: function (v) {
-      if (!v) return "Please enter your phone number.";
+      if (!v) return "Please enter your WhatsApp number.";
       if (!/^[0-9]+$/.test(v)) return "Phone number can contain only digits (0–9).";
-      if (v.length < 10 || v.length > 15) return "Phone number must be 10 to 15 digits.";
+      if (v.length < 6 || v.length > 13) return "Please enter the number without the country code (6 to 13 digits).";
     },
     email: function (v) {
       if (!v) return "Please enter your email address.";
@@ -356,6 +356,18 @@
       if (v.length < 10) return "Message must be at least 10 characters.";
     }
   };
+  // Enquiry form: choosing a country picks its calling code (the visitor can still change it)
+  Array.prototype.forEach.call(document.querySelectorAll("form.js-validate select[name='country']"), function (sel) {
+    sel.addEventListener("change", function () {
+      var code = sel.form.querySelector("select[name='phone_code']");
+      if (!code) return;
+      for (var i = 0; i < code.options.length; i++) {
+        if (code.options[i].text.replace(/^[+][0-9]+[ ]+/, "") === sel.value) {
+          code.selectedIndex = i; code.dispatchEvent(new Event("change", { bubbles: true })); break;
+        }
+      }
+    });
+  });
   // Characters each field may contain while typing
   var FILTERS = { name: /[^A-Za-z ]/g, phone: /[^0-9]/g, pooja: /[^A-Za-z &()'\-]/g, contact: /[^A-Za-z0-9@._%+\- ]/g };
 

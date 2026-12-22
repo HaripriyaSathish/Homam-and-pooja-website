@@ -3,6 +3,8 @@ import re
 from django import forms
 from django.utils import timezone
 
+from bookings import phone_codes
+
 from .models import ContactEnquiry
 
 NAME_RE = re.compile(r"^[A-Za-z]+(?: [A-Za-z]+)*$")          # letters, single spaces between words
@@ -19,11 +21,15 @@ def contact_words():
 
 
 class ContactForm(forms.ModelForm):
-    """Enquiry form. Every field is required and checked strictly; the same rules run in the browser (static/js/main.js)."""
+    """Enquiry form. Every field is required and checked strictly; the same rules run in the browser (static/js/main.js).
+    The WhatsApp number is saved with its country code, e.g. “+1 4155550123”."""
+    phone_code = forms.ChoiceField(choices=phone_codes.CHOICES, initial="IN",
+                                   widget=forms.Select(attrs={"class": "js-dropdown tel-code", "autocomplete": "tel-country-code"}))
+    country = forms.ChoiceField(choices=[], widget=forms.Select(attrs={"data-rule": "country", "autocomplete": "country-name"}))
 
     class Meta:
         model = ContactEnquiry
-        fields = ["name", "phone", "email", "pooja_name", "preferred_date", "message"]
+        fields = ["name", "phone", "email", "country", "pooja_name", "preferred_date", "message"]
         widgets = {
             "name": forms.TextInput(attrs={"placeholder": "Name", "maxlength": 60, "autocomplete": "name",
                                            "data-rule": "name"}),
@@ -47,9 +53,14 @@ class ContactForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         w = contact_words()     # admin → Website Pages → Contact Us → the form section → Small words
+        self.words = w
+        names = [n for _, n, _, _ in phone_codes.COUNTRIES]
+        self.fields["country"].choices = [("", w["country"])] + [(n, n) for n in names] + [(w["other_country"], w["other_country"])]
+        self.fields["phone_code"].widget.attrs["aria-label"] = w["phone_code"]
         for name, field in self.fields.items():
             field.required = True
-            field.error_messages["required"] = w["need_" + {"pooja_name": "pooja", "preferred_date": "date"}.get(name, name)]
+            if name != "phone_code":
+                field.error_messages["required"] = w["need_" + {"pooja_name": "pooja", "preferred_date": "date"}.get(name, name)]
         attrs = lambda n: self.fields[n].widget.attrs
         attrs("name")["placeholder"] = w["name"]
         attrs("phone")["placeholder"] = w["phone"]
@@ -68,12 +79,34 @@ class ContactForm(forms.ModelForm):
         return value
 
     def clean_phone(self):
-        value = self.cleaned_data["phone"].strip()
+        value = self.cleaned_data["phone"].strip().replace(" ", "")
         if not value.isdigit():
             raise forms.ValidationError("Phone number can contain only digits (0–9).")
-        if not PHONE_RE.match(value):
-            raise forms.ValidationError("Phone number must be 10 to 15 digits.")
+        value = value.lstrip("0")
+        if len(set(value)) == 1:
+            raise forms.ValidationError("Please enter a real WhatsApp number.")
         return value
+
+    def clean(self):
+        data = super().clean()
+        iso, digits = data.get("phone_code"), data.get("phone")
+        if iso and digits:
+            lo, hi = phone_codes.LENGTHS.get(iso, (6, 13))
+            if not lo <= len(digits) <= hi:
+                name, code = phone_codes.BY_ISO.get(iso, ("", ""))
+                need = f"{lo}" if lo == hi else f"{lo} to {hi}"
+                self.add_error("phone", self.words["bad_phone"].replace("{country}", name).replace("{code}", code)
+                               .replace("{need}", need).replace("{got}", str(len(digits))))
+            else:
+                data["phone"] = f"{phone_codes.BY_ISO[iso][1]} {digits}"
+        return data
+
+    def save(self, commit=True):
+        obj = super().save(commit=False)
+        obj.phone = self.cleaned_data["phone"]
+        if commit:
+            obj.save()
+        return obj
 
     def clean_pooja_name(self):
         value = " ".join(self.cleaned_data["pooja_name"].split())

@@ -23,6 +23,8 @@ SORTS = {
 }
 
 
+RENAMED_CATEGORIES = {"astrology-solutions": "parihara-homam-pooja"}   # old links keep working
+
 def _decimal(value):
     try:
         return Decimal(value)
@@ -51,7 +53,7 @@ def service_listing(request, base_qs, extra=None, page=None, default_sort=SORTS[
 
     q = request.GET.get("q", "").strip()
     mode = request.GET.get("mode", "")
-    selected = [c for c in request.GET.getlist("category") if c]
+    selected = [RENAMED_CATEGORIES.get(c, c) for c in request.GET.getlist("category") if c]
     max_price = _decimal(request.GET.get("max_price"))
     sort = request.GET.get("sort", "default")
 
