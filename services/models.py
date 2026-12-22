@@ -48,9 +48,14 @@ class Service(models.Model):
     slug = models.SlugField("Web address name", max_length=210, unique=True, blank=True)
     category = models.ForeignKey(ServiceCategory, on_delete=models.SET_NULL, null=True, blank=True,
                                  related_name="services", verbose_name="Category")
-    image = models.ImageField("Main image", upload_to="services/")
+    image = models.ImageField("Cover image (service page)", upload_to="services/",
+                              help_text="Big picture at the top of the service page. Best size 1360 × 800 px. "
+                                        "Also used for the card and the deity picture when those are empty.")
+    card_image = models.ImageField("Card image (Services list)", upload_to="services/cards/", blank=True,
+                                   help_text="Picture on the service card in the Services list. Best size 820 × 440 px. "
+                                             "Empty = the cover image is used.")
     card_crop = models.CharField("Card photo window (automatic)", max_length=60, blank=True,
-                                 help_text="Filled automatically when the main image is uploaded, so the deity / ritual sits in the "
+                                 help_text="Filled automatically when the cover image is uploaded (used only when there is no card image), so the deity / ritual sits in the "
                                            "centre of the service card. Clear it and save to work it out again.")
     short_description = models.CharField("Short description (on cards & cart)", max_length=300, blank=True)
     description = models.TextField("Full description", blank=True, help_text="Press Enter twice for a new paragraph.")
@@ -105,8 +110,9 @@ class Service(models.Model):
                                    help_text="A short paragraph about the deity. Empty = the standard text for this deity.")
     deity_names = models.CharField("Other names of the deity", max_length=400, blank=True,
                                    help_text="Comma separated, e.g. Ganapathi, Vinayaka, Pillaiyar. Empty = the standard names.")
-    deity_image = models.ImageField("Deity picture", upload_to="services/deity/", blank=True,
-                                    help_text="Empty = the main image is used.")
+    deity_image = models.ImageField("Deity picture (God / Goddess section)", upload_to="services/deity/", blank=True,
+                                    help_text="Portrait picture beside “About the deity”. Best size 600 × 750 px. "
+                                              "Empty = the cover image is used.")
     who_for = models.TextField("Who is it for?", blank=True,
                                help_text="One line each, e.g. “Families starting a new business”. Empty = the standard list for this deity.")
     best_days = models.TextField("Best days to perform", blank=True,
@@ -163,8 +169,16 @@ class Service(models.Model):
             return ""
 
     @property
+    def card_photo(self):
+        """The card's own picture, or the cover image when none is uploaded."""
+        return self.card_image or self.image
+
+    @property
     def card_img_style(self):
-        """CSS that shows the chosen 1.8 : 1 window of the photo inside the card frame."""
+        """CSS that shows the chosen 1.8 : 1 window of the cover photo inside the card frame.
+        A separate card image is already the card's shape, so it is shown whole."""
+        if self.card_image:
+            return ""
         try:
             left, top, w, h = (float(v) for v in self.card_crop.split(","))
         except (ValueError, AttributeError):

@@ -81,12 +81,16 @@ class ServiceAdmin(admin.ModelAdmin):
     filter_horizontal = ("also_categories", "related_services")
     save_on_top = True
     fieldsets = (
-        ("Service", {"fields": ("name", "slug", "sku", "category", "also_categories", "image", "card_crop", "short_description")}),
+        ("Service", {"fields": ("name", "slug", "sku", "category", "also_categories", "short_description")}),
+        ("Images", {"fields": ("image", "card_image", "deity_image", "card_crop"),
+                    "description": "Three pictures: the cover (top of the service page), the card (Services list) and the "
+                                   "deity picture (God / Goddess section). Card and deity picture are optional – "
+                                   "when empty, the cover image is used."}),
         ("Price", {"fields": (("price", "max_price"), "price_confirmed", "price_on_call", "price_note"),
                    "description": "Add price packages (e.g. 1 / 2 / 3 Pandits) at the bottom of this page. "
                                   "The price is shown on the website only when “Price confirmed” is ticked."}),
         ("Details", {"fields": ("description", "benefits", "ritual_details", "samagri", "includes", "package_label", "duration", "location_label")}),
-        ("Deity, who it is for & best days", {"fields": ("deity_name", "deity_about", "deity_names", "deity_image", "who_for", "best_days"),
+        ("Deity, who it is for & best days", {"fields": ("deity_name", "deity_about", "deity_names", "who_for", "best_days"),
                                               "classes": ("collapse",),
                                               "description": "Leave empty to use the standard texts for this deity (worked out from the service name)."}),
         ("Service mode", {"fields": (("online_enabled", "offline_enabled"),),
