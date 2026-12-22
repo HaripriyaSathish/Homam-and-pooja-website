@@ -2,8 +2,8 @@
 {# SERVICES PAGE – services & categories: admin → Services & Prices #}
 {% load static site_tags %}
 {% block body_class %}page-services{% endblock %}
-{% block title %}{% if city %}{% if city.heading %}{{ city.heading }}{% elif city.in_person_available %}Homam & Pooja Services in {{ city.name }}{% else %}Online Homam & Pooja for Devotees in {{ city.name }}{% endif %} | {{ site.site_name }}{% else %}{{ block.super }}{% endif %}{% endblock %}
-{% block meta_description %}{% if city %}{% if city.in_person_available %}Book Vedic Homam and Pooja in {{ city.name }}, {{ city.country.name }} – in person or online live with experienced Shastrigal.{% else %}Online Vedic Homam and Pooja for devotees in {{ city.name }}, {{ city.country.name }} – performed by our priests in India and streamed live to you, with Sankalpam in your family's name.{% endif %}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block title %}{% if city %}{% if city.heading %}{{ city.heading }}{% elif city.in_person_available %}{% txt "services" "Homam & Pooja Services in {city_name}" city_name=city.name %}{% else %}{% txt "services" "Online Homam & Pooja for Devotees in {city_name}" city_name=city.name %}{% endif %} | {{ site.site_name }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block meta_description %}{% if city %}{% if city.in_person_available %}{% txt "services" "Book Vedic Homam and Pooja in {city_name}, {city_country_name} – in person or online live with experienced Shastrigal." city_name=city.name city_country_name=city.country.name %}{% else %}{% txt "services" "Online Vedic Homam and Pooja for devotees in {city_name}, {city_country_name} – performed by our priests in India and streamed live to you, with Sankalpam in your family's name." city_name=city.name city_country_name=city.country.name %}{% endif %}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6">{% if not city %}<link rel="stylesheet" href="{% static 'css/pages/seo.css' %}?v=42">{% endif %}{% endblock %}
 {% block content %}
   {% if city %}
@@ -17,16 +17,16 @@
         </div>
         <aside class="city-info-note" data-anim="fade-up" data-delay="100">
           {% if city.in_person_available %}
-          <h2><span class="ms">temple_hindu</span>In person &amp; online</h2>
-          <p>Our Shastrigal perform Homam and Pooja in person in {{ city.name }}, and every online service is also available live.</p>
+          <h2><span class="ms">temple_hindu</span>{% txt "services" "In person & online" %}</h2>
+          <p>{% txt "services" "Our Shastrigal perform Homam and Pooja in person in {city_name}, and every online service is also available live." city_name=city.name %}</p>
           {% else %}
-          <h2><span class="ms">public</span>Online service</h2>
-          <p>We do not have priests based in {{ city.name }}. Your Homam or Pooja is performed by our Shastrigal in India and streamed live to you, with the Sankalpam in your family's name, gotram and nakshatram.</p>
-          <p>Below are the services you can book online from {{ city.country.name }}.</p>
+          <h2><span class="ms">public</span>{% txt "services" "Online service" %}</h2>
+          <p>{% txt "services" "We do not have priests based in {city_name}. Your Homam or Pooja is performed by our Shastrigal in India and streamed live to you, with the Sankalpam in your family's name, gotram and nakshatram." city_name=city.name %}</p>
+          <p>{% txt "services" "Below are the services you can book online from {city_country_name}." city_country_name=city.country.name %}</p>
           {% endif %}
-          {% if city_tz and city_tz.offset %}<p class="city-tz-note"><span class="ms">schedule</span><span>{{ city.name }} is {{ city_tz.diff_phrase }}. A Homam at 7:00 AM in Chennai is <b>{{ city_tz.local_start }}</b> for you – we can start earlier or later to suit your family.</span></p>{% endif %}
-          {% if ships_prasadam and not city.in_person_available %}<p class="city-tz-note"><span class="ms">local_shipping</span><span>Prasadam can be couriered to {{ city.country.name }}{% if site.prasadam_days_abroad %} – usually {{ site.prasadam_days_abroad }}{% endif %}.</span></p>{% endif %}
-          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I am in '|urlencode }}{{ city.name|urlencode }}{{ ' and would like to book a Homam / Pooja.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-red btn-sm"><span class="ms">chat</span>Ask on WhatsApp</a>{% endif %}
+          {% if city_tz and city_tz.offset %}<p class="city-tz-note"><span class="ms">schedule</span><span>{% txt "services" "{city_name} is {city_tz_diff_phrase}. A Homam at 7:00 AM in Chennai is" city_name=city.name city_tz_diff_phrase=city_tz.diff_phrase %} <b>{{ city_tz.local_start }}</b> {% txt "services" "for you – we can start earlier or later to suit your family." %}</span></p>{% endif %}
+          {% if ships_prasadam and not city.in_person_available %}<p class="city-tz-note"><span class="ms">local_shipping</span><span>{% txt "services" "Prasadam can be couriered to {city_country_name}" city_country_name=city.country.name %}{% if site.prasadam_days_abroad %} {% txt "services" "– usually {site_prasadam_days_abroad}" site_prasadam_days_abroad=site.prasadam_days_abroad %}{% endif %}.</span></p>{% endif %}
+          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I am in '|urlencode }}{{ city.name|urlencode }}{{ ' and would like to book a Homam / Pooja.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-red btn-sm"><span class="ms">chat</span>{% txt "services" "Ask on WhatsApp" %}</a>{% endif %}
         </aside>
       </div>
     </section>
@@ -36,10 +36,10 @@
     <div class="container svc-finder-wrap">
       <form class="svc-finder" method="get" action="{% url 'services:list' %}#all-services" role="search" data-anim="fade-up">
         <span class="sf-glow" aria-hidden="true"></span>
-        <label for="sfQ" class="sf-label"><span class="ms">search</span>Search rituals</label>
+        <label for="sfQ" class="sf-label"><span class="ms">search</span>{% txt "services" "Search rituals" %}</label>
         <div class="sf-row">
-          <input type="search" id="sfQ" name="q" value="{{ q }}" placeholder="Try Ganapathi, Navagraha, Griha Pravesam">
-          <button type="submit" class="btn btn-red">Search</button>
+          <input type="search" id="sfQ" name="q" value="{{ q }}" placeholder="{% txt "services" "Try Ganapathi, Navagraha, Griha Pravesam" %}">
+          <button type="submit" class="btn btn-red">{% txt "services" "Search" %}</button>
         </div>
         <div class="sf-btns">
           {% if page.banner_button_text %}<a href="{% btn_href page.banner_button_link %}" class="btn btn-gold btn-sm">{{ page.banner_button_text }} <span class="ms">south</span></a>{% endif %}
@@ -53,39 +53,39 @@
     <div class="container container-wide shop-layout">
       <aside class="filters" data-anim="fade-left">
         <form method="get" id="filterForm">
-          <div class="filter-head" id="filterHead"><span class="ms">filter_alt</span>Filter Services<span class="ms filter-caret">expand_more</span></div>
+          <div class="filter-head" id="filterHead"><span class="ms">filter_alt</span>{% txt "services" "Filter Services" %}<span class="ms filter-caret">expand_more</span></div>
           <div class="filter-body">
-            <div class="search-box"><input type="search" name="q" value="{{ q }}" placeholder="Search services…"><button type="submit" aria-label="Search"><span class="ms">search</span></button></div>
+            <div class="search-box"><input type="search" name="q" value="{{ q }}" placeholder="{% txt "services" "Search services…" %}"><button type="submit" aria-label="{% txt "services" "Search" %}"><span class="ms">search</span></button></div>
 
-            <h4>Service Mode</h4>
-            <p class="filter-help">Choose how you would like to take part.</p>
+            <h4>{% txt "services" "Service Mode" %}</h4>
+            <p class="filter-help">{% txt "services" "Choose how you would like to take part." %}</p>
             <div class="mode-toggle mode-3">
-              <label class="{% if mode == 'online' %}on{% endif %}"><input type="radio" name="mode" value="online" {% if mode == 'online' %}checked{% endif %}><span class="ms">laptop_mac</span>Online</label>
-              <label class="{% if mode == 'offline' %}on{% endif %}"><input type="radio" name="mode" value="offline" {% if mode == 'offline' %}checked{% endif %}><span class="ms">temple_hindu</span>In person</label>
-              <label class="{% if mode != 'online' and mode != 'offline' %}on{% endif %}"><input type="radio" name="mode" value="" {% if mode != 'online' and mode != 'offline' %}checked{% endif %}><span class="ms">join</span>Both</label>
+              <label class="{% if mode == 'online' %}on{% endif %}"><input type="radio" name="mode" value="online" {% if mode == 'online' %}checked{% endif %}><span class="ms">laptop_mac</span>{% txt "services" "Online" %}</label>
+              <label class="{% if mode == 'offline' %}on{% endif %}"><input type="radio" name="mode" value="offline" {% if mode == 'offline' %}checked{% endif %}><span class="ms">temple_hindu</span>{% txt "services" "In person" %}</label>
+              <label class="{% if mode != 'online' and mode != 'offline' %}on{% endif %}"><input type="radio" name="mode" value="" {% if mode != 'online' and mode != 'offline' %}checked{% endif %}><span class="ms">join</span>{% txt "services" "Both" %}</label>
             </div>
 
-            <h4>Service Categories</h4>
+            <h4>{% txt "services" "Service Categories" %}</h4>
             <ul class="cat-checks">
               {% for cat in categories %}
               <li><label><input type="checkbox" name="category" value="{{ cat.slug }}" {% if cat.slug in selected %}checked{% endif %} onchange="this.form.submit()"><span class="box"></span>{{ cat.name }}{% if cat.n %} <small class="cat-n">({{ cat.n }})</small>{% endif %}</label></li>
               {% endfor %}
             </ul>
 
-            <h4>Price Range</h4>
+            <h4>{% txt "services" "Price Range" %}</h4>
             <input type="range" name="max_price" min="{{ price_floor }}" max="{{ price_ceiling }}" step="500" value="{{ max_price }}" class="price-range" id="priceRange">
             <div class="price-out">{{ price_floor|money }} – <span id="priceOut">{{ max_price|money }}</span></div>
-            <p class="filter-help">Prices depend on the ritual and the number of pandits.</p>
-            <button type="submit" class="btn btn-red btn-block btn-sm"><span class="ms">tune</span>Apply Filters</button>
-            <a href="{% url 'services:list' %}" class="btn btn-outline btn-block btn-sm mt-10"><span class="ms">close</span>Clear All Filters</a>
+            <p class="filter-help">{% txt "services" "Prices depend on the ritual and the number of pandits." %}</p>
+            <button type="submit" class="btn btn-red btn-block btn-sm"><span class="ms">tune</span>{% txt "services" "Apply Filters" %}</button>
+            <a href="{% url 'services:list' %}" class="btn btn-outline btn-block btn-sm mt-10"><span class="ms">close</span>{% txt "services" "Clear All Filters" %}</a>
           </div>
         </form>
       </aside>
 
       <div class="shop-main">
         <div class="shop-bar" data-anim="fade-down">
-          <h2>{{ selected_names|join:", "|default:"All Services" }} <small>({{ total }} Services)</small></h2>
-          <label class="sort">Sort By
+          <h2>{% if selected_names|join:", " %}{{ selected_names|join:", " }}{% else %}{% txt "services" "All Services" %}{% endif %} <small>{% txt "services" "({total} Services)" total=total %}</small></h2>
+          <label class="sort">{% txt "services" "Sort By" %}
             <select name="sort" class="js-dropdown" form="filterForm" onchange="this.form.submit()">
               {% for val, label in sorts %}<option value="{{ val }}" {% if sort == val %}selected{% endif %}>{{ label }}</option>{% endfor %}
             </select>
@@ -95,10 +95,10 @@
           {% for service in page_obj %}
             {% include "includes/service_card.html" with delay=forloop.counter0 full=True %}
           {% empty %}
-            <div class="empty-state full"><span class="ms">search_off</span><h3>No rituals match your filters</h3><p>Try a wider price range, or tell us what you need and we will help.</p><div class="seo-btns center"><a href="{% url 'services:list' %}" class="btn btn-red btn-sm">Clear filters</a>{% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><span class="ms">chat</span>Tell us what you need</a>{% endif %}</div></div>
+            <div class="empty-state full"><span class="ms">search_off</span><h3>{% txt "services" "No rituals match your filters" %}</h3><p>{% txt "services" "Try a wider price range, or tell us what you need and we will help." %}</p><div class="seo-btns center"><a href="{% url 'services:list' %}" class="btn btn-red btn-sm">{% txt "services" "Clear filters" %}</a>{% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><span class="ms">chat</span>{% txt "services" "Tell us what you need" %}</a>{% endif %}</div></div>
           {% endfor %}
         </div>
-        {% if total %}<p class="shop-showing">Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ total }} rituals</p>{% endif %}
+        {% if total %}<p class="shop-showing">{% txt "services" "Showing {page_obj_start_index}–{page_obj_end_index} of {total} rituals" page_obj_start_index=page_obj.start_index page_obj_end_index=page_obj.end_index total=total %}</p>{% endif %}
         {% include "includes/pagination.html" %}
       </div>
     </div>
@@ -111,11 +111,11 @@
     {% if nearby %}
     <section class="section section-cream">
       <div class="container">
-        {% include "includes/section_title.html" with heading="Other Cities in "|add:city.country.name %}
+        {% txt "services" "Other Cities in {city_country_name}" city_country_name=city.country.name as txt_w16 %}{% include "includes/section_title.html" with heading=txt_w16 %}
         <div class="city-grid">
           {% for c in nearby %}<a href="{{ c.get_absolute_url }}" class="city-card" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 60 %}"><span class="city-badge">{{ c.code|default:c.name|slice:':2'|upper }}</span><b>{{ c.name }}</b><span class="ms arrow">arrow_forward</span></a>{% endfor %}
         </div>
-        {% if city.country.slug %}<div class="text-center mt-30"><a href="{{ city.country.get_absolute_url }}" class="btn btn-gold">All About Booking from {{ city.country.name }} <span class="ms">arrow_forward</span></a></div>{% endif %}
+        {% if city.country.slug %}<div class="text-center mt-30"><a href="{{ city.country.get_absolute_url }}" class="btn btn-gold">{% txt "services" "All About Booking from {city_country_name}" city_country_name=city.country.name %} <span class="ms">arrow_forward</span></a></div>{% endif %}
       </div>
     </section>
     {% endif %}

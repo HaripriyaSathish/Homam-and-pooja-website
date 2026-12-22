@@ -8,7 +8,7 @@
       {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
     </div>
     <div class="tp-tiles">{% for item in section.active_items %}
-      {% if item.link %}<a href="{{ item.link }}" class="tp-tile">{% else %}<div class="tp-tile">{% endif %}<span class="ms">{{ item.icon|default:'spa' }}</span><span>{{ item.title }}</span>{% if item.link %}</a>{% else %}</div>{% endif %}
+      {% if item.link %}<a href="{{ item.link }}" class="tp-tile">{% else %}<div class="tp-tile">{% endif %}<span class="ms">{% if item.icon %}{{ item.icon }}{% else %}spa{% endif %}</span><span>{{ item.title }}</span>{% if item.link %}</a>{% else %}</div>{% endif %}
     {% endfor %}</div>
   </div>
 </section>

@@ -26,6 +26,7 @@ python manage.py runserver 8010
 |---|---|
 | Logo, phone numbers, WhatsApp, e-mail, address, footer, copyright | 1. Website Content → Website Settings |
 | Page banners, menu names | 1. Website Content → Website Pages |
+| Every other text on a page – button labels, notes, lists, FAQs, form messages | Website Pages → open the page → “Words & labels on this page” (texts used on every service / country / city page, the header and footer, and the booking e-mails have their own entries in the same list). The left column shows the original wording. |
 | Every section on every page (text, images, cards, buttons) | Website Pages → open a page → “Edit text & images →”, or Page Sections → Add (choose the page and the design) |
 | Home slider | Home Slider |
 | Reviews, videos, gallery photos | Reviews / Videos / Gallery Photos |
@@ -37,6 +38,10 @@ python manage.py runserver 8010
 | Contact form messages | Contact Enquiries |
 
 All uploaded images and videos are stored in the `media` folder.
+
+**Words & labels for developers:** templates write texts as `{% txt "page" "Original wording" %}` (see `core/wording.py`).
+After adding or changing texts in the code, run `python manage.py sync_wording --prune --export` and commit
+`core/wording_defaults.json`; every `migrate` then adds the new texts to the database. Texts edited in the admin are never overwritten.
 
 ## Settings (.env file)
 

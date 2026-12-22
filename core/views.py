@@ -8,6 +8,7 @@ from services.models import Service
 
 from .forms import ContactForm
 from .models import City, Country, Event, GalleryImage, HeroSlide, Mantra, Page, PolicyPage, SiteSettings
+from .wording import W
 
 # enquiry form messages (Contact page SEO document)
 ENQUIRY_THANKS = "Thank you for contacting Shastrigal. Our team will reach out soon about your Homam or Pooja enquiry."
@@ -49,9 +50,9 @@ def events(request):
     if request.method == "POST":
         if notify_form.is_valid():
             send_enquiry_email(notify_form.save())
-            messages.success(request, "Thank you! We will message you as soon as booking opens for our next event.")
+            messages.success(request, W("events", "Thank you! We will message you as soon as booking opens for our next event.", request))
             return redirect(reverse("core:events") + "#notify")
-        messages.error(request, "Please add your name, a WhatsApp number or email, and your country.")
+        messages.error(request, W("events", "Please add your name, a WhatsApp number or email, and your country.", request))
     return render_page(request, "pages/events/index.html", "events", "Events",
                        {"events": upcoming, "notify_form": notify_form, "tz_cities": _tz_cities()})
 
@@ -118,7 +119,7 @@ def country_detail(request, country):
     """Country page (/locations/usa/): its own text, time zones of its cities, how online pooja works, Sankalpam details,
     payment methods, Prasadam delivery, popular online services and an FAQ."""
     from services.models import Service
-    from .overseas import ONLINE_STEPS, SANKALPAM_DETAILS, country_faq, time_rows
+    from .overseas import country_faq, online_steps, sankalpam_details, time_rows
     site = SiteSettings.load()
     cities = list(country.cities.filter(is_active=True))
     rows, seen = [], set()
@@ -139,9 +140,9 @@ def country_detail(request, country):
         "banner_url": country.banner_image.url if country.banner_image else "", "banner_alt": country.banner_image_alt,
         "main_city": next((c for c in cities if c.time_zone), None), "online_count": online_count,
         "banner_crumbs": [("Locations", reverse("core:locations")), (country.name, "")], "time_rows": rows, "services": services, "other_countries": others,
-        "online_steps": ONLINE_STEPS, "sankalpam_details": SANKALPAM_DETAILS,
+        "online_steps": online_steps(request), "sankalpam_details": sankalpam_details(request),
         "ships_prasadam": site.ships_prasadam_to(country),
-        "faq": country_faq(country, site, rows),
+        "faq": country_faq(country, site, rows, request),
         "in_person": any(c.in_person_available for c in cities),
         "show_whatsapp_cta": True,
     })
@@ -151,7 +152,8 @@ def location_detail(request, slug):
     """City page – Figma shows it as the services shop (filters + grid) for that city. A country's web address name
     (e.g. usa) opens the country page instead."""
     from services.views import service_listing
-    from .overseas import ONLINE_STEPS, SANKALPAM_DETAILS, time_difference
+    from .overseas import online_steps, sankalpam_details, time_difference
+    from .wording import W
     city = City.objects.select_related("country").filter(slug=slug, is_active=True).first()
     if city is None:
         country = get_object_or_404(Country, slug=slug, is_active=True)
@@ -163,14 +165,17 @@ def location_detail(request, slug):
     # banner picture: the Services page banner, so a city page looks like the Services page
     banner = get_page("services", "Services").banner_image
     tz = time_difference(city.time_zone) if city.time_zone else None
+    # wording: admin → Website Pages → City page → Words & labels
     if city.in_person_available:
-        subtitle = (f"Our Shastrigal perform Homams and Poojas in person across {city.name}, at your home, office or a temple – "
-                    "and every online service is available too.")
+        subtitle = W("city-page", "Our Shastrigal perform Homams and Poojas in person across {city}, at your home, office or a temple – "
+                     "and every online service is available too.", request, city=city.name)
     elif tz:
-        subtitle = (f"Performed by our Shastrigal in Chennai and joined live on Zoom or Google Meet. {city.name} is "
-                    f"{tz['diff_phrase']} – a 7:00 AM Homam in Chennai is {tz['local_start']} for you.")
+        subtitle = W("city-page", "Performed by our Shastrigal in Chennai and joined live on Zoom or Google Meet. {city} is "
+                     "{time_difference} – a 7:00 AM Homam in Chennai is {local_start} for you.", request,
+                     city=city.name, time_difference=tz["diff_phrase"], local_start=tz["local_start"])
     else:
-        subtitle = f"Performed by our Shastrigal in Chennai and joined live from {city.name} on Zoom or Google Meet."
+        subtitle = W("city-page", "Performed by our Shastrigal in Chennai and joined live from {city} on Zoom or Google Meet.",
+                     request, city=city.name)
     site = SiteSettings.load()
     country = city.country
     crumbs = [("Locations", reverse("core:locations"))]
@@ -180,10 +185,11 @@ def location_detail(request, slug):
         "city": city,
         "city_tz": tz,
         "banner_url": banner.url if banner else "",
-        "banner_title": city.heading or (f"Services in {city.name}" if city.in_person_available else f"Online Homam & Pooja in {city.name}"),
+        "banner_title": city.heading or (W("city-page", "Services in {city}", request, city=city.name) if city.in_person_available
+                                          else W("city-page", "Online Homam & Pooja in {city}", request, city=city.name)),
         "banner_subtitle": subtitle,
         "banner_crumbs": crumbs + [(city.name, "")],
-        "online_steps": ONLINE_STEPS, "sankalpam_details": SANKALPAM_DETAILS,
+        "online_steps": online_steps(request), "sankalpam_details": sankalpam_details(request),
         "ships_prasadam": site.ships_prasadam_to(country),
         "nearby": city.country.cities.filter(is_active=True).exclude(pk=city.pk),
     })
@@ -195,9 +201,9 @@ def contact(request):
         if form.is_valid():
             enquiry = form.save()
             send_enquiry_email(enquiry)
-            messages.success(request, ENQUIRY_THANKS)
+            messages.success(request, W("contact", ENQUIRY_THANKS, request))
             return redirect(request.POST.get("next") or "core:contact")
-        messages.error(request, ENQUIRY_FIX)
+        messages.error(request, W("contact", ENQUIRY_FIX, request))
     return render_page(request, "pages/contact/index.html", "contact", "Contact Us", {"contact_form": form})
 
 
@@ -213,9 +219,9 @@ def custom_page(request, slug):
     if request.method == "POST":
         if form.is_valid():
             send_enquiry_email(form.save())
-            messages.success(request, ENQUIRY_THANKS)
+            messages.success(request, W("contact", ENQUIRY_THANKS, request))
             return redirect(request.path)
-        messages.error(request, ENQUIRY_FIX)
+        messages.error(request, W("contact", ENQUIRY_FIX, request))
     else:
         prefill = next((s.extra_text for s in sections if s.layout == "enquiry_split" and s.extra_text), "")
         if prefill:

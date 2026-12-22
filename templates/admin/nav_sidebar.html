@@ -1,0 +1,42 @@
+{% load i18n admin_dashboard %}
+{# Left menu: pages (with the open page's sections under it), then the same plain-language groups as the admin home. #}
+<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="{% translate 'Toggle navigation' %}"></button>
+<nav class="sticky" id="nav-sidebar" aria-label="{% translate 'Sidebar' %}">
+  <input type="search" id="nav-filter" placeholder="Type to find a page or setting…" aria-label="Filter the menu">
+  <style>
+    #nav-sidebar .nav-sec th { padding-left: 26px; font-weight: normal; }
+    #nav-sidebar .nav-sec.texts th a { font-weight: 600; }
+    #nav-sidebar tr.current-page th a { font-weight: 700; }
+    #nav-sidebar caption a { color: inherit; }
+  </style>
+  {% nav_pages request as pages %}
+  <div class="module">
+    <table>
+      <caption><a class="section" href="{% url 'admin:index' %}">Website pages</a></caption>
+      {% for p in pages %}
+        <tr class="{% if p.nav_open %}current-page current-model{% endif %}">
+          <th scope="row"><a href="{% url 'admin:core_page_change' p.pk %}"{% if p.nav_open %} aria-current="page"{% endif %}>{{ p.title }}</a></th>
+        </tr>
+        {% if p.nav_open %}
+          {% for s in p.nav_sections %}
+          <tr class="nav-sec"><th scope="row"><a href="{% url 'admin:core_section_change' s.pk %}">{{ forloop.counter }}. {{ s.heading|default:s.admin_label|default:"(no heading)"|truncatechars:32 }}</a></th></tr>
+          {% endfor %}
+          <tr class="nav-sec texts"><th scope="row"><a href="{% url 'admin:core_page_change' p.pk %}#wordings-group">Aa Words &amp; labels</a></th></tr>
+        {% endif %}
+      {% endfor %}
+    </table>
+  </div>
+  {% admin_groups available_apps as groups %}
+  {% for g in groups %}
+  <div class="module">
+    <table>
+      <caption>{{ g.title }}</caption>
+      {% for it in g.items %}
+      <tr{% if it.url and it.url in request.path %} class="current-model"{% endif %}>
+        <th scope="row">{% if it.url %}<a href="{{ it.url }}">{{ it.name }}</a>{% else %}{{ it.name }}{% endif %}</th>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endfor %}
+</nav>

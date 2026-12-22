@@ -22,7 +22,7 @@
           <div class="field with-icon full {% if f.preferred_date.errors %}has-error{% endif %}"><span class="ms field-icon">calendar_month</span>{{ f.preferred_date }}<small class="field-error">{{ f.preferred_date.errors.0 }}</small></div>
           <div class="field with-icon textarea full {% if f.message.errors %}has-error{% endif %}"><span class="ms field-icon">chat_bubble</span>{{ f.message }}<small class="field-error">{{ f.message.errors.0 }}</small></div>
           {% endwith %}
-          <div class="full"><button class="btn btn-red btn-block consult-submit" type="submit">{{ section.button_text|default:"Submit Enquiry" }} <span class="ms">arrow_forward</span></button></div>
+          <div class="full"><button class="btn btn-red btn-block consult-submit" type="submit">{% if section.button_text %}{{ section.button_text }}{% else %}{% txt "section" "Submit Enquiry" %}{% endif %} <span class="ms">arrow_forward</span></button></div>
         </div>
       </form>
     </div>

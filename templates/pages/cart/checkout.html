@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {# CHECKOUT – saves a Booking, then opens Cashfree #}
 {% load static site_tags %}
-{% block title %}Checkout | {{ site.site_name }}{% endblock %}
+{% block title %}{% txt "cart" "Checkout | {site_site_name}" site_site_name=site.site_name %}{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6">{% endblock %}
 {% block content %}
-  <section class="cart-hero"><div class="container text-center"><h1 data-anim="fade-up">Checkout</h1><div class="ornament" data-anim="zoom-in"><span class="ms">spa</span></div>
-    <div class="steps" data-anim="fade-up"><span class="done"><span class="ms">shopping_cart</span>Cart</span><i></i><span class="now"><span class="ms">edit_note</span>Details</span><i></i><span><span class="ms">payments</span>Payment</span></div></div></section>
+  <section class="cart-hero"><div class="container text-center"><h1 data-anim="fade-up">{% txt "cart" "Checkout" %}</h1><div class="ornament" data-anim="zoom-in"><span class="ms">spa</span></div>
+    <div class="steps" data-anim="fade-up"><span class="done"><span class="ms">shopping_cart</span>{% txt "cart" "Cart" %}</span><i></i><span class="now"><span class="ms">edit_note</span>{% txt "cart" "Details" %}</span><i></i><span><span class="ms">payments</span>{% txt "cart" "Payment" %}</span></div></div></section>
   <section class="section cart-section">
     <form method="post" class="container cart-layout" novalidate>
       {% csrf_token %}
       <div class="cart-box" data-anim="fade-left">
-        <div class="box-head"><span class="ms">person</span>Devotee Details</div>
+        <div class="box-head"><span class="ms">person</span>{% txt "cart" "Devotee Details" %}</div>
         <div class="checkout-body">
           {% if form.non_field_errors %}<div class="form-error">{{ form.non_field_errors }}</div>{% endif %}
           <div class="form-grid">
@@ -28,16 +28,16 @@
         </div>
       </div>
       <aside class="summary-box" data-anim="fade-right">
-        <div class="box-head"><span class="ms">receipt_long</span>Order Summary</div>
+        <div class="box-head"><span class="ms">receipt_long</span>{% txt "cart" "Order Summary" %}</div>
         <div class="summary-body">
-          {% if chosen_location %}<div class="sum-location"><span class="ms">location_on</span><div><small>Booking for</small><b>{{ chosen_location.label }}</b></div></div>{% endif %}
-          {% for l in lines %}<div class="sum-item"><img src="{{ l.service.image.url }}" alt=""><div><b>{{ l.service.name }}</b><small>{% if l.package %}{{ l.package.name }} · {% endif %}Qty {{ l.quantity }}</small>{% if l.location %}<small class="sum-loc"><span class="ms">location_on</span>{{ l.location.label }}</small>{% endif %}</div><span>{{ l.line_total|money }}</span></div>{% endfor %}
-          <div class="sum-row"><span>Subtotal</span><b>{{ subtotal|money }}</b></div>
-          <div class="sum-row"><span>Additional Charges</span><b>{{ additional|money }}</b></div>
-          <div class="sum-total"><span>Total Amount</span><b>{{ total|money }}</b></div>
-          <p class="inr-note" hidden><span class="ms">info</span>Prices shown in <b class="cur-name"></b> are approximate. Payment is charged in Indian Rupees: <span class="inr-amt">₹{{ total|inr }}</span>.</p>
-          <button type="submit" class="btn btn-red btn-block"><span class="ms">lock</span>Continue to Payment <span class="ms">arrow_forward</span></button>
-          <p class="secure-note"><span class="ms">verified_user</span>Payments are processed securely by Cashfree Payments (UPI, cards, net banking, wallets).</p>
+          {% if chosen_location %}<div class="sum-location"><span class="ms">location_on</span><div><small>{% txt "cart" "Booking for" %}</small><b>{{ chosen_location.label }}</b></div></div>{% endif %}
+          {% for l in lines %}<div class="sum-item"><img src="{{ l.service.image.url }}" alt=""><div><b>{{ l.service.name }}</b><small>{% if l.package %}{{ l.package.name }} · {% endif %}{% txt "cart" "Qty {l_quantity}" l_quantity=l.quantity %}</small>{% if l.location %}<small class="sum-loc"><span class="ms">location_on</span>{{ l.location.label }}</small>{% endif %}</div><span>{{ l.line_total|money }}</span></div>{% endfor %}
+          <div class="sum-row"><span>{% txt "cart" "Subtotal" %}</span><b>{{ subtotal|money }}</b></div>
+          <div class="sum-row"><span>{% txt "cart" "Additional Charges" %}</span><b>{{ additional|money }}</b></div>
+          <div class="sum-total"><span>{% txt "cart" "Total Amount" %}</span><b>{{ total|money }}</b></div>
+          <p class="inr-note" hidden><span class="ms">info</span>{% txt "cart" "Prices shown in" %} <b class="cur-name"></b> {% txt "cart" "are approximate. Payment is charged in Indian Rupees:" %} <span class="inr-amt">₹{{ total|inr }}</span>.</p>
+          <button type="submit" class="btn btn-red btn-block"><span class="ms">lock</span>{% txt "cart" "Continue to Payment" %} <span class="ms">arrow_forward</span></button>
+          <p class="secure-note"><span class="ms">verified_user</span>{% txt "cart" "Payments are processed securely by Cashfree Payments (UPI, cards, net banking, wallets)." %}</p>
         </div>
       </aside>
     </form>
@@ -65,57 +65,57 @@
   var PLACEHOLDERS = ["example.com", "example.org", "test.com", "domain.com", "email.com"];
   var LINK = /(https?:\/\/|www\.)/i;
   var offline = function () { return val("mode") === "offline"; };
-  var place = function (s, label) { return s && (!only(s, " .'\\-,()") || letters(s) < 2) ? "Please enter a valid " + label + " (letters only)." : ""; };
-  var word = function (s, label) { return s && !only(s, " .'\\-\\/,") ? label + " can have letters only." : ""; };
+  var place = function (s, label) { return s && (!only(s, " .'\\-,()") || letters(s) < 2) ? "{% txtjs "cart" "Please enter a valid " %}" + label + "{% txtjs "cart" " (letters only)." %}" : ""; };
+  var word = function (s, label) { return s && !only(s, " .'\\-\\/,") ? label + "{% txtjs "cart" " can have letters only." %}" : ""; };
 
   var rules = {
     full_name: function (s) {
-      if (!s) return "Please enter your name.";
-      if (!only(s, " .'\\-")) return "Name can have letters, spaces, dots and hyphens only – no numbers or symbols.";
-      if (letters(s) < 2 || s.length > 80) return "Please enter your full name (2 to 80 letters).";
+      if (!s) return "{% txtjs "cart" "Please enter your name." %}";
+      if (!only(s, " .'\\-")) return "{% txtjs "cart" "Name can have letters, spaces, dots and hyphens only – no numbers or symbols." %}";
+      if (letters(s) < 2 || s.length > 80) return "{% txtjs "cart" "Please enter your full name (2 to 80 letters)." %}";
     },
     email: function (s) {
       s = s.toLowerCase();
-      if (!s) return "Please enter your email address.";
-      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(s)) return "Please enter a valid email address, e.g. name@gmail.com.";
+      if (!s) return "{% txtjs "cart" "Please enter your email address." %}";
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(s)) return "{% txtjs "cart" "Please enter a valid email address, e.g. name@gmail.com." %}";
       var parts = s.split("@"), d = parts[1];
-      if (TYPOS[d]) return "Did you mean " + parts[0] + "@" + TYPOS[d] + "? Please check the email address.";
-      if (PLACEHOLDERS.indexOf(d) > -1) return "Please enter your own email address – your booking confirmation is sent there.";
+      if (TYPOS[d]) return "{% txtjs "cart" "Did you mean " %}" + parts[0] + "@" + TYPOS[d] + "{% txtjs "cart" "? Please check the email address." %}";
+      if (PLACEHOLDERS.indexOf(d) > -1) return "{% txtjs "cart" "Please enter your own email address – your booking confirmation is sent there." %}";
     },
     phone: function (s) {
-      if (!s) return "Please enter your mobile number.";
-      if (/[^\d\s()+-]/.test(s) || s.indexOf("+", 1) > -1) return "Phone number can have digits only.";
+      if (!s) return "{% txtjs "cart" "Please enter your mobile number." %}";
+      if (/[^\d\s()+-]/.test(s) || s.indexOf("+", 1) > -1) return "{% txtjs "cart" "Phone number can have digits only." %}";
       var digits = s.replace(/\D/g, "");
-      if (/^(\d)\1*$/.test(digits)) return "Please enter a real mobile number.";
-      if (s.charAt(0) === "+") return digits.length < 7 || digits.length > 15 ? "Please enter a valid phone number." : "";
+      if (/^(\d)\1*$/.test(digits)) return "{% txtjs "cart" "Please enter a real mobile number." %}";
+      if (s.charAt(0) === "+") return digits.length < 7 || digits.length > 15 ? "{% txtjs "cart" "Please enter a valid phone number." %}" : "";
       digits = digits.replace(/^0+/, "");
       var iso = val("phone_code") || "IN", r = lengths[iso] || [6, 13];
       if (digits.length < r[0] || digits.length > r[1]) {
         var opt = el("phone_code") && el("phone_code").selectedOptions[0];
         var need = r[0] === r[1] ? r[0] : r[0] + " to " + r[1];
-        return (opt ? opt.text.trim().replace(/\s+/, " ") : "These") + " mobile numbers have " + need + " digits – you entered " + digits.length + ".";
+        return (opt ? opt.text.trim().replace(/\s+/, " ") : "{% txtjs "cart" "These" %}") + "{% txtjs "cart" " mobile numbers have " %}" + need + "{% txtjs "cart" " digits – you entered " %}" + digits.length + ".";
       }
-      if (iso === "IN" && "6789".indexOf(digits.charAt(0)) < 0) return "Indian mobile numbers start with 6, 7, 8 or 9. Please check the number.";
+      if (iso === "IN" && "6789".indexOf(digits.charAt(0)) < 0) return "{% txtjs "cart" "Indian mobile numbers start with 6, 7, 8 or 9. Please check the number." %}";
     },
-    country: function (s) { return s ? place(s, "country") : "Please enter your country."; },
-    city: function (s) { return place(s, "city") || (!s && offline() ? "City is required for offline (in-person) service." : ""); },
+    country: function (s) { return s ? place(s, "{% txtjs "cart" "country" %}") : "{% txtjs "cart" "Please enter your country." %}"; },
+    city: function (s) { return place(s, "{% txtjs "cart" "city" %}") || (!s && offline() ? "{% txtjs "cart" "City is required for offline (in-person) service." %}" : ""); },
     address: function (s) {
-      if (!s) return offline() ? "Address is required for offline (in-person) service." : "";
-      if (s.length < 10 || letters(s) < 5) return "Please enter the full address – door number, street and area.";
-      if (LINK.test(s)) return "Please remove the web link from the address.";
+      if (!s) return offline() ? "{% txtjs "cart" "Address is required for offline (in-person) service." %}" : "";
+      if (s.length < 10 || letters(s) < 5) return "{% txtjs "cart" "Please enter the full address – door number, street and area." %}";
+      if (LINK.test(s)) return "{% txtjs "cart" "Please remove the web link from the address." %}";
     },
     preferred_date: function (s) {
       var f = el("preferred_date");
-      if (!s) return f && f.validity && f.validity.badInput ? "Please choose a valid date." : "";
-      if (f.min && s < f.min) return "Please choose today or a future date.";
-      if (f.max && s > f.max) return "Please choose a date within the next 12 months.";
+      if (!s) return f && f.validity && f.validity.badInput ? "{% txtjs "cart" "Please choose a valid date." %}" : "";
+      if (f.min && s < f.min) return "{% txtjs "cart" "Please choose today or a future date." %}";
+      if (f.max && s > f.max) return "{% txtjs "cart" "Please choose a date within the next 12 months." %}";
     },
     gotra: function (s) { return word(s, "Gotram"); },
     nakshatra: function (s) { return word(s, "Nakshatram"); },
     rashi: function (s) { return word(s, "Rasi"); },
-    participant_names: function (s) { return s && !only(s, " .'\\-,&\\/()\\n\\r") ? "Names can have letters only – separate them with commas or new lines." : ""; },
-    notes: function (s) { return LINK.test(s) ? "Please remove web links from the instructions." : ""; },
-    agree: function () { return el("agree").checked ? "" : "Please tick this box to confirm your details."; }
+    participant_names: function (s) { return s && !only(s, " .'\\-,&\\/()\\n\\r") ? "{% txtjs "cart" "Names can have letters only – separate them with commas or new lines." %}" : ""; },
+    notes: function (s) { return LINK.test(s) ? "{% txtjs "cart" "Please remove web links from the instructions." %}" : ""; },
+    agree: function () { return el("agree").checked ? "" : "{% txtjs "cart" "Please tick this box to confirm your details." %}"; }
   };
 
   function show(name, msg) {

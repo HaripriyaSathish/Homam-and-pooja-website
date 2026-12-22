@@ -7,7 +7,7 @@
       <li class="bk-step" data-anim="{% cycle 'fade-down' 'fade-up' %}" data-delay="{% widthratio forloop.counter0 1 160 %}">
         <span class="bk-num"><b>{{ forloop.counter }}</b></span>
         <div class="bk-card seo-tilt">
-          <span class="ms bk-icon">{{ item.icon|default:'check_circle' }}</span>
+          <span class="ms bk-icon">{% if item.icon %}{{ item.icon }}{% else %}check_circle{% endif %}</span>
           <h3>{{ item.title }}</h3>
           <p>{{ item.description }}</p>
         </div>

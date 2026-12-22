@@ -7,7 +7,7 @@ from django.urls import path, reverse
 from django.utils.html import format_html
 
 from .models import (PolicyPage, City, ContactEnquiry, Country, Event, GalleryImage, HeroSlide, Mantra, Page, Section,
-                     SectionItem, SiteSettings, Testimonial, Video, VideoSection)
+                     SectionItem, SiteSettings, Testimonial, Video, VideoSection, Wording)
 
 
 def thumb(image, size=60):
@@ -20,7 +20,7 @@ def thumb(image, size=60):
 MODEL_ORDER = [
     # 1. Website content
     "SiteSettings", "Page", "Section", "HeroSlide", "Testimonial", "VideoSection", "Video", "GalleryImage", "Event", "Mantra",
-    "Country", "City", "ContactEnquiry",
+    "Country", "City", "ContactEnquiry", "PolicyPage", "Wording",
     # 2. Services
     "ServiceCategory", "Service",
     # 3. Bookings
@@ -363,6 +363,100 @@ class SectionLinkInline(admin.TabularInline):
         return format_html('<a class="button" href="{}">Edit section</a>', reverse("admin:core_section_change", args=[obj.pk]))
 
 
+# --------------------------------------------------------------- Words & labels (every fixed text of a page)
+LIST_HELP = ("A list: one item per line. Parts of an item are separated by | (e.g. icon | title | text) – keep the "
+             "same number of parts.")
+
+
+class WordingForm(forms.ModelForm):
+    class Meta:
+        model = Wording
+        fields = ("text",)
+        widgets = {"text": forms.Textarea(attrs={"rows": 2, "style": "width:100%;min-width:320px;font-size:15px"})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        text = self.instance.text or ""
+        lines = text.count("\n") + 1 + len(text) // 90
+        self.fields["text"].widget.attrs["rows"] = max(1, min(lines, 14))
+        self.fields["text"].label = "Text on the website"
+        self.fields["text"].help_text = ""
+
+
+class WordingInline(admin.TabularInline):
+    model = Wording
+    form = WordingForm
+    extra = 0
+    can_delete = False
+    fields = ("original", "text", "state")
+    readonly_fields = ("original", "state")
+    verbose_name = "Text"
+    verbose_name_plural = "Words & labels on this page – headings, buttons, notes, lists and messages (top to bottom)"
+    classes = ("page-wordings",)
+
+    def has_add_permission(self, request, obj=None):
+        return False   # texts come from the website itself – see manage.py sync_wording
+
+    @admin.display(description="Original wording")
+    def original(self, obj):
+        from django.template.defaultfilters import linebreaksbr
+        hints = []
+        if obj.is_list:
+            hints.append(LIST_HELP + " " + (obj.help or ""))
+        if "{" in obj.default:
+            hints.append("Words in {curly brackets} are filled in automatically – keep them.")
+        if "[" in obj.default:
+            hints.append("[Square brackets] = shown only when it applies.")
+        return format_html('<div style="max-width:430px;color:var(--body-quiet-color,#666)">{}</div>{}',
+                           linebreaksbr(obj.default),
+                           format_html('<div style="font-size:12px;margin-top:6px;color:#8a5a00">{}</div>', " ".join(hints))
+                           if hints else "")
+
+    @admin.display(description="")
+    def state(self, obj):
+        if obj.pk and obj.is_changed:
+            return format_html('<span style="color:#1e7e34;font-weight:600;white-space:nowrap">✓ Edited</span>')
+        return ""
+
+
+@admin.register(Wording)
+class WordingAdmin(admin.ModelAdmin):
+    """Search every text on the website in one place (also shown on each page's own edit screen)."""
+    form = WordingForm
+    list_display = ("short_original", "short_text", "page", "edited")
+    list_filter = ("page",)
+    search_fields = ("key", "text", "default")
+    list_per_page = 50
+    fields = ("page_link", "original", "text")
+    readonly_fields = ("page_link", "original")
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    @admin.display(description="Original wording")
+    def short_original(self, obj):
+        return obj.key if len(obj.key) < 80 else obj.key[:78] + "…"
+
+    @admin.display(description="Text on the website")
+    def short_text(self, obj):
+        t = " ".join(obj.text.split())
+        return t if len(t) < 80 else t[:78] + "…"
+
+    @admin.display(description="Edited", boolean=True)
+    def edited(self, obj):
+        return obj.is_changed
+
+    @admin.display(description="Page")
+    def page_link(self, obj):
+        return format_html('<a href="{}#wordings-group">{}</a> – all texts of this page',
+                           reverse("admin:core_page_change", args=[obj.page_id]), obj.page.title)
+
+    original = WordingInline.original
+
+
 @admin.register(Page)
 class PageAdmin(admin.ModelAdmin):
     list_display = ("title", "banner_thumb", "web_link", "edit_sections", "show_in_menu", "menu_order", "is_active")
@@ -370,8 +464,9 @@ class PageAdmin(admin.ModelAdmin):
     list_editable = ("show_in_menu", "menu_order", "is_active")
     search_fields = ("title", "slug")
     prepopulated_fields = {"slug": ("title",)}
-    inlines = [SectionLinkInline]
+    inlines = [SectionLinkInline, WordingInline]
     save_on_top = True
+    ordering = ("menu_order", "id")
     fieldsets = (
         ("Page", {"fields": ("title", "slug", "is_active")}),
         ("Top Banner", {"fields": ("banner_tag", "banner_title", "banner_highlight", "banner_subtitle", ("banner_button_text", "banner_button_link"),
@@ -379,10 +474,26 @@ class PageAdmin(admin.ModelAdmin):
         ("Menu", {"fields": ("menu_title", "show_in_menu", "show_in_footer", "menu_order"), "classes": ("collapse",)}),
         ("SEO (Google search)", {"fields": ("meta_title", "meta_description", "meta_keywords"), "classes": ("collapse",)}),
     )
-    readonly_fields = ("banner_preview",)
+    readonly_fields = ("banner_preview", "text_page_info")
 
     def get_prepopulated_fields(self, request, obj=None):
         return {} if obj and obj.is_system else self.prepopulated_fields
+
+    def get_fieldsets(self, request, obj=None):
+        if obj and obj.is_text_page:   # holds only texts shared by many pages – no banner, menu or sections
+            return (("About these texts", {"fields": ("text_page_info",)}),)
+        return self.fieldsets
+
+    def get_inlines(self, request, obj):
+        if obj is None:
+            return [SectionLinkInline]
+        return [WordingInline] if obj.is_text_page else [SectionLinkInline, WordingInline]
+
+    @admin.display(description="")
+    def text_page_info(self, obj):
+        return format_html('<div style="font-size:15px;max-width:760px">{}<br><a href="{}" target="_blank">See an example page ↗</a>'
+                           '<br><br>Change a text in the right-hand box and press Save. The left column shows the '
+                           'original wording, so you can always copy it back.</div>', obj.text_page_note, obj.get_absolute_url())
 
     def get_readonly_fields(self, request, obj=None):
         # Built-in pages must keep their web address, or their link breaks.
@@ -401,10 +512,13 @@ class PageAdmin(admin.ModelAdmin):
         url = obj.get_absolute_url()
         return format_html('<a href="{}" target="_blank">{} ↗</a>', url, url)
 
-    @admin.display(description="Sections")
+    @admin.display(description="Edit")
     def edit_sections(self, obj):
-        return format_html('<a class="button" href="{}">✎ Edit page & {} sections</a>',
-                           reverse("admin:core_page_change", args=[obj.pk]), obj.sections.count())
+        url = reverse("admin:core_page_change", args=[obj.pk])
+        if obj.is_text_page:
+            return format_html('<a class="button" href="{}">✎ Edit {} texts</a>', url, obj.wordings.count())
+        return format_html('<a class="button" href="{}">✎ Edit page, {} sections & {} texts</a>', url,
+                           obj.sections.count(), obj.wordings.count())
 
 
 class SectionItemInline(admin.StackedInline):

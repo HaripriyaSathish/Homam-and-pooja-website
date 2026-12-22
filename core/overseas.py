@@ -3,6 +3,8 @@ Payment methods and Prasadam delivery come from admin → Website Settings (Over
 from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
+from .wording import W, W_list
+
 IST = ZoneInfo("Asia/Kolkata")
 RITUAL_START = time(7, 0)   # a typical morning Homam in Chennai, used for the “in your time” examples
 
@@ -23,10 +25,24 @@ SANKALPAM_DETAILS = [
 ]
 
 
+def _as_lines(rows):
+    return "\n".join(" | ".join(r) for r in rows)
+
+
+def online_steps(request=None):
+    """[(icon, title, text)] – admin → Website Pages → Header, footer & shared parts → Words & labels."""
+    return [tuple(r) for r in W_list("site-wide", _as_lines(ONLINE_STEPS), cols=3, request=request)]
+
+
+def sankalpam_details(request=None):
+    return [tuple(r) for r in W_list("site-wide", _as_lines(SANKALPAM_DETAILS), cols=2, request=request)]
+
+
 def _hours(minutes):
     h, m = divmod(abs(minutes), 60)
     half = "½" if m == 30 else (f" h {m} min" if m else "")
-    return f"{h}{half} hour{'s' if h != 1 or m else ''}" if m in (0, 30) else f"{h}{half}"
+    unit = W("site-wide", "hours") if h != 1 or m else W("site-wide", "hour")
+    return f"{h}{half} {unit}" if m in (0, 30) else f"{h}{half}"
 
 
 def time_difference(tz_name, now=None):
@@ -38,14 +54,14 @@ def time_difference(tz_name, now=None):
     now = now or datetime.now(IST)
     offset = int((now.astimezone(zone).utcoffset() - now.utcoffset()).total_seconds() // 60)
     if offset == 0:
-        diff = "Same time as India"
+        diff = W("site-wide", "Same time as India")
     elif offset < 0:
-        diff = f"{_hours(offset)} behind India"
+        diff = W("site-wide", "{hours} behind India", hours=_hours(offset))
     else:
-        diff = f"{_hours(offset)} ahead of India"
+        diff = W("site-wide", "{hours} ahead of India", hours=_hours(offset))
     start = datetime.combine(now.date(), RITUAL_START, IST)
     local = start.astimezone(zone)
-    day = {-1: ", the evening before", 1: ", the next day"}.get((local.date() - start.date()).days, "")
+    day = {-1: W("site-wide", ", the evening before"), 1: W("site-wide", ", the next day")}.get((local.date() - start.date()).days, "")
     clock = local.strftime("%I:%M %p").lstrip("0")
     h, m = divmod(abs(offset), 60)
     short = f"{h}{'½' if m == 30 else ''} h" if m in (0, 30) else f"{h}:{m:02d} h"
@@ -63,32 +79,36 @@ def time_rows(cities):
     return rows
 
 
-def country_faq(country, site, rows):
-    """[(question, answer)] for a country page – built from real settings, so it changes when admin changes."""
+def country_faq(country, site, rows, request=None):
+    """[(question, answer)] for a country page – built from real settings, so it changes when admin changes.
+    Wording: admin → Website Pages → Country page → Words & labels."""
     name = country.name
     the = "the " if name in ("USA", "UAE", "United Kingdom") else ""
-    faq = [(f"Can I book a Homam or Pooja from {the}{name}?",
-            f"Yes. Our Shastrigal perform the ritual in Chennai, India, and you join live on Zoom or Google Meet from {the}{name}. "
-            "The Sankalpam is recited in your family's names, gotram and nakshatram, exactly as if you were there.")]
+    w = lambda text, **v: W("country-page", text, request, the=the, country=name, **v)
+    faq = [(w("Can I book a Homam or Pooja from {the}{country}?"),
+            w("Yes. Our Shastrigal perform the ritual in Chennai, India, and you join live on Zoom or Google Meet from {the}{country}. "
+              "The Sankalpam is recited in your family's names, gotram and nakshatram, exactly as if you were there."))]
     if rows:
         first = rows[0]
-        faq.append((f"What time will the Homam be in {the}{name}?",
-                    f"{first['city'].name} is {first['diff_phrase']}. A Homam starting at 7:00 AM in Chennai is "
-                    f"{first['local_start']} in {first['city'].name}. We confirm the time in both IST and your local time, "
-                    "and can choose another start time that suits your family."))
+        v = {"city": first["city"].name, "time_difference": first["diff_phrase"], "local_start": first["local_start"]}
+        faq.append((w("What time will the Homam be in {the}{country}?"),
+                    w("{city} is {time_difference}. A Homam starting at 7:00 AM in Chennai is {local_start} in {city}. "
+                      "We confirm the time in both IST and your local time, and can choose another start time that suits your family.", **v)))
     methods = [label for _, label in site.payment_methods] if site else []
     if methods:
-        faq.append((f"How do I pay from {the}{name}?",
-                    "You can pay online with " + ", ".join(m.split(" (")[0].split(" –")[0] for m in methods[:-1])
-                    + (" or " if len(methods) > 1 else "") + methods[-1].split(" (")[0].split(" –")[0] + ". "
-                    + (site.payment_note or "")))
+        short = [m.split(" (")[0].split(" –")[0] for m in methods]
+        joined = ", ".join(short[:-1]) + (w(" or ") if len(short) > 1 else "") + short[-1]
+        faq.append((w("How do I pay from {the}{country}?"),
+                    w("You can pay online with {payment_methods}. ", payment_methods=joined) + (site.payment_note or "")))
     if site and site.ships_prasadam_to(country):
-        faq.append((f"Can you send Prasadam to {the}{name}?",
-                    f"Yes. We courier {site.prasadam_items[:1].lower() + site.prasadam_items[1:] if site.prasadam_items else 'dry prasadam'}. "
-                    + (f"It usually takes {site.prasadam_days_abroad if name != 'India' else site.prasadam_days_india}. " if (site.prasadam_days_abroad or site.prasadam_days_india) else "")
+        items = site.prasadam_items[:1].lower() + site.prasadam_items[1:] if site.prasadam_items else w("dry prasadam")
+        days = (site.prasadam_days_abroad if name != "India" else site.prasadam_days_india)
+        faq.append((w("Can you send Prasadam to {the}{country}?"),
+                    w("Yes. We courier {prasadam_items}. ", prasadam_items=items)
+                    + (w("It usually takes {days}. ", days=days) if (site.prasadam_days_abroad or site.prasadam_days_india) else "")
                     + (site.prasadam_cost or "")))
     elif site and site.prasadam_abroad_text:
-        faq.append((f"Can you send Prasadam to {the}{name}?", site.prasadam_abroad_text))
-    faq.append(("What if someone in the family cannot join live?",
-                "We can send a recording of the ritual after it ends, and the Sankalpam is still recited in their name."))
+        faq.append((w("Can you send Prasadam to {the}{country}?"), site.prasadam_abroad_text))
+    faq.append((w("What if someone in the family cannot join live?"),
+                w("We can send a recording of the ritual after it ends, and the Sankalpam is still recited in their name.")))
     return faq

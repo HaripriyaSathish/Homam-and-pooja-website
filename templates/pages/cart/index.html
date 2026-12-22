@@ -6,15 +6,15 @@
 {% block content %}
   <section class="cart-hero">
     <div class="container text-center">
-      <h1 data-anim="fade-up">{{ page.banner_title|default:"Your Cart" }}</h1>
+      <h1 data-anim="fade-up">{% if page.banner_title %}{{ page.banner_title }}{% else %}{% txt "cart" "Your Cart" %}{% endif %}</h1>
       <div class="ornament" data-anim="zoom-in"><span class="ms">spa</span></div>
-      <nav class="crumbs center" data-anim="fade-up"><a href="{% url 'core:home' %}"><span class="ms">home</span>Home</a><span>/</span><b>Cart</b></nav>
+      <nav class="crumbs center" data-anim="fade-up"><a href="{% url 'core:home' %}"><span class="ms">home</span>{% txt "cart" "Home" %}</a><span>/</span><b>{% txt "cart" "Cart" %}</b></nav>
     </div>
   </section>
   <section class="section cart-section">
     <div class="cart-layout">
       <div class="cart-box" data-anim="fade-left">
-        <div class="box-head"><span class="ms">shopping_cart</span>Cart Items</div>
+        <div class="box-head"><span class="ms">shopping_cart</span>{% txt "cart" "Cart Items" %}</div>
         {% if lines %}
         <form method="post" action="{% url 'bookings:cart_update' %}" id="cartForm">{% csrf_token %}</form>
         {% for l in lines %}
@@ -23,30 +23,30 @@
           <div class="cart-info">
             <h3><a href="{{ l.service.get_absolute_url }}">{{ l.service.name }}</a></h3>
             <p>{{ l.service.short_description|truncatewords:12 }}</p>
-            <small>{% if l.package %}<span class="ms">sell</span>{{ l.package.name }} &nbsp;{% endif %}<span class="ms">location_on</span>{% if l.location %}<b>{{ l.location.label }}</b>{% else %}{{ l.service.location_label }}{% endif %}</small>
+            <small>{% if l.package %}<span class="ms">sell</span>{% txt "cart" "{l_package_name} " l_package_name=l.package.name %}{% endif %}<span class="ms">location_on</span>{% if l.location %}<b>{{ l.location.label }}</b>{% else %}{{ l.service.location_label }}{% endif %}</small>
           </div>
           <input type="hidden" name="qty_{{ l.key }}" value="{{ l.quantity }}" form="cartForm">
           <div class="cart-price">{{ l.line_total|money }}{% if l.quantity > 1 %}<small>× {{ l.quantity }}</small>{% endif %}</div>
-          <form method="post" action="{% url 'bookings:cart_remove' l.key %}">{% csrf_token %}<button class="remove-btn" type="submit"><span class="ms">delete</span>Remove</button></form>
+          <form method="post" action="{% url 'bookings:cart_remove' l.key %}">{% csrf_token %}<button class="remove-btn" type="submit"><span class="ms">delete</span>{% txt "cart" "Remove" %}</button></form>
         </div>
         {% endfor %}
         <div class="cart-foot">
-          <button type="submit" form="cartForm" class="link-btn"><span class="ms">sync</span>Update Cart</button>
-          <a href="{% url 'services:list' %}" class="link-btn"><span class="ms">chevron_left</span>Continue Shopping</a>
+          <button type="submit" form="cartForm" class="link-btn"><span class="ms">sync</span>{% txt "cart" "Update Cart" %}</button>
+          <a href="{% url 'services:list' %}" class="link-btn"><span class="ms">chevron_left</span>{% txt "cart" "Continue Shopping" %}</a>
         </div>
         {% else %}
-        <div class="empty-state"><span class="ms">remove_shopping_cart</span><h3>Your cart is empty</h3><p>Explore our sacred Homam and Pooja services.</p><a href="{% url 'services:list' %}" class="btn btn-red">Explore Services <span class="ms">arrow_forward</span></a></div>
+        <div class="empty-state"><span class="ms">remove_shopping_cart</span><h3>{% txt "cart" "Your cart is empty" %}</h3><p>{% txt "cart" "Explore our sacred Homam and Pooja services." %}</p><a href="{% url 'services:list' %}" class="btn btn-red">{% txt "cart" "Explore Services" %} <span class="ms">arrow_forward</span></a></div>
         {% endif %}
       </div>
       {% if lines %}
       <aside class="summary-box" data-anim="fade-right">
-        <div class="box-head"><span class="ms">spa</span>Order Summary</div>
+        <div class="box-head"><span class="ms">spa</span>{% txt "cart" "Order Summary" %}</div>
         <div class="summary-body">
-          <div class="sum-row"><span>Subtotal ({{ count }} Service{{ count|pluralize }})</span><b>{{ subtotal|money }}</b></div>
-          <div class="sum-row"><span>Additional Charges</span><b>{{ additional|money }}</b></div>
-          <div class="sum-total"><span>Total Amount</span><b>{{ total|money }}</b></div>
-          <p class="inr-note" hidden><span class="ms">info</span>Prices shown in <b class="cur-name"></b> are approximate. Payment is charged in Indian Rupees: <span class="inr-amt">₹{{ total|inr }}</span>.</p>
-          <a href="{% url 'bookings:checkout' %}" class="btn btn-red btn-block"><span class="ms">temple_hindu</span>Proceed to Checkout <span class="ms">arrow_forward</span></a>
+          <div class="sum-row"><span>{% txt "cart" "Subtotal ({count} Service{count_2})" count=count count_2=count|pluralize %}</span><b>{{ subtotal|money }}</b></div>
+          <div class="sum-row"><span>{% txt "cart" "Additional Charges" %}</span><b>{{ additional|money }}</b></div>
+          <div class="sum-total"><span>{% txt "cart" "Total Amount" %}</span><b>{{ total|money }}</b></div>
+          <p class="inr-note" hidden><span class="ms">info</span>{% txt "cart" "Prices shown in" %} <b class="cur-name"></b> {% txt "cart" "are approximate. Payment is charged in Indian Rupees:" %} <span class="inr-amt">₹{{ total|inr }}</span>.</p>
+          <a href="{% url 'bookings:checkout' %}" class="btn btn-red btn-block"><span class="ms">temple_hindu</span>{% txt "cart" "Proceed to Checkout" %} <span class="ms">arrow_forward</span></a>
         </div>
       </aside>
       {% endif %}

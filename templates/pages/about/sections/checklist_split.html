@@ -17,7 +17,7 @@
         <div class="purpose-cards">
           {% for item in items %}
           <div class="purpose-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter 1 100 %}">
-            <span class="ck-icon"><span class="ms">{{ item.icon|default:'spa' }}</span></span>
+            <span class="ck-icon"><span class="ms">{% if item.icon %}{{ item.icon }}{% else %}spa{% endif %}</span></span>
             <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
           </div>
           {% endfor %}
@@ -25,7 +25,7 @@
         {% else %}
         <ul class="checklist{% if items|length > 5 %} two-col{% endif %}">
           {% for item in items %}
-            <li data-anim="fade-left" data-delay="{% widthratio forloop.counter 1 100 %}"><span class="ck-icon"><span class="ms">{{ item.icon|default:'check_circle' }}</span></span>{{ item.title }}</li>
+            <li data-anim="fade-left" data-delay="{% widthratio forloop.counter 1 100 %}"><span class="ck-icon"><span class="ms">{% if item.icon %}{{ item.icon }}{% else %}check_circle{% endif %}</span></span>{{ item.title }}</li>
           {% endfor %}
         </ul>
         {% endif %}

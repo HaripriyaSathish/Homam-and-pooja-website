@@ -48,7 +48,7 @@
   {% if others %}
   <section class="section section-cream">
     <div class="container">
-      {% include "includes/section_title.html" with heading="More Mantras" %}
+      {% txt "mantras" "More Mantras" as txt_w13 %}{% include "includes/section_title.html" with heading=txt_w13 %}
       <div class="mantra-grid">
         {% for m in others %}{% include "includes/mantra_card.html" with delay=forloop.counter0 short=True %}{% endfor %}
       </div>

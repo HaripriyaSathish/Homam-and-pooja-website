@@ -7,32 +7,32 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/blog.css' %}?v=3">{% endblock %}
 {% block content %}
   {% url 'blog:list' as blog_url %}
-  {% include "includes/page_banner.html" with show_crumbs=True title=post.title subtitle=" " crumbs=None crumb="Blog" %}
+  {% txt "blog" "Blog" as txt_w4 %}{% include "includes/page_banner.html" with show_crumbs=True title=post.title subtitle=" " crumbs=None crumb=txt_w4 %}
   <section class="section blog-post-section">
     <div class="container blog-layout">
       <article class="blog-post">
-        <p class="post-meta"><a href="{{ blog_url }}"><span class="ms">arrow_back</span>All articles</a>
+        <p class="post-meta"><a href="{{ blog_url }}"><span class="ms">arrow_back</span>{% txt "blog" "All articles" %}</a>
           {% if post.category %}<span class="ms">sell</span>{{ post.category.name }}{% endif %}
           <span class="ms">calendar_month</span>{{ post.published_on|date:"j F Y" }}
-          <span class="ms">schedule</span>{{ post.reading_minutes }} min read</p>
+          <span class="ms">schedule</span>{% txt "blog" "{post_reading_minutes} min read" post_reading_minutes=post.reading_minutes %}</p>
         {% if post.picture_url %}<figure class="blog-post-img"><img src="{{ post.picture_url }}" alt="{{ post.image_alt|default:post.title }}"></figure>{% endif %}
         <div class="blog-body">{{ post.content|blog_body }}</div>
         <div class="blog-cta">
-          <div><strong>Would you like this ritual performed for your family?</strong><span>Our Shastrigal perform it in Chennai, and you can join live on Zoom or Google Meet from anywhere.</span></div>
-          {% if site.whatsapp_number %}<a class="btn-book-now btn-wa" href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I read your article: '|urlencode }}{{ post.title|urlencode }}" target="_blank" rel="noopener"><span class="ms">chat</span> Ask on WhatsApp</a>{% endif %}
+          <div><strong>{% txt "blog" "Would you like this ritual performed for your family?" %}</strong><span>{% txt "blog" "Our Shastrigal perform it in Chennai, and you can join live on Zoom or Google Meet from anywhere." %}</span></div>
+          {% if site.whatsapp_number %}<a class="btn-book-now btn-wa" href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I read your article: '|urlencode }}{{ post.title|urlencode }}" target="_blank" rel="noopener"><span class="ms">chat</span> {% txt "blog" "Ask on WhatsApp" %}</a>{% endif %}
         </div>
       </article>
       <aside class="blog-side">
         {% if services %}
         <div class="blog-side-box">
-          <h2>Book a Related Service</h2>
+          <h2>{% txt "blog" "Book a Related Service" %}</h2>
           {% for s in services %}
-          <a class="blog-svc" href="{{ s.get_absolute_url }}"><img src="{{ s.image.url }}" alt="{{ s.name }}" loading="lazy"><span><b>{{ s.name }}</b><small>{% if s.price_hidden %}Contact for pricing{% else %}From {{ s.min_price|money }}{% endif %}</small></span><span class="ms">chevron_right</span></a>
+          <a class="blog-svc" href="{{ s.get_absolute_url }}"><img src="{{ s.image.url }}" alt="{{ s.name }}" loading="lazy"><span><b>{{ s.name }}</b><small>{% if s.price_hidden %}{% txt "blog" "Contact for pricing" %}{% else %}{% txt "blog" "From {s_min_price}" s_min_price=s.min_price|money %}{% endif %}</small></span><span class="ms">chevron_right</span></a>
           {% endfor %}
         </div>
         {% endif %}
         <div class="blog-side-box">
-          <h2>More Articles</h2>
+          <h2>{% txt "blog" "More Articles" %}</h2>
           {% for p in more_posts %}<a class="blog-side-link" href="{{ p.get_absolute_url }}">{{ p.title }}<small>{{ p.published_on|date:"j M Y" }}</small></a>{% endfor %}
         </div>
       </aside>

@@ -14,7 +14,7 @@
         {% if services %}
           <div class="service-grid">{% for service in services %}{% include "includes/service_card.html" with delay=forloop.counter0 %}{% endfor %}</div>
         {% else %}
-          <p class="text-center">Details for {{ category.name }} will be added soon. <a href="{% url 'core:contact' %}">Contact us</a> to book.</p>
+          <p class="text-center">{% txt "site-wide" "Details for {category_name} will be added soon." category_name=category.name %} <a href="{% url 'core:contact' %}">{% txt "site-wide" "Contact us" %}</a> {% txt "site-wide" "to book." %}</p>
         {% endif %}
       </div>
     </section>

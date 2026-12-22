@@ -7,16 +7,16 @@
     {% include "pages/locations/sections/_head.html" with light=True %}
     <div class="loc-svc-grid">
       {% for item in section.active_items %}
-      <a href="{{ item.link|default:'/services/' }}" class="loc-svc{% if item.image %} has-img{% endif %}" data-anim="fade-up">
+      <a href="{% if item.link %}{{ item.link }}{% else %}/services/{% endif %}" class="loc-svc{% if item.image %} has-img{% endif %}" data-anim="fade-up">
         <span class="loc-svc-bloom" aria-hidden="true">{% if item.image %}<img src="{{ item.image.url }}" alt="" loading="lazy">{% endif %}</span>
         <span class="loc-svc-corner tl" aria-hidden="true"></span><span class="loc-svc-corner br" aria-hidden="true"></span>
         <span class="loc-svc-top">
-          <span class="loc-svc-icon"><span class="ms">{{ item.icon|default:'local_fire_department' }}</span></span>
+          <span class="loc-svc-icon"><span class="ms">{% if item.icon %}{{ item.icon }}{% else %}local_fire_department{% endif %}</span></span>
           <span class="loc-svc-no" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
         </span>
         <h3>{{ item.title }}</h3>
         <p>{{ item.description }}</p>
-        <span class="loc-svc-more">{{ item.button_text|default:"Explore" }} <span class="ms">arrow_forward</span></span>
+        <span class="loc-svc-more">{% if item.button_text %}{{ item.button_text }}{% else %}{% txt "section" "Explore" %}{% endif %} <span class="ms">arrow_forward</span></span>
       </a>
       {% endfor %}
     </div>

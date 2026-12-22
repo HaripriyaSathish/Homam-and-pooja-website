@@ -39,9 +39,9 @@
   {% endfor %}
   <div class="hero-sparks" aria-hidden="true">{% for i in "123456789012" %}<i></i>{% endfor %}</div>
   {% if slides|length > 1 %}
-    <button class="hero-arrow prev" aria-label="Previous slide"><span class="ms">chevron_left</span></button>
-    <button class="hero-arrow next" aria-label="Next slide"><span class="ms">chevron_right</span></button>
-    <div class="hero-dots">{% for s in slides %}<button class="{% if forloop.first %}active{% endif %}" aria-label="Slide {{ forloop.counter }}"></button>{% endfor %}</div>
+    <button class="hero-arrow prev" aria-label="{% txt "home" "Previous slide" %}"><span class="ms">chevron_left</span></button>
+    <button class="hero-arrow next" aria-label="{% txt "home" "Next slide" %}"><span class="ms">chevron_right</span></button>
+    <div class="hero-dots">{% for s in slides %}<button class="{% if forloop.first %}active{% endif %}" aria-label="{% txt "home" "Slide {forloop_counter}" forloop_counter=forloop.counter %}"></button>{% endfor %}</div>
   {% endif %}
 </section>
 {% endif %}

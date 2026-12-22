@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from . import phone_codes
 from .models import Booking
+from core.wording import W, WL
 
 # The same rules are checked in the browser (templates/pages/cart/checkout.html) so customers see mistakes at once;
 # these server checks are the ones that count.
@@ -37,36 +38,36 @@ def _letters(value):
 
 
 class CheckoutForm(forms.ModelForm):
-    phone_code = forms.ChoiceField(label="Country code", choices=phone_codes.CHOICES, initial="IN")
-    agree = forms.BooleanField(label="I confirm the details above are correct", required=True,
-                               error_messages={"required": "Please tick this box to confirm your details."})
+    phone_code = forms.ChoiceField(label=WL("cart", "Country code"), choices=phone_codes.CHOICES, initial="IN")
+    agree = forms.BooleanField(label=WL("cart", "I confirm the details above are correct"), required=True,
+                               error_messages={"required": WL("cart", "Please tick this box to confirm your details.")})
 
     class Meta:
         model = Booking
         fields = ["full_name", "email", "phone", "country", "city", "address", "mode", "preferred_date",
                   "gotra", "nakshatra", "rashi", "participant_names", "notes"]
         widgets = {
-            "full_name": forms.TextInput(attrs={"placeholder": "Full name", "autocomplete": "name", "maxlength": 80}),
-            "email": forms.EmailInput(attrs={"placeholder": "you@example.com", "autocomplete": "email", "maxlength": 120}),
-            "phone": forms.TextInput(attrs={"placeholder": "Mobile number", "inputmode": "tel", "autocomplete": "tel-national",
+            "full_name": forms.TextInput(attrs={"placeholder": WL("cart", "Full name"), "autocomplete": "name", "maxlength": 80}),
+            "email": forms.EmailInput(attrs={"placeholder": WL("cart", "you@example.com"), "autocomplete": "email", "maxlength": 120}),
+            "phone": forms.TextInput(attrs={"placeholder": WL("cart", "Mobile number"), "inputmode": "tel", "autocomplete": "tel-national",
                                             "maxlength": 18}),
-            "country": forms.TextInput(attrs={"placeholder": "Country", "autocomplete": "country-name", "maxlength": 60}),
-            "city": forms.TextInput(attrs={"placeholder": "City", "autocomplete": "address-level2", "maxlength": 60}),
-            "address": forms.Textarea(attrs={"rows": 2, "placeholder": "Address (needed for offline / in-person)",
+            "country": forms.TextInput(attrs={"placeholder": WL("cart", "Country"), "autocomplete": "country-name", "maxlength": 60}),
+            "city": forms.TextInput(attrs={"placeholder": WL("cart", "City"), "autocomplete": "address-level2", "maxlength": 60}),
+            "address": forms.Textarea(attrs={"rows": 2, "placeholder": WL("cart", "Address (needed for offline / in-person)"),
                                              "autocomplete": "street-address", "maxlength": 500}),
             "preferred_date": forms.DateInput(attrs={"type": "date"}),
-            "gotra": forms.TextInput(attrs={"placeholder": "Gotram (optional)", "maxlength": 40}),
-            "nakshatra": forms.TextInput(attrs={"placeholder": "Nakshatram (optional)", "maxlength": 40}),
-            "rashi": forms.TextInput(attrs={"placeholder": "Rasi (optional)", "maxlength": 40}),
-            "participant_names": forms.Textarea(attrs={"rows": 2, "placeholder": "Names to include in sankalpam", "maxlength": 500}),
-            "notes": forms.Textarea(attrs={"rows": 3, "placeholder": "Any special instructions", "maxlength": 1000}),
+            "gotra": forms.TextInput(attrs={"placeholder": WL("cart", "Gotram (optional)"), "maxlength": 40}),
+            "nakshatra": forms.TextInput(attrs={"placeholder": WL("cart", "Nakshatram (optional)"), "maxlength": 40}),
+            "rashi": forms.TextInput(attrs={"placeholder": WL("cart", "Rasi (optional)"), "maxlength": 40}),
+            "participant_names": forms.Textarea(attrs={"rows": 2, "placeholder": WL("cart", "Names to include in sankalpam"), "maxlength": 500}),
+            "notes": forms.Textarea(attrs={"rows": 3, "placeholder": WL("cart", "Any special instructions"), "maxlength": 1000}),
         }
         error_messages = {
-            "full_name": {"required": "Please enter your name."},
-            "email": {"required": "Please enter your email address.",
-                      "invalid": "Please enter a valid email address, e.g. name@gmail.com."},
-            "phone": {"required": "Please enter your mobile number."},
-            "country": {"required": "Please enter your country."},
+            "full_name": {"required": WL("cart", "Please enter your name.")},
+            "email": {"required": WL("cart", "Please enter your email address."),
+                      "invalid": WL("cart", "Please enter a valid email address, e.g. name@gmail.com.")},
+            "phone": {"required": WL("cart", "Please enter your mobile number.")},
+            "country": {"required": WL("cart", "Please enter your country.")},
         }
 
     def __init__(self, *args, allowed_modes=None, **kwargs):
@@ -85,98 +86,99 @@ class CheckoutForm(forms.ModelForm):
             if allowed_modes:
                 self.initial.setdefault("mode", field.choices[0][0])
                 if len(allowed_modes) == 1:
-                    field.help_text = "This service is available " + ("online only." if "online" in allowed_modes else "in person only.")
+                    field.help_text = (W("cart", "This service is available online only.") if "online" in allowed_modes
+                                       else W("cart", "This service is available in person only."))
 
     # ---- single fields
     def clean_full_name(self):
         name = _clean_spaces(self.cleaned_data.get("full_name"))
         if not _only(name, NAME_PUNCT):
-            raise forms.ValidationError("Name can have letters, spaces, dots and hyphens only – no numbers or symbols.")
+            raise forms.ValidationError(W("cart", "Name can have letters, spaces, dots and hyphens only – no numbers or symbols."))
         if _letters(name) < 2 or len(name) > 80:
-            raise forms.ValidationError("Please enter your full name (2 to 80 letters).")
+            raise forms.ValidationError(W("cart", "Please enter your full name (2 to 80 letters)."))
         return name
 
     def clean_email(self):
         email = (self.cleaned_data.get("email") or "").strip().lower()
         domain = email.rsplit("@", 1)[-1]
         if domain in EMAIL_TYPOS:
-            raise forms.ValidationError(f"Did you mean {email.rsplit('@', 1)[0]}@{EMAIL_TYPOS[domain]}? "
-                                        "Please check the email address.")
+            raise forms.ValidationError(W("cart", "Did you mean {email}? Please check the email address.",
+                                          email=f"{email.rsplit('@', 1)[0]}@{EMAIL_TYPOS[domain]}"))
         if domain in PLACEHOLDER_DOMAINS:
-            raise forms.ValidationError("Please enter your own email address – your booking confirmation is sent there.")
+            raise forms.ValidationError(W("cart", "Please enter your own email address – your booking confirmation is sent there."))
         return email
 
     def clean_phone(self):
         raw = (self.cleaned_data.get("phone") or "").strip()
         if re.search(r"[^\d\s()+-]", raw) or "+" in raw[1:]:
-            raise forms.ValidationError("Phone number can have digits only.")
+            raise forms.ValidationError(W("cart", "Phone number can have digits only."))
         digits = "".join(ch for ch in raw if ch.isdigit())
         if digits and len(set(digits)) == 1:          # 0000000000, 9999999999 …
-            raise forms.ValidationError("Please enter a real mobile number.")
+            raise forms.ValidationError(W("cart", "Please enter a real mobile number."))
         if raw.startswith("+"):          # customer typed the full number with its own code – keep it
             if not 7 <= len(digits) <= 15:
-                raise forms.ValidationError("Please enter a valid phone number.")
+                raise forms.ValidationError(W("cart", "Please enter a valid phone number."))
             return "+" + digits
         digits = digits.lstrip("0")     # 098765… -> 98765…
         if not 6 <= len(digits) <= 13:
-            raise forms.ValidationError("Please enter a valid phone number (digits only).")
+            raise forms.ValidationError(W("cart", "Please enter a valid phone number (digits only)."))
         return digits
 
     def _place(self, field, label):
         value = _clean_spaces(self.cleaned_data.get(field))
         if value and (not _only(value, NAME_PUNCT | set(",()")) or _letters(value) < 2):
-            raise forms.ValidationError(f"Please enter a valid {label} (letters only).")
+            raise forms.ValidationError(W("cart", "Please enter a valid {label} (letters only).", label=label))
         return value
 
     def clean_country(self):
-        return self._place("country", "country")
+        return self._place("country", W("cart", "country"))
 
     def clean_city(self):
-        return self._place("city", "city")
+        return self._place("city", W("cart", "city"))
 
     def clean_address(self):
         address = (self.cleaned_data.get("address") or "").strip()
         if address:
             if len(address) < 10 or _letters(address) < 5:
-                raise forms.ValidationError("Please enter the full address – door number, street and area.")
+                raise forms.ValidationError(W("cart", "Please enter the full address – door number, street and area."))
             if LINK.search(address):
-                raise forms.ValidationError("Please remove the web link from the address.")
+                raise forms.ValidationError(W("cart", "Please remove the web link from the address."))
         return address
 
     def _optional_word(self, field, label):
         value = _clean_spaces(self.cleaned_data.get(field))
         if value and not _only(value, NAME_PUNCT | {"/", ","}):
-            raise forms.ValidationError(f"{label} can have letters only.")
+            raise forms.ValidationError(W("cart", "{label} can have letters only.", label=label))
         return value
 
     def clean_gotra(self):
-        return self._optional_word("gotra", "Gotram")
+        return self._optional_word("gotra", W("cart", "Gotram"))
 
     def clean_nakshatra(self):
-        return self._optional_word("nakshatra", "Nakshatram")
+        return self._optional_word("nakshatra", W("cart", "Nakshatram"))
 
     def clean_rashi(self):
-        return self._optional_word("rashi", "Rasi")
+        return self._optional_word("rashi", W("cart", "Rasi"))
 
     def clean_participant_names(self):
         names = (self.cleaned_data.get("participant_names") or "").strip()
         if names and not _only(names, LIST_PUNCT):
-            raise forms.ValidationError("Names can have letters only – separate them with commas or new lines.")
+            raise forms.ValidationError(W("cart", "Names can have letters only – separate them with commas or new lines."))
         return names
 
     def clean_notes(self):
         notes = (self.cleaned_data.get("notes") or "").strip()
         if LINK.search(notes):
-            raise forms.ValidationError("Please remove web links from the instructions.")
+            raise forms.ValidationError(W("cart", "Please remove web links from the instructions."))
         return notes
 
     def clean_preferred_date(self):
         d = self.cleaned_data.get("preferred_date")
         today = timezone.localdate()
         if d and d < today:
-            raise forms.ValidationError("Please choose today or a future date.")
+            raise forms.ValidationError(W("cart", "Please choose today or a future date."))
         if d and d > today + timedelta(days=365):
-            raise forms.ValidationError("Please choose a date within the next 12 months.")
+            raise forms.ValidationError(W("cart", "Please choose a date within the next 12 months."))
         return d
 
     # ---- whole form
@@ -195,8 +197,8 @@ class CheckoutForm(forms.ModelForm):
                 data["phone"] = f"{code} {phone}"
                 self.instance.phone = data["phone"]
         if self.allowed_modes is not None and not self.allowed_modes:
-            raise forms.ValidationError("Your cart has an online-only service and an in-person-only service. "
-                                        "Please book them separately.")
+            raise forms.ValidationError(W("cart", "Your cart has an online-only service and an in-person-only service. "
+                                          "Please book them separately."))
         if data.get("mode") == "offline":
             if not data.get("address") and "address" not in self.errors:
                 self.add_error("address", "Address is required for offline (in-person) service.")

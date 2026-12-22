@@ -7,6 +7,6 @@
   <div class="mantra-body">
     <p>{% if short %}{{ m.short_description|truncatewords:22 }}{% else %}{{ m.short_description }}{% endif %}</p>
     <div class="om-line om-line-center"><i></i><span>ॐ</span><i></i></div>
-    <a href="{{ m.get_absolute_url }}" class="btn btn-red btn-sm"><span class="ms">visibility</span>View Details <span class="ms">chevron_right</span></a>
+    <a href="{{ m.get_absolute_url }}" class="btn btn-red btn-sm"><span class="ms">visibility</span>{% txt "site-wide" "View Details" %} <span class="ms">chevron_right</span></a>
   </div>
 </article>

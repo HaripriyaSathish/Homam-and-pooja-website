@@ -24,7 +24,7 @@
       {% if section.extra_text %}
       <article class="album-card album-soon" data-anim="flip-up" data-delay="{% widthratio section.active_items|length 1 100 %}">
         <span class="soon-ring"><span class="ms">add_photo_alternate</span></span>
-        <h3>More albums soon</h3>
+        <h3>{% txt "section" "More albums soon" %}</h3>
         <p>{{ section.extra_text }}</p>
       </article>
       {% endif %}

@@ -1,5 +1,7 @@
 from decimal import Decimal
 from django.db import models
+
+from .wording import W
 from django.urls import reverse
 from django.utils.text import slugify
 
@@ -279,6 +281,16 @@ class Page(TimeStamped):
         "about": "core:about", "contact": "core:contact", "cart": "bookings:cart", "online-pooja": "online_pooja",
         "blog": "blog:list",
     }
+    # pages that only hold texts: (title, what they are for, menu position for the admin list)
+    TEXT_PAGES = {
+        "service-page": ("Service page (every Homam / Pooja)", "Texts used on every service page – the service's own "
+                         "description, prices, deity etc. are edited in Services & Prices.", 31),
+        "country-page": ("Country page (every country)", "Texts used on every country page, e.g. /locations/usa/.", 41),
+        "city-page": ("City page (every city)", "Texts used on every city page, e.g. /locations/dubai/.", 42),
+        "site-wide": ("Header, footer & shared parts", "Texts that appear on many pages: header, footer, service cards, "
+                      "the box for families outside India, policy pages.", 900),
+        "emails": ("Booking e-mails", "Texts in the booking confirmation and the admin alert e-mail.", 910),
+    }
 
     title = models.CharField("Page name", max_length=120)
     slug = models.SlugField("Web address name", max_length=120, unique=True,
@@ -319,13 +331,41 @@ class Page(TimeStamped):
         return self.title
 
     def get_absolute_url(self):
+        if self.slug in self.TEXT_PAGES:
+            return self._example_url()
         if self.slug in self.SYSTEM_PAGES:
             return reverse(self.SYSTEM_PAGES[self.slug])
         return reverse("core:custom_page", args=[self.slug])
 
     @property
     def is_system(self):
-        return self.slug in self.SYSTEM_PAGES
+        return self.slug in self.SYSTEM_PAGES or self.slug in self.TEXT_PAGES
+
+    @property
+    def is_text_page(self):
+        """A page that only holds texts used on many pages (every service page, every country page …)."""
+        return self.slug in self.TEXT_PAGES
+
+    @property
+    def text_page_note(self):
+        return self.TEXT_PAGES.get(self.slug, ("", "", 0))[1]
+
+    def _example_url(self):
+        """A real page that uses these texts, for the “View on website” link."""
+        try:
+            if self.slug == "service-page":
+                from services.models import Service
+                s = Service.objects.filter(is_active=True).order_by("order", "id").first()
+                return s.get_absolute_url() if s else "/services/"
+            if self.slug == "country-page":
+                c = Country.objects.filter(is_active=True).exclude(slug="").exclude(slug__isnull=True).first()
+                return c.get_absolute_url() if c else "/locations/"
+            if self.slug == "city-page":
+                c = City.objects.filter(is_active=True).first()
+                return c.get_absolute_url() if c else "/locations/"
+        except Exception:
+            pass
+        return "/"
 
     @property
     def active_sections(self):
@@ -778,7 +818,7 @@ class Country(models.Model):
     @property
     def display_heading(self):
         the = "the " if self.name in ("USA", "UAE", "United Kingdom", "Netherlands") else ""
-        return self.page_heading or f"Online Homam & Pooja for Families in {the}{self.name}"
+        return self.page_heading or W("country-page", "Online Homam & Pooja for Families in {the}{country}", the=the, country=self.name)
 
 
 class City(TimeStamped):
@@ -828,7 +868,7 @@ class City(TimeStamped):
 
     @property
     def display_heading(self):
-        return self.heading or f"Homam & Pooja Services in {self.name}"
+        return self.heading or W("city-page", "Homam & Pooja Services in {city}", city=self.name)
 
     def available_services(self):
         """City's own ticked services, else the country's ticked services, else every active service."""
@@ -894,3 +934,40 @@ class PolicyPage(TimeStamped):
     def get_absolute_url(self):
         return reverse("core:policy_page", args=[self.slug])
 
+
+
+# ---------------------------------------------------------------- Website wording (every text on every page)
+class Wording(models.Model):
+    """One piece of text from the website templates – a heading, label, button, note, list or FAQ – editable in admin.
+    Rows are created automatically from the templates (`manage.py sync_wording`, also after every migrate) with the
+    wording the website had, so nothing changes until someone edits it."""
+
+    page = models.ForeignKey(Page, on_delete=models.CASCADE, related_name="wordings", verbose_name="Page")
+    key = models.CharField("Original wording", max_length=255, help_text="The wording this text started with – it identifies the text.")
+    fingerprint = models.CharField(max_length=32, editable=False, db_index=True,
+                                   help_text="Short code of the original wording (keeps “Call us” and “Call Us” apart).")
+    text = models.TextField("Text on the website",
+                            help_text="Words in {curly brackets} are filled in automatically (e.g. the service name) – keep them as they are.")
+    default = models.TextField("Original text", blank=True, editable=False)
+    is_list = models.BooleanField("List", default=False, editable=False)
+    help = models.TextField("How to edit", blank=True, editable=False)
+    order = models.PositiveIntegerField("Position", default=0, editable=False)
+    updated_at = models.DateTimeField("Last changed", auto_now=True)
+
+    class Meta:
+        ordering = ["page", "order", "id"]
+        constraints = [models.UniqueConstraint(fields=["page", "fingerprint"], name="wording_unique_page_text")]
+        verbose_name = "Words & label"
+        verbose_name_plural = "Words & Labels (every text on the website)"
+
+    def __str__(self):
+        return self.key if len(self.key) < 60 else self.key[:58] + "…"
+
+    def save(self, *args, **kwargs):
+        from .wording import fingerprint
+        self.fingerprint = fingerprint(self.key)
+        super().save(*args, **kwargs)
+
+    @property
+    def is_changed(self):
+        return self.text != self.default

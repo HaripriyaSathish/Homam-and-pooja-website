@@ -9,7 +9,7 @@
       <ul class="opr-list">
         {% for item in section.active_items %}
         <li class="opr-row" data-anim="fade-right" data-delay="{% widthratio forloop.counter0 1 110 %}">
-          <span class="opr-ic"><span class="ms">{{ item.icon|default:'check_circle' }}</span></span>
+          <span class="opr-ic"><span class="ms">{% if item.icon %}{{ item.icon }}{% else %}check_circle{% endif %}</span></span>
           <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
           <span class="opr-tick" aria-hidden="true"><span class="ms">check</span></span>
         </li>
@@ -23,7 +23,7 @@
           {% for line in section.description.splitlines %}{% if line.strip %}<li><span class="ms">check_circle</span>{{ line }}</li>{% endif %}{% endfor %}
           {% if site.prasadam_abroad_text %}<li><span class="ms">volunteer_activism</span>{{ site.prasadam_abroad_text }}</li>{% endif %}
         </ul>
-        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-gold btn-sm magnetic"><span class="ms">chat</span>Message Us on WhatsApp</a>{% endif %}
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-gold btn-sm magnetic"><span class="ms">chat</span>{% txt "section" "Message Us on WhatsApp" %}</a>{% endif %}
       </aside>
       {% endif %}
     </div>

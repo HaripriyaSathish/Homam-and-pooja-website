@@ -29,6 +29,21 @@
                       border-top: 1px solid var(--hairline-color, #eee); }
   .dash-page footer a { font-size: 15px; }
   .dash-page footer a.button { padding: 8px 14px; }
+  .dash-page.text-page header { background: #fff8e6; }
+  html[data-theme="dark"] .dash-page.text-page header { background: #3a3220; }
+  .dash-page .note { padding: 14px 18px; font-size: 15px; color: var(--body-quiet-color, #666); flex: 1; }
+  .dash-page li.texts a { font-weight: 600; }
+  .dash-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; font-size: 15px; align-items: center; }
+  .dash-jump a { padding: 5px 12px; border: 1px solid var(--hairline-color, #ddd); border-radius: 20px; }
+  /* ---- plain-language cards (instead of Django's model list) ---- */
+  .grp { margin: 0 0 26px; }
+  .grp h3 { font-size: 20px; margin: 0 0 10px; }
+  .grp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .grp-card { border: 1px solid var(--hairline-color, #ddd); border-radius: 10px; padding: 14px 16px;
+              background: var(--body-bg, #fff); display: flex; flex-direction: column; gap: 6px; }
+  .grp-card a.t { font-size: 17px; font-weight: 600; }
+  .grp-card p { margin: 0; font-size: 14px; color: var(--body-quiet-color, #666); flex: 1; }
+  .grp-card .add { font-size: 14px; }
   /* ---- bookings at a glance ---- */
   .bk-dash { margin: 0 0 34px; }
   .bk-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
@@ -83,10 +98,81 @@
 {% endblock %}
 
 {% block content %}
+<div class="site-dash">
+  <h2 class="dash-title">Edit your website</h2>
+  <p class="dash-sub">Each page with its sections, top to bottom as on the website. Click a section to change its text and images,
+    or <b>Words &amp; labels</b> for every other text on that page (buttons, notes, lists, messages).</p>
+  <div class="dash-quick">
+    <a class="button" href="{% url 'admin:core_sitesettings_changelist' %}">⚙ Logo, contact, footer, SEO & email</a>
+    <a class="button" href="{% url 'admin:core_heroslide_changelist' %}">Home slider</a>
+    <a class="button" href="{% url 'admin:services_service_changelist' %}">Services & prices</a>
+    <a class="button" href="{% url 'admin:bookings_booking_changelist' %}">Bookings</a>
+    <a class="button" href="{% url 'admin:core_contactenquiry_changelist' %}">Enquiries</a>
+    <a class="button" href="{% url 'admin:core_page_add' %}">＋ New page</a>
+  </div>
+  {% website_pages as pages %}
+  <div class="dash-jump">Jump to:{% for page in pages %} <a href="#pg-{{ page.slug }}">{{ page.title }}</a>{% endfor %} <a href="#more">More settings</a>{% if not app_label %} <a href="#bookings">Bookings</a>{% endif %}</div>
+  <div class="dash-grid">
+    {% for page in pages %}
+      <div class="dash-page{% if page.is_text_page %} text-page{% endif %}" id="pg-{{ page.slug }}">
+        <header>
+          <h3>{{ page.title }} {% if not page.is_text_page %}<small>{{ page.get_absolute_url }}</small>{% endif %}</h3>
+          {% if not page.is_active and not page.is_text_page %}<span class="tag-off">Not published</span>{% endif %}
+        </header>
+        {% if page.is_text_page %}
+        <div class="note">{{ page.text_page_note }}</div>
+        {% else %}
+        <ol>
+          {% for s in page.sections.all %}
+            <li>
+              <a href="{% url 'admin:core_section_change' s.pk %}" class="{% if not s.is_active %}hidden{% endif %}">
+                <span class="num">{{ forloop.counter }}.</span>
+                {{ s.heading|default:s.admin_label|default:"(no heading)"|truncatechars:42 }}
+              </a>
+              <em>{{ s.design_name|truncatechars:26 }}</em>
+            </li>
+          {% empty %}
+            <li><em>No sections yet</em></li>
+          {% endfor %}
+          {% if page.n_texts %}<li class="texts"><a href="{% url 'admin:core_page_change' page.pk %}#wordings-group">Aa&nbsp; Words &amp; labels on this page</a><em>{{ page.n_texts }} texts</em></li>{% endif %}
+        </ol>
+        {% endif %}
+        <footer>
+          {% if page.is_text_page %}
+          <a class="button" href="{% url 'admin:core_page_change' page.pk %}#wordings-group">✎ Edit {{ page.n_texts }} texts</a>
+          {% else %}
+          <a class="button" href="{% url 'admin:core_page_change' page.pk %}">✎ Edit page</a>
+          <a href="{% url 'admin:core_section_add' %}?page={{ page.pk }}">＋ Add section</a>
+          {% endif %}
+          <a href="{{ page.get_absolute_url }}" target="_blank">View ↗</a>
+        </footer>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="site-dash" id="more">
+  <h2 class="dash-title">More settings</h2>
+  <p class="dash-sub">Everything else you can change, in plain words.</p>
+  {% admin_groups app_list as groups %}
+  {% for g in groups %}
+  <div class="grp">
+    <h3>{{ g.title }}</h3>
+    <div class="grp-cards">
+      {% for it in g.items %}
+      <div class="grp-card">
+        {% if it.url %}<a class="t" href="{{ it.url }}">{{ it.name }}</a>{% else %}<span class="t">{{ it.name }}</span>{% endif %}
+        {% if it.desc %}<p>{{ it.desc }}</p>{% endif %}
+        {% if it.add_url %}<a class="add" href="{{ it.add_url }}">＋ Add new</a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
 {% if not app_label %}{# bookings stats only on the main admin home, not on each section page #}
 {% booking_stats as st %}
 {% url 'admin:bookings_booking_changelist' as bk %}
-<div class="bk-dash">
+<div class="bk-dash" id="bookings">
   <h2 class="dash-title" style="font-size:28px;margin:0 0 6px">Bookings at a glance</h2>
   <p class="dash-sub" style="margin:0 0 18px;font-size:16px;color:var(--body-quiet-color,#666)">Click any box to open those bookings. Money is counted from paid bookings only.</p>
   <div class="bk-cards">
@@ -161,48 +247,6 @@
   </div>
 </div>
 {% endif %}
-<div class="site-dash">
-  <h2 class="dash-title">Edit your website</h2>
-  <p class="dash-sub">Pick a page to change its banner, or click a section to change its text and images. Sections are listed top to bottom, as on the website.</p>
-  <div class="dash-quick">
-    <a class="button" href="{% url 'admin:core_sitesettings_changelist' %}">⚙ Logo, contact, footer, SEO & email</a>
-    <a class="button" href="{% url 'admin:core_heroslide_changelist' %}">Home slider</a>
-    <a class="button" href="{% url 'admin:services_service_changelist' %}">Services & prices</a>
-    <a class="button" href="{% url 'admin:bookings_booking_changelist' %}">Bookings</a>
-    <a class="button" href="{% url 'admin:core_contactenquiry_changelist' %}">Enquiries</a>
-    <a class="button" href="{% url 'admin:core_page_add' %}">＋ New page</a>
-  </div>
-  {% website_pages as pages %}
-  <div class="dash-grid">
-    {% for page in pages %}
-      <div class="dash-page">
-        <header>
-          <h3>{{ page.title }} <small>{{ page.get_absolute_url }}</small></h3>
-          {% if not page.is_active %}<span class="tag-off">Not published</span>{% endif %}
-        </header>
-        <ol>
-          {% for s in page.sections.all %}
-            <li>
-              <a href="{% url 'admin:core_section_change' s.pk %}" class="{% if not s.is_active %}hidden{% endif %}">
-                <span class="num">{{ forloop.counter }}.</span>
-                {{ s.heading|default:s.admin_label|default:"(no heading)"|truncatechars:42 }}
-              </a>
-              <em>{{ s.design_name|truncatechars:26 }}</em>
-            </li>
-          {% empty %}
-            <li><em>No sections yet</em></li>
-          {% endfor %}
-        </ol>
-        <footer>
-          <a class="button" href="{% url 'admin:core_page_change' page.pk %}">✎ Edit page</a>
-          <a href="{% url 'admin:core_section_add' %}?page={{ page.pk }}">＋ Add section</a>
-          <a href="{{ page.get_absolute_url }}" target="_blank">View ↗</a>
-        </footer>
-      </div>
-    {% endfor %}
-  </div>
-</div>
-{{ block.super }}
 <script>
 (function () {
   if (!document.getElementById("bkChartData")) return;

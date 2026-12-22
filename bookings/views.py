@@ -21,6 +21,7 @@ from .cart import Cart, chosen_location
 from .emails import send_booking_emails
 from .forms import CheckoutForm
 from .models import Booking, BookingItem
+from core.wording import W
 
 log = logging.getLogger(__name__)
 
@@ -47,7 +48,7 @@ def cart_add(request, service_id):
     if service.price_hidden:   # “On-Call Cost” / unconfirmed prices are booked by phone / enquiry, not through the cart
         if request.headers.get("x-requested-with") == "XMLHttpRequest":
             return JsonResponse({"ok": False, "redirect": service.get_absolute_url()}, status=400)
-        messages.info(request, f"Please contact us for the cost of {service.name}.")
+        messages.info(request, W("cart", "Please contact us for the cost of {service}.", request, service=service.name))
         return redirect(service.get_absolute_url())
     package = None
     package_id = request.POST.get("package")
@@ -58,8 +59,8 @@ def cart_add(request, service_id):
     cart = Cart(request)
     cart.add(service, package, int(request.POST.get("quantity", 1) or 1), location=chosen_location(request))
     if request.headers.get("x-requested-with") == "XMLHttpRequest":
-        return JsonResponse({"ok": True, "count": len(cart), "message": f"{service.name} added to cart"})
-    messages.success(request, f"{service.name} added to your cart.")
+        return JsonResponse({"ok": True, "count": len(cart), "message": W("cart", "{service} added to cart", request, service=service.name)})
+    messages.success(request, W("cart", "{service} added to your cart.", request, service=service.name))
     if request.POST.get("buy_now"):
         return redirect("bookings:checkout")
     return redirect(request.POST.get("next") or "bookings:cart")
@@ -75,14 +76,14 @@ def cart_update(request):
                 cart.set_quantity(key, int(request.POST[field]))
             except ValueError:
                 pass
-    messages.success(request, "Cart updated.")
+    messages.success(request, W("cart", "Cart updated.", request))
     return redirect("bookings:cart")
 
 
 @require_POST
 def cart_remove(request, key):
     Cart(request).remove(key)
-    messages.info(request, "Item removed from cart.")
+    messages.info(request, W("cart", "Item removed from cart.", request))
     return redirect("bookings:cart")
 
 
@@ -90,7 +91,7 @@ def checkout(request):
     cart = Cart(request)
     lines, subtotal, extra, total = _totals(cart)
     if not lines:
-        messages.info(request, "Your cart is empty. Please add a service first.")
+        messages.info(request, W("cart", "Your cart is empty. Please add a service first.", request))
         return redirect("services:list")
 
     # only offer the modes that every service in the cart has switched on in admin
@@ -178,7 +179,7 @@ def payment(request, booking_id):
         Cart(request).clear()
         return redirect("bookings:success", booking_id=booking.booking_id)
     if not payments.is_configured():
-        messages.error(request, "Online payment is not configured yet. Please contact us to complete your booking.")
+        messages.error(request, W("cart", "Online payment is not configured yet. Please contact us to complete your booking.", request))
         return redirect("core:contact")
     try:
         # keep the same Cashfree order on reload / retry, so a payment made in another tab is never lost
@@ -204,7 +205,7 @@ def payment(request, booking_id):
         booking.save(update_fields=["cashfree_order_id", "payment_status", "updated_at"])
     except Exception:
         log.exception("Cashfree order creation failed for %s", booking.booking_id)
-        messages.error(request, "We could not reach the payment gateway. Please try again in a moment.")
+        messages.error(request, W("cart", "We could not reach the payment gateway. Please try again in a moment.", request))
         return redirect("bookings:checkout")
     site = SiteSettings.load()
     return render(request, "pages/cart/payment.html", {

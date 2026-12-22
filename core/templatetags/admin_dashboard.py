@@ -9,7 +9,9 @@ register = template.Library()
 @register.simple_tag
 def website_pages():
     """Every page with its sections in page order, for the admin home dashboard."""
-    return Page.objects.prefetch_related(Prefetch("sections", queryset=Section.objects.order_by("order", "id")))
+    from django.db.models import Count
+    return (Page.objects.order_by("menu_order", "id").annotate(n_texts=Count("wordings", distinct=True))
+            .prefetch_related(Prefetch("sections", queryset=Section.objects.order_by("order", "id"))))
 
 
 @register.simple_tag
@@ -77,3 +79,87 @@ def booking_stats():
         "month_start": month_start.isoformat(),   # with time zone, so the admin filter matches exactly
         "today_iso": today.isoformat(),
     }
+
+
+# Plain-language cards for the admin home and the left menu, instead of Django's model list.
+# (object name → title, what you change there). Anything not listed goes to “Other”.
+ADMIN_GROUPS = [
+    ("Whole website", [
+        ("SiteSettings", "Logo, contact & footer", "Logo, phone numbers, e-mail, address, social links, payment and Prasadam notes, SEO."),
+        ("HeroSlide", "Home banner slides", "The big sliding pictures and headlines at the top of the Home page."),
+        ("Page", "Pages & their texts", "Every page with its banner, menu name, sections and all its words & labels."),
+        ("PolicyPage", "Policy pages", "Terms, Privacy, Refund and other policy pages."),
+    ]),
+    ("Services & prices", [
+        ("Service", "Services (Homam / Pooja)", "Each service: name, pictures, prices, Pandit options, description and FAQs."),
+        ("ServiceCategory", "Service categories", "The groups services are listed under (Homam, Pooja, Japam …)."),
+        ("FestivalOffer", "Festival offers", "Discount offers shown at the top of the website for a festival."),
+    ]),
+    ("Photos, videos & reviews", [
+        ("GalleryImage", "Gallery photos", "Photos on the Gallery page – upload, caption and album."),
+        ("Video", "Videos", "YouTube links and uploaded videos."),
+        ("Testimonial", "Google reviews", "Customer reviews shown on the Home page."),
+        ("Event", "Events", "Online pooja events with date, time and booking link."),
+        ("Mantra", "Mantras", "The Mantras page library – text, meaning and audio."),
+        ("Post", "Blog posts", "Articles on the Blog page."),
+        ("BlogCategory", "Blog categories", "Topics the blog posts are grouped by."),
+    ]),
+    ("Places", [
+        ("Country", "Countries", "Country pages (USA, UK …): heading, time zone, services offered."),
+        ("City", "Cities & states", "City pages: in-person or online only, local contact, services."),
+    ]),
+    ("Customers", [
+        ("Booking", "Bookings & payments", "Every booking with payment status, invoice and schedule."),
+        ("ContactEnquiry", "Enquiries", "Messages sent from the Contact form."),
+    ]),
+    ("Advanced", [
+        ("Wording", "Search all texts", "Find any word on the website and change it (the same texts as on each page)."),
+        ("Section", "All sections (list)", "Every section of every page in one list – easier from the page cards above."),
+        ("VideoSection", "Video sections (show / hide)", "Turn the video blocks on pages on or off."),
+        ("User", "Admin users", "People who can sign in here, and their passwords."),
+        ("Group", "User groups", "Permission groups for admin users."),
+    ]),
+]
+
+
+@register.simple_tag
+def admin_groups(app_list):
+    """app_list (what this user may see) → [{"title", "items": [{"name", "desc", "url", "add_url"}]}]."""
+    models = {m["object_name"]: m for app in app_list or [] for m in app["models"]}
+    groups, used = [], set()
+    for title, entries in ADMIN_GROUPS:
+        items = []
+        for obj, name, desc in entries:
+            m = models.get(obj)
+            if m and (m.get("admin_url") or m.get("view_only")):
+                used.add(obj)
+                items.append({"name": name, "desc": desc, "url": m.get("admin_url"), "add_url": m.get("add_url")})
+        if items:
+            groups.append({"title": title, "items": items})
+    rest = [{"name": m["name"], "desc": "", "url": m.get("admin_url"), "add_url": m.get("add_url")}
+            for obj, m in models.items() if obj not in used and m.get("admin_url")]
+    if rest:
+        groups.append({"title": "Other", "items": rest})
+    return groups
+
+
+@register.simple_tag
+def nav_pages(request):
+    """Left menu: every page; the sections of the page being edited are listed under it."""
+    import re
+    path = getattr(request, "path", "")
+    current = None
+    m = re.search(r"/core/page/(\d+)/", path)
+    if m:
+        current = int(m.group(1))
+    m = re.search(r"/core/section/(\d+)/", path)
+    if m:
+        current = Section.objects.filter(pk=m.group(1)).values_list("page_id", flat=True).first()
+    if "/core/section/add/" in path:
+        page = request.GET.get("page", "")
+        current = int(page) if page.isdigit() else None
+    pages = list(Page.objects.order_by("menu_order", "id"))
+    for p in pages:
+        p.nav_open = p.pk == current
+        p.nav_sections = list(p.sections.order_by("order", "id")) if p.nav_open else []
+    return pages

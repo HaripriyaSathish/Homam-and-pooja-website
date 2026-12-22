@@ -11,10 +11,10 @@
         {% if section.extra_text and site.address %}<p class="loc-talk-addr"><span class="ms">home_pin</span><span><b>{{ section.extra_text }}</b>{{ site.address }}</span></p>{% endif %}
       </div>
       <div class="loc-talk-actions">
-        {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="loc-talk-btn" data-anim="fade-right"><span class="ms ring">call</span><span><small>Call us</small>{{ site.phone_primary }}</span></a>{% endif %}
-        {% if site.phone_secondary %}<a href="tel:{{ site.phone_secondary|cut:' ' }}" class="loc-talk-btn" data-anim="fade-right"><span class="ms ring">call</span><span><small>Call us</small>{{ site.phone_secondary }}</span></a>{% endif %}
-        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="loc-talk-btn wa" data-anim="fade-right"><span class="ms ring">chat</span><span><small>WhatsApp</small>Message our team</span></a>{% endif %}
-        {% if site.email %}<a href="mailto:{{ site.email }}" class="loc-talk-btn" data-anim="fade-right"><span class="ms ring">mail</span><span><small>Email</small>{{ site.email }}</span></a>{% endif %}
+        {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="loc-talk-btn" data-anim="fade-right"><span class="ms ring">call</span><span><small>{% txt "section" "Call us" %}</small>{{ site.phone_primary }}</span></a>{% endif %}
+        {% if site.phone_secondary %}<a href="tel:{{ site.phone_secondary|cut:' ' }}" class="loc-talk-btn" data-anim="fade-right"><span class="ms ring">call</span><span><small>{% txt "section" "Call us" %}</small>{{ site.phone_secondary }}</span></a>{% endif %}
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="loc-talk-btn wa" data-anim="fade-right"><span class="ms ring">chat</span><span><small>{% txt "section" "WhatsApp" %}</small>{% txt "section" "Message our team" %}</span></a>{% endif %}
+        {% if site.email %}<a href="mailto:{{ site.email }}" class="loc-talk-btn" data-anim="fade-right"><span class="ms ring">mail</span><span><small>{% txt "section" "Email" %}</small>{{ site.email }}</span></a>{% endif %}
       </div>
     </div>
   </div>

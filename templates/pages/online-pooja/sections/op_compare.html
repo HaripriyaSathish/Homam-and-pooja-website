@@ -4,7 +4,7 @@
   <div class="container">
     {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
     <div class="opc-table" data-anim="fade-up">
-      <div class="opc-head"><span></span><b class="opc-on"><span class="ms">play_circle</span>Online pooja</b><b><span class="ms">temple_hindu</span>In person</b></div>
+      <div class="opc-head"><span></span><b class="opc-on"><span class="ms">play_circle</span>{% txt "section" "Online pooja" %}</b><b><span class="ms">temple_hindu</span>{% txt "section" "In person" %}</b></div>
       {% for item in section.active_items %}{% with parts=item.description.splitlines %}
       <div class="opc-row" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 90 %}">
         <span class="opc-label">{{ item.title }}</span>

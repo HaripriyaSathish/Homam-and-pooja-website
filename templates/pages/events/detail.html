@@ -15,7 +15,7 @@
         </div>
         {% for p in event.description.splitlines %}{% if p %}<p>{{ p }}</p>{% endif %}{% endfor %}
         <a href="{{ event.book_url }}" class="btn btn-red">{{ event.button_text }} <span class="ms">arrow_forward</span></a>
-        <a href="{% url 'core:events' %}" class="btn btn-outline">All Events</a>
+        <a href="{% url 'core:events' %}" class="btn btn-outline">{% txt "events" "All Events" %}</a>
       </div>
     </div>
   </section>

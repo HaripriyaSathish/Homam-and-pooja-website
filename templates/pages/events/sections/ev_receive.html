@@ -6,11 +6,11 @@
     <div class="evr-stage">
       <div class="evr-seal" data-anim="zoom-in" aria-hidden="true">
         <span class="evr-ring"></span><span class="evr-ring r2"></span>
-        <span class="evr-core"><span class="ms">verified</span><b>Offered</b><small>in your name</small></span>
+        <span class="evr-core"><span class="ms">verified</span><b>{% txt "section" "Offered" %}</b><small>{% txt "section" "in your name" %}</small></span>
       </div>
       {% for item in section.active_items %}
       <article class="evr-card c{{ forloop.counter }}" data-anim="{% cycle 'fade-right' 'fade-left' %}" data-delay="{% widthratio forloop.counter0 1 120 %}">
-        <span class="evr-ic"><span class="ms">{{ item.icon|default:'check_circle' }}</span></span>
+        <span class="evr-ic"><span class="ms">{% if item.icon %}{{ item.icon }}{% else %}check_circle{% endif %}</span></span>
         <h3>{{ item.title }}</h3>
         <p>{{ item.description }}</p>
       </article>

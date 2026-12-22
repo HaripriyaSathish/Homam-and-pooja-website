@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from core.views import get_page
 
-from .content import ONLINE_STEPS
+from .content import online_steps
 from .models import offers_for
 from .models import Service, ServiceCategory
 
@@ -103,7 +103,7 @@ def service_detail(request, slug):
     return render(request, "pages/services/detail.html", {
         "page": get_page("services", "Services"), "service": service, "related": related,
         "deity": deity, "deity_mantra": _deity_mantra(deity),
-        "online_steps": ONLINE_STEPS, "offers": offers_for(service),
+        "online_steps": online_steps(request), "offers": offers_for(service),
         "posts": service.blog_posts.filter(is_published=True, published_on__lte=timezone.localdate())[:3],
     })
 
@@ -125,13 +125,13 @@ def online_pooja(request):
     """Online Pooja page (Figma): services that can be done online, with search, category & sort on one bar."""
     from bookings.cart import clear_location
     from core.models import SiteSettings
-    from core.overseas import ONLINE_STEPS, SANKALPAM_DETAILS
+    from core.overseas import online_steps as ovs_steps, sankalpam_details
     from core.views import get_page
     clear_location(request)   # online pooja is not tied to a city
     page = get_page("online-pooja", "Online Pooja")
     return service_listing(request, Service.objects.filter(is_active=True, mode__in=["online", "both"]), page=page, default_sort=("online_order", "order", "name"),
                            extra={"template": "pages/services/online.html", "sections": page.active_sections,
-                                  "online_steps": ONLINE_STEPS, "sankalpam_details": SANKALPAM_DETAILS,
+                                  "online_steps": ovs_steps(request), "sankalpam_details": sankalpam_details(request),
                                   "ships_prasadam": SiteSettings.load().prasadam_shipping,
                                   "tz_cities": _tz_cities(), "abroad_countries": _abroad_countries()})
 

@@ -12,6 +12,9 @@ MIN_PRICE = Decimal("11000")
 min_price_rule = MinValueValidator(MIN_PRICE, "Prices start at ₹11,000 – please enter ₹11,000 or more.")
 
 
+from core.wording import W  # noqa: E402
+
+
 class ServiceCategory(models.Model):
     name = models.CharField("Category name", max_length=100)
     slug = models.SlugField("Web address name", max_length=120, unique=True, blank=True)
@@ -264,8 +267,8 @@ class Service(models.Model):
         if not counts:
             return ""
         if len(counts) == 1:
-            return f"{counts[0]} Pandit{'s' if counts[0] > 1 else ''}"
-        return f"{counts[0]} to {counts[-1]} Pandits – you choose"
+            return W("service-page", "{count} Pandits", count=counts[0]) if counts[0] > 1 else W("service-page", "1 Pandit")
+        return W("service-page", "{low} to {high} Pandits – you choose", low=counts[0], high=counts[-1])
 
     @property
     def display_duration(self):
@@ -335,11 +338,11 @@ class Service(models.Model):
             if pk.description:
                 best = pk.description
             elif i == 0:
-                best = f"A complete {self.kind}"
+                best = W("service-page", "A complete {kind}", kind=self.kind)
             elif i == len(pkgs) - 1 and len(pkgs) > 2:
-                best = "Important occasions"
+                best = W("service-page", "Important occasions")
             else:
-                best = "Shared chanting and offerings"
+                best = W("service-page", "Shared chanting and offerings")
             rows.append((pk, best))
         return rows
 

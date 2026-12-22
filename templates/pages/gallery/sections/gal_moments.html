@@ -11,7 +11,7 @@
       {% for item in section.active_items %}{% if item.value %}
       <div class="diamond-wrap" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 140 %}"><div class="diamond">
         <div class="diamond-in">
-          <span class="ms">{{ item.icon|default:'spa' }}</span>
+          <span class="ms">{% if item.icon %}{{ item.icon }}{% else %}spa{% endif %}</span>
           <strong class="counter" data-target="{{ item.value }}">{{ item.value }}</strong>
           <small>{{ item.title }}</small>
         </div>

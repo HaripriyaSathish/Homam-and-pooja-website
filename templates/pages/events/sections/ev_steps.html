@@ -9,8 +9,8 @@
       <li class="evs-step {% cycle 'l' 'r' %}" data-anim="{% cycle 'fade-right' 'fade-left' %}" data-delay="{% widthratio forloop.counter0 1 90 %}">
         <span class="evs-lamp" aria-hidden="true">{% cycle "1" "2" "3" "4" as tn silent %}{% include "includes/clay_diya.html" with tone=tn lit=True %}<b>{{ forloop.counter }}</b></span>
         <div class="evs-card">
-          <span class="evs-ic ms">{{ item.icon|default:'spa' }}</span>
-          <div><small>Step {{ forloop.counter }}</small><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
+          <span class="evs-ic ms">{% if item.icon %}{{ item.icon }}{% else %}spa{% endif %}</span>
+          <div><small>{% txt "section" "Step {forloop_counter}" forloop_counter=forloop.counter %}</small><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
         </div>
       </li>
       {% endfor %}

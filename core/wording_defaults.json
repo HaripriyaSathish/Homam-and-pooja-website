@@ -1,0 +1,5642 @@
+[
+{
+"page": "about",
+"key": "Breadcrumb",
+"default": "Breadcrumb",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "about",
+"key": "Home",
+"default": "Home",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "about",
+"key": "“",
+"default": "“",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "about",
+"key": "Chat on WhatsApp",
+"default": "Chat on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "astrology-solutions",
+"key": "Our Services",
+"default": "Our Services",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "blog",
+"key": "All",
+"default": "All",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "blog",
+"key": "Search articles",
+"default": "Search articles",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "blog",
+"key": "All articles",
+"default": "All articles",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "blog",
+"key": "{post_reading_minutes} min read",
+"default": "{post_reading_minutes} min read",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "blog",
+"key": "Would you like this ritual performed for your family?",
+"default": "Would you like this ritual performed for your family?",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "blog",
+"key": "Our Shastrigal perform it in Chennai, and you can join live on Zoom or Google Meet from anywhere.",
+"default": "Our Shastrigal perform it in Chennai, and you can join live on Zoom or Google Meet from anywhere.",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "blog",
+"key": "Ask on WhatsApp",
+"default": "Ask on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "blog",
+"key": "Book a Related Service",
+"default": "Book a Related Service",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "blog",
+"key": "From {s_min_price}",
+"default": "From {s_min_price}",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "blog",
+"key": "More Articles",
+"default": "More Articles",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "blog",
+"key": "Blog",
+"default": "Blog",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "blog",
+"key": "Contact for pricing",
+"default": "Contact for pricing",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "blog",
+"key": "Blog – Homam, Pooja & Festival Guides",
+"default": "Blog – Homam, Pooja & Festival Guides",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "blog",
+"key": "Articles on Homams, Poojas, mantras and Hindu festivals from Shastrigal – what each ritual means, when it is performed and how to take part online.",
+"default": "Articles on Homams, Poojas, mantras and Hindu festivals from Shastrigal – what each ritual means, when it is performed and how to take part online.",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "blog",
+"key": "No articles found",
+"default": "No articles found",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "blog",
+"key": "for “{q}”",
+"default": "for “{q}”",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "cart",
+"key": "Home",
+"default": "Home",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "cart",
+"key": "Cart",
+"default": "Cart",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "cart",
+"key": "Cart Items",
+"default": "Cart Items",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "cart",
+"key": "{l_package_name}",
+"default": "{l_package_name} ",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "cart",
+"key": "Remove",
+"default": "Remove",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "cart",
+"key": "Update Cart",
+"default": "Update Cart",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "cart",
+"key": "Continue Shopping",
+"default": "Continue Shopping",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "cart",
+"key": "Order Summary",
+"default": "Order Summary",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "cart",
+"key": "Subtotal ({count} Service{count_2})",
+"default": "Subtotal ({count} Service{count_2})",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "cart",
+"key": "Additional Charges",
+"default": "Additional Charges",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "cart",
+"key": "Total Amount",
+"default": "Total Amount",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "cart",
+"key": "Prices shown in",
+"default": "Prices shown in",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "cart",
+"key": "are approximate. Payment is charged in Indian Rupees:",
+"default": "are approximate. Payment is charged in Indian Rupees:",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "cart",
+"key": "Proceed to Checkout",
+"default": "Proceed to Checkout",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "cart",
+"key": "Checkout | {site_site_name}",
+"default": "Checkout | {site_site_name}",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "cart",
+"key": "Checkout",
+"default": "Checkout",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "cart",
+"key": "Details",
+"default": "Details",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "cart",
+"key": "Payment",
+"default": "Payment",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "cart",
+"key": "Devotee Details",
+"default": "Devotee Details",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "cart",
+"key": "Qty {l_quantity}",
+"default": "Qty {l_quantity}",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "cart",
+"key": "Subtotal",
+"default": "Subtotal",
+"is_list": false,
+"help": "",
+"order": 21
+},
+{
+"page": "cart",
+"key": "Continue to Payment",
+"default": "Continue to Payment",
+"is_list": false,
+"help": "",
+"order": 22
+},
+{
+"page": "cart",
+"key": "Payments are processed securely by Cashfree Payments (UPI, cards, net banking, wallets).",
+"default": "Payments are processed securely by Cashfree Payments (UPI, cards, net banking, wallets).",
+"is_list": false,
+"help": "",
+"order": 23
+},
+{
+"page": "cart",
+"key": "Your cart is empty",
+"default": "Your cart is empty",
+"is_list": false,
+"help": "",
+"order": 24
+},
+{
+"page": "cart",
+"key": "Explore our sacred Homam and Pooja services.",
+"default": "Explore our sacred Homam and Pooja services.",
+"is_list": false,
+"help": "",
+"order": 25
+},
+{
+"page": "cart",
+"key": "Explore Services",
+"default": "Explore Services",
+"is_list": false,
+"help": "",
+"order": 26
+},
+{
+"page": "cart",
+"key": "{service} added to your cart.",
+"default": "{service} added to your cart.",
+"is_list": false,
+"help": "",
+"order": 27
+},
+{
+"page": "cart",
+"key": "Full name",
+"default": "Full name",
+"is_list": false,
+"help": "",
+"order": 28
+},
+{
+"page": "cart",
+"key": "you@example.com",
+"default": "you@example.com",
+"is_list": false,
+"help": "",
+"order": 29
+},
+{
+"page": "cart",
+"key": "Mobile number",
+"default": "Mobile number",
+"is_list": false,
+"help": "",
+"order": 30
+},
+{
+"page": "cart",
+"key": "Country",
+"default": "Country",
+"is_list": false,
+"help": "",
+"order": 31
+},
+{
+"page": "cart",
+"key": "City",
+"default": "City",
+"is_list": false,
+"help": "",
+"order": 32
+},
+{
+"page": "cart",
+"key": "Address (needed for offline / in-person)",
+"default": "Address (needed for offline / in-person)",
+"is_list": false,
+"help": "",
+"order": 33
+},
+{
+"page": "cart",
+"key": "Gotram (optional)",
+"default": "Gotram (optional)",
+"is_list": false,
+"help": "",
+"order": 34
+},
+{
+"page": "cart",
+"key": "Nakshatram (optional)",
+"default": "Nakshatram (optional)",
+"is_list": false,
+"help": "",
+"order": 35
+},
+{
+"page": "cart",
+"key": "Rasi (optional)",
+"default": "Rasi (optional)",
+"is_list": false,
+"help": "",
+"order": 36
+},
+{
+"page": "cart",
+"key": "Names to include in sankalpam",
+"default": "Names to include in sankalpam",
+"is_list": false,
+"help": "",
+"order": 37
+},
+{
+"page": "cart",
+"key": "Any special instructions",
+"default": "Any special instructions",
+"is_list": false,
+"help": "",
+"order": 38
+},
+{
+"page": "cart",
+"key": "I confirm the details above are correct",
+"default": "I confirm the details above are correct",
+"is_list": false,
+"help": "",
+"order": 39
+},
+{
+"page": "cart",
+"key": "Booking for",
+"default": "Booking for",
+"is_list": false,
+"help": "",
+"order": 40
+},
+{
+"page": "cart",
+"key": "Please enter a valid",
+"default": "Please enter a valid ",
+"is_list": false,
+"help": "",
+"order": 41
+},
+{
+"page": "cart",
+"key": "(letters only).",
+"default": " (letters only).",
+"is_list": false,
+"help": "",
+"order": 42
+},
+{
+"page": "cart",
+"key": "can have letters only.",
+"default": " can have letters only.",
+"is_list": false,
+"help": "",
+"order": 43
+},
+{
+"page": "cart",
+"key": "Please enter your name.",
+"default": "Please enter your name.",
+"is_list": false,
+"help": "",
+"order": 44
+},
+{
+"page": "cart",
+"key": "Name can have letters, spaces, dots and hyphens only – no numbers or symbols.",
+"default": "Name can have letters, spaces, dots and hyphens only – no numbers or symbols.",
+"is_list": false,
+"help": "",
+"order": 45
+},
+{
+"page": "cart",
+"key": "Please enter your full name (2 to 80 letters).",
+"default": "Please enter your full name (2 to 80 letters).",
+"is_list": false,
+"help": "",
+"order": 46
+},
+{
+"page": "cart",
+"key": "Please enter your email address.",
+"default": "Please enter your email address.",
+"is_list": false,
+"help": "",
+"order": 47
+},
+{
+"page": "cart",
+"key": "Please enter a valid email address, e.g. name@gmail.com.",
+"default": "Please enter a valid email address, e.g. name@gmail.com.",
+"is_list": false,
+"help": "",
+"order": 48
+},
+{
+"page": "cart",
+"key": "Did you mean",
+"default": "Did you mean ",
+"is_list": false,
+"help": "",
+"order": 49
+},
+{
+"page": "cart",
+"key": "? Please check the email address.",
+"default": "? Please check the email address.",
+"is_list": false,
+"help": "",
+"order": 50
+},
+{
+"page": "cart",
+"key": "Please enter your own email address – your booking confirmation is sent there.",
+"default": "Please enter your own email address – your booking confirmation is sent there.",
+"is_list": false,
+"help": "",
+"order": 51
+},
+{
+"page": "cart",
+"key": "Please enter your mobile number.",
+"default": "Please enter your mobile number.",
+"is_list": false,
+"help": "",
+"order": 52
+},
+{
+"page": "cart",
+"key": "Phone number can have digits only.",
+"default": "Phone number can have digits only.",
+"is_list": false,
+"help": "",
+"order": 53
+},
+{
+"page": "cart",
+"key": "Please enter a real mobile number.",
+"default": "Please enter a real mobile number.",
+"is_list": false,
+"help": "",
+"order": 54
+},
+{
+"page": "cart",
+"key": "Please enter a valid phone number.",
+"default": "Please enter a valid phone number.",
+"is_list": false,
+"help": "",
+"order": 55
+},
+{
+"page": "cart",
+"key": "These",
+"default": "These",
+"is_list": false,
+"help": "",
+"order": 56
+},
+{
+"page": "cart",
+"key": "mobile numbers have",
+"default": " mobile numbers have ",
+"is_list": false,
+"help": "",
+"order": 57
+},
+{
+"page": "cart",
+"key": "digits – you entered",
+"default": " digits – you entered ",
+"is_list": false,
+"help": "",
+"order": 58
+},
+{
+"page": "cart",
+"key": "Indian mobile numbers start with 6, 7, 8 or 9. Please check the number.",
+"default": "Indian mobile numbers start with 6, 7, 8 or 9. Please check the number.",
+"is_list": false,
+"help": "",
+"order": 59
+},
+{
+"page": "cart",
+"key": "Please enter your country.",
+"default": "Please enter your country.",
+"is_list": false,
+"help": "",
+"order": 60
+},
+{
+"page": "cart",
+"key": "City is required for offline (in-person) service.",
+"default": "City is required for offline (in-person) service.",
+"is_list": false,
+"help": "",
+"order": 61
+},
+{
+"page": "cart",
+"key": "Address is required for offline (in-person) service.",
+"default": "Address is required for offline (in-person) service.",
+"is_list": false,
+"help": "",
+"order": 62
+},
+{
+"page": "cart",
+"key": "Please enter the full address – door number, street and area.",
+"default": "Please enter the full address – door number, street and area.",
+"is_list": false,
+"help": "",
+"order": 63
+},
+{
+"page": "cart",
+"key": "Please remove the web link from the address.",
+"default": "Please remove the web link from the address.",
+"is_list": false,
+"help": "",
+"order": 64
+},
+{
+"page": "cart",
+"key": "Please choose a valid date.",
+"default": "Please choose a valid date.",
+"is_list": false,
+"help": "",
+"order": 65
+},
+{
+"page": "cart",
+"key": "Please choose today or a future date.",
+"default": "Please choose today or a future date.",
+"is_list": false,
+"help": "",
+"order": 66
+},
+{
+"page": "cart",
+"key": "Please choose a date within the next 12 months.",
+"default": "Please choose a date within the next 12 months.",
+"is_list": false,
+"help": "",
+"order": 67
+},
+{
+"page": "cart",
+"key": "Names can have letters only – separate them with commas or new lines.",
+"default": "Names can have letters only – separate them with commas or new lines.",
+"is_list": false,
+"help": "",
+"order": 68
+},
+{
+"page": "cart",
+"key": "Please remove web links from the instructions.",
+"default": "Please remove web links from the instructions.",
+"is_list": false,
+"help": "",
+"order": 69
+},
+{
+"page": "cart",
+"key": "Please tick this box to confirm your details.",
+"default": "Please tick this box to confirm your details.",
+"is_list": false,
+"help": "",
+"order": 70
+},
+{
+"page": "cart",
+"key": "Country code",
+"default": "Country code",
+"is_list": false,
+"help": "",
+"order": 71
+},
+{
+"page": "cart",
+"key": "Gotram",
+"default": "Gotram",
+"is_list": false,
+"help": "",
+"order": 72
+},
+{
+"page": "cart",
+"key": "Nakshatram",
+"default": "Nakshatram",
+"is_list": false,
+"help": "",
+"order": 73
+},
+{
+"page": "cart",
+"key": "Rasi",
+"default": "Rasi",
+"is_list": false,
+"help": "",
+"order": 74
+},
+{
+"page": "cart",
+"key": "Did you mean {email}? Please check the email address.",
+"default": "Did you mean {email}? Please check the email address.",
+"is_list": false,
+"help": "",
+"order": 75
+},
+{
+"page": "cart",
+"key": "Please enter a valid phone number (digits only).",
+"default": "Please enter a valid phone number (digits only).",
+"is_list": false,
+"help": "",
+"order": 76
+},
+{
+"page": "cart",
+"key": "Please enter a valid {label} (letters only).",
+"default": "Please enter a valid {label} (letters only).",
+"is_list": false,
+"help": "",
+"order": 77
+},
+{
+"page": "cart",
+"key": "{label} can have letters only.",
+"default": "{label} can have letters only.",
+"is_list": false,
+"help": "",
+"order": 78
+},
+{
+"page": "cart",
+"key": "Your cart has an online-only service and an in-person-only service. Please book them separately.",
+"default": "Your cart has an online-only service and an in-person-only service. Please book them separately.",
+"is_list": false,
+"help": "",
+"order": 79
+},
+{
+"page": "cart",
+"key": "This service is available online only.",
+"default": "This service is available online only.",
+"is_list": false,
+"help": "",
+"order": 80
+},
+{
+"page": "cart",
+"key": "This service is available in person only.",
+"default": "This service is available in person only.",
+"is_list": false,
+"help": "",
+"order": 81
+},
+{
+"page": "cart",
+"key": "Cart updated.",
+"default": "Cart updated.",
+"is_list": false,
+"help": "",
+"order": 82
+},
+{
+"page": "cart",
+"key": "Item removed from cart.",
+"default": "Item removed from cart.",
+"is_list": false,
+"help": "",
+"order": 83
+},
+{
+"page": "cart",
+"key": "Please contact us for the cost of {service}.",
+"default": "Please contact us for the cost of {service}.",
+"is_list": false,
+"help": "",
+"order": 84
+},
+{
+"page": "cart",
+"key": "Your cart is empty. Please add a service first.",
+"default": "Your cart is empty. Please add a service first.",
+"is_list": false,
+"help": "",
+"order": 85
+},
+{
+"page": "cart",
+"key": "Online payment is not configured yet. Please contact us to complete your booking.",
+"default": "Online payment is not configured yet. Please contact us to complete your booking.",
+"is_list": false,
+"help": "",
+"order": 86
+},
+{
+"page": "cart",
+"key": "{service} added to cart",
+"default": "{service} added to cart",
+"is_list": false,
+"help": "",
+"order": 87
+},
+{
+"page": "cart",
+"key": "We could not reach the payment gateway. Please try again in a moment.",
+"default": "We could not reach the payment gateway. Please try again in a moment.",
+"is_list": false,
+"help": "",
+"order": 88
+},
+{
+"page": "cart",
+"key": "Payment not completed | {site_site_name}",
+"default": "Payment not completed | {site_site_name}",
+"is_list": false,
+"help": "",
+"order": 89
+},
+{
+"page": "cart",
+"key": "Payment Not Completed",
+"default": "Payment Not Completed",
+"is_list": false,
+"help": "",
+"order": 90
+},
+{
+"page": "cart",
+"key": "Your booking",
+"default": "Your booking",
+"is_list": false,
+"help": "",
+"order": 91
+},
+{
+"page": "cart",
+"key": "is saved, but the payment did not go through. No money was taken, or any deducted amount will be auto-refunded by your bank.",
+"default": "is saved, but the payment did not go through. No money was taken, or any deducted amount will be auto-refunded by your bank.",
+"is_list": false,
+"help": "",
+"order": 92
+},
+{
+"page": "cart",
+"key": "Try Payment Again",
+"default": "Try Payment Again",
+"is_list": false,
+"help": "",
+"order": 93
+},
+{
+"page": "cart",
+"key": "Contact Us",
+"default": "Contact Us",
+"is_list": false,
+"help": "",
+"order": 94
+},
+{
+"page": "cart",
+"key": "Your Cart",
+"default": "Your Cart",
+"is_list": false,
+"help": "",
+"order": 95
+},
+{
+"page": "cart",
+"key": "Payment | {site_site_name}",
+"default": "Payment | {site_site_name}",
+"is_list": false,
+"help": "",
+"order": 96
+},
+{
+"page": "cart",
+"key": "Complete Your Payment",
+"default": "Complete Your Payment",
+"is_list": false,
+"help": "",
+"order": 97
+},
+{
+"page": "cart",
+"key": "Cashfree TEST mode (sandbox) – no real money is charged",
+"default": "Cashfree TEST mode (sandbox) – no real money is charged",
+"is_list": false,
+"help": "",
+"order": 98
+},
+{
+"page": "cart",
+"key": "Booking #{booking_booking_id}",
+"default": "Booking #{booking_booking_id}",
+"is_list": false,
+"help": "",
+"order": 99
+},
+{
+"page": "cart",
+"key": "Pay {booking_total} Securely",
+"default": "Pay {booking_total} Securely",
+"is_list": false,
+"help": "",
+"order": 100
+},
+{
+"page": "cart",
+"key": "UPI · Cards · Net Banking · Wallets",
+"default": "UPI · Cards · Net Banking · Wallets",
+"is_list": false,
+"help": "",
+"order": 101
+},
+{
+"page": "cart",
+"key": "Edit details",
+"default": "Edit details",
+"is_list": false,
+"help": "",
+"order": 102
+},
+{
+"page": "cart",
+"key": "How to pay in TEST mode",
+"default": "How to pay in TEST mode",
+"is_list": false,
+"help": "",
+"order": 103
+},
+{
+"page": "cart",
+"key": "Net Banking (easiest):",
+"default": "Net Banking (easiest):",
+"is_list": false,
+"help": "",
+"order": 104
+},
+{
+"page": "cart",
+"key": "choose",
+"default": "choose",
+"is_list": false,
+"help": "",
+"order": 105
+},
+{
+"page": "cart",
+"key": "TEST Bank",
+"default": "TEST Bank",
+"is_list": false,
+"help": "",
+"order": 106
+},
+{
+"page": "cart",
+"key": "→ Proceed to Pay. On the Cashfree Simulator page enter OTP",
+"default": "→ Proceed to Pay. On the Cashfree Simulator page enter OTP",
+"is_list": false,
+"help": "",
+"order": 107
+},
+{
+"page": "cart",
+"key": ", pick",
+"default": ", pick",
+"is_list": false,
+"help": "",
+"order": 108
+},
+{
+"page": "cart",
+"key": "SUCCESS",
+"default": "SUCCESS",
+"is_list": false,
+"help": "",
+"order": 109
+},
+{
+"page": "cart",
+"key": "(or",
+"default": "(or",
+"is_list": false,
+"help": "",
+"order": 110
+},
+{
+"page": "cart",
+"key": "FAILED",
+"default": "FAILED",
+"is_list": false,
+"help": "",
+"order": 111
+},
+{
+"page": "cart",
+"key": "to test a failed payment) and press Submit.",
+"default": "to test a failed payment) and press Submit.",
+"is_list": false,
+"help": "",
+"order": 112
+},
+{
+"page": "cart",
+"key": "Opening secure payment page…",
+"default": "Opening secure payment page…",
+"is_list": false,
+"help": "",
+"order": 113
+},
+{
+"page": "cart",
+"key": "Booking Confirmed | {site_site_name}",
+"default": "Booking Confirmed | {site_site_name}",
+"is_list": false,
+"help": "",
+"order": 114
+},
+{
+"page": "cart",
+"key": "Booking Confirmed!",
+"default": "Booking Confirmed!",
+"is_list": false,
+"help": "",
+"order": 115
+},
+{
+"page": "cart",
+"key": "Thank you, {booking_full_name}. Your payment was successful.",
+"default": "Thank you, {booking_full_name}. Your payment was successful.",
+"is_list": false,
+"help": "",
+"order": 116
+},
+{
+"page": "cart",
+"key": "Booking No.",
+"default": "Booking No.",
+"is_list": false,
+"help": "",
+"order": 117
+},
+{
+"page": "cart",
+"key": "Invoice No.",
+"default": "Invoice No.",
+"is_list": false,
+"help": "",
+"order": 118
+},
+{
+"page": "cart",
+"key": "Payment ID",
+"default": "Payment ID",
+"is_list": false,
+"help": "",
+"order": 119
+},
+{
+"page": "cart",
+"key": "Amount Paid",
+"default": "Amount Paid",
+"is_list": false,
+"help": "",
+"order": 120
+},
+{
+"page": "cart",
+"key": "Preferred Date",
+"default": "Preferred Date",
+"is_list": false,
+"help": "",
+"order": 121
+},
+{
+"page": "cart",
+"key": "A confirmation email with your invoice has been sent to {booking_email}. Our team will contact you with the schedule.",
+"default": "A confirmation email with your invoice has been sent to {booking_email}. Our team will contact you with the schedule.",
+"is_list": false,
+"help": "",
+"order": 122
+},
+{
+"page": "cart",
+"key": "Download Invoice",
+"default": "Download Invoice",
+"is_list": false,
+"help": "",
+"order": 123
+},
+{
+"page": "cart",
+"key": "Back to Home",
+"default": "Back to Home",
+"is_list": false,
+"help": "",
+"order": 124
+},
+{
+"page": "cart",
+"key": "country",
+"default": "country",
+"is_list": false,
+"help": "",
+"order": 125
+},
+{
+"page": "cart",
+"key": "city",
+"default": "city",
+"is_list": false,
+"help": "",
+"order": 126
+},
+{
+"page": "city-page",
+"key": "Our Shastrigal perform Homams and Poojas in person across {city}, at your home, office or a temple – and every online service is available too.",
+"default": "Our Shastrigal perform Homams and Poojas in person across {city}, at your home, office or a temple – and every online service is available too.",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "city-page",
+"key": "Services in {city}",
+"default": "Services in {city}",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "city-page",
+"key": "Performed by our Shastrigal in Chennai and joined live on Zoom or Google Meet. {city} is {time_difference} – a 7:00 AM Homam in Chennai is {local_start} for you.",
+"default": "Performed by our Shastrigal in Chennai and joined live on Zoom or Google Meet. {city} is {time_difference} – a 7:00 AM Homam in Chennai is {local_start} for you.",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "city-page",
+"key": "Online Homam & Pooja in {city}",
+"default": "Online Homam & Pooja in {city}",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "city-page",
+"key": "Homam & Pooja Services in {city}",
+"default": "Homam & Pooja Services in {city}",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "city-page",
+"key": "Performed by our Shastrigal in Chennai and joined live from {city} on Zoom or Google Meet.",
+"default": "Performed by our Shastrigal in Chennai and joined live from {city} on Zoom or Google Meet.",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "contact",
+"key": "Our Address",
+"default": "Our Address",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "contact",
+"key": "Phone",
+"default": "Phone",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "contact",
+"key": "Call Shastrigal on {site_phone_primary}",
+"default": "Call Shastrigal on {site_phone_primary}",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "contact",
+"key": "Call Shastrigal on {site_phone_secondary}",
+"default": "Call Shastrigal on {site_phone_secondary}",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "contact",
+"key": "Email",
+"default": "Email",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "contact",
+"key": "Email Shastrigal",
+"default": "Email Shastrigal",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "contact",
+"key": "Name",
+"default": "Name",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "contact",
+"key": "Email Address",
+"default": "Email Address",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "contact",
+"key": "Pooja Name (e.g. Ganapathi Homam, Chandi Homam)",
+"default": "Pooja Name (e.g. Ganapathi Homam, Chandi Homam)",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "contact",
+"key": "Tell us which Homam or Pooja you need, and your country.",
+"default": "Tell us which Homam or Pooja you need, and your country.",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "contact",
+"key": "Enter a valid email address, e.g. name@example.com.",
+"default": "Enter a valid email address, e.g. name@example.com.",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "contact",
+"key": "Choose a valid date.",
+"default": "Choose a valid date.",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "contact",
+"key": "Name can contain only letters (A–Z) and spaces.",
+"default": "Name can contain only letters (A–Z) and spaces.",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "contact",
+"key": "Name must be at least 2 letters.",
+"default": "Name must be at least 2 letters.",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "contact",
+"key": "Phone number can contain only digits (0–9).",
+"default": "Phone number can contain only digits (0–9).",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "contact",
+"key": "Phone number must be 10 to 15 digits.",
+"default": "Phone number must be 10 to 15 digits.",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "contact",
+"key": "Enter a pooja name using letters (at least 3).",
+"default": "Enter a pooja name using letters (at least 3).",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "contact",
+"key": "Preferred date cannot be in the past.",
+"default": "Preferred date cannot be in the past.",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "contact",
+"key": "Message must be at least 10 characters.",
+"default": "Message must be at least 10 characters.",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "contact",
+"key": "Please fill in your name, phone number and email address, then try again.",
+"default": "Please fill in your name, phone number and email address, then try again.",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "contact",
+"key": "Thank you for contacting Shastrigal. Our team will reach out soon about your Homam or Pooja enquiry.",
+"default": "Thank you for contacting Shastrigal. Our team will reach out soon about your Homam or Pooja enquiry.",
+"is_list": false,
+"help": "",
+"order": 21
+},
+{
+"page": "contact",
+"key": "Submit Enquiry",
+"default": "Submit Enquiry",
+"is_list": false,
+"help": "",
+"order": 22
+},
+{
+"page": "contact",
+"key": "Visit Our Location",
+"default": "Visit Our Location",
+"is_list": false,
+"help": "",
+"order": 23
+},
+{
+"page": "contact",
+"key": "Get Directions",
+"default": "Get Directions",
+"is_list": false,
+"help": "",
+"order": 24
+},
+{
+"page": "contact",
+"key": "Map",
+"default": "Map",
+"is_list": false,
+"help": "",
+"order": 25
+},
+{
+"page": "contact",
+"key": "Add the Google Map link in Website Settings",
+"default": "Add the Google Map link in Website Settings",
+"is_list": false,
+"help": "",
+"order": 26
+},
+{
+"page": "contact",
+"key": "Chat on WhatsApp",
+"default": "Chat on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 27
+},
+{
+"page": "country-page",
+"key": "Now in {main_city_name}",
+"default": "Now in {main_city_name}",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "country-page",
+"key": "In Chennai",
+"default": "In Chennai",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "country-page",
+"key": "Live on Zoom / Google Meet",
+"default": "Live on Zoom / Google Meet",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "country-page",
+"key": "All locations",
+"default": "All locations",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "country-page",
+"key": "{cities} we serve in {country_name}",
+"default": "{cities} we serve in {country_name}",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "country-page",
+"key": "services you can book online",
+"default": "services you can book online",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "country-page",
+"key": "behind",
+"default": "behind",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "country-page",
+"key": "India",
+"default": "India",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "country-page",
+"key": "At a Glance",
+"default": "At a Glance",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "country-page",
+"key": "Performed by",
+"default": "Performed by",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "country-page",
+"key": "Our Shastrigal in Chennai, India",
+"default": "Our Shastrigal in Chennai, India",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "country-page",
+"key": "How you take part",
+"default": "How you take part",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "country-page",
+"key": "Live on Zoom or Google Meet",
+"default": "Live on Zoom or Google Meet",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "country-page",
+"key": "Sankalpam",
+"default": "Sankalpam",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "country-page",
+"key": "In your family's names, gotram and nakshatram",
+"default": "In your family's names, gotram and nakshatram",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "country-page",
+"key": "Payment",
+"default": "Payment",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "country-page",
+"key": "Online, charged in Indian Rupees (₹)",
+"default": "Online, charged in Indian Rupees (₹)",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "country-page",
+"key": "– international cards accepted",
+"default": "– international cards accepted",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "country-page",
+"key": "Prasadam",
+"default": "Prasadam",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "country-page",
+"key": "Not couriered outside India – you receive the divine blessings",
+"default": "Not couriered outside India – you receive the divine blessings",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "country-page",
+"key": "Ask on WhatsApp",
+"default": "Ask on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 21
+},
+{
+"page": "country-page",
+"key": "Where you are",
+"default": "Where you are",
+"is_list": false,
+"help": "",
+"order": 22
+},
+{
+"page": "country-page",
+"key": "Time now",
+"default": "Time now",
+"is_list": false,
+"help": "",
+"order": 23
+},
+{
+"page": "country-page",
+"key": "Time difference",
+"default": "Time difference",
+"is_list": false,
+"help": "",
+"order": 24
+},
+{
+"page": "country-page",
+"key": "A 7:00 AM Homam in Chennai is",
+"default": "A 7:00 AM Homam in Chennai is",
+"is_list": false,
+"help": "",
+"order": 25
+},
+{
+"page": "country-page",
+"key": "The start time is fixed with you – we can begin earlier or later in the Chennai day so it suits your family.",
+"default": "The start time is fixed with you – we can begin earlier or later in the Chennai day so it suits your family.",
+"is_list": false,
+"help": "",
+"order": 26
+},
+{
+"page": "country-page",
+"key": "See All Online Services",
+"default": "See All Online Services",
+"is_list": false,
+"help": "",
+"order": 27
+},
+{
+"page": "country-page",
+"key": "now",
+"default": "now",
+"is_list": false,
+"help": "",
+"order": 28
+},
+{
+"page": "country-page",
+"key": "Other Countries",
+"default": "Other Countries",
+"is_list": false,
+"help": "",
+"order": 29
+},
+{
+"page": "country-page",
+"key": "Prasadam to {country_name}",
+"default": "Prasadam to {country_name}",
+"is_list": false,
+"help": "",
+"order": 30
+},
+{
+"page": "country-page",
+"key": "same as",
+"default": "same as",
+"is_list": false,
+"help": "",
+"order": 31
+},
+{
+"page": "country-page",
+"key": "Our Shastrigal – in person in Chennai, or online",
+"default": "Our Shastrigal – in person in Chennai, or online",
+"is_list": false,
+"help": "",
+"order": 32
+},
+{
+"page": "country-page",
+"key": "Couriered to {country_name}",
+"default": "Couriered to {country_name}",
+"is_list": false,
+"help": "",
+"order": 33
+},
+{
+"page": "country-page",
+"key": "in about {site_prasadam_days_india}",
+"default": "in about {site_prasadam_days_india}",
+"is_list": false,
+"help": "",
+"order": 34
+},
+{
+"page": "country-page",
+"key": "ahead of",
+"default": "ahead of",
+"is_list": false,
+"help": "",
+"order": 35
+},
+{
+"page": "country-page",
+"key": "What Time Will It Be for You?",
+"default": "What Time Will It Be for You?",
+"is_list": false,
+"help": "",
+"order": 36
+},
+{
+"page": "country-page",
+"key": "Today's time difference – summer time is already counted. The clocks are live.",
+"default": "Today's time difference – summer time is already counted. The clocks are live.",
+"is_list": false,
+"help": "",
+"order": 37
+},
+{
+"page": "country-page",
+"key": "Popular with Families in {country_name}",
+"default": "Popular with Families in {country_name}",
+"is_list": false,
+"help": "",
+"order": 38
+},
+{
+"page": "country-page",
+"key": "Book online – performed with your name, gotram and nakshatram",
+"default": "Book online – performed with your name, gotram and nakshatram",
+"is_list": false,
+"help": "",
+"order": 39
+},
+{
+"page": "country-page",
+"key": "Cities in {country_name}",
+"default": "Cities in {country_name}",
+"is_list": false,
+"help": "",
+"order": 40
+},
+{
+"page": "country-page",
+"key": "Questions from {country_name}",
+"default": "Questions from {country_name}",
+"is_list": false,
+"help": "",
+"order": 41
+},
+{
+"page": "country-page",
+"key": "Can I book a Homam or Pooja from {the}{country}?",
+"default": "Can I book a Homam or Pooja from {the}{country}?",
+"is_list": false,
+"help": "",
+"order": 42
+},
+{
+"page": "country-page",
+"key": "Yes. Our Shastrigal perform the ritual in Chennai, India, and you join live on Zoom or Google Meet from {the}{country}. The Sankalpam is recited in your family's names, gotram and nakshatram, exactly as if you were there.",
+"default": "Yes. Our Shastrigal perform the ritual in Chennai, India, and you join live on Zoom or Google Meet from {the}{country}. The Sankalpam is recited in your family's names, gotram and nakshatram, exactly as if you were there.",
+"is_list": false,
+"help": "",
+"order": 43
+},
+{
+"page": "country-page",
+"key": "What time will the Homam be in {the}{country}?",
+"default": "What time will the Homam be in {the}{country}?",
+"is_list": false,
+"help": "",
+"order": 44
+},
+{
+"page": "country-page",
+"key": "{city} is {time_difference}. A Homam starting at 7:00 AM in Chennai is {local_start} in {city}. We confirm the time in both IST and your local time, and can choose another start time that suits your family.",
+"default": "{city} is {time_difference}. A Homam starting at 7:00 AM in Chennai is {local_start} in {city}. We confirm the time in both IST and your local time, and can choose another start time that suits your family.",
+"is_list": false,
+"help": "",
+"order": 45
+},
+{
+"page": "country-page",
+"key": "or",
+"default": " or ",
+"is_list": false,
+"help": "",
+"order": 46
+},
+{
+"page": "country-page",
+"key": "How do I pay from {the}{country}?",
+"default": "How do I pay from {the}{country}?",
+"is_list": false,
+"help": "",
+"order": 47
+},
+{
+"page": "country-page",
+"key": "You can pay online with {payment_methods}.",
+"default": "You can pay online with {payment_methods}. ",
+"is_list": false,
+"help": "",
+"order": 48
+},
+{
+"page": "country-page",
+"key": "Can you send Prasadam to {the}{country}?",
+"default": "Can you send Prasadam to {the}{country}?",
+"is_list": false,
+"help": "",
+"order": 49
+},
+{
+"page": "country-page",
+"key": "What if someone in the family cannot join live?",
+"default": "What if someone in the family cannot join live?",
+"is_list": false,
+"help": "",
+"order": 50
+},
+{
+"page": "country-page",
+"key": "We can send a recording of the ritual after it ends, and the Sankalpam is still recited in their name.",
+"default": "We can send a recording of the ritual after it ends, and the Sankalpam is still recited in their name.",
+"is_list": false,
+"help": "",
+"order": 51
+},
+{
+"page": "country-page",
+"key": "Online Homam & Pooja for Families in {the}{country}",
+"default": "Online Homam & Pooja for Families in {the}{country}",
+"is_list": false,
+"help": "",
+"order": 52
+},
+{
+"page": "country-page",
+"key": "Yes. We courier {prasadam_items}.",
+"default": "Yes. We courier {prasadam_items}. ",
+"is_list": false,
+"help": "",
+"order": 53
+},
+{
+"page": "country-page",
+"key": "It usually takes {days}.",
+"default": "It usually takes {days}. ",
+"is_list": false,
+"help": "",
+"order": 54
+},
+{
+"page": "country-page",
+"key": "in about {site_prasadam_days_abroad}",
+"default": "in about {site_prasadam_days_abroad}",
+"is_list": false,
+"help": "",
+"order": 55
+},
+{
+"page": "country-page",
+"key": "dry prasadam",
+"default": "dry prasadam",
+"is_list": false,
+"help": "",
+"order": 56
+},
+{
+"page": "emails",
+"key": "🙏 Your booking is confirmed",
+"default": "🙏 Your booking is confirmed",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "emails",
+"key": "Namaste {booking_full_name},",
+"default": "Namaste {booking_full_name},",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "emails",
+"key": "Thank you for booking with {site_site_name}. We have received your payment and your sacred service is confirmed. Our team will contact you shortly with the schedule",
+"default": "Thank you for booking with {site_site_name}. We have received your payment and your sacred service is confirmed. Our team will contact you shortly with the schedule",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "emails",
+"key": "and the live video link",
+"default": "and the live video link",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "emails",
+"key": "Booking No.",
+"default": "Booking No.",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "emails",
+"key": "Payment ID",
+"default": "Payment ID",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "emails",
+"key": "Paid on",
+"default": "Paid on",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "emails",
+"key": "Mode",
+"default": "Mode",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "emails",
+"key": "Service",
+"default": "Service",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "emails",
+"key": "Qty",
+"default": "Qty",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "emails",
+"key": "Amount",
+"default": "Amount",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "emails",
+"key": "Total paid",
+"default": "Total paid",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "emails",
+"key": "If you have any questions, simply reply to this email",
+"default": "If you have any questions, simply reply to this email",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "emails",
+"key": "or call us on {site_phone_primary}",
+"default": "or call us on {site_phone_primary}",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "emails",
+"key": "May the divine blessings be with you and your family.",
+"default": "May the divine blessings be with you and your family.",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "emails",
+"key": "New paid booking – {booking_booking_id}",
+"default": "New paid booking – {booking_booking_id}",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "emails",
+"key": "Name",
+"default": "Name",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "emails",
+"key": "Phone",
+"default": "Phone",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "emails",
+"key": "Email",
+"default": "Email",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "emails",
+"key": "Location",
+"default": "Location",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "emails",
+"key": "Address",
+"default": "Address",
+"is_list": false,
+"help": "",
+"order": 21
+},
+{
+"page": "emails",
+"key": "Preferred date",
+"default": "Preferred date",
+"is_list": false,
+"help": "",
+"order": 22
+},
+{
+"page": "emails",
+"key": "Gotram / Star / Rasi",
+"default": "Gotram / Star / Rasi",
+"is_list": false,
+"help": "",
+"order": 23
+},
+{
+"page": "emails",
+"key": "Sankalpam names",
+"default": "Sankalpam names",
+"is_list": false,
+"help": "",
+"order": 24
+},
+{
+"page": "emails",
+"key": "Notes",
+"default": "Notes",
+"is_list": false,
+"help": "",
+"order": 25
+},
+{
+"page": "emails",
+"key": "Cashfree payment",
+"default": "Cashfree payment",
+"is_list": false,
+"help": "",
+"order": 26
+},
+{
+"page": "emails",
+"key": "Booking Confirmed – {booking_id} | {site_name}",
+"default": "Booking Confirmed – {booking_id} | {site_name}",
+"is_list": false,
+"help": "",
+"order": 27
+},
+{
+"page": "emails",
+"key": "New Website Enquiry – {name}",
+"default": "New Website Enquiry – {name}",
+"is_list": false,
+"help": "",
+"order": 28
+},
+{
+"page": "emails",
+"key": "New Paid Booking {booking_id} – ₹{total}",
+"default": "New Paid Booking {booking_id} – ₹{total}",
+"is_list": false,
+"help": "",
+"order": 29
+},
+{
+"page": "emails",
+"key": "Additional charges",
+"default": "Additional charges",
+"is_list": false,
+"help": "",
+"order": 30
+},
+{
+"page": "emails",
+"key": "Chosen on website",
+"default": "Chosen on website",
+"is_list": false,
+"help": "",
+"order": 31
+},
+{
+"page": "emails",
+"key": "Open in admin",
+"default": "Open in admin",
+"is_list": false,
+"help": "",
+"order": 32
+},
+{
+"page": "emails",
+"key": "Invoice No.",
+"default": "Invoice No.",
+"is_list": false,
+"help": "",
+"order": 33
+},
+{
+"page": "emails",
+"key": "Gotram / Nakshatram",
+"default": "Gotram / Nakshatram",
+"is_list": false,
+"help": "",
+"order": 34
+},
+{
+"page": "emails",
+"key": "📄 Your invoice",
+"default": "📄 Your invoice",
+"is_list": false,
+"help": "",
+"order": 35
+},
+{
+"page": "emails",
+"key": "is attached to this email as a PDF.",
+"default": "is attached to this email as a PDF.",
+"is_list": false,
+"help": "",
+"order": 36
+},
+{
+"page": "emails",
+"key": "New website enquiry",
+"default": "New website enquiry",
+"is_list": false,
+"help": "",
+"order": 37
+},
+{
+"page": "emails",
+"key": "Pooja",
+"default": "Pooja",
+"is_list": false,
+"help": "",
+"order": 38
+},
+{
+"page": "emails",
+"key": "Message",
+"default": "Message",
+"is_list": false,
+"help": "",
+"order": 39
+},
+{
+"page": "events",
+"key": "Price",
+"default": "Price",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "events",
+"key": "View Details",
+"default": "View Details",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "events",
+"key": "Step {forloop_counter}",
+"default": "Step {forloop_counter}",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "events",
+"key": "Offered",
+"default": "Offered",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "events",
+"key": "in your name",
+"default": "in your name",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "events",
+"key": "India",
+"default": "India",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "events",
+"key": "Ritual time",
+"default": "Ritual time",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "events",
+"key": "We only use these details to tell you about new events.",
+"default": "We only use these details to tell you about new events.",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "events",
+"key": "All Events",
+"default": "All Events",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "events",
+"key": "Featured Online Pooja Event",
+"default": "Featured Online Pooja Event",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "events",
+"key": "Your name",
+"default": "Your name",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "events",
+"key": "WhatsApp number (with country code) or email",
+"default": "WhatsApp number (with country code) or email",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "events",
+"key": "WhatsApp number or email",
+"default": "WhatsApp number or email",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "events",
+"key": "Please choose your country.",
+"default": "Please choose your country.",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "events",
+"key": "Please choose your country from the list.",
+"default": "Please choose your country from the list.",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "events",
+"key": "Name can contain only letters (A–Z) and spaces.",
+"default": "Name can contain only letters (A–Z) and spaces.",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "events",
+"key": "Name must be at least 2 letters.",
+"default": "Name must be at least 2 letters.",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "events",
+"key": "Enter a WhatsApp number (digits only, + allowed at the start) or an email address.",
+"default": "Enter a WhatsApp number (digits only, + allowed at the start) or an email address.",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "events",
+"key": "WhatsApp number must be 10 to 15 digits, with the country code.",
+"default": "WhatsApp number must be 10 to 15 digits, with the country code.",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "events",
+"key": "Enter a valid email address, e.g. name@example.com.",
+"default": "Enter a valid email address, e.g. name@example.com.",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "events",
+"key": "Please add your name, a WhatsApp number or email, and your country.",
+"default": "Please add your name, a WhatsApp number or email, and your country.",
+"is_list": false,
+"help": "",
+"order": 21
+},
+{
+"page": "events",
+"key": "Thank you! We will message you as soon as booking opens for our next event.",
+"default": "Thank you! We will message you as soon as booking opens for our next event.",
+"is_list": false,
+"help": "",
+"order": 22
+},
+{
+"page": "events",
+"key": "Online Pooja Event",
+"default": "Online Pooja Event",
+"is_list": false,
+"help": "",
+"order": 23
+},
+{
+"page": "events",
+"key": "Book Now",
+"default": "Book Now",
+"is_list": false,
+"help": "",
+"order": 24
+},
+{
+"page": "events",
+"key": "Notify Me About New Events",
+"default": "Notify Me About New Events",
+"is_list": false,
+"help": "",
+"order": 25
+},
+{
+"page": "events",
+"key": "Online Pooja Events Open for Booking",
+"default": "Online Pooja Events Open for Booking",
+"is_list": false,
+"help": "",
+"order": 26
+},
+{
+"page": "events",
+"key": "Our next event will be announced soon.",
+"default": "Our next event will be announced soon.",
+"is_list": false,
+"help": "",
+"order": 27
+},
+{
+"page": "events",
+"key": "Chat on WhatsApp",
+"default": "Chat on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 28
+},
+{
+"page": "gallery",
+"key": "Filter photos",
+"default": "Filter photos",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "gallery",
+"key": "All",
+"default": "All",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "gallery",
+"key": "More albums soon",
+"default": "More albums soon",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "gallery",
+"key": "Play video: {v_title}",
+"default": "Play video: {v_title}",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "gallery",
+"key": "Based on",
+"default": "Based on",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "gallery",
+"key": "reviews",
+"default": "reviews",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "gallery",
+"key": "Previous reviews",
+"default": "Previous reviews",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "gallery",
+"key": "Next reviews",
+"default": "Next reviews",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "gallery",
+"key": "or",
+"default": "or",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "gallery",
+"key": "YouTube",
+"default": "YouTube",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "gallery",
+"key": "Instagram",
+"default": "Instagram",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "gallery",
+"key": "Facebook",
+"default": "Facebook",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "gallery",
+"key": "LinkedIn",
+"default": "LinkedIn",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "gallery",
+"key": "Close",
+"default": "Close",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "gallery",
+"key": "Previous",
+"default": "Previous",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "gallery",
+"key": "Next",
+"default": "Next",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "gallery",
+"key": "Load More Photos",
+"default": "Load More Photos",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "gallery",
+"key": "EXCELLENT",
+"default": "EXCELLENT",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "gallery",
+"key": "Read all reviews",
+"default": "Read all reviews",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "gallery",
+"key": "Chat on WhatsApp",
+"default": "Chat on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "home",
+"key": "Previous slide",
+"default": "Previous slide",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "home",
+"key": "Next slide",
+"default": "Next slide",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "home",
+"key": "Slide {forloop_counter}",
+"default": "Slide {forloop_counter}",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "home",
+"key": "STARTING FROM",
+"default": "STARTING FROM",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "home",
+"key": "Play video: {v_title}",
+"default": "Play video: {v_title}",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "home",
+"key": "Based on",
+"default": "Based on",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "home",
+"key": "reviews",
+"default": "reviews",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "home",
+"key": "Previous reviews",
+"default": "Previous reviews",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "home",
+"key": "Next reviews",
+"default": "Next reviews",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "home",
+"key": "EXCELLENT",
+"default": "EXCELLENT",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "home",
+"key": "Read all reviews",
+"default": "Read all reviews",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "home",
+"key": "Watch on YouTube",
+"default": "Watch on YouTube",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "home",
+"key": "Videos coming soon.",
+"default": "Videos coming soon.",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "kumbabhishekam",
+"key": "Submit Enquiry",
+"default": "Submit Enquiry",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "kumbabhishekam",
+"key": "More Info",
+"default": "More Info",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "locations",
+"key": "Clear search",
+"default": "Clear search",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "locations",
+"key": "Talk to Our Team",
+"default": "Talk to Our Team",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "locations",
+"key": "Popular:",
+"default": "Popular:",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "locations",
+"key": "Choose a region – the globe turns and points to it",
+"default": "Choose a region – the globe turns and points to it",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "locations",
+"key": "Regions on the globe",
+"default": "Regions on the globe",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "locations",
+"key": "Home base: {home_city_name} – gold arcs show where our rituals reach",
+"default": "Home base: {home_city_name} – gold arcs show where our rituals reach",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "locations",
+"key": "See its cities",
+"default": "See its cities",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "locations",
+"key": "Regions",
+"default": "Regions",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "locations",
+"key": "All regions",
+"default": "All regions",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "locations",
+"key": "Booking from {country_name} – times, payment & Prasadam",
+"default": "Booking from {country_name} – times, payment & Prasadam",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "locations",
+"key": "location{country_active_cities}",
+"default": "location{country_active_cities}",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "locations",
+"key": "Local time in {city_name}",
+"default": "Local time in {city_name}",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "locations",
+"key": "Homam & Pooja services for families in {city_name}",
+"default": "Homam & Pooja services for families in {city_name}",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "locations",
+"key": "Live online",
+"default": "Live online",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "locations",
+"key": "Plan a Ritual in {city_name}",
+"default": "Plan a Ritual in {city_name}",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "locations",
+"key": "Home base",
+"default": "Home base",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "locations",
+"key": "In person",
+"default": "In person",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "locations",
+"key": "We haven't listed that place yet",
+"default": "We haven't listed that place yet",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "locations",
+"key": "Tell us your city and country and our team will confirm how we can serve your family.",
+"default": "Tell us your city and country and our team will confirm how we can serve your family.",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "locations",
+"key": "Ritual time in your city",
+"default": "Ritual time in your city",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "locations",
+"key": "Choose your city",
+"default": "Choose your city",
+"is_list": false,
+"help": "",
+"order": 21
+},
+{
+"page": "locations",
+"key": "Ritual date",
+"default": "Ritual date",
+"is_list": false,
+"help": "",
+"order": 22
+},
+{
+"page": "locations",
+"key": "Time in India (IST)",
+"default": "Time in India (IST)",
+"is_list": false,
+"help": "",
+"order": 23
+},
+{
+"page": "locations",
+"key": "Your local time",
+"default": "Your local time",
+"is_list": false,
+"help": "",
+"order": 24
+},
+{
+"page": "locations",
+"key": "Live right now",
+"default": "Live right now",
+"is_list": false,
+"help": "",
+"order": 25
+},
+{
+"page": "locations",
+"key": "Time difference from India Standard Time",
+"default": "Time difference from India Standard Time",
+"is_list": false,
+"help": "",
+"order": 26
+},
+{
+"page": "locations",
+"key": "Location",
+"default": "Location",
+"is_list": false,
+"help": "",
+"order": 27
+},
+{
+"page": "locations",
+"key": "Compared with India (IST), standard time",
+"default": "Compared with India (IST), standard time",
+"is_list": false,
+"help": "",
+"order": 28
+},
+{
+"page": "locations",
+"key": "In local summer time",
+"default": "In local summer time",
+"is_list": false,
+"help": "",
+"order": 29
+},
+{
+"page": "locations",
+"key": "All events",
+"default": "All events",
+"is_list": false,
+"help": "",
+"order": 30
+},
+{
+"page": "locations",
+"key": "Call us",
+"default": "Call us",
+"is_list": false,
+"help": "",
+"order": 31
+},
+{
+"page": "locations",
+"key": "WhatsApp",
+"default": "WhatsApp",
+"is_list": false,
+"help": "",
+"order": 32
+},
+{
+"page": "locations",
+"key": "Message our team",
+"default": "Message our team",
+"is_list": false,
+"help": "",
+"order": 33
+},
+{
+"page": "locations",
+"key": "Email",
+"default": "Email",
+"is_list": false,
+"help": "",
+"order": 34
+},
+{
+"page": "locations",
+"key": "Chat on WhatsApp",
+"default": "Chat on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 35
+},
+{
+"page": "locations",
+"key": "Explore",
+"default": "Explore",
+"is_list": false,
+"help": "",
+"order": 36
+},
+{
+"page": "locations",
+"key": "Upcoming ritual",
+"default": "Upcoming ritual",
+"is_list": false,
+"help": "",
+"order": 37
+},
+{
+"page": "locations",
+"key": "Join online from any country",
+"default": "Join online from any country",
+"is_list": false,
+"help": "",
+"order": 38
+},
+{
+"page": "locations",
+"key": "Find your city",
+"default": "Find your city",
+"is_list": false,
+"help": "",
+"order": 39
+},
+{
+"page": "locations",
+"key": "Find your city or country",
+"default": "Find your city or country",
+"is_list": false,
+"help": "",
+"order": 40
+},
+{
+"page": "locations",
+"key": "Type a city, state or country",
+"default": "Type a city, state or country",
+"is_list": false,
+"help": "",
+"order": 41
+},
+{
+"page": "locations",
+"key": "Globe with gold pins marking the regions we serve",
+"default": "Globe with gold pins marking the regions we serve",
+"is_list": false,
+"help": "",
+"order": 42
+},
+{
+"page": "mantras",
+"key": "names",
+"default": "names",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "mantras",
+"key": "108 Names",
+"default": "108 Names",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "mantras",
+"key": "Meaning",
+"default": "Meaning",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "mantras",
+"key": "English · Tamil · Hindi",
+"default": "English · Tamil · Hindi",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "mantras",
+"key": "Read the 108 Names",
+"default": "Read the 108 Names",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "mantras",
+"key": "Our Mantra Library",
+"default": "Our Mantra Library",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "mantras",
+"key": "More Mantras",
+"default": "More Mantras",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "mantras",
+"key": "Audio",
+"default": "Audio",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "mantras",
+"key": "Read and Listen",
+"default": "Read and Listen",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "mantras",
+"key": "Chat on WhatsApp",
+"default": "Chat on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "online-pooja",
+"key": "Search poojas, e.g. Ganapathi, Navagraha",
+"default": "Search poojas, e.g. Ganapathi, Navagraha",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "online-pooja",
+"key": "Search poojas",
+"default": "Search poojas",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "online-pooja",
+"key": "Search",
+"default": "Search",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "online-pooja",
+"key": "Filter by Category:",
+"default": "Filter by Category:",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "online-pooja",
+"key": "All Categories",
+"default": "All Categories",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "online-pooja",
+"key": "Sort By:",
+"default": "Sort By:",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "online-pooja",
+"key": "All",
+"default": "All",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "online-pooja",
+"key": "Live Online",
+"default": "Live Online",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "online-pooja",
+"key": "Know More",
+"default": "Know More",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "online-pooja",
+"key": "Add to Cart",
+"default": "Add to Cart",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "online-pooja",
+"key": "Price on Request",
+"default": "Price on Request",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "online-pooja",
+"key": "Contact for Price",
+"default": "Contact for Price",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "online-pooja",
+"key": "Pages",
+"default": "Pages",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "online-pooja",
+"key": "Next",
+"default": "Next",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "online-pooja",
+"key": "Message Us on WhatsApp",
+"default": "Message Us on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "online-pooja",
+"key": "Choose your city",
+"default": "Choose your city",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "online-pooja",
+"key": "India (IST)",
+"default": "India (IST)",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "online-pooja",
+"key": "Your time",
+"default": "Your time",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "online-pooja",
+"key": "A homam at 7:00 AM in India is shown here in your time.",
+"default": "A homam at 7:00 AM in India is shown here in your time.",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "online-pooja",
+"key": "Online pooja",
+"default": "Online pooja",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "online-pooja",
+"key": "In person",
+"default": "In person",
+"is_list": false,
+"help": "",
+"order": 21
+},
+{
+"page": "online-pooja",
+"key": "Live",
+"default": "Live",
+"is_list": false,
+"help": "",
+"order": 22
+},
+{
+"page": "online-pooja",
+"key": "Choose Your Online Pooja",
+"default": "Choose Your Online Pooja",
+"is_list": false,
+"help": "",
+"order": 23
+},
+{
+"page": "online-pooja",
+"key": "On-Call Cost",
+"default": "On-Call Cost",
+"is_list": false,
+"help": "",
+"order": 24
+},
+{
+"page": "online-pooja",
+"key": "Contact us for your price.",
+"default": "Contact us for your price.",
+"is_list": false,
+"help": "",
+"order": 25
+},
+{
+"page": "online-pooja",
+"key": "No online poojas match your search",
+"default": "No online poojas match your search",
+"is_list": false,
+"help": "",
+"order": 26
+},
+{
+"page": "online-pooja",
+"key": "Tell us the ritual you need and our team will help.",
+"default": "Tell us the ritual you need and our team will help.",
+"is_list": false,
+"help": "",
+"order": 27
+},
+{
+"page": "online-pooja",
+"key": "Show all",
+"default": "Show all",
+"is_list": false,
+"help": "",
+"order": 28
+},
+{
+"page": "online-pooja",
+"key": "Prev",
+"default": "Prev",
+"is_list": false,
+"help": "",
+"order": 29
+},
+{
+"page": "online-pooja",
+"key": "Chat on WhatsApp",
+"default": "Chat on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 30
+},
+{
+"page": "service-page",
+"key": "SKU: {service_display_sku}",
+"default": "SKU: {service_display_sku}",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "service-page",
+"key": "Category:",
+"default": "Category:",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "service-page",
+"key": "Online – watch live from anywhere",
+"default": "Online – watch live from anywhere",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "service-page",
+"key": "In person",
+"default": "In person",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "service-page",
+"key": "Select Option",
+"default": "Select Option",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "service-page",
+"key": "Total:",
+"default": "Total:",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "service-page",
+"key": "Book This {kind_label}",
+"default": "Book This {kind_label}",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "service-page",
+"key": "Book on WhatsApp",
+"default": "Book on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "service-page",
+"key": "On this page",
+"default": "On this page",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "service-page",
+"key": "Overview",
+"default": "Overview",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "service-page",
+"key": "Ritual",
+"default": "Ritual",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "service-page",
+"key": "Plan & Book",
+"default": "Plan & Book",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "service-page",
+"key": "Questions",
+"default": "Questions",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "service-page",
+"key": "About This {kind_label}",
+"default": "About This {kind_label}",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "service-page",
+"key": "Purpose & Benefits",
+"default": "Purpose & Benefits",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "service-page",
+"key": "Who Is the {service_name} For?",
+"default": "Who Is the {service_name} For?",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "service-page",
+"key": "Devotees often choose this {kind_label} when they:",
+"default": "Devotees often choose this {kind_label} when they:",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "service-page",
+"key": "Wish to mark a birthday, anniversary or new beginning with the blessings of {deity_title}",
+"default": "Wish to mark a birthday, anniversary or new beginning with the blessings of {deity_title}",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "service-page",
+"key": "Every family's reasons are personal. Call or WhatsApp us and our Shastrigal will help you decide if this {kind_label} is right for you.",
+"default": "Every family's reasons are personal. Call or WhatsApp us and our Shastrigal will help you decide if this {kind_label} is right for you.",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "service-page",
+"key": "Best Days to Perform This {kind_label}",
+"default": "Best Days to Perform This {kind_label}",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "service-page",
+"key": "Traditionally, devotees choose these days for the {service_name}. Any day that matters to your family – a birthday, an anniversary or a new start – is also a good day.",
+"default": "Traditionally, devotees choose these days for the {service_name}. Any day that matters to your family – a birthday, an anniversary or a new start – is also a good day.",
+"is_list": false,
+"help": "",
+"order": 21
+},
+{
+"page": "service-page",
+"key": "Check Available Dates",
+"default": "Check Available Dates",
+"is_list": false,
+"help": "",
+"order": 22
+},
+{
+"page": "service-page",
+"key": "About {deity_title}",
+"default": "About {deity_title}",
+"is_list": false,
+"help": "",
+"order": 23
+},
+{
+"page": "service-page",
+"key": "The {service_name} is offered to {deity_title}",
+"default": "The {service_name} is offered to {deity_title}",
+"is_list": false,
+"help": "",
+"order": 24
+},
+{
+"page": "service-page",
+"key": "– devotees perform it to",
+"default": "– devotees perform it to",
+"is_list": false,
+"help": "",
+"order": 25
+},
+{
+"page": "service-page",
+"key": "and",
+"default": "and",
+"is_list": false,
+"help": "",
+"order": 26
+},
+{
+"page": "service-page",
+"key": "Mantra of {deity_title}",
+"default": "Mantra of {deity_title}",
+"is_list": false,
+"help": "",
+"order": 27
+},
+{
+"page": "service-page",
+"key": "Read the full mantra in English, Tamil & Hindi",
+"default": "Read the full mantra in English, Tamil & Hindi",
+"is_list": false,
+"help": "",
+"order": 28
+},
+{
+"page": "service-page",
+"key": "Ritual Details",
+"default": "Ritual Details",
+"is_list": false,
+"help": "",
+"order": 29
+},
+{
+"page": "service-page",
+"key": "Package Inclusions",
+"default": "Package Inclusions",
+"is_list": false,
+"help": "",
+"order": 30
+},
+{
+"page": "service-page",
+"key": "Pooja Materials (Samagri)",
+"default": "Pooja Materials (Samagri)",
+"is_list": false,
+"help": "",
+"order": 31
+},
+{
+"page": "service-page",
+"key": "For online bookings all materials are arranged by us. For in-person bookings our team confirms the full list with you.",
+"default": "For online bookings all materials are arranged by us. For in-person bookings our team confirms the full list with you.",
+"is_list": false,
+"help": "",
+"order": 32
+},
+{
+"page": "service-page",
+"key": "At a Glance",
+"default": "At a Glance",
+"is_list": false,
+"help": "",
+"order": 33
+},
+{
+"page": "service-page",
+"key": "Duration",
+"default": "Duration",
+"is_list": false,
+"help": "",
+"order": 34
+},
+{
+"page": "service-page",
+"key": "Priests",
+"default": "Priests",
+"is_list": false,
+"help": "",
+"order": 35
+},
+{
+"page": "service-page",
+"key": "How you take part",
+"default": "How you take part",
+"is_list": false,
+"help": "",
+"order": 36
+},
+{
+"page": "service-page",
+"key": "Online on Zoom / Google Meet, or in person",
+"default": "Online on Zoom / Google Meet, or in person",
+"is_list": false,
+"help": "",
+"order": 37
+},
+{
+"page": "service-page",
+"key": "Performed at",
+"default": "Performed at",
+"is_list": false,
+"help": "",
+"order": 38
+},
+{
+"page": "service-page",
+"key": "Sankalpam",
+"default": "Sankalpam",
+"is_list": false,
+"help": "",
+"order": 39
+},
+{
+"page": "service-page",
+"key": "In your name, gotram and nakshatram",
+"default": "In your name, gotram and nakshatram",
+"is_list": false,
+"help": "",
+"order": 40
+},
+{
+"page": "service-page",
+"key": "Pandit Options & Pricing",
+"default": "Pandit Options & Pricing",
+"is_list": false,
+"help": "",
+"order": 41
+},
+{
+"page": "service-page",
+"key": "Price",
+"default": "Price",
+"is_list": false,
+"help": "",
+"order": 42
+},
+{
+"page": "service-page",
+"key": "Best for",
+"default": "Best for",
+"is_list": false,
+"help": "",
+"order": 43
+},
+{
+"page": "service-page",
+"key": "Choose {pk_name}",
+"default": "Choose {pk_name}",
+"is_list": false,
+"help": "",
+"order": 44
+},
+{
+"page": "service-page",
+"key": "Which number of Pandits should I choose?",
+"default": "Which number of Pandits should I choose?",
+"is_list": false,
+"help": "",
+"order": 45
+},
+{
+"page": "service-page",
+"key": "performs",
+"default": "performs",
+"is_list": false,
+"help": "",
+"order": 46
+},
+{
+"page": "service-page",
+"key": "a complete {kind_label}. More Pandits share the chanting and offerings – more mantra repetitions in the same time – which many families prefer for important occasions. Not sure? Ask our team.",
+"default": "a complete {kind_label}. More Pandits share the chanting and offerings – more mantra repetitions in the same time – which many families prefer for important occasions. Not sure? Ask our team.",
+"is_list": false,
+"help": "",
+"order": 47
+},
+{
+"page": "service-page",
+"key": "Tap a row to choose it, then book.",
+"default": "Tap a row to choose it, then book.",
+"is_list": false,
+"help": "",
+"order": 48
+},
+{
+"page": "service-page",
+"key": "How Online Participation Works",
+"default": "How Online Participation Works",
+"is_list": false,
+"help": "",
+"order": 49
+},
+{
+"page": "service-page",
+"key": "From Booking to Blessing",
+"default": "From Booking to Blessing",
+"is_list": false,
+"help": "",
+"order": 50
+},
+{
+"page": "service-page",
+"key": "Book",
+"default": "Book",
+"is_list": false,
+"help": "",
+"order": 51
+},
+{
+"page": "service-page",
+"key": "Choose the number of Pandits and book online, or message us on WhatsApp. You receive a booking confirmation.",
+"default": "Choose the number of Pandits and book online, or message us on WhatsApp. You receive a booking confirmation.",
+"is_list": false,
+"help": "",
+"order": 52
+},
+{
+"page": "service-page",
+"key": "Share the Sankalpam details",
+"default": "Share the Sankalpam details",
+"is_list": false,
+"help": "",
+"order": 53
+},
+{
+"page": "service-page",
+"key": "Our team contacts you for the names, gotram and nakshatram, and fixes the date with you.",
+"default": "Our team contacts you for the names, gotram and nakshatram, and fixes the date with you.",
+"is_list": false,
+"help": "",
+"order": 54
+},
+{
+"page": "service-page",
+"key": "Before the {kind_label}",
+"default": "Before the {kind_label}",
+"is_list": false,
+"help": "",
+"order": 55
+},
+{
+"page": "service-page",
+"key": "You receive the date and time",
+"default": "You receive the date and time",
+"is_list": false,
+"help": "",
+"order": 56
+},
+{
+"page": "service-page",
+"key": "in IST and your local time, with the Zoom / Google Meet link",
+"default": "in IST and your local time, with the Zoom / Google Meet link",
+"is_list": false,
+"help": "",
+"order": 57
+},
+{
+"page": "service-page",
+"key": "On the day",
+"default": "On the day",
+"is_list": false,
+"help": "",
+"order": 58
+},
+{
+"page": "service-page",
+"key": "Our Shastrigal perform the {kind_label} with the Sankalpam in your family's names",
+"default": "Our Shastrigal perform the {kind_label} with the Sankalpam in your family's names",
+"is_list": false,
+"help": "",
+"order": 59
+},
+{
+"page": "service-page",
+"key": "– join live from wherever you are",
+"default": "– join live from wherever you are",
+"is_list": false,
+"help": "",
+"order": 60
+},
+{
+"page": "service-page",
+"key": "Afterwards",
+"default": "Afterwards",
+"is_list": false,
+"help": "",
+"order": 61
+},
+{
+"page": "service-page",
+"key": "Continue your prayers at home",
+"default": "Continue your prayers at home",
+"is_list": false,
+"help": "",
+"order": 62
+},
+{
+"page": "service-page",
+"key": "with the blessings of {deity_title}",
+"default": "with the blessings of {deity_title}",
+"is_list": false,
+"help": "",
+"order": 63
+},
+{
+"page": "service-page",
+"key": ". Our team is a message away for any questions.",
+"default": ". Our team is a message away for any questions.",
+"is_list": false,
+"help": "",
+"order": 64
+},
+{
+"page": "service-page",
+"key": "Prepare for Your {kind_label}",
+"default": "Prepare for Your {kind_label}",
+"is_list": false,
+"help": "",
+"order": 65
+},
+{
+"page": "service-page",
+"key": "Clean clothes",
+"default": "Clean clothes",
+"is_list": false,
+"help": "",
+"order": 66
+},
+{
+"page": "service-page",
+"key": "Bathe and wear clean clothes – traditional wear if you like.",
+"default": "Bathe and wear clean clothes – traditional wear if you like.",
+"is_list": false,
+"help": "",
+"order": 67
+},
+{
+"page": "service-page",
+"key": "A quiet space",
+"default": "A quiet space",
+"is_list": false,
+"help": "",
+"order": 68
+},
+{
+"page": "service-page",
+"key": "If you join online, choose a calm corner with good light and a steady internet connection, and keep the phone or laptop charged.",
+"default": "If you join online, choose a calm corner with good light and a steady internet connection, and keep the phone or laptop charged.",
+"is_list": false,
+"help": "",
+"order": 69
+},
+{
+"page": "service-page",
+"key": "A lamp and flowers",
+"default": "A lamp and flowers",
+"is_list": false,
+"help": "",
+"order": 70
+},
+{
+"page": "service-page",
+"key": "Light a lamp at your pooja room or before the screen, with flowers and fruit if you wish.",
+"default": "Light a lamp at your pooja room or before the screen, with flowers and fruit if you wish.",
+"is_list": false,
+"help": "",
+"order": 71
+},
+{
+"page": "service-page",
+"key": "Your details",
+"default": "Your details",
+"is_list": false,
+"help": "",
+"order": 72
+},
+{
+"page": "service-page",
+"key": "Keep the names, gotram and nakshatram ready for the Sankalpam.",
+"default": "Keep the names, gotram and nakshatram ready for the Sankalpam.",
+"is_list": false,
+"help": "",
+"order": 73
+},
+{
+"page": "service-page",
+"key": "Food and observances",
+"default": "Food and observances",
+"is_list": false,
+"help": "",
+"order": 74
+},
+{
+"page": "service-page",
+"key": "Many families keep to simple vegetarian food on the day – follow your family's custom, and ask us if you are unsure.",
+"default": "Many families keep to simple vegetarian food on the day – follow your family's custom, and ask us if you are unsure.",
+"is_list": false,
+"help": "",
+"order": 75
+},
+{
+"page": "service-page",
+"key": "Details Needed for the Sankalpam",
+"default": "Details Needed for the Sankalpam",
+"is_list": false,
+"help": "",
+"order": 76
+},
+{
+"page": "service-page",
+"key": "Full names of the family members to be included",
+"default": "Full names of the family members to be included",
+"is_list": false,
+"help": "",
+"order": 77
+},
+{
+"page": "service-page",
+"key": "Gotram (family lineage) – if you don't know it, the priest uses Shiva Gotram",
+"default": "Gotram (family lineage) – if you don't know it, the priest uses Shiva Gotram",
+"is_list": false,
+"help": "",
+"order": 78
+},
+{
+"page": "service-page",
+"key": "Nakshatram (birth star) and Rasi of each person, if known",
+"default": "Nakshatram (birth star) and Rasi of each person, if known",
+"is_list": false,
+"help": "",
+"order": 79
+},
+{
+"page": "service-page",
+"key": "Your prayer or purpose for the {kind_label}",
+"default": "Your prayer or purpose for the {kind_label}",
+"is_list": false,
+"help": "",
+"order": 80
+},
+{
+"page": "service-page",
+"key": "Preferred date, and your city / time zone for online bookings",
+"default": "Preferred date, and your city / time zone for online bookings",
+"is_list": false,
+"help": "",
+"order": 81
+},
+{
+"page": "service-page",
+"key": "Share them on WhatsApp or in the booking form. The priest recites them during the Sankalpam.",
+"default": "Share them on WhatsApp or in the booking form. The priest recites them during the Sankalpam.",
+"is_list": false,
+"help": "",
+"order": 82
+},
+{
+"page": "service-page",
+"key": "Book It for a Loved One",
+"default": "Book It for a Loved One",
+"is_list": false,
+"help": "",
+"order": 83
+},
+{
+"page": "service-page",
+"key": "You can book the {service_name} for your parents, children or a friend – on a birthday, an anniversary or any day that matters to them.",
+"default": "You can book the {service_name} for your parents, children or a friend – on a birthday, an anniversary or any day that matters to them.",
+"is_list": false,
+"help": "",
+"order": 84
+},
+{
+"page": "service-page",
+"key": "Give their names, gotram and nakshatram for the Sankalpam. The {kind_label} is performed in their names",
+"default": "Give their names, gotram and nakshatram for the Sankalpam. The {kind_label} is performed in their names",
+"is_list": false,
+"help": "",
+"order": 85
+},
+{
+"page": "service-page",
+"key": ", and you can share the date and the live link with them so they can join from home",
+"default": ", and you can share the date and the live link with them so they can join from home",
+"is_list": false,
+"help": "",
+"order": 86
+},
+{
+"page": "service-page",
+"key": "Book for a Loved One",
+"default": "Book for a Loved One",
+"is_list": false,
+"help": "",
+"order": 87
+},
+{
+"page": "service-page",
+"key": "{service_name} – Questions",
+"default": "{service_name} – Questions",
+"is_list": false,
+"help": "",
+"order": 88
+},
+{
+"page": "service-page",
+"key": "How long does the {service_name} take?",
+"default": "How long does the {service_name} take?",
+"is_list": false,
+"help": "",
+"order": 89
+},
+{
+"page": "service-page",
+"key": "{service_display_duration}. The exact time depends on the number of Pandits and the rituals you choose; we confirm it when we fix the date.",
+"default": "{service_display_duration}. The exact time depends on the number of Pandits and the rituals you choose; we confirm it when we fix the date.",
+"is_list": false,
+"help": "",
+"order": 90
+},
+{
+"page": "service-page",
+"key": "How many priests perform it?",
+"default": "How many priests perform it?",
+"is_list": false,
+"help": "",
+"order": 91
+},
+{
+"page": "service-page",
+"key": "{service_pandit_summary}. More Pandits means more mantra repetitions in the same time.",
+"default": "{service_pandit_summary}. More Pandits means more mantra repetitions in the same time.",
+"is_list": false,
+"help": "",
+"order": 92
+},
+{
+"page": "service-page",
+"key": "How much does it cost?",
+"default": "How much does it cost?",
+"is_list": false,
+"help": "",
+"order": 93
+},
+{
+"page": "service-page",
+"key": "to {service_top_price}",
+"default": "to {service_top_price}",
+"is_list": false,
+"help": "",
+"order": 94
+},
+{
+"page": "service-page",
+"key": ", depending on the package. The price includes everything listed under Package Inclusions.",
+"default": ", depending on the package. The price includes everything listed under Package Inclusions.",
+"is_list": false,
+"help": "",
+"order": 95
+},
+{
+"page": "service-page",
+"key": "Can I take part from outside India?",
+"default": "Can I take part from outside India?",
+"is_list": false,
+"help": "",
+"order": 96
+},
+{
+"page": "service-page",
+"key": "Yes. The {kind_label} is performed by our Shastrigal in India and you join live on Zoom or Google Meet. The Sankalpam is recited in your names, gotram and nakshatram.",
+"default": "Yes. The {kind_label} is performed by our Shastrigal in India and you join live on Zoom or Google Meet. The Sankalpam is recited in your names, gotram and nakshatram.",
+"is_list": false,
+"help": "",
+"order": 97
+},
+{
+"page": "service-page",
+"key": "How can I pay?",
+"default": "How can I pay?",
+"is_list": false,
+"help": "",
+"order": 98
+},
+{
+"page": "service-page",
+"key": "Online, by",
+"default": "Online, by",
+"is_list": false,
+"help": "",
+"order": 99
+},
+{
+"page": "service-page",
+"key": "or",
+"default": "or",
+"is_list": false,
+"help": "",
+"order": 100
+},
+{
+"page": "service-page",
+"key": "Do I need to arrange the pooja materials?",
+"default": "Do I need to arrange the pooja materials?",
+"is_list": false,
+"help": "",
+"order": 101
+},
+{
+"page": "service-page",
+"key": "No, not for online bookings – we arrange all the materials. For in-person bookings our team confirms the list with you.",
+"default": "No, not for online bookings – we arrange all the materials. For in-person bookings our team confirms the list with you.",
+"is_list": false,
+"help": "",
+"order": 102
+},
+{
+"page": "service-page",
+"key": "Which day is best for the {service_name}?",
+"default": "Which day is best for the {service_name}?",
+"is_list": false,
+"help": "",
+"order": 103
+},
+{
+"page": "service-page",
+"key": "Traditionally:",
+"default": "Traditionally:",
+"is_list": false,
+"help": "",
+"order": 104
+},
+{
+"page": "service-page",
+"key": ". A birthday, an anniversary or the start of something new is also a good day. Our Shastrigal can suggest a date for you.",
+"default": ". A birthday, an anniversary or the start of something new is also a good day. Our Shastrigal can suggest a date for you.",
+"is_list": false,
+"help": "",
+"order": 105
+},
+{
+"page": "service-page",
+"key": "Which deity is this {kind_label} for?",
+"default": "Which deity is this {kind_label} for?",
+"is_list": false,
+"help": "",
+"order": 106
+},
+{
+"page": "service-page",
+"key": "It is offered to {deity_title}",
+"default": "It is offered to {deity_title}",
+"is_list": false,
+"help": "",
+"order": 107
+},
+{
+"page": "service-page",
+"key": ", also known as {deity_names}",
+"default": ", also known as {deity_names}",
+"is_list": false,
+"help": "",
+"order": 108
+},
+{
+"page": "service-page",
+"key": "Can I book it for someone else?",
+"default": "Can I book it for someone else?",
+"is_list": false,
+"help": "",
+"order": 109
+},
+{
+"page": "service-page",
+"key": "Yes. Give their names, gotram and nakshatram, and the Sankalpam is recited in their names. Many families book for parents or children living in another city or country.",
+"default": "Yes. Give their names, gotram and nakshatram, and the Sankalpam is recited in their names. Many families book for parents or children living in another city or country.",
+"is_list": false,
+"help": "",
+"order": 110
+},
+{
+"page": "service-page",
+"key": "Can the whole family take part?",
+"default": "Can the whole family take part?",
+"is_list": false,
+"help": "",
+"order": 111
+},
+{
+"page": "service-page",
+"key": "Yes. Everyone named in the Sankalpam is included, and family members in different places can join the same Zoom / Google Meet link.",
+"default": "Yes. Everyone named in the Sankalpam is included, and family members in different places can join the same Zoom / Google Meet link.",
+"is_list": false,
+"help": "",
+"order": 112
+},
+{
+"page": "service-page",
+"key": "Can I perform it on a birthday or anniversary?",
+"default": "Can I perform it on a birthday or anniversary?",
+"is_list": false,
+"help": "",
+"order": 113
+},
+{
+"page": "service-page",
+"key": "Yes – tell us the date when you book and we will try to fix the {kind_label} on that day.",
+"default": "Yes – tell us the date when you book and we will try to fix the {kind_label} on that day.",
+"is_list": false,
+"help": "",
+"order": 114
+},
+{
+"page": "service-page",
+"key": "What if I need to change the date?",
+"default": "What if I need to change the date?",
+"is_list": false,
+"help": "",
+"order": 115
+},
+{
+"page": "service-page",
+"key": "Call or WhatsApp us as early as you can and our team will help you with a new date.",
+"default": "Call or WhatsApp us as early as you can and our team will help you with a new date.",
+"is_list": false,
+"help": "",
+"order": 116
+},
+{
+"page": "service-page",
+"key": "Book {service_name} on WhatsApp",
+"default": "Book {service_name} on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 117
+},
+{
+"page": "service-page",
+"key": "Message us with your preferred date and the number of Pandits – our team will reply with the details",
+"default": "Message us with your preferred date and the number of Pandits – our team will reply with the details",
+"is_list": false,
+"help": "",
+"order": 118
+},
+{
+"page": "service-page",
+"key": "and the Zoom / Google Meet link",
+"default": "and the Zoom / Google Meet link",
+"is_list": false,
+"help": "",
+"order": 119
+},
+{
+"page": "service-page",
+"key": "Read More About {service_name}",
+"default": "Read More About {service_name}",
+"is_list": false,
+"help": "",
+"order": 120
+},
+{
+"page": "service-page",
+"key": "Articles from our blog.",
+"default": "Articles from our blog.",
+"is_list": false,
+"help": "",
+"order": 121
+},
+{
+"page": "service-page",
+"key": "Related Homams & Poojas",
+"default": "Related Homams & Poojas",
+"is_list": false,
+"help": "",
+"order": 122
+},
+{
+"page": "service-page",
+"key": "Devotees who book {service_name} also look at these.",
+"default": "Devotees who book {service_name} also look at these.",
+"is_list": false,
+"help": "",
+"order": 123
+},
+{
+"page": "service-page",
+"key": "From {service_min_price}",
+"default": "From {service_min_price}",
+"is_list": false,
+"help": "",
+"order": 124
+},
+{
+"page": "service-page",
+"key": "Book Now",
+"default": "Book Now",
+"is_list": false,
+"help": "",
+"order": 125
+},
+{
+"page": "service-page",
+"key": "WhatsApp",
+"default": "WhatsApp",
+"is_list": false,
+"help": "",
+"order": 126
+},
+{
+"page": "service-page",
+"key": "perform",
+"default": "perform",
+"is_list": false,
+"help": "",
+"order": 127
+},
+{
+"page": "service-page",
+"key": "How to Book",
+"default": "How to Book",
+"is_list": false,
+"help": "",
+"order": 128
+},
+{
+"page": "service-page",
+"key": "This {kind_label} is performed in person by our Shastrigal. Call or WhatsApp us with your date, place and requirements, and our team will confirm the arrangements and cost.",
+"default": "This {kind_label} is performed in person by our Shastrigal. Call or WhatsApp us with your date, place and requirements, and our team will confirm the arrangements and cost.",
+"is_list": false,
+"help": "",
+"order": 129
+},
+{
+"page": "service-page",
+"key": "On-Call Cost",
+"default": "On-Call Cost",
+"is_list": false,
+"help": "",
+"order": 130
+},
+{
+"page": "service-page",
+"key": "Contact for Pricing",
+"default": "Contact for Pricing",
+"is_list": false,
+"help": "",
+"order": 131
+},
+{
+"page": "service-page",
+"key": "The cost depends on your requirements, venue and the number of Pandits. Call or WhatsApp us and our team will share the exact cost.",
+"default": "The cost depends on your requirements, venue and the number of Pandits. Call or WhatsApp us and our team will share the exact cost.",
+"is_list": false,
+"help": "",
+"order": 132
+},
+{
+"page": "service-page",
+"key": "Call for Price",
+"default": "Call for Price",
+"is_list": false,
+"help": "",
+"order": 133
+},
+{
+"page": "service-page",
+"key": "Send Enquiry",
+"default": "Send Enquiry",
+"is_list": false,
+"help": "",
+"order": 134
+},
+{
+"page": "service-page",
+"key": "The cost depends on the number of Pandits and your requirements. Call or WhatsApp us for the exact cost.",
+"default": "The cost depends on the number of Pandits and your requirements. Call or WhatsApp us for the exact cost.",
+"is_list": false,
+"help": "",
+"order": 135
+},
+{
+"page": "service-page",
+"key": "The cost depends on your requirements and the number of Pandits. Call or WhatsApp us for the exact cost.",
+"default": "The cost depends on your requirements and the number of Pandits. Call or WhatsApp us for the exact cost.",
+"is_list": false,
+"help": "",
+"order": 136
+},
+{
+"page": "service-page",
+"key": "Ask Price",
+"default": "Ask Price",
+"is_list": false,
+"help": "",
+"order": 137
+},
+{
+"page": "service-page",
+"key": "Prices include the Pooja Samagri (materials) and the Pandit Dakshina.",
+"default": "Prices include the Pooja Samagri (materials) and the Pandit Dakshina.",
+"is_list": false,
+"help": "",
+"order": 138
+},
+{
+"page": "service-page",
+"key": "shopping_cart | Book | Choose the number of Pandits and book online, or message us on WhatsApp. edit_note | Share Sankalpam details | Send the names, gotram, nakshatram and rasi for the Sankalpam. eve… #fad10a22",
+"default": "shopping_cart | Book | Choose the number of Pandits and book online, or message us on WhatsApp.\nedit_note | Share Sankalpam details | Send the names, gotram, nakshatram and rasi for the Sankalpam.\nevent_available | Get the date & Zoom / Meet link | We confirm the date and time in IST and your local time, and send the Zoom or Google Meet link.\nsmart_display | Join live | Join on Zoom or Google Meet from your phone or computer and take part in the Sankalpam from home, anywhere in the world.",
+"is_list": true,
+"help": "A line can start with a condition: “online:”, “in person:”, “online only:”, “in person only:”, “online and in person:”, “price shown:”, “price on request:”, “prasadam:”, “no prasadam:”, “time difference:”, “priests in person:”, “online only place:”, “international cards:” – the line is then shown only where that applies.",
+"order": 139
+},
+{
+"page": "service-page",
+"key": "{low} to {high} Pandits – you choose",
+"default": "{low} to {high} Pandits – you choose",
+"is_list": false,
+"help": "",
+"order": 140
+},
+{
+"page": "service-page",
+"key": "A complete {kind}",
+"default": "A complete {kind}",
+"is_list": false,
+"help": "",
+"order": 141
+},
+{
+"page": "service-page",
+"key": "Shared chanting and offerings",
+"default": "Shared chanting and offerings",
+"is_list": false,
+"help": "",
+"order": 142
+},
+{
+"page": "service-page",
+"key": "Important occasions",
+"default": "Important occasions",
+"is_list": false,
+"help": "",
+"order": 143
+},
+{
+"page": "service-page",
+"key": "{duration}. The exact time depends on the number of Pandits and the rituals you choose.",
+"default": "{duration}. The exact time depends on the number of Pandits and the rituals you choose.",
+"is_list": false,
+"help": "",
+"order": 144
+},
+{
+"page": "service-page",
+"key": "How many priests perform the {service_name}?",
+"default": "How many priests perform the {service_name}?",
+"is_list": false,
+"help": "",
+"order": 145
+},
+{
+"page": "service-page",
+"key": "Can I take part in the {service_name} from outside India?",
+"default": "Can I take part in the {service_name} from outside India?",
+"is_list": false,
+"help": "",
+"order": 146
+},
+{
+"page": "service-page",
+"key": "Yes. It is performed by our Shastrigal in India and you join live on Zoom or Google Meet, with the Sankalpam in your names, gotram and nakshatram.",
+"default": "Yes. It is performed by our Shastrigal in India and you join live on Zoom or Google Meet, with the Sankalpam in your names, gotram and nakshatram.",
+"is_list": false,
+"help": "",
+"order": 147
+},
+{
+"page": "service-page",
+"key": "Which deity is the {service_name} offered to?",
+"default": "Which deity is the {service_name} offered to?",
+"is_list": false,
+"help": "",
+"order": 148
+},
+{
+"page": "service-page",
+"key": ", also known as",
+"default": ", also known as",
+"is_list": false,
+"help": "",
+"order": 149
+},
+{
+"page": "service-page",
+"key": "No, not for online bookings. For in-person bookings our team confirms the list with you.",
+"default": "No, not for online bookings. For in-person bookings our team confirms the list with you.",
+"is_list": false,
+"help": "",
+"order": 150
+},
+{
+"page": "service-page",
+"key": "{count} Pandits",
+"default": "{count} Pandits",
+"is_list": false,
+"help": "",
+"order": 151
+},
+{
+"page": "service-page",
+"key": "1 Pandit",
+"default": "1 Pandit",
+"is_list": false,
+"help": "",
+"order": 152
+},
+{
+"page": "service-page",
+"key": "Festival Offer",
+"default": "Festival Offer",
+"is_list": false,
+"help": "",
+"order": 153
+},
+{
+"page": "service-page",
+"key": "Offer ends {offer_end_date}",
+"default": "Offer ends {offer_end_date}",
+"is_list": false,
+"help": "",
+"order": 154
+},
+{
+"page": "service-page",
+"key": "Price on Request",
+"default": "Price on Request",
+"is_list": false,
+"help": "",
+"order": 155
+},
+{
+"page": "service-page",
+"key": "Choose a package",
+"default": "Choose a package",
+"is_list": false,
+"help": "",
+"order": 156
+},
+{
+"page": "service-page",
+"key": "Online on Zoom / Google Meet",
+"default": "Online on Zoom / Google Meet",
+"is_list": false,
+"help": "",
+"order": 157
+},
+{
+"page": "service-page",
+"key": "Package",
+"default": "Package",
+"is_list": false,
+"help": "",
+"order": 158
+},
+{
+"page": "service-page",
+"key": "On request",
+"default": "On request",
+"is_list": false,
+"help": "",
+"order": 159
+},
+{
+"page": "service-page",
+"key": "A complete {kind_label}",
+"default": "A complete {kind_label}",
+"is_list": false,
+"help": "",
+"order": 160
+},
+{
+"page": "services",
+"key": "Search rituals",
+"default": "Search rituals",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "services",
+"key": "Try Ganapathi, Navagraha, Griha Pravesam",
+"default": "Try Ganapathi, Navagraha, Griha Pravesam",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "services",
+"key": "Search",
+"default": "Search",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "services",
+"key": "Filter Services",
+"default": "Filter Services",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "services",
+"key": "Search services…",
+"default": "Search services…",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "services",
+"key": "Service Mode",
+"default": "Service Mode",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "services",
+"key": "Choose how you would like to take part.",
+"default": "Choose how you would like to take part.",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "services",
+"key": "Online",
+"default": "Online",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "services",
+"key": "In person",
+"default": "In person",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "services",
+"key": "Both",
+"default": "Both",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "services",
+"key": "Service Categories",
+"default": "Service Categories",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "services",
+"key": "Price Range",
+"default": "Price Range",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "services",
+"key": "Prices depend on the ritual and the number of pandits.",
+"default": "Prices depend on the ritual and the number of pandits.",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "services",
+"key": "Apply Filters",
+"default": "Apply Filters",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "services",
+"key": "Clear All Filters",
+"default": "Clear All Filters",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "services",
+"key": "({total} Services)",
+"default": "({total} Services)",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "services",
+"key": "Sort By",
+"default": "Sort By",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "services",
+"key": "Showing {page_obj_start_index}–{page_obj_end_index} of {total} rituals",
+"default": "Showing {page_obj_start_index}–{page_obj_end_index} of {total} rituals",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "services",
+"key": "Online Homam & Pooja for Devotees in {city_name}",
+"default": "Online Homam & Pooja for Devotees in {city_name}",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "services",
+"key": "Online Vedic Homam and Pooja for devotees in {city_name}, {city_country_name} – performed by our priests in India and streamed live to you, with Sankalpam in your family's name.",
+"default": "Online Vedic Homam and Pooja for devotees in {city_name}, {city_country_name} – performed by our priests in India and streamed live to you, with Sankalpam in your family's name.",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "services",
+"key": "Online service",
+"default": "Online service",
+"is_list": false,
+"help": "",
+"order": 21
+},
+{
+"page": "services",
+"key": "We do not have priests based in {city_name}. Your Homam or Pooja is performed by our Shastrigal in India and streamed live to you, with the Sankalpam in your family's name, gotram and nakshatram.",
+"default": "We do not have priests based in {city_name}. Your Homam or Pooja is performed by our Shastrigal in India and streamed live to you, with the Sankalpam in your family's name, gotram and nakshatram.",
+"is_list": false,
+"help": "",
+"order": 22
+},
+{
+"page": "services",
+"key": "Below are the services you can book online from {city_country_name}.",
+"default": "Below are the services you can book online from {city_country_name}.",
+"is_list": false,
+"help": "",
+"order": 23
+},
+{
+"page": "services",
+"key": "{city_name} is {city_tz_diff_phrase}. A Homam at 7:00 AM in Chennai is",
+"default": "{city_name} is {city_tz_diff_phrase}. A Homam at 7:00 AM in Chennai is",
+"is_list": false,
+"help": "",
+"order": 24
+},
+{
+"page": "services",
+"key": "for you – we can start earlier or later to suit your family.",
+"default": "for you – we can start earlier or later to suit your family.",
+"is_list": false,
+"help": "",
+"order": 25
+},
+{
+"page": "services",
+"key": "Ask on WhatsApp",
+"default": "Ask on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 26
+},
+{
+"page": "services",
+"key": "All About Booking from {city_country_name}",
+"default": "All About Booking from {city_country_name}",
+"is_list": false,
+"help": "",
+"order": 27
+},
+{
+"page": "services",
+"key": "All Services",
+"default": "All Services",
+"is_list": false,
+"help": "",
+"order": 28
+},
+{
+"page": "services",
+"key": "Other Cities in {city_country_name}",
+"default": "Other Cities in {city_country_name}",
+"is_list": false,
+"help": "",
+"order": 29
+},
+{
+"page": "services",
+"key": "Homam & Pooja Services in {city_name}",
+"default": "Homam & Pooja Services in {city_name}",
+"is_list": false,
+"help": "",
+"order": 30
+},
+{
+"page": "services",
+"key": "Book Vedic Homam and Pooja in {city_name}, {city_country_name} – in person or online live with experienced Shastrigal.",
+"default": "Book Vedic Homam and Pooja in {city_name}, {city_country_name} – in person or online live with experienced Shastrigal.",
+"is_list": false,
+"help": "",
+"order": 31
+},
+{
+"page": "services",
+"key": "In person & online",
+"default": "In person & online",
+"is_list": false,
+"help": "",
+"order": 32
+},
+{
+"page": "services",
+"key": "Our Shastrigal perform Homam and Pooja in person in {city_name}, and every online service is also available live.",
+"default": "Our Shastrigal perform Homam and Pooja in person in {city_name}, and every online service is also available live.",
+"is_list": false,
+"help": "",
+"order": 33
+},
+{
+"page": "services",
+"key": "Prasadam can be couriered to {city_country_name}",
+"default": "Prasadam can be couriered to {city_country_name}",
+"is_list": false,
+"help": "",
+"order": 34
+},
+{
+"page": "services",
+"key": "– usually {site_prasadam_days_abroad}",
+"default": "– usually {site_prasadam_days_abroad}",
+"is_list": false,
+"help": "",
+"order": 35
+},
+{
+"page": "services",
+"key": "No rituals match your filters",
+"default": "No rituals match your filters",
+"is_list": false,
+"help": "",
+"order": 36
+},
+{
+"page": "services",
+"key": "Try a wider price range, or tell us what you need and we will help.",
+"default": "Try a wider price range, or tell us what you need and we will help.",
+"is_list": false,
+"help": "",
+"order": 37
+},
+{
+"page": "services",
+"key": "Clear filters",
+"default": "Clear filters",
+"is_list": false,
+"help": "",
+"order": 38
+},
+{
+"page": "services",
+"key": "Tell us what you need",
+"default": "Tell us what you need",
+"is_list": false,
+"help": "",
+"order": 39
+},
+{
+"page": "services",
+"key": "Pricing guide",
+"default": "Pricing guide",
+"is_list": false,
+"help": "",
+"order": 40
+},
+{
+"page": "services",
+"key": "Chat on WhatsApp",
+"default": "Chat on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 41
+},
+{
+"page": "site-wide",
+"key": "Indian Standard Time (IST)",
+"default": "Indian Standard Time (IST)",
+"is_list": false,
+"help": "",
+"order": 1
+},
+{
+"page": "site-wide",
+"key": "IST",
+"default": "IST",
+"is_list": false,
+"help": "",
+"order": 2
+},
+{
+"page": "site-wide",
+"key": "Your local time",
+"default": "Your local time",
+"is_list": false,
+"help": "",
+"order": 3
+},
+{
+"page": "site-wide",
+"key": "Local",
+"default": "Local",
+"is_list": false,
+"help": "",
+"order": 4
+},
+{
+"page": "site-wide",
+"key": "Show prices in",
+"default": "Show prices in",
+"is_list": false,
+"help": "",
+"order": 5
+},
+{
+"page": "site-wide",
+"key": "Prices in",
+"default": "Prices in",
+"is_list": false,
+"help": "",
+"order": 6
+},
+{
+"page": "site-wide",
+"key": "are approximate. Payment is charged in Indian Rupees (₹)",
+"default": "are approximate. Payment is charged in Indian Rupees (₹)",
+"is_list": false,
+"help": "",
+"order": 7
+},
+{
+"page": "site-wide",
+"key": "– international cards are accepted",
+"default": "– international cards are accepted",
+"is_list": false,
+"help": "",
+"order": 8
+},
+{
+"page": "site-wide",
+"key": "Open menu",
+"default": "Open menu",
+"is_list": false,
+"help": "",
+"order": 9
+},
+{
+"page": "site-wide",
+"key": "Menu",
+"default": "Menu",
+"is_list": false,
+"help": "",
+"order": 10
+},
+{
+"page": "site-wide",
+"key": "Vedic Homam & Pooja",
+"default": "Vedic Homam & Pooja",
+"is_list": false,
+"help": "",
+"order": 11
+},
+{
+"page": "site-wide",
+"key": "Cart",
+"default": "Cart",
+"is_list": false,
+"help": "",
+"order": 12
+},
+{
+"page": "site-wide",
+"key": "Call Us",
+"default": "Call Us",
+"is_list": false,
+"help": "",
+"order": 13
+},
+{
+"page": "site-wide",
+"key": "WhatsApp",
+"default": "WhatsApp",
+"is_list": false,
+"help": "",
+"order": 14
+},
+{
+"page": "site-wide",
+"key": "Language",
+"default": "Language",
+"is_list": false,
+"help": "",
+"order": 15
+},
+{
+"page": "site-wide",
+"key": "Quick Links",
+"default": "Quick Links",
+"is_list": false,
+"help": "",
+"order": 16
+},
+{
+"page": "site-wide",
+"key": "Online Pooja",
+"default": "Online Pooja",
+"is_list": false,
+"help": "",
+"order": 17
+},
+{
+"page": "site-wide",
+"key": "More Links",
+"default": "More Links",
+"is_list": false,
+"help": "",
+"order": 18
+},
+{
+"page": "site-wide",
+"key": "Contact Us",
+"default": "Contact Us",
+"is_list": false,
+"help": "",
+"order": 19
+},
+{
+"page": "site-wide",
+"key": "Shastrigal on Facebook",
+"default": "Shastrigal on Facebook",
+"is_list": false,
+"help": "",
+"order": 20
+},
+{
+"page": "site-wide",
+"key": "Facebook",
+"default": "Facebook",
+"is_list": false,
+"help": "",
+"order": 21
+},
+{
+"page": "site-wide",
+"key": "Shastrigal on X",
+"default": "Shastrigal on X",
+"is_list": false,
+"help": "",
+"order": 22
+},
+{
+"page": "site-wide",
+"key": "Shastrigal on Instagram",
+"default": "Shastrigal on Instagram",
+"is_list": false,
+"help": "",
+"order": 23
+},
+{
+"page": "site-wide",
+"key": "Instagram",
+"default": "Instagram",
+"is_list": false,
+"help": "",
+"order": 24
+},
+{
+"page": "site-wide",
+"key": "Shastrigal on LinkedIn",
+"default": "Shastrigal on LinkedIn",
+"is_list": false,
+"help": "",
+"order": 25
+},
+{
+"page": "site-wide",
+"key": "LinkedIn",
+"default": "LinkedIn",
+"is_list": false,
+"help": "",
+"order": 26
+},
+{
+"page": "site-wide",
+"key": "Shastrigal on YouTube",
+"default": "Shastrigal on YouTube",
+"is_list": false,
+"help": "",
+"order": 27
+},
+{
+"page": "site-wide",
+"key": "YouTube",
+"default": "YouTube",
+"is_list": false,
+"help": "",
+"order": 28
+},
+{
+"page": "site-wide",
+"key": "Chat on WhatsApp",
+"default": "Chat on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 29
+},
+{
+"page": "site-wide",
+"key": "Back to top",
+"default": "Back to top",
+"is_list": false,
+"help": "",
+"order": 30
+},
+{
+"page": "site-wide",
+"key": "Breadcrumb",
+"default": "Breadcrumb",
+"is_list": false,
+"help": "",
+"order": 31
+},
+{
+"page": "site-wide",
+"key": "Home",
+"default": "Home",
+"is_list": false,
+"help": "",
+"order": 32
+},
+{
+"page": "site-wide",
+"key": "Online · In person",
+"default": "Online · In person",
+"is_list": false,
+"help": "",
+"order": 33
+},
+{
+"page": "site-wide",
+"key": "Know More",
+"default": "Know More",
+"is_list": false,
+"help": "",
+"order": 34
+},
+{
+"page": "site-wide",
+"key": "Add to Cart",
+"default": "Add to Cart",
+"is_list": false,
+"help": "",
+"order": 35
+},
+{
+"page": "site-wide",
+"key": "Pages",
+"default": "Pages",
+"is_list": false,
+"help": "",
+"order": 36
+},
+{
+"page": "site-wide",
+"key": "Next",
+"default": "Next",
+"is_list": false,
+"help": "",
+"order": 37
+},
+{
+"page": "site-wide",
+"key": "Join live from",
+"default": "Join live from",
+"is_list": false,
+"help": "",
+"order": 38
+},
+{
+"page": "site-wide",
+"key": "{post_reading_minutes} min read",
+"default": "{post_reading_minutes} min read",
+"is_list": false,
+"help": "",
+"order": 39
+},
+{
+"page": "site-wide",
+"key": "Read More",
+"default": "Read More",
+"is_list": false,
+"help": "",
+"order": 40
+},
+{
+"page": "site-wide",
+"key": "Online",
+"default": "Online",
+"is_list": false,
+"help": "",
+"order": 41
+},
+{
+"page": "site-wide",
+"key": "In person",
+"default": "In person",
+"is_list": false,
+"help": "",
+"order": 42
+},
+{
+"page": "site-wide",
+"key": "On-Call Cost",
+"default": "On-Call Cost",
+"is_list": false,
+"help": "",
+"order": 43
+},
+{
+"page": "site-wide",
+"key": "Contact for Pricing",
+"default": "Contact for Pricing",
+"is_list": false,
+"help": "",
+"order": 44
+},
+{
+"page": "site-wide",
+"key": "Contact for Price",
+"default": "Contact for Price",
+"is_list": false,
+"help": "",
+"order": 45
+},
+{
+"page": "site-wide",
+"key": "Price on Request",
+"default": "Price on Request",
+"is_list": false,
+"help": "",
+"order": 46
+},
+{
+"page": "site-wide",
+"key": "Details Needed for the Sankalpam",
+"default": "Details Needed for the Sankalpam",
+"is_list": false,
+"help": "",
+"order": 47
+},
+{
+"page": "site-wide",
+"key": "Send them after booking on WhatsApp",
+"default": "Send them after booking on WhatsApp",
+"is_list": false,
+"help": "",
+"order": 48
+},
+{
+"page": "site-wide",
+"key": "or by email to {site_email}",
+"default": "or by email to {site_email}",
+"is_list": false,
+"help": "",
+"order": 49
+},
+{
+"page": "site-wide",
+"key": ", at least a day before the ritual.",
+"default": ", at least a day before the ritual.",
+"is_list": false,
+"help": "",
+"order": 50
+},
+{
+"page": "site-wide",
+"key": "Payment Methods",
+"default": "Payment Methods",
+"is_list": false,
+"help": "",
+"order": 51
+},
+{
+"page": "site-wide",
+"key": "Prasadam & Blessings",
+"default": "Prasadam & Blessings",
+"is_list": false,
+"help": "",
+"order": 52
+},
+{
+"page": "site-wide",
+"key": "Prasadam Delivery",
+"default": "Prasadam Delivery",
+"is_list": false,
+"help": "",
+"order": 53
+},
+{
+"page": "site-wide",
+"key": "to {place}",
+"default": "to {place}",
+"is_list": false,
+"help": "",
+"order": 54
+},
+{
+"page": "site-wide",
+"key": "What we send",
+"default": "What we send",
+"is_list": false,
+"help": "",
+"order": 55
+},
+{
+"page": "site-wide",
+"key": "Countries",
+"default": "Countries",
+"is_list": false,
+"help": "",
+"order": 56
+},
+{
+"page": "site-wide",
+"key": "Delivery time",
+"default": "Delivery time",
+"is_list": false,
+"help": "",
+"order": 57
+},
+{
+"page": "site-wide",
+"key": "India: {site_prasadam_days_india}",
+"default": "India: {site_prasadam_days_india}",
+"is_list": false,
+"help": "",
+"order": 58
+},
+{
+"page": "site-wide",
+"key": "Outside India",
+"default": "Outside India",
+"is_list": false,
+"help": "",
+"order": 59
+},
+{
+"page": "site-wide",
+"key": "View Details",
+"default": "View Details",
+"is_list": false,
+"help": "",
+"order": 60
+},
+{
+"page": "site-wide",
+"key": "Last updated: {policy_last_updated}",
+"default": "Last updated: {policy_last_updated}",
+"is_list": false,
+"help": "",
+"order": 61
+},
+{
+"page": "site-wide",
+"key": "How Online Participation Works",
+"default": "How Online Participation Works",
+"is_list": false,
+"help": "",
+"order": 62
+},
+{
+"page": "site-wide",
+"key": "Performed by our Shastrigal in Chennai – you join live on Zoom or Google Meet",
+"default": "Performed by our Shastrigal in Chennai – you join live on Zoom or Google Meet",
+"is_list": false,
+"help": "",
+"order": 63
+},
+{
+"page": "site-wide",
+"key": "shopping_cart | Book online | Choose the service and the number of Pandits, and pay online – or message us on WhatsApp. edit_note | Send Sankalpam details | Names, gotram, nakshatram and rasi of the f… #f5c6c593",
+"default": "shopping_cart | Book online | Choose the service and the number of Pandits, and pay online – or message us on WhatsApp.\nedit_note | Send Sankalpam details | Names, gotram, nakshatram and rasi of the family members, and your prayer.\nevent_available | Get the time & link | We confirm the date and time in IST and in your local time, and send the Zoom or Google Meet link.\nsmart_display | Join live | Join from your phone, tablet or computer. The priest recites the Sankalpam in your names during the ritual.\nlocal_shipping | Prasadam & recording | A recording is sent if someone cannot join live. Prasadam is couriered within India; families abroad receive the divine blessings.",
+"is_list": true,
+"help": "A line can start with a condition: “online:”, “in person:”, “online only:”, “in person only:”, “online and in person:”, “price shown:”, “price on request:”, “prasadam:”, “no prasadam:”, “time difference:”, “priests in person:”, “online only place:”, “international cards:” – the line is then shown only where that applies.",
+"order": 64
+},
+{
+"page": "site-wide",
+"key": "badge | Full names of everyone to be included family_restroom | Gotram (family lineage) – if you don't know it, the priest uses Shiva Gotram star | Nakshatram (birth star) and rasi of each person, if … #3027d7f5",
+"default": "badge | Full names of everyone to be included\nfamily_restroom | Gotram (family lineage) – if you don't know it, the priest uses Shiva Gotram\nstar | Nakshatram (birth star) and rasi of each person, if known\nvolunteer_activism | Your prayer or purpose for the ritual\nschedule | Your city or time zone, so we can give you the time in your local time",
+"is_list": true,
+"help": "A line can start with a condition: “online:”, “in person:”, “online only:”, “in person only:”, “online and in person:”, “price shown:”, “price on request:”, “prasadam:”, “no prasadam:”, “time difference:”, “priests in person:”, “online only place:”, “international cards:” – the line is then shown only where that applies.",
+"order": 65
+},
+{
+"page": "site-wide",
+"key": "hours",
+"default": "hours",
+"is_list": false,
+"help": "",
+"order": 66
+},
+{
+"page": "site-wide",
+"key": "{hours} behind India",
+"default": "{hours} behind India",
+"is_list": false,
+"help": "",
+"order": 67
+},
+{
+"page": "site-wide",
+"key": ", the evening before",
+"default": ", the evening before",
+"is_list": false,
+"help": "",
+"order": 68
+},
+{
+"page": "site-wide",
+"key": ", the next day",
+"default": ", the next day",
+"is_list": false,
+"help": "",
+"order": 69
+},
+{
+"page": "site-wide",
+"key": "Same time as India",
+"default": "Same time as India",
+"is_list": false,
+"help": "",
+"order": 70
+},
+{
+"page": "site-wide",
+"key": "{hours} ahead of India",
+"default": "{hours} ahead of India",
+"is_list": false,
+"help": "",
+"order": 71
+},
+{
+"page": "site-wide",
+"key": "hour",
+"default": "hour",
+"is_list": false,
+"help": "",
+"order": 72
+},
+{
+"page": "site-wide",
+"key": "Page not found",
+"default": "Page not found",
+"is_list": false,
+"help": "",
+"order": 73
+},
+{
+"page": "site-wide",
+"key": "The page you are looking for has moved or does not exist.",
+"default": "The page you are looking for has moved or does not exist.",
+"is_list": false,
+"help": "",
+"order": 74
+},
+{
+"page": "site-wide",
+"key": "Back to Home",
+"default": "Back to Home",
+"is_list": false,
+"help": "",
+"order": 75
+},
+{
+"page": "site-wide",
+"key": "© 2026 Homam & Pooja Services. All Rights Reserved.",
+"default": "© 2026 Homam & Pooja Services. All Rights Reserved.",
+"is_list": false,
+"help": "",
+"order": 76
+},
+{
+"page": "site-wide",
+"key": "View offer",
+"default": "View offer",
+"is_list": false,
+"help": "",
+"order": 77
+},
+{
+"page": "site-wide",
+"key": "Other countries: {site_prasadam_days_abroad}",
+"default": "Other countries: {site_prasadam_days_abroad}",
+"is_list": false,
+"help": "",
+"order": 78
+},
+{
+"page": "site-wide",
+"key": "Cost",
+"default": "Cost",
+"is_list": false,
+"help": "",
+"order": 79
+},
+{
+"page": "site-wide",
+"key": "Prev",
+"default": "Prev",
+"is_list": false,
+"help": "",
+"order": 80
+},
+{
+"page": "site-wide",
+"key": "Details for {category_name} will be added soon.",
+"default": "Details for {category_name} will be added soon.",
+"is_list": false,
+"help": "",
+"order": 81
+},
+{
+"page": "site-wide",
+"key": "to book.",
+"default": "to book.",
+"is_list": false,
+"help": "",
+"order": 82
+},
+{
+"page": "site-wide",
+"key": "Call us",
+"default": "Call us",
+"is_list": false,
+"help": "",
+"order": 83
+},
+{
+"page": "site-wide",
+"key": "Contact us",
+"default": "Contact us",
+"is_list": false,
+"help": "",
+"order": 84
+}
+]
