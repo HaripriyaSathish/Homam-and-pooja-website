@@ -12,9 +12,6 @@ MIN_PRICE = Decimal("11000")
 min_price_rule = MinValueValidator(MIN_PRICE, "Prices start at ₹11,000 – please enter ₹11,000 or more.")
 
 
-from core.wording import W  # noqa: E402
-
-
 class ServiceCategory(models.Model):
     name = models.CharField("Category name", max_length=100)
     slug = models.SlugField("Web address name", max_length=120, unique=True, blank=True)
@@ -116,6 +113,10 @@ class Service(models.Model):
     deity_image = models.ImageField("Deity picture (God / Goddess section)", upload_to="services/deity/", blank=True,
                                     help_text="Portrait picture beside “About the deity”. Best size 600 × 750 px. "
                                               "Empty = the cover image is used.")
+    deity_names_label = models.CharField("Heading above the other names", max_length=120, blank=True,
+                                         help_text="Empty = “Also known as”.")
+    extra_faq = models.TextField("This service's own questions", blank=True,
+                                 help_text="One per line: question | answer. Shown with the standard questions.")
     who_for = models.TextField("Who is it for?", blank=True,
                                help_text="One line each, e.g. “Families starting a new business”. Empty = the standard list for this deity.")
     best_days = models.TextField("Best days to perform", blank=True,
@@ -261,14 +262,20 @@ class Service(models.Model):
 
     @property
     def pandit_summary(self):
-        """“1 to 6 Pandits – you choose” from package names such as “2 Pandits”."""
+        return self.pandit_summary_with({})
+
+    def pandit_summary_with(self, words):
+        """“1 to 6 Pandits – you choose” from package names such as “2 Pandits”. The words come from
+        admin → Service page (every Homam / Pooja) → Labels on every service page."""
         import re
         counts = sorted({int(m.group(1)) for p in self.active_packages for m in [re.match(r"\s*(\d+)\s*pandit", p.name, re.I)] if m})
         if not counts:
             return ""
         if len(counts) == 1:
-            return W("service-page", "{count} Pandits", count=counts[0]) if counts[0] > 1 else W("service-page", "1 Pandit")
-        return W("service-page", "{low} to {high} Pandits – you choose", low=counts[0], high=counts[-1])
+            text = words.get("priests_one" if counts[0] == 1 else "priests_many") or ("{count} Pandit" if counts[0] == 1 else "{count} Pandits")
+            return text.replace("{count}", str(counts[0]))
+        text = words.get("priests_range") or "{from} to {to} Pandits – you choose"
+        return text.replace("{from}", str(counts[0])).replace("{to}", str(counts[-1]))
 
     @property
     def display_duration(self):
@@ -303,7 +310,8 @@ class Service(models.Model):
             "title": title,
             "about": self.deity_about.strip() or base.get("about", ""),
             "names": own_names or base.get("names", []),
-            "names_label": "Also known as" if own_names else base.get("names_label", "Also known as"),
+            "names_label": self.deity_names_label.strip() or ("Also known as" if own_names
+                                                              else base.get("names_label", "Also known as")),
             "days": own_days or base.get("days", []),
             "for": own_for or base.get("for", []),
             "image": self.deity_image or self.image,
@@ -331,6 +339,9 @@ class Service(models.Model):
 
     @property
     def package_rows(self):
+        return self.package_rows_with({})
+
+    def package_rows_with(self, words):
         """[(package, best for)] for the Pandit Options & Pricing table. “Best for” = the package's own
         “What's in this package” text, or the standard line for its place: smallest, middle, largest."""
         pkgs, rows = self.active_packages, []
@@ -338,11 +349,11 @@ class Service(models.Model):
             if pk.description:
                 best = pk.description
             elif i == 0:
-                best = W("service-page", "A complete {kind}", kind=self.kind)
+                best = (words.get("best_first") or "A complete {kind}").replace("{kind}", self.kind)
             elif i == len(pkgs) - 1 and len(pkgs) > 2:
-                best = W("service-page", "Important occasions")
+                best = words.get("best_last") or "Important occasions"
             else:
-                best = W("service-page", "Shared chanting and offerings")
+                best = words.get("best_middle") or "Shared chanting and offerings"
             rows.append((pk, best))
         return rows
 
@@ -396,6 +407,17 @@ class Service(models.Model):
     @property
     def include_list(self):
         return [b.strip() for b in self.includes.splitlines() if b.strip()]
+
+    @property
+    def faq_extra(self):
+        """[(question, answer)] from “This service's own questions”."""
+        out = []
+        for line in self.extra_faq.splitlines():
+            if "|" in line:
+                q, a = (x.strip() for x in line.split("|", 1))
+                if q and a:
+                    out.append((q, a))
+        return out
 
     @property
     def paragraphs(self):

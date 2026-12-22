@@ -1,7 +1,5 @@
 from decimal import Decimal
 from django.db import models
-
-from .wording import W
 from django.urls import reverse
 from django.utils.text import slugify
 
@@ -20,6 +18,12 @@ ICON_CHOICES = [
     ("temple_buddhist", "Pooja shrine"),
     ("temple_hindu", "Hindu temple / Gopuram"),
     ("spa", "Lotus / Vedic practice"),
+    ("checkroom", "Clothes"),
+    ("wifi", "Internet / Wi-Fi"),
+    ("badge", "Name card / Details"),
+    ("event", "Date"),
+    ("shopping_cart", "Cart / Book"),
+    ("edit_note", "Write details"),
     ("groups", "Priests / Group"),
     ("person", "Priest / Person"),
     ("storefront", "Online services"),
@@ -89,6 +93,77 @@ class SiteSettings(models.Model):
     logo_alt = models.CharField("Header logo description (alt text)", max_length=200, blank=True)
     footer_logo_alt = models.CharField("Footer logo description (alt text)", max_length=200, blank=True)
     favicon = models.ImageField("Browser tab icon (favicon)", upload_to="site/", blank=True)
+    word_ist = models.TextField("Top bar – India clock label", max_length=20, default="IST", blank=True)
+    word_ist_hint = models.TextField("Top bar – India clock tooltip", default="Indian Standard Time (IST)", blank=True)
+    word_local = models.TextField("Top bar – your-time clock label", max_length=30, default="Local", blank=True)
+    word_local_hint = models.TextField("Top bar – your-time clock tooltip", default="Your local time", blank=True)
+    word_currency = models.TextField("Top bar – currency box tooltip", default="Show prices in", blank=True)
+    word_fx_note = models.TextField("Top bar – note under prices in other currencies", default="Prices in {currency} are approximate. Payment is charged in Indian Rupees (₹)", blank=True)
+    word_fx_cards = models.TextField("…its ending when international cards are on", default=" – international cards are accepted", blank=True)
+    word_menu = models.TextField("Phone menu – heading", max_length=30, default="Menu", blank=True)
+    word_menu_sub = models.TextField("Phone menu – line under the heading", default="Vedic Homam & Pooja", blank=True)
+    word_open_menu = models.TextField("Phone menu – button tooltip", default="Open menu", blank=True)
+    word_cart = models.TextField("Menu – Cart link", max_length=30, default="Cart", blank=True)
+    word_call = models.TextField("“Call Us” buttons", max_length=30, default="Call Us", blank=True)
+    word_whatsapp = models.TextField("Phone menu – WhatsApp button", max_length=30, default="WhatsApp", blank=True)
+    word_chat = models.TextField("Round WhatsApp button – tooltip", default="Chat on WhatsApp", blank=True)
+    word_call_hint = models.TextField("Round call button – tooltip", default="Call us", blank=True)
+    word_back_top = models.TextField("Back-to-top button – tooltip", default="Back to top", blank=True)
+    word_breadcrumb = models.TextField("Path under each banner – name read aloud", default="Breadcrumb", blank=True)
+    word_prev_slide = models.TextField("Home slider – left arrow (read aloud)", default="Previous slide", blank=True)
+    word_next_slide = models.TextField("Home slider – right arrow (read aloud)", default="Next slide", blank=True)
+    word_viewer_close = models.TextField("Photo viewer – close (read aloud)", default="Close", blank=True)
+    word_viewer_prev = models.TextField("Photo viewer – previous (read aloud)", default="Previous", blank=True)
+    word_viewer_next = models.TextField("Photo viewer – next (read aloud)", default="Next", blank=True)
+    word_join_live = models.TextField("Online Pooja banner – before the countries", default="Join live from", blank=True)
+    word_all_locations = models.TextField("Country page – back link", default="All locations", blank=True)
+    word_city_one = models.TextField("Country page – one city ({country})", default="city we serve in {country}", blank=True)
+    word_city_many = models.TextField("Country page – several cities ({country})", default="cities we serve in {country}", blank=True)
+    word_services_online = models.TextField("Country page – services count", default="services you can book online", blank=True)
+    word_stat_behind = models.TextField("Country page – time box, behind", default="behind India", blank=True)
+    word_stat_ahead = models.TextField("Country page – time box, ahead", default="ahead of India", blank=True)
+    word_stat_same = models.TextField("Country page – time box, same", default="same as India", blank=True)
+    word_t_same = models.TextField("Time difference – same", default="Same time as India", blank=True)
+    word_t_behind = models.TextField("Time difference – behind ({hours})", default="{hours} behind India", blank=True)
+    word_t_ahead = models.TextField("Time difference – ahead ({hours})", default="{hours} ahead of India", blank=True)
+    word_t_hour = models.TextField("Time difference – the word hour", default="hour", blank=True)
+    word_t_hours = models.TextField("Time difference – the word hours", default="hours", blank=True)
+    word_t_evening = models.TextField("Ritual time – day before (keep the comma)", default=", the evening before", blank=True)
+    word_t_next_day = models.TextField("Ritual time – next day (keep the comma)", default=", the next day", blank=True)
+    word_last_updated = models.TextField("Policy pages – before the date", default="Last updated:", blank=True)
+    word_min_read = models.TextField("Blog – reading time ({count})", default="{count} min read", blank=True)
+    word_slide = models.TextField("Home slider – dots, read aloud ({number})", default="Slide {number}", blank=True)
+    word_facebook = models.TextField("Footer icon name – Facebook", default="Facebook", blank=True)
+    word_x = models.TextField("Footer icon name – X", default="X", blank=True)
+    word_instagram = models.TextField("Footer icon name – Instagram", default="Instagram", blank=True)
+    word_linkedin = models.TextField("Footer icon name – LinkedIn", default="LinkedIn", blank=True)
+    word_youtube = models.TextField("Footer icon name – YouTube", default="YouTube", blank=True)
+    word_home = models.TextField("Path under each banner – first link", max_length=30, default="Home", blank=True)
+    word_language = models.TextField("Footer – language label", max_length=30, default="Language", blank=True)
+    word_quick_links = models.TextField("Footer – first column heading", default="Quick Links", blank=True)
+    word_online_link = models.TextField("Footer – Online Pooja link", default="Online Pooja", blank=True)
+    word_more_links = models.TextField("Footer – second column heading", default="More Links", blank=True)
+    word_contact = models.TextField("Footer – contact column heading", default="Contact Us", blank=True)
+    word_adding = models.TextField("Add to Cart – while adding", default="Adding…", blank=True)
+    word_added = models.TextField("Add to Cart – after adding", default="Added", blank=True)
+    word_added_note = models.TextField("Add to Cart – message ({service} = service name)",
+                                       default="{service} added to cart", blank=True)
+    word_added_page = models.TextField("Add to Cart – message after a page reload",
+                                       default="{service} added to your cart.", blank=True)
+    word_view_cart = models.TextField("Add to Cart – link in the message", default="View cart", blank=True)
+    word_social = models.TextField("Footer – social icons tooltip, before the network name", default="Shastrigal on", blank=True)
+    deco_corner_left = models.ImageField("Corner pattern – left", upload_to="site/", blank=True, help_text="Home stats strip and About Us – top-left corner. Empty = the original picture.")
+    deco_corner_right = models.ImageField("Corner pattern – right", upload_to="site/", blank=True, help_text="Home stats strip and About Us – top-right corner. Empty = the original picture.")
+    deco_lamp_left = models.ImageField("Hanging lamp – left", upload_to="site/", blank=True, help_text="Home page numbers strip. Empty = the original picture.")
+    deco_lamp_right = models.ImageField("Hanging lamp – right", upload_to="site/", blank=True, help_text="Home page numbers strip. Empty = the original picture.")
+    deco_deepam = models.ImageField("Oil lamp (deepam)", upload_to="site/", blank=True, help_text="Bottom of the footer, the Services page help box and the Online Pooja events box. Empty = the original picture.")
+    deco_gopuram = models.ImageField("Temple tower (gopuram)", upload_to="site/", blank=True, help_text="The “Have a question?” strip at the bottom of pages. Empty = the original picture.")
+    deco_gopuram_side = models.ImageField("Temple tower – side", upload_to="site/", blank=True, help_text="Contact Us – beside the map. Empty = the original picture.")
+    pattern_image = models.ImageField(
+        "Background pattern", upload_to="site/", blank=True,
+        help_text="The faint turning flower pattern behind sections on the Events, Gallery, Mantras, Online Pooja and Services "
+                  "pages. A PNG or WebP with a see-through background works best; it is shown pale and slowly turning. "
+                  "Empty = the original mandala pattern.")
 
     phone_primary = models.CharField("Main phone number", max_length=30, blank=True)
     phone_secondary = models.CharField("Second phone number", max_length=30, blank=True)
@@ -178,6 +253,11 @@ class SiteSettings(models.Model):
         "International credit & debit cards (Visa, Mastercard, Amex)", default=True,
         help_text="TO CONFIRM: tick only if “International payments” is enabled on your Cashfree account "
                   "(Cashfree Dashboard → Payment Gateway → Payment Methods → International cards).")
+    pay_international_cards_label = models.TextField("International cards – name shown", default="International credit & debit cards (Visa, Mastercard, Amex)", blank=True)
+    pay_upi_label = models.TextField("UPI – name shown", default="UPI – Google Pay, PhonePe, Paytm, BHIM", blank=True)
+    pay_indian_cards_label = models.TextField("Indian cards – name shown", default="Indian credit & debit cards", blank=True)
+    pay_netbanking_label = models.TextField("Net banking – name shown", default="Net banking & wallets", blank=True)
+    pay_paypal_label = models.TextField("PayPal – name shown", default="PayPal", blank=True)
     pay_paypal = models.BooleanField("PayPal", default=False,
                                      help_text="Tick only if PayPal is enabled on your Cashfree account.")
     payment_note = models.TextField(
@@ -231,6 +311,19 @@ class SiteSettings(models.Model):
     def __str__(self):
         return "Website Settings"
 
+    DECORATIONS = {"mandala-corner-left": "deco_corner_left", "mandala-corner-right": "deco_corner_right", "lamp-hang-left": "deco_lamp_left", "lamp-hang-right": "deco_lamp_right", "footer-deepam": "deco_deepam", "gopuram-temple": "deco_gopuram", "gopuram-side-cut": "deco_gopuram_side", "stats-mandala": "pattern_image"}
+
+    def decoration_url(self, name):
+        """The uploaded picture for a decoration, or "" to keep the original (static/img/<name>.webp)."""
+        field = getattr(self, self.DECORATIONS.get(name, ""), None)
+        return field.url if field else ""
+
+    @property
+    def fx_note_parts(self):
+        """The top-bar currency note split around {currency}: ("Prices in ", " are approximate. …")."""
+        before, _, after = (self.word_fx_note or "").partition("{currency}")
+        return before, after
+
     @property
     def payment_methods(self):
         """[(icon, label)] for the payment boxes, in the order customers look for them."""
@@ -239,7 +332,7 @@ class SiteSettings(models.Model):
                 ("pay_indian_cards", "credit_card", "Indian credit & debit cards"),
                 ("pay_netbanking", "account_balance", "Net banking & wallets"),
                 ("pay_paypal", "account_balance_wallet", "PayPal")]
-        return [(icon, label) for field, icon, label in rows if getattr(self, field)]
+        return [(icon, getattr(self, field + "_label", "") or label) for field, icon, label in rows if getattr(self, field)]
 
     @property
     def prasadam_country_list(self):
@@ -280,16 +373,10 @@ class Page(TimeStamped):
         "locations": "core:locations", "mantras": "core:mantras", "gallery": "core:gallery",
         "about": "core:about", "contact": "core:contact", "cart": "bookings:cart", "online-pooja": "online_pooja",
         "blog": "blog:list",
-    }
-    # pages that only hold texts: (title, what they are for, menu position for the admin list)
-    TEXT_PAGES = {
-        "service-page": ("Service page (every Homam / Pooja)", "Texts used on every service page – the service's own "
-                         "description, prices, deity etc. are edited in Services & Prices.", 31),
-        "country-page": ("Country page (every country)", "Texts used on every country page, e.g. /locations/usa/.", 41),
-        "city-page": ("City page (every city)", "Texts used on every city page, e.g. /locations/dubai/.", 42),
-        "site-wide": ("Header, footer & shared parts", "Texts that appear on many pages: header, footer, service cards, "
-                      "the box for families outside India, policy pages.", 900),
-        "emails": ("Booking e-mails", "Texts in the booking confirmation and the admin alert e-mail.", 910),
+        # not a page of its own: holds the boxes shown on every service page (services/page_parts.py)
+        "service-page": "services:list",
+        # holds the boxes shown on every country and city page (core/overseas.py)
+        "country-page": "core:locations",
     }
 
     title = models.CharField("Page name", max_length=120)
@@ -331,41 +418,13 @@ class Page(TimeStamped):
         return self.title
 
     def get_absolute_url(self):
-        if self.slug in self.TEXT_PAGES:
-            return self._example_url()
         if self.slug in self.SYSTEM_PAGES:
             return reverse(self.SYSTEM_PAGES[self.slug])
         return reverse("core:custom_page", args=[self.slug])
 
     @property
     def is_system(self):
-        return self.slug in self.SYSTEM_PAGES or self.slug in self.TEXT_PAGES
-
-    @property
-    def is_text_page(self):
-        """A page that only holds texts used on many pages (every service page, every country page …)."""
-        return self.slug in self.TEXT_PAGES
-
-    @property
-    def text_page_note(self):
-        return self.TEXT_PAGES.get(self.slug, ("", "", 0))[1]
-
-    def _example_url(self):
-        """A real page that uses these texts, for the “View on website” link."""
-        try:
-            if self.slug == "service-page":
-                from services.models import Service
-                s = Service.objects.filter(is_active=True).order_by("order", "id").first()
-                return s.get_absolute_url() if s else "/services/"
-            if self.slug == "country-page":
-                c = Country.objects.filter(is_active=True).exclude(slug="").exclude(slug__isnull=True).first()
-                return c.get_absolute_url() if c else "/locations/"
-            if self.slug == "city-page":
-                c = City.objects.filter(is_active=True).first()
-                return c.get_absolute_url() if c else "/locations/"
-        except Exception:
-            pass
-        return "/"
+        return self.slug in self.SYSTEM_PAGES
 
     @property
     def active_sections(self):
@@ -402,6 +461,38 @@ class Section(TimeStamped):
         ("process_steps", "Centred heading + numbered step cards with photos (e.g. Basic Process)"),
         ("enquiry_split", "Red heading box + enquiry form (e.g. Planning a Kumbabhishekam Ceremony?)"),
         ("faq", "Questions & answers (FAQ) – items: title = question, short text = answer"),
+        ("ct_items", "Cart – items box words"),
+        ("ct_summary", "Cart – summary box words"),
+        ("sv_search", "Services – words in the search box at the top"),
+        ("sv_filters", "Services – words in the filters"),
+        ("sv_results", "Services – words above and under the service cards"),
+        ("sv_card", "Service cards – words on every card (all pages)"),
+        ("ck_steps", "Checkout – title and steps"),
+        ("ck_form", "Checkout – Devotee Details form"),
+        ("ck_summary", "Checkout – Order Summary box"),
+        ("bl_list", "Blog – words on the article list and cards"),
+        ("bl_post", "Blog – words on an article page"),
+        ("sp_online", "Service page – How Online Participation Works (online services)"),
+        ("sp_inperson", "Service page – How to Book (in-person-only services)"),
+        ("sp_journey", "Service page – From Booking to Blessing"),
+        ("sp_prepare", "Service page – Prepare for Your Homam"),
+        ("sp_sankalpam", "Service page – Details Needed for the Sankalpam"),
+        ("sp_gift", "Service page – Book It for a Loved One"),
+        ("sp_faq", "Service page – Questions (FAQ)"),
+        ("sp_labels", "Service page – labels on every service page (headings, buttons, table words)"),
+        ("cp_ribbon", "Country page – strip under the banner (clocks)"),
+        ("cp_glance", "Country page – At a Glance"),
+        ("cp_time", "Country page – What Time Will It Be for You?"),
+        ("cp_online", "Country & city – How Online Participation Works"),
+        ("cp_sankalpam", "Country & city – Details Needed for the Sankalpam"),
+        ("cp_payment", "Country & city – Payment Methods"),
+        ("cp_prasadam", "Country & city – Prasadam"),
+        ("cp_popular", "Country page – Popular services"),
+        ("cp_cities", "Country page – Cities"),
+        ("cp_faq", "Country page – Questions (FAQ)"),
+        ("cp_others", "Country page – Other Countries"),
+        ("cp_city_note", "City page – box beside the text"),
+        ("cp_city_others", "City page – Other Cities"),
         ("loc_finder", "Locations – city finder box with search & buttons"),
         ("loc_network", "Locations – counters + world network map (e.g. One Team, Every Time Zone)"),
         ("loc_regions", "Locations – region tabs + location cards (e.g. Where We Serve)"),
@@ -477,6 +568,8 @@ class Section(TimeStamped):
 
     order = models.PositiveIntegerField("Position on page", default=0, help_text="Smaller numbers appear first.")
     is_active = models.BooleanField("Visible", default=True)
+    words = models.JSONField("Small words in this section", default=dict, blank=True,
+                             help_text="Labels, buttons and notes of this section – see core/section_words.py.")
 
     class Meta:
         ordering = ["page", "order", "id"]
@@ -497,6 +590,20 @@ class Section(TimeStamped):
     @property
     def paragraphs(self):
         return [p.strip() for p in self.description.split("\n\n") if p.strip()]
+
+    @property
+    def w(self):
+        """This section's small words: what the admin saved, else today's words (core/section_words.py)."""
+        from .section_words import defaults
+        words = defaults(self.layout)
+        words.update({k: v for k, v in (self.words or {}).items() if v})
+        return words
+
+    @property
+    def count_line(self):
+        """Extra text split around {count}, e.g. ("Based on ", " reviews")."""
+        before, _, after = (self.extra_text or "").partition("{count}")
+        return before, after
 
     @property
     def active_items(self):
@@ -734,9 +841,11 @@ class Event(TimeStamped):
     slug = models.SlugField("Web address name", max_length=210, unique=True, blank=True)
     event_type = models.CharField("Event type label", max_length=80, blank=True, default="Online Pooja Event")
     image = models.ImageField("Event image", upload_to="events/")
+    image_alt = models.CharField("Picture description (alt text)", max_length=200, blank=True,
+                                 help_text="What the picture shows, for Google and screen readers. Empty = the event title.")
     description = models.TextField("Description")
     card_text = models.CharField("Short text on the event card", max_length=300, blank=True,
-                                 help_text="One or two sentences for the card on the Events page. Empty = the start of the description is used.")
+                                 help_text="One or two sentences, shown when this event is the big top card on the Events page (the event with the lowest Position). Empty = the start of the description is used.")
     start_date = models.DateField("Starts on", null=True, blank=True)
     end_date = models.DateField("Ends on", null=True, blank=True)
     venue = models.CharField("Venue / mode", max_length=200, blank=True)
@@ -744,7 +853,7 @@ class Event(TimeStamped):
                                 verbose_name="Book this service when “Book Now” is clicked",
                                 help_text="Customers go to this service to pay. Empty = Contact page.")
     button_text = models.CharField("Button text", max_length=40, default="Book Now")
-    order = models.PositiveIntegerField("Position", default=0)
+    order = models.PositiveIntegerField("Position", default=0, help_text="Lowest number = the big top card on the Events page; the others show in the “Open for Booking” row.")
     is_active = models.BooleanField("Visible", default=True)
 
     class Meta:
@@ -818,7 +927,7 @@ class Country(models.Model):
     @property
     def display_heading(self):
         the = "the " if self.name in ("USA", "UAE", "United Kingdom", "Netherlands") else ""
-        return self.page_heading or W("country-page", "Online Homam & Pooja for Families in {the}{country}", the=the, country=self.name)
+        return self.page_heading or f"Online Homam & Pooja for Families in {the}{self.name}"
 
 
 class City(TimeStamped):
@@ -868,7 +977,7 @@ class City(TimeStamped):
 
     @property
     def display_heading(self):
-        return self.heading or W("city-page", "Homam & Pooja Services in {city}", city=self.name)
+        return self.heading or f"Homam & Pooja Services in {self.name}"
 
     def available_services(self):
         """City's own ticked services, else the country's ticked services, else every active service."""
@@ -934,40 +1043,3 @@ class PolicyPage(TimeStamped):
     def get_absolute_url(self):
         return reverse("core:policy_page", args=[self.slug])
 
-
-
-# ---------------------------------------------------------------- Website wording (every text on every page)
-class Wording(models.Model):
-    """One piece of text from the website templates – a heading, label, button, note, list or FAQ – editable in admin.
-    Rows are created automatically from the templates (`manage.py sync_wording`, also after every migrate) with the
-    wording the website had, so nothing changes until someone edits it."""
-
-    page = models.ForeignKey(Page, on_delete=models.CASCADE, related_name="wordings", verbose_name="Page")
-    key = models.CharField("Original wording", max_length=255, help_text="The wording this text started with – it identifies the text.")
-    fingerprint = models.CharField(max_length=32, editable=False, db_index=True,
-                                   help_text="Short code of the original wording (keeps “Call us” and “Call Us” apart).")
-    text = models.TextField("Text on the website",
-                            help_text="Words in {curly brackets} are filled in automatically (e.g. the service name) – keep them as they are.")
-    default = models.TextField("Original text", blank=True, editable=False)
-    is_list = models.BooleanField("List", default=False, editable=False)
-    help = models.TextField("How to edit", blank=True, editable=False)
-    order = models.PositiveIntegerField("Position", default=0, editable=False)
-    updated_at = models.DateTimeField("Last changed", auto_now=True)
-
-    class Meta:
-        ordering = ["page", "order", "id"]
-        constraints = [models.UniqueConstraint(fields=["page", "fingerprint"], name="wording_unique_page_text")]
-        verbose_name = "Words & label"
-        verbose_name_plural = "Words & Labels (every text on the website)"
-
-    def __str__(self):
-        return self.key if len(self.key) < 60 else self.key[:58] + "…"
-
-    def save(self, *args, **kwargs):
-        from .wording import fingerprint
-        self.fingerprint = fingerprint(self.key)
-        super().save(*args, **kwargs)
-
-    @property
-    def is_changed(self):
-        return self.text != self.default

@@ -13,6 +13,12 @@ from django.views.decorators.http import require_POST
 
 from core.models import SiteSettings
 from core.views import get_page
+
+
+def site_word(name):
+    """A small word from admin → Website Settings → Small words used on every page."""
+    from core.models import SiteSettings
+    return getattr(SiteSettings.load(), name, "")
 from services.models import Service, ServicePackage
 
 from . import payments
@@ -21,7 +27,6 @@ from .cart import Cart, chosen_location
 from .emails import send_booking_emails
 from .forms import CheckoutForm
 from .models import Booking, BookingItem
-from core.wording import W
 
 log = logging.getLogger(__name__)
 
@@ -48,7 +53,7 @@ def cart_add(request, service_id):
     if service.price_hidden:   # “On-Call Cost” / unconfirmed prices are booked by phone / enquiry, not through the cart
         if request.headers.get("x-requested-with") == "XMLHttpRequest":
             return JsonResponse({"ok": False, "redirect": service.get_absolute_url()}, status=400)
-        messages.info(request, W("cart", "Please contact us for the cost of {service}.", request, service=service.name))
+        messages.info(request, f"Please contact us for the cost of {service.name}.")
         return redirect(service.get_absolute_url())
     package = None
     package_id = request.POST.get("package")
@@ -59,8 +64,8 @@ def cart_add(request, service_id):
     cart = Cart(request)
     cart.add(service, package, int(request.POST.get("quantity", 1) or 1), location=chosen_location(request))
     if request.headers.get("x-requested-with") == "XMLHttpRequest":
-        return JsonResponse({"ok": True, "count": len(cart), "message": W("cart", "{service} added to cart", request, service=service.name)})
-    messages.success(request, W("cart", "{service} added to your cart.", request, service=service.name))
+        return JsonResponse({"ok": True, "count": len(cart), "message": (site_word("word_added_note") or "{service} added to cart").replace("{service}", service.name)})
+    messages.success(request, (site_word("word_added_page") or "{service} added to your cart.").replace("{service}", service.name))
     if request.POST.get("buy_now"):
         return redirect("bookings:checkout")
     return redirect(request.POST.get("next") or "bookings:cart")
@@ -76,14 +81,14 @@ def cart_update(request):
                 cart.set_quantity(key, int(request.POST[field]))
             except ValueError:
                 pass
-    messages.success(request, W("cart", "Cart updated.", request))
+    messages.success(request, "Cart updated.")
     return redirect("bookings:cart")
 
 
 @require_POST
 def cart_remove(request, key):
     Cart(request).remove(key)
-    messages.info(request, W("cart", "Item removed from cart.", request))
+    messages.info(request, "Item removed from cart.")
     return redirect("bookings:cart")
 
 
@@ -91,7 +96,7 @@ def checkout(request):
     cart = Cart(request)
     lines, subtotal, extra, total = _totals(cart)
     if not lines:
-        messages.info(request, W("cart", "Your cart is empty. Please add a service first.", request))
+        messages.info(request, "Your cart is empty. Please add a service first.")
         return redirect("services:list")
 
     # only offer the modes that every service in the cart has switched on in admin
@@ -102,7 +107,11 @@ def checkout(request):
     # pre-fill country / city with the location the customer chose in the Locations menu
     loc = next((l["location"] for l in lines if l["location"]), None)
     initial = {"country": loc["country"], "city": loc["city"]} if loc else {"country": "India"}
-    form = CheckoutForm(request.POST or None, initial=initial, allowed_modes=allowed)
+    from core.models import Section, SectionItem
+    words = {}
+    for sec in Section.objects.filter(page__slug="cart", layout="ck_form", is_active=True).prefetch_related("items")[:1]:
+        words = {(i.value or "").strip(): (i.title, i.description) for i in sec.active_items if i.value}
+    form = CheckoutForm(request.POST or None, initial=initial, allowed_modes=allowed, words=words)
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
             booking = form.save(commit=False)
@@ -121,6 +130,8 @@ def checkout(request):
 
     return render(request, "pages/cart/checkout.html", {
         "page": get_page("cart", "Cart"), "form": form, "lines": lines,
+        "qty_word": SectionItem.objects.filter(section__page__slug="cart", section__layout="ck_summary", value="qty",
+                                               is_active=True).values_list("title", flat=True).first(),
         "subtotal": subtotal, "additional": extra, "total": total, "chosen_location": loc,
         "phone_lookup": phone_codes.js_lookup(), "phone_lengths": phone_codes.LENGTHS,
     })
@@ -179,7 +190,7 @@ def payment(request, booking_id):
         Cart(request).clear()
         return redirect("bookings:success", booking_id=booking.booking_id)
     if not payments.is_configured():
-        messages.error(request, W("cart", "Online payment is not configured yet. Please contact us to complete your booking.", request))
+        messages.error(request, "Online payment is not configured yet. Please contact us to complete your booking.")
         return redirect("core:contact")
     try:
         # keep the same Cashfree order on reload / retry, so a payment made in another tab is never lost
@@ -205,7 +216,7 @@ def payment(request, booking_id):
         booking.save(update_fields=["cashfree_order_id", "payment_status", "updated_at"])
     except Exception:
         log.exception("Cashfree order creation failed for %s", booking.booking_id)
-        messages.error(request, W("cart", "We could not reach the payment gateway. Please try again in a moment.", request))
+        messages.error(request, "We could not reach the payment gateway. Please try again in a moment.")
         return redirect("bookings:checkout")
     site = SiteSettings.load()
     return render(request, "pages/cart/payment.html", {

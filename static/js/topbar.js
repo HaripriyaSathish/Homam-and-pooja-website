@@ -17,8 +17,10 @@
   if (localLabel && tz) {
     var place = tz.split("/").pop().replace(/_/g, " ");
     if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") place = "India";
-    localLabel.innerHTML = "Local<span class=\"tb-place\"> (" + place + ")</span>";
-    localLabel.parentElement.title = "Your local time – " + tz.replace(/_/g, " ");
+    localLabel.innerHTML = "";
+    localLabel.appendChild(document.createTextNode(localLabel.getAttribute("data-label") || "Local"));
+    var pl = document.createElement("span"); pl.className = "tb-place"; pl.textContent = " (" + place + ")"; localLabel.appendChild(pl);
+    localLabel.parentElement.title = (localLabel.parentElement.title || "Your local time") + " – " + tz.replace(/_/g, " ");
   }
   /* each digit rolls in when it changes (only the changed ones move) */
   function setTime(el, text) {

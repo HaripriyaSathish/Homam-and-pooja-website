@@ -14,7 +14,6 @@ from django.utils.html import strip_tags
 
 from core.models import SiteSettings
 from core.templatetags.site_tags import inr
-from core.wording import W
 
 log = logging.getLogger(__name__)
 
@@ -132,7 +131,7 @@ def send_booking_emails(booking, request=None):
     ctx = {"booking": booking, "items": booking.items.all(), "site": site, "base_url": base_url, "has_invoice": bool(invoice)}
     ok = False
     try:
-        _send(W("emails", "Booking Confirmed – {booking_id} | {site_name}", booking_id=booking.booking_id, site_name=site.site_name),
+        _send(f"Booking Confirmed – {booking.booking_id} | {site.site_name}",
               "emails/booking_confirmation.html", ctx, [booking.email],
               reply_to=[site.email] if site.email else None, site=site, attachments=invoice)
         ok = True
@@ -140,7 +139,7 @@ def send_booking_emails(booking, request=None):
         log.exception("Customer booking email failed for %s", booking.booking_id)
     if site.alert_email:
         try:
-            _send(W("emails", "New Paid Booking {booking_id} – ₹{total}", booking_id=booking.booking_id, total=inr(booking.total)),
+            _send(f"New Paid Booking {booking.booking_id} – ₹{inr(booking.total)}",
                   "emails/booking_admin_alert.html", ctx, [site.alert_email], reply_to=[booking.email], site=site,
                   attachments=invoice)
         except Exception:
@@ -153,7 +152,7 @@ def send_enquiry_email(enquiry):
     if not site.alert_email:
         return
     try:
-        _send(W("emails", "New Website Enquiry – {name}", name=enquiry.name), "emails/enquiry_admin_alert.html",
+        _send(f"New Website Enquiry – {enquiry.name}", "emails/enquiry_admin_alert.html",
               {"enquiry": enquiry, "site": site}, [site.alert_email], reply_to=[enquiry.email] if enquiry.email else None, site=site)
     except Exception:
         log.exception("Enquiry email failed")

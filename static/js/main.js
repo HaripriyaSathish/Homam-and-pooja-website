@@ -246,15 +246,16 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var btn = $("button", form), html = btn.innerHTML;
-      btn.disabled = true; btn.innerHTML = '<span class="ms">hourglass_top</span>Adding…';
+      btn.disabled = true; btn.innerHTML = '<span class="ms">hourglass_top</span>'; btn.appendChild(document.createTextNode(document.body.getAttribute("data-adding") || "Adding…"));
       fetch(form.action, { method: "POST", body: new FormData(form), headers: { "X-Requested-With": "XMLHttpRequest" } })
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (d.redirect) { window.location.href = d.redirect; return; }
           var badge = $("#cartBadge");
           if (badge) { badge.textContent = d.count; badge.classList.remove("hide"); badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump"); }
-          btn.innerHTML = '<span class="ms">check</span>Added';
-          toast(d.message + ' – <a href="/cart/" style="color:#9B0E07;font-weight:600">View cart</a>');
+          btn.innerHTML = '<span class="ms">check</span>'; btn.appendChild(document.createTextNode(document.body.getAttribute("data-added") || "Added"));
+          var vc = document.createElement("a"); vc.href = "/cart/"; vc.style.cssText = "color:#9B0E07;font-weight:600"; vc.textContent = document.body.getAttribute("data-view-cart") || "View cart";
+          var msg = document.createElement("span"); msg.textContent = d.message; toast(msg.innerHTML + ' – ' + vc.outerHTML);
           setTimeout(function () { btn.innerHTML = html; btn.disabled = false; }, 1800);
         })
         .catch(function () { form.submit(); });

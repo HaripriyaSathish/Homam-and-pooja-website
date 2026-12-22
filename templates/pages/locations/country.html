@@ -33,10 +33,10 @@
   {# live clocks ribbon #}
   <div class="ovs-ribbon" data-anim="fade-up">
     <div class="container ovs-ribbon-inner">
-      {% if main_city %}<span class="ovs-clock"><i class="ovs-dot"></i>{% txt "country-page" "Now in {main_city_name}" main_city_name=main_city.name %} <time data-clock-tz="{{ main_city.time_zone }}">--:--</time></span>{% endif %}
-      <span class="ovs-clock"><span class="ms">temple_hindu</span>{% txt "country-page" "In Chennai" %} <time data-ist-clock>--:--</time></span>
-      <span class="ovs-clock"><span class="ms">smart_display</span>{% txt "country-page" "Live on Zoom / Google Meet" %}</span>
-      {% if ships_prasadam %}<span class="ovs-clock"><span class="ms">local_shipping</span>{% txt "country-page" "Prasadam to {country_name}" country_name=country.name %}</span>{% endif %}
+      {% for it in parts.cp_ribbon.items %}{% if it.key == "main" %}<span class="ovs-clock"><i class="ovs-dot"></i>{{ it.title }} <time data-clock-tz="{{ main_city.time_zone }}">--:--</time></span>
+      {% elif it.key == "ist" %}<span class="ovs-clock">{% if it.icon %}<span class="ms">{{ it.icon }}</span>{% endif %}{{ it.title }} <time data-ist-clock>--:--</time></span>
+      {% else %}<span class="ovs-clock">{% if it.icon %}<span class="ms">{{ it.icon }}</span>{% endif %}{{ it.title }}</span>
+      {% endif %}{% endfor %}
     </div>
   </div>
 
@@ -45,68 +45,67 @@
     <svg class="ovs-shape ovs-shape-lotus s2" aria-hidden="true"><use href="#ovsLotus"/></svg>
     <div class="container ovs-intro-grid">
       <div class="ovs-intro-text">
-        <nav class="ovs-back" data-anim="fade-right"><a href="{% url 'core:locations' %}"><span class="ms">arrow_back</span>{% txt "country-page" "All locations" %}</a></nav>
+        <nav class="ovs-back" data-anim="fade-right"><a href="{% url 'core:locations' %}"><span class="ms">arrow_back</span>{{ site.word_all_locations }}</a></nav>
         {% for p in country.intro|paragraphs %}<p class="lead" data-anim="fade-up">{{ p }}</p>{% endfor %}
         {% for p in country.content|paragraphs %}<p data-anim="fade-up" data-delay="{% widthratio forloop.counter 1 100 %}">{{ p }}</p>{% endfor %}
         <div class="ovs-stats">
-          <div class="ovs-stat" data-anim="zoom-in"><b data-count="{{ cities|length }}">{{ cities|length }}</b><span>{% txt "country-page" "{cities} we serve in {country_name}" cities=cities|length|pluralize:"city,cities" country_name=country.name %}</span></div>
-          <div class="ovs-stat" data-anim="zoom-in" data-delay="100"><b data-count="{{ online_count }}">{{ online_count }}</b><span>{% txt "country-page" "services you can book online" %}</span></div>
-          {% if time_rows %}<div class="ovs-stat" data-anim="zoom-in" data-delay="200"><b class="ovs-stat-text">{{ time_rows.0.short }}</b><span>{% if time_rows.0.offset < 0 %}{% txt "country-page" "behind" %}{% elif time_rows.0.offset > 0 %}{% txt "country-page" "ahead of" %}{% else %}{% txt "country-page" "same as" %}{% endif %} {% txt "country-page" "India" %}{% if time_rows|length > 1 %} ({{ time_rows.0.city.name }}){% endif %}</span></div>{% endif %}
+          <div class="ovs-stat" data-anim="zoom-in"><b data-count="{{ cities|length }}">{{ cities|length }}</b><span>{% if cities|length == 1 %}{% fill_words site.word_city_one country=country.name %}{% else %}{% fill_words site.word_city_many country=country.name %}{% endif %}</span></div>
+          <div class="ovs-stat" data-anim="zoom-in" data-delay="100"><b data-count="{{ online_count }}">{{ online_count }}</b><span>{{ site.word_services_online }}</span></div>
+          {% if time_rows %}<div class="ovs-stat" data-anim="zoom-in" data-delay="200"><b class="ovs-stat-text">{{ time_rows.0.short }}</b><span>{% if time_rows.0.offset < 0 %}{{ site.word_stat_behind }}{% elif time_rows.0.offset > 0 %}{{ site.word_stat_ahead }}{% else %}{{ site.word_stat_same }}{% endif %}{% if time_rows|length > 1 %} ({{ time_rows.0.city.name }}){% endif %}</span></div>{% endif %}
         </div>
       </div>
+      {% with gl=parts.cp_glance %}{% if gl %}
       <aside class="ovs-glance tilt" data-anim="fade-left" data-delay="100">
         <span class="ovs-glance-ring" aria-hidden="true"></span>
-        <h3><span class="ms">auto_awesome</span>{% txt "country-page" "At a Glance" %}</h3>
+        <h3><span class="ms">auto_awesome</span>{{ gl.heading }}</h3>
         <ul>
-          <li data-anim="fade-left" data-delay="200"><span class="ms">temple_hindu</span><div><b>{% txt "country-page" "Performed by" %}</b><span>{% if in_person %}{% txt "country-page" "Our Shastrigal – in person in Chennai, or online" %}{% else %}{% txt "country-page" "Our Shastrigal in Chennai, India" %}{% endif %}</span></div></li>
-          <li data-anim="fade-left" data-delay="280"><span class="ms">smart_display</span><div><b>{% txt "country-page" "How you take part" %}</b><span>{% txt "country-page" "Live on Zoom or Google Meet" %}</span></div></li>
-          <li data-anim="fade-left" data-delay="360"><span class="ms">edit_note</span><div><b>{% txt "country-page" "Sankalpam" %}</b><span>{% txt "country-page" "In your family's names, gotram and nakshatram" %}</span></div></li>
-          <li data-anim="fade-left" data-delay="440"><span class="ms">currency_rupee</span><div><b>{% txt "country-page" "Payment" %}</b><span>{% txt "country-page" "Online, charged in Indian Rupees (₹)" %}{% if site.pay_international_cards %} {% txt "country-page" "– international cards accepted" %}{% endif %}</span></div></li>
-          <li data-anim="fade-left" data-delay="520"><span class="ms">local_shipping</span><div><b>{% txt "country-page" "Prasadam" %}</b><span>{% if ships_prasadam %}{% txt "country-page" "Couriered to {country_name}" country_name=country.name %}{% if site.prasadam_days_abroad and country.name != "India" %} {% txt "country-page" "in about {site_prasadam_days_abroad}" site_prasadam_days_abroad=site.prasadam_days_abroad %}{% elif site.prasadam_days_india and country.name == "India" %} {% txt "country-page" "in about {site_prasadam_days_india}" site_prasadam_days_india=site.prasadam_days_india %}{% endif %}{% else %}{% txt "country-page" "Not couriered outside India – you receive the divine blessings" %}{% endif %}</span></div></li>
+          {% for it in gl.items %}<li data-anim="fade-left" data-delay="{{ it.delay }}"><span class="ms">{{ it.icon }}</span><div><b>{{ it.title }}</b><span>{{ it.text }}</span></div></li>
+          {% endfor %}
         </ul>
-        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I am in '|urlencode }}{{ country.name|urlencode }}{{ ' and would like to book a Homam / Pooja.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-red btn-sm btn-block magnetic"><span class="ms">chat</span>{% txt "country-page" "Ask on WhatsApp" %}</a>{% endif %}
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I am in '|urlencode }}{{ country.name|urlencode }}{{ ' and would like to book a Homam / Pooja.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-red btn-sm btn-block magnetic"><span class="ms">chat</span>{{ gl.button }}</a>{% endif %}
       </aside>
+      {% endif %}{% endwith %}
     </div>
   </section>
 
-  {% if time_rows %}
+  {% with tm=parts.cp_time %}{% if time_rows and tm %}
   <section class="section section-cream ovs-has-shapes ovs-wave-top">
     <svg class="ovs-shape ovs-shape-mandala s3" aria-hidden="true"><use href="#ovsMandala"/></svg>
     <div class="container narrow">
-      {% txt "country-page" "What Time Will It Be for You?" as txt_w7 %}{% txt "country-page" "Today's time difference – summer time is already counted. The clocks are live." as txt_w8 %}{% include "includes/section_title.html" with heading=txt_w7 sub=txt_w8 %}
+      {% include "includes/section_title.html" with heading=tm.heading sub=tm.sub %}
       <div class="ovs-tz">
-        <div class="ovs-tz-row ovs-tz-head ovs-tz-4"><span>{% txt "country-page" "Where you are" %}</span><span>{% txt "country-page" "Time now" %}</span><span>{% txt "country-page" "Time difference" %}</span><span>{% txt "country-page" "A 7:00 AM Homam in Chennai is" %}</span></div>
+        <div class="ovs-tz-row ovs-tz-head ovs-tz-4">{% for it in tm.items %}<span>{{ it.title }}</span>{% endfor %}</div>
         {% for r in time_rows %}
         <div class="ovs-tz-row ovs-tz-4" data-anim="fade-left" data-delay="{% widthratio forloop.counter0 1 90 %}"><span><span class="ms">location_on</span>{{ r.city.name }}</span><span class="ovs-tz-now"><i class="ovs-dot"></i><time data-clock-tz="{{ r.zone }}">--:--</time></span><span>{{ r.diff_text }}</span><span><b>{{ r.local_start }}</b></span></div>
         {% endfor %}
       </div>
-      <p class="ovs-small text-center mt-20" data-anim="fade-up">{% txt "country-page" "The start time is fixed with you – we can begin earlier or later in the Chennai day so it suits your family." %}</p>
+      {% for p in tm.paragraphs %}<p class="ovs-small text-center mt-20" data-anim="fade-up">{{ p }}</p>{% endfor %}
     </div>
   </section>
-  {% endif %}
+  {% endif %}{% endwith %}
 
   {% include "includes/overseas_info.html" with place=country.name %}
 
-  {% if services %}
+  {% with pp=parts.cp_popular %}{% if services and pp %}
   <section class="section section-cream ovs-has-shapes ovs-cards-anim">
     <svg class="ovs-shape ovs-shape-lotus s4" aria-hidden="true"><use href="#ovsLotus"/></svg>
     <div class="container">
-      {% txt "country-page" "Popular with Families in {country_name}" country_name=country.name as txt_w9 %}{% txt "country-page" "Book online – performed with your name, gotram and nakshatram" as txt_w10 %}{% include "includes/section_title.html" with heading=txt_w9 sub=txt_w10 %}
+      {% include "includes/section_title.html" with heading=pp.heading sub=pp.sub %}
       <div class="service-grid">{% for service in services %}{% include "includes/service_card.html" with delay=forloop.counter0 %}{% endfor %}</div>
-      <div class="text-center mt-30" data-anim="fade-up"><a href="{% url 'services:list' %}?mode=online" class="btn btn-gold magnetic">{% txt "country-page" "See All Online Services" %} <span class="ms">arrow_forward</span></a></div>
+      <div class="text-center mt-30" data-anim="fade-up"><a href="{% url 'services:list' %}?mode=online" class="btn btn-gold magnetic">{{ pp.button }} <span class="ms">arrow_forward</span></a></div>
     </div>
   </section>
-  {% endif %}
+  {% endif %}{% endwith %}
 
   {% if cities %}
   <section class="section ovs-has-shapes">
     <svg class="ovs-shape ovs-shape-mandala s5" aria-hidden="true"><use href="#ovsMandala"/></svg>
     <div class="container">
-      {% txt "country-page" "Cities in {country_name}" country_name=country.name as txt_w11 %}{% include "includes/section_title.html" with heading=txt_w11 %}
+      {% include "includes/section_title.html" with heading=parts.cp_cities.heading %}
       <div class="ovs-city-grid">
         {% for c in cities %}<a href="{{ c.get_absolute_url }}" class="ovs-city tilt" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 70 %}">
           <span class="ovs-city-badge">{{ c.code|default:c.name|slice:':2'|upper }}</span>
-          <span class="ovs-city-txt"><b>{{ c.name }}</b>{% if c.time_zone %}<small><span class="ms">schedule</span><time data-clock-tz="{{ c.time_zone }}">--:--</time> {% txt "country-page" "now" %}</small>{% endif %}</span>
+          <span class="ovs-city-txt"><b>{{ c.name }}</b>{% if c.time_zone %}<small><span class="ms">schedule</span><time data-clock-tz="{{ c.time_zone }}">--:--</time> now</small>{% endif %}</span>
           <span class="ms ovs-city-go">arrow_forward</span>
         </a>{% endfor %}
       </div>
@@ -114,29 +113,29 @@
   </section>
   {% endif %}
 
-  {% if faq %}
+  {% with fq=parts.cp_faq %}{% if fq.items %}
   <section class="section section-cream ovs-has-shapes ovs-wave-top">
     <svg class="ovs-shape ovs-shape-lotus s6" aria-hidden="true"><use href="#ovsLotus"/></svg>
     <div class="container narrow">
-      {% txt "country-page" "Questions from {country_name}" country_name=country.name as txt_w12 %}{% include "includes/section_title.html" with heading=txt_w12 %}
+      {% include "includes/section_title.html" with heading=fq.heading %}
       <div class="faq-list">
-        {% for q, a in faq %}<details class="faq-item" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 80 %}"{% if forloop.first %} open{% endif %}><summary><span class="faq-q">{{ q }}</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary><div class="faq-a"><p>{{ a }}</p></div></details>{% endfor %}
+        {% for it in fq.items %}<details class="faq-item" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 80 %}"{% if forloop.first %} open{% endif %}><summary><span class="faq-q">{{ it.title }}</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary><div class="faq-a"><p>{{ it.text }}</p></div></details>{% endfor %}
       </div>
     </div>
   </section>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{% for q, a in faq %}{"@type": "Question", "name": "{{ q|escapejs }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ a|escapejs }}"}}{% if not forloop.last %}, {% endif %}{% endfor %}]}</script>
-  {% endif %}
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{% for it in fq.items %}{"@type": "Question", "name": "{{ it.title_raw|escapejs }}", "acceptedAnswer": {"@type": "Answer", "text": "{{ it.text_raw|escapejs }}"}}{% if not forloop.last %}, {% endif %}{% endfor %}]}</script>
+  {% endif %}{% endwith %}
 
   {% if other_countries %}
   <section class="section ovs-others-sec">
     <div class="container text-center">
-      <h3 class="ovs-others-title" data-anim="fade-up">{% txt "country-page" "Other Countries" %}</h3>
+      <h3 class="ovs-others-title" data-anim="fade-up">{{ parts.cp_others.heading }}</h3>
       <div class="ovs-others">{% for c in other_countries %}<a href="{{ c.get_absolute_url }}" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 50 %}"><span class="ms">public</span>{{ c.name }}</a>{% endfor %}</div>
     </div>
   </section>
   {% endif %}
 {% endblock %}
-{% block extra_js %}<script src="{% static 'js/locations.js' %}?v=7" defer></script>
+{% block extra_js %}<script src="{% static 'js/locations.js' %}?v=8" defer></script>
 <script>
 /* country page: numbers count up when they come into view */
 (function () {

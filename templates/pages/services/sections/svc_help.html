@@ -4,7 +4,7 @@
     <div class="help-panel" data-anim="zoom-in">
       <span class="help-mandala" aria-hidden="true"></span>
       <span class="help-petals" aria-hidden="true">{% for i in "123456" %}<i></i>{% endfor %}</span>
-      <div class="help-icon" data-anim="zoom-in" data-delay="150" aria-hidden="true"><img class="help-lamp" src="{% static 'img/footer-deepam.webp' %}" alt="" width="420" height="514"></div>
+      <div class="help-icon" data-anim="zoom-in" data-delay="150" aria-hidden="true"><img class="help-lamp" src="{% deco "footer-deepam" %}" alt="" width="420" height="514"></div>
       <div class="help-text">
         {% if section.tag_line %}<span class="seo-tag light"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}
         <h2 data-anim="fade-up">{{ section.heading }}</h2>

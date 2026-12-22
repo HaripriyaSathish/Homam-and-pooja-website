@@ -1,5 +1,5 @@
 {# HOME – banner slider (admin → Home Banner Slides) #}
-{% load static %}
+{% load static site_tags %}
 {% if slides %}
 <section class="hero" id="heroSlider">
   {% for s in slides %}
@@ -8,7 +8,7 @@
     <div class="hero-overlay"></div>
     {% if s.layout == "panel" %}
     <div class="hero-deco" aria-hidden="true">
-      <img class="hero-mandala" src="{% static 'img/stats-mandala.webp' %}" alt="">
+      <img class="hero-mandala" src="{% deco "stats-mandala" %}" alt="">
       <svg class="hero-lotus-art" viewBox="0 0 420 130" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
         <path d="M120 112 C112 84 112 58 120 30 C128 58 128 84 120 112Z"/>
         <path d="M118 112 C98 92 90 70 92 48 C106 64 116 86 120 112"/>
@@ -39,9 +39,9 @@
   {% endfor %}
   <div class="hero-sparks" aria-hidden="true">{% for i in "123456789012" %}<i></i>{% endfor %}</div>
   {% if slides|length > 1 %}
-    <button class="hero-arrow prev" aria-label="{% txt "home" "Previous slide" %}"><span class="ms">chevron_left</span></button>
-    <button class="hero-arrow next" aria-label="{% txt "home" "Next slide" %}"><span class="ms">chevron_right</span></button>
-    <div class="hero-dots">{% for s in slides %}<button class="{% if forloop.first %}active{% endif %}" aria-label="{% txt "home" "Slide {forloop_counter}" forloop_counter=forloop.counter %}"></button>{% endfor %}</div>
+    <button class="hero-arrow prev" aria-label="{{ site.word_prev_slide }}"><span class="ms">chevron_left</span></button>
+    <button class="hero-arrow next" aria-label="{{ site.word_next_slide }}"><span class="ms">chevron_right</span></button>
+    <div class="hero-dots">{% for s in slides %}<button class="{% if forloop.first %}active{% endif %}" aria-label="{% fill_words site.word_slide number=forloop.counter %}"></button>{% endfor %}</div>
   {% endif %}
 </section>
 {% endif %}

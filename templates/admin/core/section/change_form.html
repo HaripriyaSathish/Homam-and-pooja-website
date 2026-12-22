@@ -12,6 +12,9 @@
 {% endblock %}
 
 {% block object-tools-items %}
+  {% if original.layout == "ev_featured" or original.layout == "ev_open" %}
+    <li><a href="{% url 'admin:core_event_changelist' %}" style="background:#a3121c">★ Edit the events (picture, title, price…)</a></li>
+  {% endif %}
   {% if back_page %}
     <li><a href="{% url 'admin:core_page_change' back_page.pk %}">← Back to “{{ back_page.title }}” sections</a></li>
     <li><a href="{{ back_page.get_absolute_url }}" target="_blank">View page on website ↗</a></li>
@@ -31,13 +34,36 @@
 {{ section_fields|json_script:"section-fields" }}
 {{ section_item_hints|json_script:"section-item-hints" }}
 {{ section_content_notes|json_script:"section-content-notes" }}
+{{ section_item_fields|json_script:"section-item-fields" }}
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var FIELDS = JSON.parse(document.getElementById("section-fields").textContent);
   var HINTS = JSON.parse(document.getElementById("section-item-hints").textContent);
   var NOTES = JSON.parse(document.getElementById("section-content-notes").textContent);
+  var ITEM_FIELDS = JSON.parse(document.getElementById("section-item-fields").textContent);
+  var ITEM_LABELS = {
+    "faq": {"title": "Question", "description": "Answer"},
+    "ev_steps": {"title": "Step name", "description": "Line under it"},
+    "op_steps": {"title": "Step name", "description": "Line under it"},
+    "svc_steps": {"title": "Step name", "description": "Line under it"},
+    "loc_steps": {"title": "Step name", "description": "Line under it"},
+    "mn_steps": {"title": "Step name", "description": "Line under it"},
+    "ev_receive": {"title": "Box heading", "description": "Line under it"},
+    "ev_time": {"title": "City name", "description": "Small line under the clock", "value": "Time zone (keep spelling)"},
+    "ev_notify": {"title": "Words shown", "value": "Which word (keep as it is)"},
+    "loc_timezones": {"title": "Places", "description": "Middle column", "value": "Time difference"},
+    "gal_moments": {"title": "Counter label", "value": "Figure"},
+    "loc_network": {"title": "Counter label", "value": "Figure"},
+    "stats": {"title": "Counter label", "value": "Figure"},
+    "sp_faq": {"title": "Question", "description": "Answer", "value": "Show only when (optional)"},
+    "cp_faq": {"title": "Question", "description": "Answer", "value": "Show only when (optional)"},
+    "process_steps": {"title": "Step name", "description": "Line under it"}
+  };
+  var ITEM_BOXES = ["title", "value", "description", "icon", "image", "image_alt", "button_text", "link"];
   var OPTIONAL = ["tag_line", "heading", "highlight", "sub_heading", "description", "extra_text", "image", "image_2",
-                  "background_image", "image_position", "button_text", "button_link", "service_category", "item_limit"];
+                  "background_image", "image_position", "button_text", "button_link", "button2_text", "button2_link",
+                  "service_category", "item_limit", "image_alt"];
+  var PICTURES = ["image", "image_2", "background_image", "image_alt"];
   var layout = document.getElementById("id_layout");
   var showAll = document.getElementById("show-all-fields");
   var items = document.querySelector(".section-items") && document.querySelector(".section-items").closest(".inline-group");
@@ -53,7 +79,12 @@ document.addEventListener("DOMContentLoaded", function () {
     OPTIONAL.forEach(function (name) {
       var box = boxFor(name);
       if (!box) return;
-      box.classList.toggle("is-hidden-by-design", !all && used.indexOf(name) === -1);
+      var isUsed = name === "image_alt"
+        ? PICTURES.some(function (p) { return used && used.indexOf(p) !== -1; })   // a picture's description goes with the picture
+        : used && used.indexOf(name) !== -1;
+      box.classList.toggle("is-hidden-by-design", !all && !isUsed);
+      var help = document.getElementById("id_" + name + "_helptext");   // its hint can sit outside the box
+      if (help) help.classList.toggle("is-hidden-by-design", !all && !isUsed);
       if (name === "image") {  // keep the preview next to the image box in step
         var prev = document.querySelector(".fieldBox.field-image_preview");
         if (prev) prev.classList.toggle("is-hidden-by-design", box.classList.contains("is-hidden-by-design"));
@@ -73,8 +104,32 @@ document.addEventListener("DOMContentLoaded", function () {
       var anyVisible = Array.prototype.some.call(rows, function (r) { return !r.classList.contains("is-hidden-by-design"); });
       fs.classList.toggle("is-hidden-by-design", rows.length > 0 && !anyVisible);
     });
-    var hasItems = design in HINTS;
+    var saved = items ? items.querySelectorAll(".inline-related.has_original, tr.has_original").length : 0;
+    var hasItems = design in HINTS || saved > 0;   // a section that already has items always shows them
     if (items) items.classList.toggle("is-hidden-by-design", !all && !hasItems && !!design);
+    // inside each item: only the boxes this design uses
+    var itemUsed = ITEM_FIELDS[design];
+    if (items) ITEM_BOXES.forEach(function (name) {
+      items.querySelectorAll('[class*="field-' + name + '"]').forEach(function (el) {
+        if (!new RegExp("(^|\\s)field-" + name + "(\\s|$)").test(el.className)) return;
+        var hide = !showAll.checked && !!itemUsed && itemUsed.indexOf(name) === -1;   // not tied to the section boxes list
+        var row = el.closest(".form-row") || el;
+        el.classList.toggle("is-hidden-by-design", hide);
+        row.querySelectorAll('[id$="-' + name + '_helptext"]').forEach(function (h) { h.classList.toggle("is-hidden-by-design", hide); });
+        var boxes = row.querySelectorAll(".fieldBox");
+        if (boxes.length) row.classList.toggle("is-hidden-by-design",
+          !Array.prototype.some.call(boxes, function (b) { return !b.classList.contains("is-hidden-by-design"); }));
+        else row.classList.toggle("is-hidden-by-design", hide);
+      });
+    });
+    // friendlier names for the item boxes of some designs
+    var names = ITEM_LABELS[design] || {};
+    if (items) items.querySelectorAll("label[for]").forEach(function (lb) {
+      var m = lb.htmlFor.match(/^id_items-(?:\d+|__prefix__)-(\w+)$/);
+      if (!m) return;
+      if (!lb.dataset.orig) lb.dataset.orig = lb.textContent;
+      lb.textContent = names[m[1]] ? names[m[1]] + ":" : lb.dataset.orig;
+    });
     var label = layout.options[layout.selectedIndex] ? layout.options[layout.selectedIndex].text : "";
     document.getElementById("design-note").textContent = design
       ? "Design: " + label + ". " + (NOTES[design] || "")

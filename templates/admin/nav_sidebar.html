@@ -5,7 +5,6 @@
   <input type="search" id="nav-filter" placeholder="Type to find a page or setting…" aria-label="Filter the menu">
   <style>
     #nav-sidebar .nav-sec th { padding-left: 26px; font-weight: normal; }
-    #nav-sidebar .nav-sec.texts th a { font-weight: 600; }
     #nav-sidebar tr.current-page th a { font-weight: 700; }
     #nav-sidebar caption a { color: inherit; }
   </style>
@@ -21,7 +20,6 @@
           {% for s in p.nav_sections %}
           <tr class="nav-sec"><th scope="row"><a href="{% url 'admin:core_section_change' s.pk %}">{{ forloop.counter }}. {{ s.heading|default:s.admin_label|default:"(no heading)"|truncatechars:32 }}</a></th></tr>
           {% endfor %}
-          <tr class="nav-sec texts"><th scope="row"><a href="{% url 'admin:core_page_change' p.pk %}#wordings-group">Aa Words &amp; labels</a></th></tr>
         {% endif %}
       {% endfor %}
     </table>

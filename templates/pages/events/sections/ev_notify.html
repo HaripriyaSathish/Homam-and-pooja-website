@@ -19,8 +19,8 @@
           <small class="field-error" role="alert">{% if field.errors %}{{ field.errors.0 }}{% endif %}</small>
         </div>
         {% endfor %}
-        <p class="evn-privacy"><span class="ms">lock</span>{% txt "section" "We only use these details to tell you about new events." %}</p>
-        <button type="submit" class="btn btn-gold magnetic"><span class="ms">notifications</span>{% if section.button_text %}{{ section.button_text }}{% else %}{% txt "section" "Notify Me About New Events" %}{% endif %}</button>
+        {% if section.extra_text %}<p class="evn-privacy"><span class="ms">lock</span>{{ section.extra_text }}</p>{% endif %}
+        <button type="submit" class="btn btn-gold magnetic"><span class="ms">notifications</span>{{ section.button_text|default:"Notify Me About New Events" }}</button>
       </form>
     </div>
   </div>

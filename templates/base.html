@@ -21,10 +21,11 @@
   <link rel="stylesheet" href="{% static 'css/sections.css' %}?v=8.8">
   <link rel="stylesheet" href="{% static 'css/pages/topics.css' %}?v=2">
   {% block extra_css %}{% endblock %}
+  {% if site.pattern_image %}<style>.seo-shape.mandala,.help-mandala,.ope-mandala,.nav-extra::before,.page-events .event-card::after,.page-gallery .about-hero::before,.page-gallery .about-hero::after{background-image:url("{{ site.pattern_image.url }}")}</style>{% endif %}
   {# Google: the countries we serve (USA, UK, Canada, Australia, Singapore, Malaysia, UAE, India) #}
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"{{ site.site_name|escapejs }}","url":"{{ request.scheme }}://{{ request.get_host }}/",{% if site.email %}"email":"{{ site.email|escapejs }}",{% endif %}{% if site.phone_primary %}"telephone":"{{ site.phone_primary|escapejs }}",{% endif %}"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"United Kingdom"},{"@type":"Country","name":"Canada"},{"@type":"Country","name":"Australia"},{"@type":"Country","name":"Singapore"},{"@type":"Country","name":"Malaysia"},{"@type":"Country","name":"United Arab Emirates"},{"@type":"Country","name":"India"}]}</script>
 </head>
-<body class="{% if site.show_clock or currency_config %}has-topbar {% endif %}{% block body_class %}{% endblock %}">
+<body data-adding="{{ site.word_adding }}" data-added="{{ site.word_added }}" data-view-cart="{{ site.word_view_cart }}" class="{% if site.show_clock or currency_config %}has-topbar {% endif %}{% block body_class %}{% endblock %}">
   <div class="page-loader" id="pageLoader"><div class="loader-diya"><span class="flame"></span><span class="lamp"></span></div></div>
   <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -44,14 +45,14 @@
 
   {# Floating contact buttons (right side) – numbers come from admin → Website Settings #}
   <div class="float-stack">
-    {% if site.phone_primary %}<a class="float-btn float-call" href="tel:{{ site.phone_primary|cut:' ' }}" aria-label="{% txt "site-wide" "Call us" %}"><span class="ms">call</span><span class="float-tip">{% txt "site-wide" "Call Us" %}</span></a>{% endif %}
-    {% if site.whatsapp_number %}<a class="float-btn whatsapp-float" href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" aria-label="{% txt "site-wide" "Chat on WhatsApp" %}"><svg viewBox="0 0 32 32" width="28" height="28" fill="#fff"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3 29l6.5-2.2c2 1.1 4.2 1.7 6.5 1.7 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.9 1.3 1.3-3.8-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.6 9.9 4.6 16 4.6s11.1 5 11.1 11.1-5 10.5-11.1 10.5zm6.1-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg><span class="float-tip">{% txt "site-wide" "WhatsApp" %}</span></a>{% endif %}
+    {% if site.phone_primary %}<a class="float-btn float-call" href="tel:{{ site.phone_primary|cut:' ' }}" aria-label="{{ site.word_call_hint }}"><span class="ms">call</span><span class="float-tip">{{ site.word_call }}</span></a>{% endif %}
+    {% if site.whatsapp_number %}<a class="float-btn whatsapp-float" href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" aria-label="{{ site.word_chat }}"><svg viewBox="0 0 32 32" width="28" height="28" fill="#fff"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.9 2 7L3 29l6.5-2.2c2 1.1 4.2 1.7 6.5 1.7 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.9 1.3 1.3-3.8-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.6 9.9 4.6 16 4.6s11.1 5 11.1 11.1-5 10.5-11.1 10.5zm6.1-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg><span class="float-tip">WhatsApp</span></a>{% endif %}
   </div>
-  <button class="back-to-top" id="backToTop" aria-label="{% txt "site-wide" "Back to top" %}"><span class="ms">arrow_upward</span></button>
+  <button class="back-to-top" id="backToTop" aria-label="{{ site.word_back_top }}"><span class="ms">arrow_upward</span></button>
 
   {% if currency_config %}{{ currency_config|json_script:"currencyConfig" }}{% endif %}
-  <script src="{% static 'js/topbar.js' %}?v=5"></script>
-  <script src="{% static 'js/main.js' %}?v=9.2" defer></script>
+  <script src="{% static 'js/topbar.js' %}?v=6"></script>
+  <script src="{% static 'js/main.js' %}?v=9.3" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

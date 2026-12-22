@@ -23,7 +23,7 @@
 
   function render() {
     var tz = (sel && sel.value) || device || "Asia/Kolkata",
-        name = sel && sel.value ? sel.options[sel.selectedIndex].text : "Your time";
+        name = sel && sel.value ? sel.options[sel.selectedIndex].text : (lbl.getAttribute("data-you") || lbl.textContent || "Your time");
     var now = new Date();
     ist.textContent = fmt(now, "Asia/Kolkata");
     you.textContent = fmt(now, tz);
@@ -33,9 +33,13 @@
     var ritual = new Date(Date.UTC(+istToday[0], +istToday[1] - 1, +istToday[2] + 1, istHour - 5, -30));
     var there = fmt(ritual, tz), sameDay = dayKey(ritual, tz) === dayKey(ritual, "Asia/Kolkata");
     var hourTxt = istHour > 12 ? (istHour - 12) + ":00 PM" : istHour + ":00 AM";
-    note.innerHTML = "A homam at <b>" + hourTxt + "</b> in India is at <b>" + there + "</b>" +
-      (sameDay ? "" : " <b>(" + (dayKey(ritual, tz) < dayKey(ritual, "Asia/Kolkata") ? "the day before" : "the next day") + ")</b>") +
-      " in " + (sel && sel.value ? name : "your time zone") + ".";
+    /* words: admin → Website Pages → Online Pooja → “Find Your Time” → Small words */
+    var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+    var w = function (k, d) { return note.getAttribute("data-" + k) || d; };
+    var day = sameDay ? "" : " <b>" + esc(dayKey(ritual, tz) < dayKey(ritual, "Asia/Kolkata") ? w("before", "(the day before)") : w("after", "(the next day)")) + "</b>";
+    note.innerHTML = esc(w("note", "A homam at {ist} in India is at {there}{day} in {place}."))
+      .replace("{ist}", "<b>" + esc(hourTxt) + "</b>").replace("{there}", "<b>" + esc(there) + "</b>")
+      .replace("{day}", day).replace("{place}", esc(sel && sel.value ? name : w("zone", "your time zone")));
   }
   if (sel) sel.addEventListener("change", render);
   render();

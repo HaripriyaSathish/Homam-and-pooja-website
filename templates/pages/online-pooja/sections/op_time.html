@@ -18,18 +18,18 @@
       </div>
       <div class="opt-clock" id="opTime" data-ist-hour="7">
         <label class="opt-pick"><span class="ms">location_on</span>
-          <select id="opTimeCity" aria-label="{% txt "section" "Choose your city" %}">
-            <option value="">{% txt "section" "Choose your city" %}</option>
+          <select id="opTimeCity" aria-label="{{ section.w.pick }}">
+            <option value="">{{ section.w.pick }}</option>
             {% regroup tz_cities by country__name as by_country %}
             {% for g in by_country %}<optgroup label="{{ g.grouper }}">{% for c in g.list %}<option value="{{ c.time_zone }}">{{ c.name }}</option>{% endfor %}</optgroup>{% endfor %}
           </select>
         </label>
         <div class="opt-faces">
-          <div class="opt-face"><small>{% txt "section" "India (IST)" %}</small><b id="opTimeIst">--:--</b></div>
+          <div class="opt-face"><small>{{ section.w.india }}</small><b id="opTimeIst">--:--</b></div>
           <span class="opt-arrow ms" aria-hidden="true">sync_alt</span>
-          <div class="opt-face you"><small id="opTimeYouLbl">{% txt "section" "Your time" %}</small><b id="opTimeYou">--:--</b></div>
+          <div class="opt-face you"><small id="opTimeYouLbl" data-you="{{ section.w.you }}">{{ section.w.you }}</small><b id="opTimeYou">--:--</b></div>
         </div>
-        <p class="opt-note" id="opTimeNote">{% txt "section" "A homam at 7:00 AM in India is shown here in your time." %}</p>
+        <p class="opt-note" id="opTimeNote" data-note="{{ section.w.note }}" data-before="{{ section.w.day_before }}" data-after="{{ section.w.day_after }}" data-zone="{{ section.w.your_zone }}">{{ section.w.note_start }}</p>
       </div>
     </div>
   </div>

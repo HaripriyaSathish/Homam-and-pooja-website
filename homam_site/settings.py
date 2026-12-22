@@ -66,8 +66,6 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.site_context",
             ],
-            # {% txt %} / {% txtblock %}: every text on the website comes from admin → Website Pages → Words & labels
-            "builtins": ["core.templatetags.wording_tags"],
         },
     },
 ]

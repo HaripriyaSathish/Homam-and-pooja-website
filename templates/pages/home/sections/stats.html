@@ -6,17 +6,17 @@
    Untick “Visible” on the section to hide the strip completely. {% endcomment %}
 {% with items=section|counter_items|with_value %}{% if items %}
 <section class="stats-section" {% if section.background_image %}style="--bg:url('{{ section.background_image.url }}')"{% endif %}>
-  <img class="stats-mandala" src="{% static 'img/stats-mandala.webp' %}" alt="" aria-hidden="true">
-  <img class="stats-lamp left" src="{% static 'img/lamp-hang-left.webp' %}" alt="" aria-hidden="true">
-  <img class="stats-lamp right" src="{% static 'img/lamp-hang-right.webp' %}" alt="" aria-hidden="true">
-  <img class="stats-corner left" src="{% static 'img/mandala-corner-left.webp' %}" alt="" aria-hidden="true">
-  <img class="stats-corner right" src="{% static 'img/mandala-corner-right.webp' %}" alt="" aria-hidden="true">
+  <img class="stats-mandala" src="{% deco "stats-mandala" %}" alt="" aria-hidden="true">
+  <img class="stats-lamp left" src="{% deco "lamp-hang-left" %}" alt="" aria-hidden="true">
+  <img class="stats-lamp right" src="{% deco "lamp-hang-right" %}" alt="" aria-hidden="true">
+  <img class="stats-corner left" src="{% deco "mandala-corner-left" %}" alt="" aria-hidden="true">
+  <img class="stats-corner right" src="{% deco "mandala-corner-right" %}" alt="" aria-hidden="true">
   <div class="stats-container">
     {% if section.heading %}<h2 class="stats-heading" data-anim="fade-up">{{ section.heading }}</h2>{% endif %}
     <div class="stats-grid">
       {% for item in items %}
       <div class="stat" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
-        <span class="stat-icon"><span class="ms">{% if item.icon %}{{ item.icon }}{% else %}star{% endif %}</span></span>
+        <span class="stat-icon"><span class="ms">{{ item.icon|default:'star' }}</span></span>
         {# the real number is in the page; the script only animates it up when it scrolls into view #}
         <strong class="counter" data-target="{{ item.value }}">{{ item.value }}</strong>
         <span class="stat-label">{{ item.title }}</span>

@@ -8,8 +8,8 @@
     {% include "includes/section_title.html" with tag=section.tag_line heading=section.heading sub=section.sub_heading %}
     {% regroup photos|dictsort:"category" by get_category_display as cats %}
     {% if cats|length > 1 %}
-    <div class="gal-chips" role="group" aria-label="{% txt "section" "Filter photos" %}" data-anim="fade-up">
-      <button type="button" class="on" data-filter="all">{% txt "section" "All" %} <small>{{ photos|length }}</small></button>
+    <div class="gal-chips" role="group" aria-label="{{ section.w.filter }}" data-anim="fade-up">
+      <button type="button" class="on" data-filter="all">{{ section.w.all }} <small>{{ photos|length }}</small></button>
       {% for c in cats %}<button type="button" data-filter="{{ c.list.0.category }}">{{ c.grouper }} <small>{{ c.list|length }}</small></button>{% endfor %}
     </div>
     {% endif %}
@@ -21,6 +21,6 @@
       </a>
       {% endfor %}
     </div>
-    {% if photos|length > 10 %}<div class="text-center mt-30"><button type="button" class="btn btn-gold gal-more">{% if section.button_text %}{{ section.button_text }}{% else %}{% txt "section" "Load More Photos" %}{% endif %} <span class="ms">expand_more</span></button></div>{% endif %}
+    {% if photos|length > 10 %}<div class="text-center mt-30"><button type="button" class="btn btn-gold gal-more">{{ section.button_text|default:"Load More Photos" }} <span class="ms">expand_more</span></button></div>{% endif %}
   </div>
 </section>

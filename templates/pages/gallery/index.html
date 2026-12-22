@@ -6,6 +6,6 @@
 {% block content %}
   {% include "pages/about/hero.html" %}
   {% include "includes/sections_loop.html" %}
-  <div class="lightbox" id="lightbox"><button class="lb-close" aria-label="{% txt "gallery" "Close" %}"><span class="ms">close</span></button><button class="lb-prev" aria-label="{% txt "gallery" "Previous" %}"><span class="ms">chevron_left</span></button><figure class="lb-fig"><img alt=""><figcaption class="lb-cap"></figcaption></figure><button class="lb-next" aria-label="{% txt "gallery" "Next" %}"><span class="ms">chevron_right</span></button></div>
+  <div class="lightbox" id="lightbox"><button class="lb-close" aria-label="{{ site.word_viewer_close }}"><span class="ms">close</span></button><button class="lb-prev" aria-label="{{ site.word_viewer_prev }}"><span class="ms">chevron_left</span></button><figure class="lb-fig"><img alt=""><figcaption class="lb-cap"></figcaption></figure><button class="lb-next" aria-label="{{ site.word_viewer_next }}"><span class="ms">chevron_right</span></button></div>
 {% endblock %}
 {% block extra_js %}<script src="{% static 'js/seo.js' %}?v=3" defer></script>{% endblock %}

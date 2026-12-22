@@ -1,15 +1,15 @@
-{% load static %}
+{% load static site_tags %}
 {% comment %} ABOUT – “Who We Are”: temple-arch red panel (slowly turning mandala, lotus badge, heading, tagline) beside
    a cream card – the first paragraph is the large lead line, the rest normal text, then highlight chips
    (admin → this section's items: icon + title; untick “Visible” to hide one). {% endcomment %}
 <section class="section who2-section">
   <div class="container container-wide">
     <div class="who2" data-anim="zoom-in">
-      <img class="who2-corner tl" src="{% static 'img/mandala-corner-left.webp' %}" alt="" aria-hidden="true">
-      <img class="who2-corner br" src="{% static 'img/mandala-corner-right.webp' %}" alt="" aria-hidden="true">
+      <img class="who2-corner tl" src="{% deco "mandala-corner-left" %}" alt="" aria-hidden="true">
+      <img class="who2-corner br" src="{% deco "mandala-corner-right" %}" alt="" aria-hidden="true">
 
       <div class="who2-panel">
-        <img class="who2-mandala" src="{% static 'img/stats-mandala.webp' %}" alt="" aria-hidden="true">
+        <img class="who2-mandala" src="{% deco "stats-mandala" %}" alt="" aria-hidden="true">
         <span class="who2-badge"><span class="ms">spa</span></span>
         <h2>{{ section.heading }}</h2>
         <div class="who2-orn"><i></i><b></b><i></i></div>
@@ -17,14 +17,14 @@
       </div>
 
       <div class="who2-card" data-anim="fade-left" data-delay="150">
-        <span class="who2-quote" aria-hidden="true">{% txt "section" "“" %}</span>
+        <span class="who2-quote" aria-hidden="true">&ldquo;</span>
         {% for p in section.paragraphs %}
           {% if forloop.first %}<p class="who2-lead">{{ p }}</p>{% else %}<p class="who2-text">{{ p }}</p>{% endif %}
         {% endfor %}
         {% with chips=section.active_items %}{% if chips %}
         <ul class="who2-chips">
           {% for item in chips %}
-          <li style="--i:{{ forloop.counter0 }}"><span class="ms">{% if item.icon %}{{ item.icon }}{% else %}spa{% endif %}</span>{{ item.title }}</li>
+          <li style="--i:{{ forloop.counter0 }}"><span class="ms">{{ item.icon|default:'spa' }}</span>{{ item.title }}</li>
           {% endfor %}
         </ul>
         {% endif %}{% endwith %}

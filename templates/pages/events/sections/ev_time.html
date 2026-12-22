@@ -11,12 +11,12 @@
     <div class="evt-clocks" id="evClocks">
       <div class="evt-clock home" data-anim="zoom-in" data-tz="Asia/Kolkata">
         <span class="evt-dial" aria-hidden="true"><i class="h"></i><i class="m"></i><i class="s"></i><b></b></span>
-        <h3>{% txt "section" "India" %}</h3><time class="evt-digital">--:--</time><small>{% txt "section" "Ritual time" %}</small>
+        <h3>{{ section.sub_heading }}</h3><time class="evt-digital">--:--</time><small>{{ section.button2_text }}</small>
       </div>
       {% for item in section.active_items %}
       <div class="evt-clock" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 90 %}"{% if item.value %} data-tz="{{ item.value }}"{% endif %}>
         <span class="evt-dial" aria-hidden="true"><i class="h"></i><i class="m"></i><i class="s"></i><b></b></span>
-        <h3>{{ item.title }}</h3><time class="evt-digital">{% if not item.value %} {% else %}--:--{% endif %}</time><small>{{ item.description }}</small>
+        <h3>{{ item.title }}</h3><time class="evt-digital">{% if not item.value %}&nbsp;{% else %}--:--{% endif %}</time><small>{{ item.description }}</small>
       </div>
       {% endfor %}
     </div>

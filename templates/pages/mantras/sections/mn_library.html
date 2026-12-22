@@ -3,25 +3,25 @@
 <section class="section seo-sec mn-library" id="mantra-library">
   <span class="seo-shape mandala s3" aria-hidden="true"></span>
   <div class="container">
-    {% txt "section" "Our Mantra Library" as txt_w14 %}{% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading|default:txt_w14 sub=section.sub_heading %}
+    {% include "includes/seo_head.html" with tag=section.tag_line heading=section.heading|default:"Our Mantra Library" sub=section.sub_heading %}
     <div class="mnl-grid">
       {% for m in mantras %}
       <article class="mnl-card seo-tilt" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 110 %}">
         <a href="{{ m.get_absolute_url }}" class="mnl-img" tabindex="-1" aria-hidden="true">
           <img src="{{ m.image.url }}" alt="" loading="lazy">
-          <span class="mnl-108" aria-hidden="true"><b>108</b><small>{% txt "section" "names" %}</small></span>
+          <span class="mnl-108" aria-hidden="true"><b>108</b><small>names</small></span>
         </a>
         <div class="mnl-body">
           {% if m.deity %}<span class="mnl-deity">{{ m.deity }}</span>{% endif %}
           <h3><a href="{{ m.get_absolute_url }}">{{ m.name|cut:" Mantra" }}</a></h3>
           <ul class="mnl-badges">
-            {% if m.content %}<li><span class="ms">format_list_numbered</span>{% txt "section" "108 Names" %}</li>{% endif %}
-            {% if m.meaning %}<li><span class="ms">auto_stories</span>{% txt "section" "Meaning" %}</li>{% endif %}
-            {% if m.content_tamil or m.content_hindi %}<li><span class="ms">translate</span>{% txt "section" "English · Tamil · Hindi" %}</li>{% endif %}
-            {% if m.audio_file %}<li><span class="ms">headphones</span>{% txt "section" "Audio" %}</li>{% endif %}
+            {% if m.content %}<li><span class="ms">format_list_numbered</span>{{ section.w.names }}</li>{% endif %}
+            {% if m.meaning %}<li><span class="ms">auto_stories</span>{{ section.w.meaning }}</li>{% endif %}
+            {% if m.content_tamil or m.content_hindi %}<li><span class="ms">translate</span>{{ section.w.langs }}</li>{% endif %}
+            {% if m.audio_file %}<li><span class="ms">headphones</span>{{ section.w.audio }}</li>{% endif %}
           </ul>
           <p>{% if m.card_text %}{{ m.card_text }}{% else %}{{ m.short_description|truncatewords:24 }}{% endif %}</p>
-          <a href="{{ m.get_absolute_url }}" class="btn btn-red btn-sm mnl-btn"><span class="ms">{% if m.audio_file %}headphones{% else %}menu_book{% endif %}</span>{% if m.audio_file %}{% txt "section" "Read and Listen" %}{% else %}{% txt "section" "Read the 108 Names" %}{% endif %} <span class="ms">chevron_right</span></a>
+          <a href="{{ m.get_absolute_url }}" class="btn btn-red btn-sm mnl-btn"><span class="ms">{% if m.audio_file %}headphones{% else %}menu_book{% endif %}</span>{% if m.audio_file %}{{ section.w.read_listen }}{% else %}{{ section.w.read }}{% endif %} <span class="ms">chevron_right</span></a>
         </div>
       </article>
       {% endfor %}

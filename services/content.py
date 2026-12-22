@@ -36,13 +36,6 @@ RITUAL_STEPS = {
     ],
 }
 
-def online_steps(request=None):
-    """[(icon, title, text)] for “How Online Participation Works” on every service page –
-    admin → Website Pages → Service page → Words & labels."""
-    from core.wording import W_list
-    return [tuple(r) for r in W_list("service-page", "\n".join(" | ".join(r) for r in ONLINE_STEPS), cols=3, request=request)]
-
-
 ONLINE_STEPS = [
     ("shopping_cart", "Book", "Choose the number of Pandits and book online, or message us on WhatsApp."),
     ("edit_note", "Share Sankalpam details", "Send the names, gotram, nakshatram and rasi for the Sankalpam."),

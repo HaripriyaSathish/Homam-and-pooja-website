@@ -8,9 +8,15 @@ register = template.Library()
 SECTION_HOMES = ["home", "about", "contact", "gallery", "online-pooja"]
 
 
+WORD_LAYOUTS = {"sv_search", "sv_filters", "sv_results", "sv_card", "bl_list", "bl_post", "ct_items", "ct_summary",
+                "ck_steps", "ck_form", "ck_summary", "sp_labels"}
+
+
 @register.simple_tag(takes_context=True)
 def render_section(context, section):
     """Page-wise template first (templates/pages/<page>/sections/<layout>.html), shared fallback second."""
+    if section.layout in WORD_LAYOUTS:      # holds words for a template, not a block of its own
+        return ""
     names = [f"pages/{section.page.slug}/sections/{section.layout}.html", f"sections/{section.layout}.html"]
     names += [f"pages/{p}/sections/{section.layout}.html" for p in SECTION_HOMES]
     tpl = select_template(names)
@@ -259,3 +265,71 @@ def item_for(items, title):
     """The first section item whose title matches (case-insensitive), or None."""
     t = str(title).strip().lower()
     return next((i for i in items if i.title.strip().lower() == t), None)
+
+
+@register.simple_tag(takes_context=True)
+def deco(context, name):
+    """Address of a decorative picture: the one uploaded in admin → Website Settings, else static/img/<name>.webp."""
+    from django.templatetags.static import static
+    site = context.get("site")
+    return (site.decoration_url(name) if site else "") or static(f"img/{name}.webp")
+
+
+@register.simple_tag(takes_context=True)
+def page_section(context, page_slug, layout):
+    """The section of a page that holds a template's words, e.g. {% page_section "blog" "bl_list" as words %}.
+    Read once per request. Returns None when it is missing or hidden (the template then keeps its own words)."""
+    from core.models import Section
+    request = context.get("request")
+    cache = getattr(request, "_page_sections", None) if request else None
+    if cache is None:
+        cache = {}
+        if request is not None:
+            request._page_sections = cache
+    key = (page_slug, layout)
+    if key not in cache:
+        cache[key] = Section.objects.filter(page__slug=page_slug, layout=layout, is_active=True).first()
+    return cache[key]
+
+
+@register.filter
+def count_text(text, number):
+    """“{count} min read” + 5 → “5 min read”."""
+    return str(text or "").replace("{count}", str(number))
+
+
+@register.filter
+def split_at(text, marker):
+    """“Prices in {currency} are approximate” | split_at:"{currency}" → ["Prices in ", " are approximate"]."""
+    before, _, after = str(text or "").partition(marker)
+    return [before, after]
+
+
+@register.simple_tag(takes_context=True)
+def section_words(context, page_slug, layout):
+    """{key: title} from a section's items (key = the item's “Number / value”), plus key_text = its short text.
+    {% section_words "services" "sv_filters" as fw %} … {{ fw.apply|default:"Apply Filters" }}"""
+    sec = page_section(context, page_slug, layout)
+    words = {}
+    if sec is not None:
+        for it in sec.active_items:
+            key = (it.value or "").strip()
+            if key:
+                words[key] = it.title
+                words[key + "_text"] = it.description
+    return words
+
+
+@register.filter
+def word(words, key):
+    """{{ words|word:"sort_popular" }} – a word from section_words (empty when missing)."""
+    return (words or {}).get(key, "") if isinstance(words, dict) else ""
+
+
+@register.simple_tag
+def fill_words(text, **numbers):
+    """{% fill_words "Showing {start}–{end} of {count}" start=1 end=12 count=40 %}"""
+    text = str(text or "")
+    for k, v in numbers.items():
+        text = text.replace("{%s}" % k, str(v))
+    return text

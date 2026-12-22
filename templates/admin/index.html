@@ -29,10 +29,6 @@
                       border-top: 1px solid var(--hairline-color, #eee); }
   .dash-page footer a { font-size: 15px; }
   .dash-page footer a.button { padding: 8px 14px; }
-  .dash-page.text-page header { background: #fff8e6; }
-  html[data-theme="dark"] .dash-page.text-page header { background: #3a3220; }
-  .dash-page .note { padding: 14px 18px; font-size: 15px; color: var(--body-quiet-color, #666); flex: 1; }
-  .dash-page li.texts a { font-weight: 600; }
   .dash-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; font-size: 15px; align-items: center; }
   .dash-jump a { padding: 5px 12px; border: 1px solid var(--hairline-color, #ddd); border-radius: 20px; }
   /* ---- plain-language cards (instead of Django's model list) ---- */
@@ -100,8 +96,7 @@
 {% block content %}
 <div class="site-dash">
   <h2 class="dash-title">Edit your website</h2>
-  <p class="dash-sub">Each page with its sections, top to bottom as on the website. Click a section to change its text and images,
-    or <b>Words &amp; labels</b> for every other text on that page (buttons, notes, lists, messages).</p>
+  <p class="dash-sub">Each page with its sections, top to bottom as on the website. Click a section to change its text and images.</p>
   <div class="dash-quick">
     <a class="button" href="{% url 'admin:core_sitesettings_changelist' %}">⚙ Logo, contact, footer, SEO & email</a>
     <a class="button" href="{% url 'admin:core_heroslide_changelist' %}">Home slider</a>
@@ -114,14 +109,11 @@
   <div class="dash-jump">Jump to:{% for page in pages %} <a href="#pg-{{ page.slug }}">{{ page.title }}</a>{% endfor %} <a href="#more">More settings</a>{% if not app_label %} <a href="#bookings">Bookings</a>{% endif %}</div>
   <div class="dash-grid">
     {% for page in pages %}
-      <div class="dash-page{% if page.is_text_page %} text-page{% endif %}" id="pg-{{ page.slug }}">
+      <div class="dash-page" id="pg-{{ page.slug }}">
         <header>
-          <h3>{{ page.title }} {% if not page.is_text_page %}<small>{{ page.get_absolute_url }}</small>{% endif %}</h3>
-          {% if not page.is_active and not page.is_text_page %}<span class="tag-off">Not published</span>{% endif %}
+          <h3>{{ page.title }} <small>{{ page.get_absolute_url }}</small></h3>
+          {% if not page.is_active %}<span class="tag-off">Not published</span>{% endif %}
         </header>
-        {% if page.is_text_page %}
-        <div class="note">{{ page.text_page_note }}</div>
-        {% else %}
         <ol>
           {% for s in page.sections.all %}
             <li>
@@ -134,17 +126,12 @@
           {% empty %}
             <li><em>No sections yet</em></li>
           {% endfor %}
-          {% if page.n_texts %}<li class="texts"><a href="{% url 'admin:core_page_change' page.pk %}#wordings-group">Aa&nbsp; Words &amp; labels on this page</a><em>{{ page.n_texts }} texts</em></li>{% endif %}
         </ol>
-        {% endif %}
         <footer>
-          {% if page.is_text_page %}
-          <a class="button" href="{% url 'admin:core_page_change' page.pk %}#wordings-group">✎ Edit {{ page.n_texts }} texts</a>
-          {% else %}
           <a class="button" href="{% url 'admin:core_page_change' page.pk %}">✎ Edit page</a>
           <a href="{% url 'admin:core_section_add' %}?page={{ page.pk }}">＋ Add section</a>
-          {% endif %}
           <a href="{{ page.get_absolute_url }}" target="_blank">View ↗</a>
+          {% if page.slug == "events" %}<a class="button" href="{% url 'admin:core_event_changelist' %}">★ Upcoming Events</a> <a href="{% url 'admin:core_event_add' %}">＋ Add event</a>{% endif %}
         </footer>
       </div>
     {% endfor %}

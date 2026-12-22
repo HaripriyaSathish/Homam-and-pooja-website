@@ -53,7 +53,11 @@
     if (none) none.hidden = !(q && !hits);
     if (clear) clear.hidden = !q;
     $$(".loc-quick button").forEach(function (b) { b.classList.toggle("on", norm(b.getAttribute("data-q")) === q); });
-    if (status) status.textContent = !q ? "" : hits ? hits + (hits === 1 ? " location matches" : " locations match") + " “" + input.value.trim() + "”" : "No listed location matches – our team can still help.";
+    if (status) {
+      var say = function (k, d) { return (status.getAttribute("data-" + k) || d).replace("{count}", hits).replace("{q}", input.value.trim()); };
+      status.textContent = !q ? "" : hits ? (hits === 1 ? say("one", "{count} location matches “{q}”") : say("many", "{count} locations match “{q}”"))
+        : say("none", "No listed location matches – our team can still help.");
+    }
     return first;
   }
   function clearSearch() { if (input && input.value) { input.value = ""; runSearch(); } }
@@ -139,7 +143,8 @@
     var a = Math.abs(min), h = Math.floor(a / 60), r = a % 60;
     var txt = (h ? h : "") + (r === 30 ? "½" : r === 45 ? "¾" : r === 15 ? "¼" : r ? ":" + r : "");
     if (!h && r === 30) txt = "½";
-    return txt + (a === 60 ? " hour" : " hours");
+    var dw = diff || {getAttribute: function () { return null; }};
+    return txt + " " + (a === 60 ? (dw.getAttribute("data-hour") || "hour") : (dw.getAttribute("data-hours") || "hours"));
   }
   function convert() {
     if (!city || !date || !time || !out) return;
@@ -152,7 +157,8 @@
     var mins = Math.round((Date.UTC(w.y, w.mo - 1, w.d, w.h, w.m) - Date.UTC(+d[0], +d[1] - 1, +d[2], +tm[0], +tm[1])) / 60000);
     out.textContent = local;
     out.classList.remove("flip"); void out.offsetWidth; out.classList.add("flip");
-    diff.textContent = name + ": " + (mins === 0 ? "same time as India" : hrs(mins) + (mins < 0 ? " behind" : " ahead of") + " India on this date");
+    var dt = function (k, d) { return diff.getAttribute("data-" + k) || d; };
+    diff.textContent = name + ": " + (mins === 0 ? dt("same", "same time as India") : (mins < 0 ? dt("behind", "{hours} behind India on this date") : dt("ahead", "{hours} ahead of India on this date")).replace("{hours}", hrs(mins)));
     // light up the table row that names this place
     $$(".loc-tz-table tbody tr").forEach(function (tr) {
       tr.classList.toggle("on", (tr.firstElementChild.textContent || "").indexOf(name) !== -1);

@@ -1,25 +1,29 @@
 {% comment %} Online participation, Sankalpam, payment and Prasadam – for customers outside India.
-   Used on country pages, city pages and the Online Pooja page. Payment & Prasadam text: admin → Website Settings → Overseas Customers.
+   Used on country pages, city pages and the Online Pooja page. Headings and lists: admin → Website Pages → Country & city pages; payment & Prasadam details: Website Settings → Overseas Customers.
    Needs: online_steps, sankalpam_details (core/overseas.py); optional: ships_prasadam, place (e.g. "the USA") {% endcomment %}
 <section class="section ovs-section ovs-has-shapes">
   <svg class="ovs-shape ovs-shape-dots" viewBox="0 0 200 200" aria-hidden="true"><g fill="currentColor">{% for i in "0123456789" %}{% for j in "0123456789" %}<circle cx="{% widthratio forloop.parentloop.counter0 1 20 %}" cy="{% widthratio forloop.counter0 1 20 %}" r="2"/>{% endfor %}{% endfor %}</g></svg>
   <div class="container">
-    {% txt "site-wide" "How Online Participation Works" as txt_w1 %}{% txt "site-wide" "Performed by our Shastrigal in Chennai – you join live on Zoom or Google Meet" as txt_w2 %}{% include "includes/section_title.html" with heading=txt_w1 sub=txt_w2 %}
+    {% with on=parts.cp_online %}{% if on %}
+    {% include "includes/section_title.html" with heading=on.heading sub=on.sub %}
     <ol class="ovs-steps"><span class="ovs-steps-line" aria-hidden="true"><i></i></span>
-      {% for icon, title, text in online_steps %}{% if icon != "local_shipping" or ships_prasadam %}
-      <li data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 110 %}"><span class="ovs-step-ic"><span class="ms">{{ icon }}</span></span><b>{{ title }}</b><p>{{ text }}</p></li>
-      {% endif %}{% endfor %}
+      {% for it in on.items %}
+      <li data-anim="flip-up" data-delay="{% widthratio it.pos 1 110 %}"><span class="ovs-step-ic"><span class="ms">{{ it.icon }}</span></span><b>{{ it.title }}</b><p>{{ it.text }}</p></li>
+      {% endfor %}
     </ol>
+    {% endif %}{% endwith %}
 
     <div class="ovs-boxes">
+      {% with sk=parts.cp_sankalpam %}{% if sk %}
       <div class="ovs-box" data-anim="fade-up" data-delay="100">
-        <h3><span class="ms">edit_note</span>{% txt "site-wide" "Details Needed for the Sankalpam" %}</h3>
-        <ul class="ovs-list">{% for icon, text in sankalpam_details %}<li><span class="ms">{{ icon }}</span>{{ text }}</li>{% endfor %}</ul>
-        <p class="ovs-small">{% txt "site-wide" "Send them after booking on WhatsApp" %}{% if site.email %} {% txt "site-wide" "or by email to {site_email}" site_email=site.email %}{% endif %}{% txt "site-wide" ", at least a day before the ritual." %}</p>
+        <h3><span class="ms">edit_note</span>{{ sk.heading }}</h3>
+        <ul class="ovs-list">{% for it in sk.items %}<li><span class="ms">{{ it.icon }}</span>{{ it.title }}</li>{% endfor %}</ul>
+        {% for p in sk.paragraphs %}<p class="ovs-small">{{ p }}</p>{% endfor %}
       </div>
+      {% endif %}{% endwith %}
 
       <div class="ovs-box" data-anim="fade-up" data-delay="220">
-        <h3><span class="ms">payments</span>{% txt "site-wide" "Payment Methods" %}</h3>
+        <h3><span class="ms">payments</span>{{ parts.cp_payment.heading|default:"Payment Methods" }}</h3>
         {% with methods=site.payment_methods %}
         {% if methods %}<ul class="ovs-list">{% for icon, label in methods %}<li><span class="ms">{{ icon }}</span>{{ label }}</li>{% endfor %}</ul>{% endif %}
         {% endwith %}
@@ -28,19 +32,16 @@
 
       {% if ships_prasadam %}
       <div class="ovs-box" data-anim="fade-up" data-delay="340">
-        <h3><span class="ms">local_shipping</span>{% txt "site-wide" "Prasadam Delivery" %}{% if place %} {% txt "site-wide" "to {place}" place=place %}{% endif %}</h3>
+        <h3><span class="ms">local_shipping</span>{{ parts.cp_prasadam.heading }}</h3>
         <ul class="ovs-facts">
-          {% if site.prasadam_items %}<li><b>{% txt "site-wide" "What we send" %}</b><span>{{ site.prasadam_items }}</span></li>{% endif %}
-          {% if site.prasadam_countries %}<li><b>{% txt "site-wide" "Countries" %}</b><span>{{ site.prasadam_countries }}</span></li>{% endif %}
-          {% if site.prasadam_days_india or site.prasadam_days_abroad %}<li><b>{% txt "site-wide" "Delivery time" %}</b><span>{% if site.prasadam_days_india %}{% txt "site-wide" "India: {site_prasadam_days_india}" site_prasadam_days_india=site.prasadam_days_india %}{% endif %}{% if site.prasadam_days_india and site.prasadam_days_abroad %} · {% endif %}{% if site.prasadam_days_abroad %}{% txt "site-wide" "Other countries: {site_prasadam_days_abroad}" site_prasadam_days_abroad=site.prasadam_days_abroad %}{% endif %}</span></li>{% endif %}
-          {% if site.prasadam_cost %}<li><b>{% txt "site-wide" "Cost" %}</b><span>{{ site.prasadam_cost }}</span></li>{% endif %}
-          {% if site.prasadam_abroad_text %}<li><b>{% txt "site-wide" "Outside India" %}</b><span>{{ site.prasadam_abroad_text }}</span></li>{% endif %}
+          {% for it in parts.cp_prasadam.items %}<li><b>{{ it.title }}</b><span>{{ it.text }}</span></li>
+          {% endfor %}
         </ul>
         {% if site.prasadam_note %}<p class="ovs-small"><span class="ms">info</span>{{ site.prasadam_note }}</p>{% endif %}
       </div>
       {% elif site.prasadam_abroad_text %}
       <div class="ovs-box" data-anim="fade-up" data-delay="340">
-        <h3><span class="ms">volunteer_activism</span>{% txt "site-wide" "Prasadam & Blessings" %}</h3>
+        <h3><span class="ms">volunteer_activism</span>{{ parts.cp_prasadam.sub }}</h3>
         <p>{{ site.prasadam_abroad_text }}</p>
       </div>
       {% endif %}

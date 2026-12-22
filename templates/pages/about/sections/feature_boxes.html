@@ -13,7 +13,7 @@
       <div class="priests-points">
         {% for item in section.active_items %}
         <div class="priests-point" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 100 %}">
-          <span class="pp-icon"><span class="ms">{% if item.icon %}{{ item.icon }}{% else %}verified{% endif %}</span></span>
+          <span class="pp-icon"><span class="ms">{{ item.icon|default:'verified' }}</span></span>
           <h3>{{ item.title }}</h3>
           <p>{{ item.description }}</p>
         </div>

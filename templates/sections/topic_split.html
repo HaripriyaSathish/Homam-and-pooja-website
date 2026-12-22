@@ -7,10 +7,10 @@
       <h2 class="tp-h2"><span class="ms tp-flower">spa</span>{{ section.heading }}</h2>
       {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
       {% if section.layout == "topic_list" %}
-        <ul class="tp-list">{% for item in section.active_items %}<li><span class="ms">{% if item.icon %}{{ item.icon }}{% else %}local_florist{% endif %}</span>{{ item.title }}</li>{% endfor %}</ul>
+        <ul class="tp-list">{% for item in section.active_items %}<li><span class="ms">{{ item.icon|default:'local_florist' }}</span>{{ item.title }}</li>{% endfor %}</ul>
       {% else %}
         <div class="tp-chips">{% for item in section.active_items %}
-          {% if item.link %}<a href="{{ item.link }}" class="tp-chip">{% else %}<div class="tp-chip">{% endif %}<span class="ms">{% if item.icon %}{{ item.icon }}{% else %}spa{% endif %}</span><span>{{ item.title }}</span>{% if item.link %}</a>{% else %}</div>{% endif %}
+          {% if item.link %}<a href="{{ item.link }}" class="tp-chip">{% else %}<div class="tp-chip">{% endif %}<span class="ms">{{ item.icon|default:'spa' }}</span><span>{{ item.title }}</span>{% if item.link %}</a>{% else %}</div>{% endif %}
         {% endfor %}</div>
       {% endif %}
     </div>

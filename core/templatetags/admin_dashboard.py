@@ -9,8 +9,7 @@ register = template.Library()
 @register.simple_tag
 def website_pages():
     """Every page with its sections in page order, for the admin home dashboard."""
-    from django.db.models import Count
-    return (Page.objects.order_by("menu_order", "id").annotate(n_texts=Count("wordings", distinct=True))
+    return (Page.objects.order_by("menu_order", "id")
             .prefetch_related(Prefetch("sections", queryset=Section.objects.order_by("order", "id"))))
 
 
@@ -87,7 +86,7 @@ ADMIN_GROUPS = [
     ("Whole website", [
         ("SiteSettings", "Logo, contact & footer", "Logo, phone numbers, e-mail, address, social links, payment and Prasadam notes, SEO."),
         ("HeroSlide", "Home banner slides", "The big sliding pictures and headlines at the top of the Home page."),
-        ("Page", "Pages & their texts", "Every page with its banner, menu name, sections and all its words & labels."),
+        ("Page", "Pages", "Every page with its banner, menu name and sections."),
         ("PolicyPage", "Policy pages", "Terms, Privacy, Refund and other policy pages."),
     ]),
     ("Services & prices", [
@@ -99,7 +98,7 @@ ADMIN_GROUPS = [
         ("GalleryImage", "Gallery photos", "Photos on the Gallery page – upload, caption and album."),
         ("Video", "Videos", "YouTube links and uploaded videos."),
         ("Testimonial", "Google reviews", "Customer reviews shown on the Home page."),
-        ("Event", "Events", "Online pooja events with date, time and booking link."),
+        ("Event", "Upcoming Events", "The events on the Events page – picture, title, dates, price and Book Now button. Add a new event here."),
         ("Mantra", "Mantras", "The Mantras page library – text, meaning and audio."),
         ("Post", "Blog posts", "Articles on the Blog page."),
         ("BlogCategory", "Blog categories", "Topics the blog posts are grouped by."),
@@ -113,7 +112,6 @@ ADMIN_GROUPS = [
         ("ContactEnquiry", "Enquiries", "Messages sent from the Contact form."),
     ]),
     ("Advanced", [
-        ("Wording", "Search all texts", "Find any word on the website and change it (the same texts as on each page)."),
         ("Section", "All sections (list)", "Every section of every page in one list – easier from the page cards above."),
         ("VideoSection", "Video sections (show / hide)", "Turn the video blocks on pages on or off."),
         ("User", "Admin users", "People who can sign in here, and their passwords."),
