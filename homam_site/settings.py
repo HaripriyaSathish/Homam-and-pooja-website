@@ -1,6 +1,6 @@
 """
 Django settings for the Homam & Pooja Services website.
-Secrets (DB password, Razorpay keys) are read from the .env file. SMTP is set in the admin panel.
+Secrets (DB password, Cashfree keys) are read from the .env file. SMTP is set in the admin panel.
 """
 import os
 from pathlib import Path
@@ -24,7 +24,7 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-change-me")
 DEBUG = env_bool("DJANGO_DEBUG", True)
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
-# Render (and most hosts) end HTTPS before Django: trust their header so links and Razorpay use https
+# Render (and most hosts) end HTTPS before Django: trust their header so links and Cashfree use https
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 INSTALLED_APPS = [
@@ -133,11 +133,10 @@ EMAIL_TO_CONSOLE = env_bool("EMAIL_TO_CONSOLE", False)   # True = never send rea
 BREVO_API_KEY = os.getenv("BREVO_API_KEY", "")
 SITE_URL = os.getenv("SITE_URL", "")   # optional; on Render RENDER_EXTERNAL_URL is used for the email logo
 
-# ---------- Razorpay ----------
-RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID", "")
-RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET", "")
-# Razorpay Dashboard → Settings → Webhooks: the secret you type there (confirms bookings even if the customer closes the browser)
-RAZORPAY_WEBHOOK_SECRET = os.getenv("RAZORPAY_WEBHOOK_SECRET", "")
+# ---------- Cashfree ----------
+# App ID starting with "TEST" = sandbox (no real money); live keys = production. Webhooks are signed with the secret key.
+CASHFREE_APP_ID = os.getenv("CASHFREE_APP_ID", "")
+CASHFREE_SECRET_KEY = os.getenv("CASHFREE_SECRET_KEY", "")
 # full web address of the live site, e.g. https://www.shastrigal.net – used in emails sent by the webhook
 SITE_URL = os.getenv("SITE_URL", "")
 PAYMENT_CURRENCY = os.getenv("PAYMENT_CURRENCY", "INR")

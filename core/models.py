@@ -165,7 +165,7 @@ class SiteSettings(models.Model):
     show_clock = models.BooleanField("Show IST & local time clock in the top bar", default=True)
     currency_auto_pick = models.BooleanField(
         "Pick the currency from the visitor's location", default=False,
-        help_text="Off = every visitor first sees ₹ (what Razorpay really charges) and can choose $ / £ / S$ themselves. "
+        help_text="Off = every visitor first sees ₹ (what Cashfree really charges) and can choose $ / £ / S$ themselves. "
                   "Foreign prices are always marked “≈” and a note says payment is in ₹.")
 
     # Overseas customers – shown on country, city, Online Pooja and service pages
@@ -174,13 +174,13 @@ class SiteSettings(models.Model):
     pay_netbanking = models.BooleanField("Net banking & wallets", default=True)
     pay_international_cards = models.BooleanField(
         "International credit & debit cards (Visa, Mastercard, Amex)", default=True,
-        help_text="TO CONFIRM: tick only if “International payments” is switched on in your Razorpay dashboard "
-                  "(Razorpay → Account & Settings → International payments).")
+        help_text="TO CONFIRM: tick only if “International payments” is enabled on your Cashfree account "
+                  "(Cashfree Dashboard → Payment Gateway → Payment Methods → International cards).")
     pay_paypal = models.BooleanField("PayPal", default=False,
-                                     help_text="Tick only if PayPal is connected to your Razorpay account.")
+                                     help_text="Tick only if PayPal is enabled on your Cashfree account.")
     payment_note = models.TextField(
         "Payment note", blank=True,
-        default="All payments are charged in Indian Rupees (₹) through Razorpay. If you pay with a card from outside India, "
+        default="All payments are charged in Indian Rupees (₹) through Cashfree Payments. If you pay with a card from outside India, "
                 "your bank converts the amount to your own currency and may add a small conversion fee.")
     prasadam_shipping = models.BooleanField("We courier Prasadam", default=True,
                                             help_text="Untick to hide every Prasadam delivery note on the website.")

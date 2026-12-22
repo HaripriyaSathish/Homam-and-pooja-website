@@ -12,7 +12,7 @@
         <div class="receipt">
           <div><span>Booking No.</span><b>{{ booking.booking_id }}</b></div>
           {% if booking.invoice_number %}<div><span>Invoice No.</span><b>{{ booking.invoice_number }}</b></div>{% endif %}
-          <div><span>Payment ID</span><b>{{ booking.razorpay_payment_id|default:"—" }}</b></div>
+          <div><span>Payment ID</span><b>{{ booking.cashfree_payment_id|default:"—" }}</b></div>
           <div><span>Amount Paid</span><b>{{ booking.total|money }}</b></div>
           {% if booking.preferred_date %}<div><span>Preferred Date</span><b>{{ booking.preferred_date|date:"d M Y" }}</b></div>{% endif %}
           {% for item in booking.items.all %}<div><span>{{ item.service_name }}{% if item.package_name %} ({{ item.package_name }}){% endif %}</span><b>× {{ item.quantity }}</b></div>{% endfor %}

@@ -1,6 +1,6 @@
 # Homam & Pooja Services – Website
 
-Django 5.2 + MySQL website with an admin panel, Razorpay payments and booking e-mails.
+Django 5.2 + MySQL website with an admin panel, Cashfree payments and booking e-mails.
 
 ## Run the website
 
@@ -42,11 +42,11 @@ All uploaded images and videos are stored in the `media` folder.
 
 All passwords and keys are in the `.env` file (never share it).
 
-**Going live with Razorpay** – replace the two test keys with your live keys and restart the server. Nothing else changes:
+**Going live with Cashfree** – replace the two TEST keys with your live (production) keys from the Cashfree dashboard and restart the server. The site switches from the sandbox to production by itself:
 
 ```
-RAZORPAY_KEY_ID=rzp_live_xxxxxxxx
-RAZORPAY_KEY_SECRET=xxxxxxxx
+CASHFREE_APP_ID=xxxxxxxxxxxxxxxx
+CASHFREE_SECRET_KEY=cfsk_ma_prod_xxxxxxxx
 ```
 
 **Booking e-mails (SMTP)** – set these in the admin panel: *Website Settings → Email (SMTP) Settings* (server, port, encryption, login, password, “From” address), save, then click **Send test email**. For Gmail use an *App Password* (Google Account → Security → App passwords).

@@ -12,7 +12,7 @@
 <tr><td><b>Gotram / Star / Rasi</b></td><td>{{ booking.gotra|default:"-" }} / {{ booking.nakshatra|default:"-" }} / {{ booking.rashi|default:"-" }}</td></tr>
 <tr><td><b>Sankalpam names</b></td><td>{{ booking.participant_names|linebreaksbr|default:"-" }}</td></tr>
 <tr><td><b>Notes</b></td><td>{{ booking.notes|linebreaksbr|default:"-" }}</td></tr>
-<tr><td><b>Razorpay payment</b></td><td>{{ booking.razorpay_payment_id }}</td></tr>
+<tr><td><b>Cashfree payment</b></td><td>{{ booking.cashfree_payment_id }}</td></tr>
 </table>
 {% include "emails/_items.html" %}
 {% if base_url %}<p><a href="{{ base_url }}/admin/bookings/booking/" style="background:#9B0E07;color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none">Open in admin</a></p>{% endif %}

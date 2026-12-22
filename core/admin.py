@@ -82,7 +82,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Overseas Customers: Payment Methods", {
             "fields": ("pay_international_cards", "pay_upi", "pay_indian_cards", "pay_netbanking", "pay_paypal", "payment_note"),
             "description": "Shown on country pages, city pages, the Online Pooja page and service pages. "
-                           "Tick only what your Razorpay account really accepts."}),
+                           "Tick only what your Cashfree account really accepts."}),
         ("Overseas Customers: Prasadam Delivery", {
             "fields": ("prasadam_shipping", "prasadam_countries", "prasadam_items", ("prasadam_days_india", "prasadam_days_abroad"),
                        "prasadam_cost", "prasadam_note", "prasadam_abroad_text"),
@@ -90,7 +90,7 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Google Reviews Badge", {"fields": ("google_rating_label", "google_review_count", "google_reviews_url")}),
         ("Booking & Payment", {"fields": ("booking_notification_email", "additional_charges",
                                           "invoice_prefix", "invoice_business_name", ("gstin", "pan"), "invoice_terms"),
-                               "description": "Razorpay keys are kept safely in the .env file on the server."}),
+                               "description": "Cashfree keys are kept safely in the .env file on the server."}),
         ("Email (SMTP) Settings", {
             "fields": ("smtp_host", ("smtp_port", "smtp_security"), "smtp_username", "smtp_password",
                        "clear_smtp_password", "smtp_from_email", "smtp_status", "test_email_button"),

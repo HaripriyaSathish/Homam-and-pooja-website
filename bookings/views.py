@@ -129,7 +129,7 @@ def _owns(request, booking):
     return request.session.get("last_booking") == booking.booking_id or request.user.is_staff
 
 
-def mark_paid(booking_id, payment_id, signature="", request=None):
+def mark_paid(booking_id, payment_id, request=None):
     """Mark a booking paid exactly once (browser return, webhook and re-check can all arrive) and send the
     confirmation + invoice. Returns the booking."""
     with transaction.atomic():
@@ -138,9 +138,7 @@ def mark_paid(booking_id, payment_id, signature="", request=None):
             return booking
         booking.payment_status = "paid"
         booking.status = "confirmed"
-        booking.razorpay_payment_id = payment_id
-        if signature:
-            booking.razorpay_signature = signature
+        booking.cashfree_payment_id = str(payment_id or "")
         booking.paid_at = timezone.now()
         booking.save()
     booking.confirmation_email_sent = send_booking_emails(booking, request)
@@ -148,149 +146,124 @@ def mark_paid(booking_id, payment_id, signature="", request=None):
     return booking
 
 
-def sync_with_razorpay(booking, request=None):
-    """Ask Razorpay whether this booking's order was paid (e.g. the customer paid and closed the browser).
+def sync_with_cashfree(booking, request=None):
+    """Ask Cashfree whether this booking's order was paid (e.g. the customer paid and closed the browser).
     Returns True if the booking is (now) paid."""
     if booking.payment_status == "paid":
         return True
-    if not (booking.razorpay_order_id and payments.is_configured()):
+    if not (booking.cashfree_order_id and payments.is_configured()):
         return False
     try:
-        p = payments.paid_payment_for_order(booking.razorpay_order_id, booking.amount_paise)
+        p = payments.paid_payment_for_order(booking.cashfree_order_id, booking.total)
     except Exception:
-        log.exception("Razorpay check failed for %s", booking.booking_id)
+        log.exception("Cashfree check failed for %s", booking.booking_id)
         return False
     if p:
-        mark_paid(booking.pk, p["id"], request=request)
+        mark_paid(booking.pk, p.get("cf_payment_id", ""), request=request)
         return True
     return False
+
+
+def _mark_failed(booking):
+    if booking.payment_status == "pending":
+        booking.payment_status = "failed"
+        booking.save(update_fields=["payment_status", "updated_at"])
 
 
 def payment(request, booking_id):
     booking = get_object_or_404(Booking, booking_id=booking_id)
     if not _owns(request, booking):
         return redirect("core:home")
-    if booking.payment_status == "paid" or sync_with_razorpay(booking, request):
+    if booking.payment_status == "paid":
         Cart(request).clear()
         return redirect("bookings:success", booking_id=booking.booking_id)
     if not payments.is_configured():
         messages.error(request, "Online payment is not configured yet. Please contact us to complete your booking.")
         return redirect("core:contact")
     try:
-        # keep the same Razorpay order on reload / retry, so a payment made in another tab is never lost
-        reuse = False
-        if booking.razorpay_order_id:
-            order = payments.fetch_order(booking.razorpay_order_id)
-            reuse = order.get("status") in ("created", "attempted") and int(order.get("amount", 0)) == booking.amount_paise
-        if not reuse:
-            booking.razorpay_order_id = payments.create_order(booking)
+        # keep the same Cashfree order on reload / retry, so a payment made in another tab is never lost
+        order = None
+        if booking.cashfree_order_id:
+            order = payments.fetch_order(booking.cashfree_order_id)
+            # already paid (e.g. in another tab): only then ask for the payment details – one call fewer otherwise
+            if order.get("order_status") == "PAID" and sync_with_cashfree(booking, request):
+                Cart(request).clear()
+                return redirect("bookings:success", booking_id=booking.booking_id)
+            if not (order.get("order_status") == "ACTIVE" and order.get("payment_session_id")
+                    and payments._same_amount(order.get("order_amount"), booking.total)):
+                order = None
+        if order is None:
+            order = payments.create_order(
+                booking,
+                return_url=request.build_absolute_uri(reverse("bookings:payment_return")),
+                notify_url=request.build_absolute_uri(reverse("bookings:payment_webhook")),
+            )
+            booking.cashfree_order_id = order["order_id"]
         if booking.payment_status == "failed":
             booking.payment_status = "pending"   # customer is trying again
-        booking.save(update_fields=["razorpay_order_id", "payment_status", "updated_at"])
+        booking.save(update_fields=["cashfree_order_id", "payment_status", "updated_at"])
     except Exception:
-        log.exception("Razorpay order creation failed for %s", booking.booking_id)
+        log.exception("Cashfree order creation failed for %s", booking.booking_id)
         messages.error(request, "We could not reach the payment gateway. Please try again in a moment.")
         return redirect("bookings:checkout")
     site = SiteSettings.load()
     return render(request, "pages/cart/payment.html", {
         "page": get_page("cart", "Cart"), "booking": booking, "site": site,
-        "razorpay_key": settings.RAZORPAY_KEY_ID, "currency": settings.PAYMENT_CURRENCY,
+        "payment_session_id": order["payment_session_id"], "cashfree_mode": payments.sdk_mode(),
         "test_mode": payments.is_test_mode(),
-        "callback_url": request.build_absolute_uri(reverse("bookings:payment_verify")),
-        "logo_url": request.build_absolute_uri(site.logo.url) if site.logo else "",
     })
 
 
-def _failed_attempt_order(request):
-    """Redirect mode: on a failed attempt Razorpay posts error[...] fields; the order id is inside error[metadata]."""
-    try:
-        meta = json.loads(request.POST.get("error[metadata]") or "{}")
-    except ValueError:
-        meta = {}
-    return meta.get("order_id", "")
-
-
-@csrf_exempt   # Razorpay posts here from its own page (redirect mode); the payment signature is the proof
-@require_POST
-def payment_verify(request):
-    order_id = request.POST.get("razorpay_order_id", "")
-    payment_id = request.POST.get("razorpay_payment_id", "")
-    signature = request.POST.get("razorpay_signature", "")
-    if not order_id and request.POST.get("error[code]"):
-        booking = Booking.objects.filter(razorpay_order_id=_failed_attempt_order(request)).first()
-        if not booking:
-            return redirect("core:home")
-        log.info("Razorpay payment failed for %s: %s", booking.booking_id, request.POST.get("error[description]", ""))
-        if booking.payment_status == "pending":
-            booking.payment_status = "failed"
-            booking.save(update_fields=["payment_status", "updated_at"])
-        return redirect("bookings:failed", booking_id=booking.booking_id)
-    booking = Booking.objects.filter(razorpay_order_id=order_id).first()
-    if not booking or not (order_id and payment_id and signature):
-        return HttpResponseBadRequest("Invalid payment response")
-
-    if not payments.verify_signature(order_id, payment_id, signature):
-        log.warning("Bad Razorpay signature for %s", booking.booking_id)
-        if booking.payment_status == "pending":
-            booking.payment_status = "failed"
-            booking.save(update_fields=["payment_status", "updated_at"])
-        return redirect("bookings:failed", booking_id=booking.booking_id)
-
-    # make sure the money is really captured (accounts without auto-capture leave it "authorized")
-    try:
-        payments.capture_if_authorized(payments.client().payment.fetch(payment_id))
-    except Exception:
-        log.exception("Razorpay capture check failed for %s", booking.booking_id)
-    booking = mark_paid(booking.pk, payment_id, signature, request)
-    # coming back from Razorpay's page the browser does not send our session cookie on this POST, so don't
-    # touch the session here (it would start an empty one); the success page clears the cart
-    if settings.SESSION_COOKIE_NAME in request.COOKIES:
+def payment_return(request):
+    """Cashfree sends the customer back here (GET ?order_id=...) after paying, failing or cancelling.
+    The query string proves nothing, so the result is always fetched from Cashfree itself."""
+    booking = Booking.objects.filter(cashfree_order_id=request.GET.get("order_id", "")).first() \
+        if request.GET.get("order_id") else None
+    if not booking:
+        return redirect("core:home")
+    if sync_with_cashfree(booking, request):
         Cart(request).clear()
         request.session["last_booking"] = booking.booking_id
-    return redirect("bookings:success", booking_id=booking.booking_id)
+        return redirect("bookings:success", booking_id=booking.booking_id)
+    try:
+        if payments.has_failed_attempt(booking.cashfree_order_id):
+            _mark_failed(booking)
+    except Exception:
+        log.exception("Cashfree status check failed for %s", booking.booking_id)
+    return redirect("bookings:failed", booking_id=booking.booking_id)
 
 
 @csrf_exempt
 @require_POST
 def payment_webhook(request):
-    """Razorpay → this site, server to server. Confirms the booking even if the customer's browser never came back.
-    Razorpay Dashboard → Settings → Webhooks → URL https://<your site>/payment/webhook/ , events: payment.captured,
-    order.paid, payment.failed ; secret = RAZORPAY_WEBHOOK_SECRET in .env"""
-    if not payments.verify_webhook(request.body, request.headers.get("X-Razorpay-Signature", "")):
+    """Cashfree → this site, server to server. Confirms the booking even if the customer's browser never came back.
+    Each order already carries this address (notify_url) on an https site; it can also be added in
+    Cashfree Dashboard → Developers → Webhooks → https://<your site>/payment/webhook/ (signed with the secret key)."""
+    if not payments.verify_webhook(request.body, request.headers.get("x-webhook-timestamp", ""),
+                                   request.headers.get("x-webhook-signature", "")):
         return HttpResponseBadRequest("bad signature")
     try:
         data = json.loads(request.body)
     except ValueError:
         return HttpResponseBadRequest("bad body")
-    event = data.get("event", "")
-    pay = (data.get("payload", {}).get("payment", {}) or {}).get("entity", {}) or {}
-    order_id = pay.get("order_id") or ((data.get("payload", {}).get("order", {}) or {}).get("entity", {}) or {}).get("id", "")
-    booking = Booking.objects.filter(razorpay_order_id=order_id).first() if order_id else None
+    event = data.get("type", "")
+    body = data.get("data") or {}
+    order_id = (body.get("order") or {}).get("order_id", "")
+    pay = body.get("payment") or {}
+    booking = Booking.objects.filter(cashfree_order_id=order_id).first() if order_id else None
     if not booking:
-        bid = (pay.get("notes") or {}).get("booking_id") if isinstance(pay.get("notes"), dict) else None
+        bid = ((body.get("order") or {}).get("order_tags") or {}).get("booking_id")
         booking = Booking.objects.filter(booking_id=bid).first() if bid else None
     if not booking:
-        log.warning("Razorpay webhook %s for unknown order %s", event, order_id)
-        return JsonResponse({"ok": True})   # 200, so Razorpay does not keep retrying
-    if event in ("payment.captured", "order.paid"):
-        if int(pay.get("amount", booking.amount_paise)) != booking.amount_paise:
+        log.warning("Cashfree webhook %s for unknown order %s", event, order_id)
+        return JsonResponse({"ok": True})   # 200, so Cashfree does not keep retrying
+    if event == "PAYMENT_SUCCESS_WEBHOOK" and pay.get("payment_status") == "SUCCESS":
+        if not payments._same_amount(pay.get("payment_amount"), booking.total):
             log.error("Webhook amount mismatch for %s", booking.booking_id)
             return JsonResponse({"ok": True})
-        mark_paid(booking.pk, pay.get("id", ""))
-    elif event == "payment.authorized":
-        sync_with_razorpay(booking)
-    elif event == "payment.failed" and booking.payment_status == "pending":
-        booking.payment_status = "failed"
-        booking.save(update_fields=["payment_status", "updated_at"])
-    return JsonResponse({"ok": True})
-
-
-@require_POST
-def payment_failed_report(request):
-    booking = Booking.objects.filter(razorpay_order_id=request.POST.get("razorpay_order_id", "")).first()
-    if booking and booking.payment_status == "pending":
-        booking.payment_status = "failed"
-        booking.save(update_fields=["payment_status", "updated_at"])
+        mark_paid(booking.pk, pay.get("cf_payment_id", ""))
+    elif event in ("PAYMENT_FAILED_WEBHOOK", "PAYMENT_USER_DROPPED_WEBHOOK"):
+        _mark_failed(booking)
     return JsonResponse({"ok": True})
 
 
@@ -307,7 +280,7 @@ def failed(request, booking_id):
     booking = get_object_or_404(Booking, booking_id=booking_id)
     if not _owns(request, booking):
         return redirect("core:home")
-    if sync_with_razorpay(booking, request):   # the money did go through after all
+    if sync_with_cashfree(booking, request):   # the money did go through after all
         Cart(request).clear()
         return redirect("bookings:success", booking_id=booking.booking_id)
     return render(request, "pages/cart/failed.html", {"page": get_page("cart", "Cart"), "booking": booking})

@@ -5,7 +5,7 @@
 <table width="100%" cellpadding="6" cellspacing="0" style="background:#FFF7EA;border-radius:10px;font-size:14px">
 <tr><td><b>Booking No.</b></td><td>{{ booking.booking_id }}</td></tr>
 {% if booking.invoice_number %}<tr><td><b>Invoice No.</b></td><td>{{ booking.invoice_number }}</td></tr>{% endif %}
-<tr><td><b>Payment ID</b></td><td>{{ booking.razorpay_payment_id }}</td></tr>
+<tr><td><b>Payment ID</b></td><td>{{ booking.cashfree_payment_id }}</td></tr>
 <tr><td><b>Paid on</b></td><td>{{ booking.paid_at|date:"d M Y, h:i A" }}</td></tr>
 <tr><td><b>Mode</b></td><td>{{ booking.get_mode_display }}</td></tr>
 {% if booking.chosen_location %}<tr><td><b>Location</b></td><td>{{ booking.chosen_location }}</td></tr>{% endif %}

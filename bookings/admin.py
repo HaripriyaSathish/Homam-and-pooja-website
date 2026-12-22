@@ -22,18 +22,18 @@ class BookingAdmin(admin.ModelAdmin):
                     "preferred_date", "invoice_link", "created_at")
     list_editable = ("status",)
     list_filter = ("payment_status", "status", "mode", "created_at")
-    search_fields = ("booking_id", "full_name", "email", "phone", "razorpay_payment_id", "chosen_location")
+    search_fields = ("booking_id", "full_name", "email", "phone", "cashfree_payment_id", "chosen_location")
     inlines = [BookingItemInline]
-    actions = ["export_csv", "check_with_razorpay", "resend_confirmation"]
+    actions = ["export_csv", "check_with_cashfree", "resend_confirmation"]
     readonly_fields = ("booking_id", "subtotal", "additional_charges", "total", "payment_status",
-                       "razorpay_order_id", "razorpay_payment_id", "razorpay_signature", "paid_at",
+                       "cashfree_order_id", "cashfree_payment_id", "paid_at",
                        "confirmation_email_sent", "invoice_number", "invoice_date", "invoice_link", "created_at", "updated_at")
     fieldsets = (
         ("Booking", {"fields": ("booking_id", "status", "created_at")}),
         ("Customer", {"fields": ("full_name", "email", "phone", "chosen_location", ("country", "city"), "address")}),
         ("Pooja details", {"fields": (("mode", "preferred_date"), ("gotra", "nakshatra", "rashi"), "participant_names", "notes")}),
-        ("Payment (from Razorpay – cannot be edited)", {"fields": (("subtotal", "additional_charges", "total"), "payment_status",
-                                                                  "razorpay_order_id", "razorpay_payment_id", "paid_at",
+        ("Payment (from Cashfree – cannot be edited)", {"fields": (("subtotal", "additional_charges", "total"), "payment_status",
+                                                                  "cashfree_order_id", "cashfree_payment_id", "paid_at",
                                                                   "confirmation_email_sent")}),
         ("Invoice", {"fields": (("invoice_number", "invoice_date"), "invoice_link"),
                      "description": "The PDF invoice is emailed to the customer automatically after payment."}),
@@ -68,25 +68,25 @@ class BookingAdmin(admin.ModelAdmin):
         header = ["Booking number", "Booked on", "Name", "Email", "Phone", "Country", "City", "Address", "Location chosen",
                   "Services (package × qty)", "Online / Offline", "Preferred date", "Gotram", "Nakshatram", "Rasi",
                   "Names for sankalpam", "Special instructions", "Subtotal (₹)", "Additional charges (₹)", "Total (₹)",
-                  "Payment", "Paid on", "Razorpay payment ID", "Booking status", "Invoice number", "Your notes"]
+                  "Payment", "Paid on", "Cashfree payment ID", "Booking status", "Invoice number", "Your notes"]
         rows = ([b.booking_id, local(b.created_at), b.full_name, b.email, b.phone, b.country, b.city, b.address, b.chosen_location,
                  "; ".join(f"{i.service_name}{' – ' + i.package_name if i.package_name else ''} × {i.quantity}" for i in b.items.all()),
                  b.get_mode_display(), b.preferred_date.strftime("%d-%m-%Y") if b.preferred_date else "",
                  b.gotra, b.nakshatra, b.rashi, b.participant_names, b.notes, b.subtotal, b.additional_charges, b.total,
-                 b.get_payment_status_display(), local(b.paid_at), b.razorpay_payment_id, b.get_status_display(),
+                 b.get_payment_status_display(), local(b.paid_at), b.cashfree_payment_id, b.get_status_display(),
                  b.invoice_number, b.admin_notes]
                 for b in queryset.prefetch_related("items").order_by("-created_at"))
         return excel_response("bookings", header, rows, title="Bookings & Payments")
 
-    @admin.action(description="Check payment with Razorpay (for pending / failed bookings)")
-    def check_with_razorpay(self, request, queryset):
-        from .views import sync_with_razorpay
+    @admin.action(description="Check payment with Cashfree (for pending / failed bookings)")
+    def check_with_cashfree(self, request, queryset):
+        from .views import sync_with_cashfree
         found = checked = 0
         for booking in queryset.exclude(payment_status="paid"):
             checked += 1
-            if sync_with_razorpay(booking, request):
+            if sync_with_cashfree(booking, request):
                 found += 1
-        self.message_user(request, f"Checked {checked} booking(s) with Razorpay – {found} found paid and confirmed "
+        self.message_user(request, f"Checked {checked} booking(s) with Cashfree – {found} found paid and confirmed "
                                    f"(confirmation email + invoice sent).", messages.SUCCESS)
 
     @admin.action(description="Re-send confirmation email + invoice to selected (paid) bookings")

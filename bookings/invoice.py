@@ -303,9 +303,9 @@ def build_invoice_pdf(booking):
         c.roundRect(M, y - 34, 96, 34, 6, stroke=1, fill=0)
         _text(c, M + 48, y - 22, "PAID", "Body-Bold", 15, GREEN, "center")
         c.restoreState()
-        pay = ["Paid online via Razorpay"]
-        if booking.razorpay_payment_id:
-            pay.append(f"Payment ID: {booking.razorpay_payment_id}")
+        pay = ["Paid online via Cashfree"]
+        if booking.cashfree_payment_id:
+            pay.append(f"Payment ID: {booking.cashfree_payment_id}")
         if booking.paid_at:
             pay.append(f"Paid on: {timezone.localtime(booking.paid_at):%d %b %Y, %I:%M %p}")
         py = y - 9

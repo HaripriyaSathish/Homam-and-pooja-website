@@ -39,9 +39,8 @@ class Booking(models.Model):
 
     status = models.CharField("Booking status", max_length=20, choices=STATUS, default="pending")
     payment_status = models.CharField("Payment", max_length=20, choices=PAYMENT_STATUS, default="pending")
-    razorpay_order_id = models.CharField("Razorpay order ID", max_length=100, blank=True)
-    razorpay_payment_id = models.CharField("Razorpay payment ID", max_length=100, blank=True)
-    razorpay_signature = models.CharField("Razorpay signature", max_length=255, blank=True)
+    cashfree_order_id = models.CharField("Cashfree order ID", max_length=100, blank=True)
+    cashfree_payment_id = models.CharField("Cashfree payment ID", max_length=100, blank=True)
     paid_at = models.DateTimeField("Paid on", null=True, blank=True)
     confirmation_email_sent = models.BooleanField("Confirmation email sent", default=False)
     invoice_number = models.CharField("Invoice number", max_length=30, unique=True, null=True, blank=True, editable=False)

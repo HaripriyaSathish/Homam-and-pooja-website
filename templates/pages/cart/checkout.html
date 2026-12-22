@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{# CHECKOUT – saves a Booking, then opens Razorpay #}
+{# CHECKOUT – saves a Booking, then opens Cashfree #}
 {% load static site_tags %}
 {% block title %}Checkout | {{ site.site_name }}{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6">{% endblock %}
@@ -37,7 +37,7 @@
           <div class="sum-total"><span>Total Amount</span><b>{{ total|money }}</b></div>
           <p class="inr-note" hidden><span class="ms">info</span>Prices shown in <b class="cur-name"></b> are approximate. Payment is charged in Indian Rupees: <span class="inr-amt">₹{{ total|inr }}</span>.</p>
           <button type="submit" class="btn btn-red btn-block"><span class="ms">lock</span>Continue to Payment <span class="ms">arrow_forward</span></button>
-          <p class="secure-note"><span class="ms">verified_user</span>Payments are processed securely by Razorpay (UPI, cards, net banking, wallets).</p>
+          <p class="secure-note"><span class="ms">verified_user</span>Payments are processed securely by Cashfree Payments (UPI, cards, net banking, wallets).</p>
         </div>
       </aside>
     </form>
