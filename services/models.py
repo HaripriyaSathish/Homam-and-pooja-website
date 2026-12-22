@@ -8,8 +8,8 @@ from django.utils.text import slugify
 from core.models import ICON_CHOICES
 
 
-MIN_PRICE = Decimal("11000")
-min_price_rule = MinValueValidator(MIN_PRICE, "Prices start at ₹11,000 – please enter ₹11,000 or more.")
+MIN_PRICE = Decimal("1")      # ₹1 lets you test a real Cashfree payment; real services keep their own prices
+min_price_rule = MinValueValidator(MIN_PRICE, "Please enter a price of ₹1 or more.")
 
 
 class ServiceCategory(models.Model):
@@ -71,7 +71,7 @@ class Service(models.Model):
                                          "plus the usual offering for the deity.")
 
     price = models.DecimalField("Starting price (₹)", max_digits=10, decimal_places=2,
-                                validators=[min_price_rule], help_text="Minimum ₹11,000. Used when no packages are added below.")
+                                validators=[min_price_rule], help_text="Minimum ₹1. Used when no packages are added below.")
     max_price = models.DecimalField("Highest price (₹) – optional", max_digits=10, decimal_places=2, null=True, blank=True,
                                     validators=[min_price_rule],
                                     help_text="Shows a price range like ₹11,000 – ₹15,500. Filled automatically from packages.")
@@ -431,7 +431,7 @@ class ServicePackage(models.Model):
     service = models.ForeignKey(Service, on_delete=models.CASCADE, related_name="packages")
     name = models.CharField("Package name", max_length=120, help_text="e.g. Basic, With Annadhanam, Online Live")
     price = models.DecimalField("Price (₹)", max_digits=10, decimal_places=2, validators=[min_price_rule],
-                                help_text="Minimum ₹11,000.")
+                                help_text="Minimum ₹1.")
     description = models.CharField("What's in this package", max_length=300, blank=True)
     order = models.PositiveIntegerField("Position", default=0)
     is_active = models.BooleanField("Available", default=True)
