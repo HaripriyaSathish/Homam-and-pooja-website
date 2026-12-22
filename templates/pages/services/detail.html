@@ -7,7 +7,7 @@
 {% block title %}{{ service.meta_title|default:service.name }}{% if not service.meta_title %} | {{ site.site_name }}{% endif %}{% endblock %}
 {% block meta_keywords %}{{ service.meta_keywords|default:site.meta_keywords }}{% endblock %}
 {% block meta_description %}{{ service.meta_description|default:service.short_description }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.9"><link rel="stylesheet" href="{% static 'css/pages/blog.css' %}?v=3">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.9.2"><link rel="stylesheet" href="{% static 'css/pages/blog.css' %}?v=3">{% endblock %}
 {% block content %}
   {% with kind_label=service.kind|title %}
   <section class="section svc-detail">
@@ -27,14 +27,14 @@
         <p class="svc-meta">{{ L.sku }} {{ service.display_sku }}</p>
         {% if service.category %}<p class="svc-meta">{{ L.category }} <a href="{{ service.category.get_absolute_url }}">{{ service.category.name }}</a></p>{% endif %}
         <p class="svc-meta svc-modes">
-          {% if service.online_enabled %}<span class="svc-mode"><span class="ms">smart_display</span>{{ L.mode_online }}</span>{% endif %}
-          {% if service.offline_enabled %}<span class="svc-mode"><span class="ms">temple_hindu</span>{{ L.mode_inperson }}</span>{% endif %}
-          <span class="svc-mode"><span class="ms">schedule</span>{{ service.display_duration }}</span>
+          {% if service.online_enabled %}<span class="svc-mode"><span class="ms" aria-hidden="true">smart_display</span>{{ L.mode_online }}</span>{% endif %}
+          {% if service.offline_enabled %}<span class="svc-mode"><span class="ms" aria-hidden="true">temple_hindu</span>{{ L.mode_inperson }}</span>{% endif %}
+          <span class="svc-mode"><span class="ms" aria-hidden="true">schedule</span>{{ service.display_duration }}</span>
         </p>
         <div class="svc-om"><i></i><span>ॐ</span><i></i></div>
         {% for offer in offers %}
         <div class="svc-offer">
-          <span class="svc-offer-tag"><span class="ms">celebration</span>{{ offer.festival|default:L.offer }}</span>
+          <span class="svc-offer-tag"><span class="ms" aria-hidden="true">celebration</span>{{ offer.festival|default:L.offer }}</span>
           <strong>{{ offer.title }}</strong>
           <p>{{ offer.offer_text|linebreaksbr }}</p>
           {% if offer.end_date %}<small>{{ L.offer_ends }} {{ offer.end_date|date:"j F Y" }}</small>{% endif %}
@@ -42,16 +42,16 @@
         {% endfor %}
         {% if service.price_hidden %}
         <div class="svc-price svc-price-call" id="productPrice">{% if service.price_on_call %}{{ L.on_call }}{% else %}{{ L.on_request }}{% endif %} <small>{{ L.contact_pricing }}</small></div>
-        {% if service.price_note %}<p class="svc-price-note"><span class="ms">verified</span>{{ service.price_note }}</p>{% endif %}
+        {% if service.price_note %}<p class="svc-price-note"><span class="ms" aria-hidden="true">verified</span>{{ service.price_note }}</p>{% endif %}
         <p class="svc-call-text">{{ L.call_text }}</p>
         <div class="svc-call-btns">
-          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_cost|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms">chat</span> WhatsApp</a>{% endif %}
-          {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="btn-book-now"><span class="ms">call</span> {{ L.call_price }}</a>{% endif %}
-          <a href="{% url 'core:contact' %}" class="btn-book-now btn-outline"><span class="ms">mail</span> {{ L.send_enquiry }}</a>
+          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_cost|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms" aria-hidden="true">chat</span> WhatsApp</a>{% endif %}
+          {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="btn-book-now"><span class="ms" aria-hidden="true">call</span> {{ L.call_price }}</a>{% endif %}
+          <a href="{% url 'core:contact' %}" class="btn-book-now btn-outline"><span class="ms" aria-hidden="true">mail</span> {{ L.send_enquiry }}</a>
         </div>
         {% else %}
         <div class="svc-price" id="productPrice">{{ service.min_price|money }}{% if service.has_range %} – {{ service.top_price|money }}{% endif %}</div>
-        {% if service.price_note %}<p class="svc-price-note"><span class="ms">verified</span>{{ service.price_note }}</p>{% endif %}
+        {% if service.price_note %}<p class="svc-price-note"><span class="ms" aria-hidden="true">verified</span>{{ service.price_note }}</p>{% endif %}
 
         <form method="post" action="{% url 'bookings:cart_add' service.id %}" class="svc-form">
           {% csrf_token %}
@@ -63,7 +63,7 @@
                 <option value="">{{ L.select_option }}</option>
                 {% for pk in pkgs %}<option value="{{ pk.id }}" data-inr="{{ pk.price|floatformat:2 }}">{{ pk.name }}{% if pk.description %} – {{ pk.description }}{% endif %}</option>{% endfor %}
               </select>
-              <span class="ms">expand_more</span>
+              <span class="ms" aria-hidden="true">expand_more</span>
             </div>
             <div class="svc-total"><strong>{{ L.total }}</strong> <span id="svcTotal">-</span></div>
           {% else %}
@@ -71,8 +71,8 @@
           {% endif %}
           {% endwith %}
           <div class="svc-call-btns">
-            <button type="submit" name="buy_now" value="1" class="btn-book-now">{% fill_words L.book_this kind=kind_label %} <span class="ms">arrow_forward</span></button>
-            {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_book|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa js-wa-book" data-service="{{ service.name }}"><span class="ms">chat</span> {{ L.book_wa }}</a>{% endif %}
+            <button type="submit" name="buy_now" value="1" class="btn-book-now">{% fill_words L.book_this kind=kind_label %} <span class="ms" aria-hidden="true">arrow_forward</span></button>
+            {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_book|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa js-wa-book" data-service="{{ service.name }}"><span class="ms" aria-hidden="true">chat</span> {{ L.book_wa }}</a>{% endif %}
           </div>
         </form>
         {% endif %}
@@ -97,7 +97,7 @@
         <span class="svc-ribbon">{{ L.benefits }}</span>
         <div class="benefit-list">
           {% for icon, text in service.benefit_items %}
-          <div class="benefit"><span class="b-icon"><span class="ms">{{ icon }}</span></span><span class="b-text">{{ text }}</span></div>
+          <div class="benefit"><span class="b-icon"><span class="ms" aria-hidden="true">{{ icon }}</span></span><span class="b-text">{{ text }}</span></div>
           {% endfor %}
         </div>
       </div>
@@ -112,8 +112,8 @@
         <span class="svc-ribbon">{% fill_words L.who_for name=service.name %}</span>
         <p class="svc-lead">{% fill_words L.who_lead kind=kind_label|lower %}</p>
         <ul class="svc-who">
-          {% for line in deity.for %}<li data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 90 %}"><span class="ms">auto_awesome</span>{{ line }}</li>{% endfor %}
-          <li data-anim="fade-up" data-delay="{% widthratio deity.for|length 1 90 %}"><span class="ms">auto_awesome</span>{% fill_words L.who_last deity=deity.title %}</li>
+          {% for line in deity.for %}<li data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 90 %}"><span class="ms" aria-hidden="true">auto_awesome</span>{{ line }}</li>{% endfor %}
+          <li data-anim="fade-up" data-delay="{% widthratio deity.for|length 1 90 %}"><span class="ms" aria-hidden="true">auto_awesome</span>{% fill_words L.who_last deity=deity.title %}</li>
         </ul>
         <p class="svc-small">{% fill_words L.who_note kind=kind_label|lower %}</p>
       </div>
@@ -127,7 +127,7 @@
           <div class="svc-day" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 100 %}"><small>{{ label }}</small><strong>{{ value }}</strong></div>
           {% endfor %}
         </div>
-        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_dates|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa svc-days-btn"><span class="ms">event_available</span> {{ L.check_dates }}</a>{% endif %}
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_dates|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa svc-days-btn"><span class="ms" aria-hidden="true">event_available</span> {{ L.check_dates }}</a>{% endif %}
       </div>
       {% endif %}
     </div>
@@ -159,7 +159,7 @@
           <span class="svc-mantra-om">ॐ</span>
         </div>
         <p class="svc-small">{{ deity_mantra.card_text|default:deity_mantra.short_description|truncatewords:30 }}</p>
-        <a href="{{ deity_mantra.get_absolute_url }}" class="svc-link">{{ L.mantra_link }} <span class="ms">arrow_forward</span></a>
+        <a href="{{ deity_mantra.get_absolute_url }}" class="svc-link">{{ L.mantra_link }} <span class="ms" aria-hidden="true">arrow_forward</span></a>
       </div>
       {% endif %}
     </div>
@@ -175,7 +175,7 @@
       <div class="svc-box svc-includes-box" data-anim="fade-up" data-delay="120">
         <span class="svc-ribbon">{{ L.inclusions }}</span>
         <ul class="svc-includes">
-          {% for item in service.inclusion_list %}<li><span class="ms">check_circle</span>{{ item }}</li>{% endfor %}
+          {% for item in service.inclusion_list %}<li><span class="ms" aria-hidden="true">check_circle</span>{{ item }}</li>{% endfor %}
         </ul>
       </div>
     </div>
@@ -184,18 +184,18 @@
       <div class="svc-box svc-samagri-box" data-anim="fade-up">
         <span class="svc-ribbon">{{ L.samagri }}</span>
         <ul class="svc-includes">
-          {% for item in service.samagri_list %}<li><span class="ms">spa</span>{{ item }}</li>{% endfor %}
+          {% for item in service.samagri_list %}<li><span class="ms" aria-hidden="true">spa</span>{{ item }}</li>{% endfor %}
         </ul>
         <p class="svc-small">{{ L.samagri_note }}</p>
       </div>
       <div class="svc-box svc-facts-box" data-anim="fade-up" data-delay="120">
         <span class="svc-ribbon">{{ L.glance }}</span>
         <ul class="svc-facts">
-          <li><span class="ms">schedule</span><div><strong>{{ L.g_duration }}</strong><span>{{ service.display_duration }}</span></div></li>
-          {% if priests %}<li><span class="ms">groups</span><div><strong>{{ L.g_priests }}</strong><span>{{ priests }}</span></div></li>{% endif %}
-          <li><span class="ms">smart_display</span><div><strong>{{ L.g_take_part }}</strong><span>{% if service.online_enabled and service.offline_enabled %}{{ L.g_both }}{% elif service.online_enabled %}{{ L.g_online }}{% else %}{{ L.g_inperson }}{% endif %}</span></div></li>
-          {% if service.location_label %}<li><span class="ms">location_on</span><div><strong>{{ L.g_place }}</strong><span>{{ service.location_label }}</span></div></li>{% endif %}
-          <li><span class="ms">edit_note</span><div><strong>{{ L.g_sankalpam }}</strong><span>{{ L.g_sankalpam_text }}</span></div></li>
+          <li><span class="ms" aria-hidden="true">schedule</span><div><strong>{{ L.g_duration }}</strong><span>{{ service.display_duration }}</span></div></li>
+          {% if priests %}<li><span class="ms" aria-hidden="true">groups</span><div><strong>{{ L.g_priests }}</strong><span>{{ priests }}</span></div></li>{% endif %}
+          <li><span class="ms" aria-hidden="true">smart_display</span><div><strong>{{ L.g_take_part }}</strong><span>{% if service.online_enabled and service.offline_enabled %}{{ L.g_both }}{% elif service.online_enabled %}{{ L.g_online }}{% else %}{{ L.g_inperson }}{% endif %}</span></div></li>
+          {% if service.location_label %}<li><span class="ms" aria-hidden="true">location_on</span><div><strong>{{ L.g_place }}</strong><span>{{ service.location_label }}</span></div></li>{% endif %}
+          <li><span class="ms" aria-hidden="true">edit_note</span><div><strong>{{ L.g_sankalpam }}</strong><span>{{ L.g_sankalpam_text }}</span></div></li>
         </ul>
       </div>
     </div>
@@ -203,7 +203,7 @@
     <div class="svc-wrap svc-pricing svc-anchor" id="plan">
       <div class="svc-pricing-head" data-anim="fade-up">
         <h2>{{ L.pandit_heading }}</h2>
-        <div class="svc-divider"><i></i><span>✦</span><i></i></div>
+        <div class="svc-divider" aria-hidden="true"><i></i><span>✦</span><i></i></div>
         <p>{{ service.price_note|default:L.price_note }}</p>
       </div>
       <div class="svc-pt-wrap" data-anim="zoom-in">
@@ -212,12 +212,12 @@
           <tbody>
             {% for pk, best in rows %}
             <tr data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 110 %}" data-pkg="{{ pk.id }}"{% if not service.price_hidden %} tabindex="0" title="{% fill_words L.t_choose package=pk.name %}"{% endif %}>
-              <td><span class="ms">{% if forloop.first %}person{% elif forloop.last %}groups{% else %}group{% endif %}</span>{{ pk.name }}</td>
+              <td><span class="ms" aria-hidden="true">{% if forloop.first %}person{% elif forloop.last %}groups{% else %}group{% endif %}</span>{{ pk.name }}</td>
               <td>{% if service.price_hidden %}<span class="svc-pt-call">{% if service.price_on_call %}{{ L.on_call }}{% else %}{{ L.t_on_request }}{% endif %}</span>{% else %}{{ pk.price|money }}{% endif %}</td>
               <td>{{ best }}</td>
             </tr>
             {% empty %}
-            <tr data-anim="fade-up"><td><span class="ms">person</span>{{ service.name }}</td>
+            <tr data-anim="fade-up"><td><span class="ms" aria-hidden="true">person</span>{{ service.name }}</td>
               <td>{% if service.price_hidden %}<span class="svc-pt-call">{% if service.price_on_call %}{{ L.on_call }}{% else %}{{ L.t_on_request }}{% endif %}</span>{% else %}{{ service.min_price|money }}{% endif %}</td>
               <td>{% fill_words L.best_first kind=kind_label|lower %}</td></tr>
             {% endfor %}
@@ -226,7 +226,7 @@
       </div>
       {% if priests %}
       <div class="svc-pt-tip" data-anim="fade-up" data-delay="200">
-        <strong><span class="ms">lightbulb</span>{{ L.tip_q }}</strong>
+        <strong><span class="ms" aria-hidden="true">lightbulb</span>{{ L.tip_q }}</strong>
         <p>{% if service.first_package_name|slice:"-1:" == "s" %}{% fill_words L.tip_many package=service.first_package_name kind=kind_label|lower %}{% else %}{% fill_words L.tip_one package=service.first_package_name kind=kind_label|lower %}{% endif %}</p>
       </div>
       {% endif %}
@@ -234,8 +234,8 @@
       <div class="svc-pt-cta" data-anim="fade-up" data-delay="250">
         <p>{{ L.cost_text }}</p>
         <div class="svc-call-btns">
-          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_cost|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms">chat</span> WhatsApp</a>{% endif %}
-          {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="btn-book-now"><span class="ms">call</span> {{ L.call_price }}</a>{% endif %}
+          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_cost|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms" aria-hidden="true">chat</span> WhatsApp</a>{% endif %}
+          {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="btn-book-now"><span class="ms" aria-hidden="true">call</span> {{ L.call_price }}</a>{% endif %}
         </div>
       </div>
       {% else %}
@@ -252,7 +252,7 @@
         <span class="svc-ribbon">{{ on.heading }}</span>
         <ol class="svc-online-steps">
           {% for it in on.items %}
-          <li><span class="b-icon"><span class="ms">{{ it.icon }}</span></span><div><strong>{{ it.title }}</strong><span>{{ it.text }}</span></div></li>
+          <li><span class="b-icon"><span class="ms" aria-hidden="true">{{ it.icon }}</span></span><div><strong>{{ it.title }}</strong><span>{{ it.text }}</span></div></li>
           {% endfor %}
         </ol>
       </div>
@@ -282,7 +282,7 @@
       <div class="svc-box svc-prepare-box" data-anim="fade-left">
         <span class="svc-ribbon">{{ pr.heading }}</span>
         <ul class="svc-prepare">
-          {% for it in pr.items %}<li data-anim="fade-up"{% if it.pos %} data-delay="{% widthratio it.pos 1 90 %}"{% endif %}><span class="ms">{{ it.icon }}</span><div><strong>{{ it.title }}</strong><span>{{ it.text }}</span></div></li>
+          {% for it in pr.items %}<li data-anim="fade-up"{% if it.pos %} data-delay="{% widthratio it.pos 1 90 %}"{% endif %}><span class="ms" aria-hidden="true">{{ it.icon }}</span><div><strong>{{ it.title }}</strong><span>{{ it.text }}</span></div></li>
           {% endfor %}
         </ul>
       </div>
@@ -291,7 +291,7 @@
       <div class="svc-box svc-sankalpam-box" data-anim="fade-right" data-delay="120">
         <span class="svc-ribbon">{{ sk.heading }}</span>
         <ul class="svc-includes">
-          {% for it in sk.items %}<li><span class="ms">{{ it.icon }}</span>{{ it.title }}</li>
+          {% for it in sk.items %}<li><span class="ms" aria-hidden="true">{{ it.icon }}</span>{{ it.title }}</li>
           {% endfor %}
         </ul>
         {% for p in sk.paragraphs %}<p class="svc-small">{{ p }}</p>{% endfor %}
@@ -305,10 +305,10 @@
     <div class="svc-wrap svc-boxes svc-boxes-2 svc-gift-row">
       <div class="svc-box svc-gift-box" data-anim="fade-up" data-delay="120">
         <span class="svc-ribbon">{{ gf.heading }}</span>
-        <div class="svc-gift-icon" data-anim="zoom-in"><span class="ms">redeem</span></div>
+        <div class="svc-gift-icon" data-anim="zoom-in"><span class="ms" aria-hidden="true">redeem</span></div>
         {% for p in gf.paragraphs %}<p{% if not forloop.first %} class="svc-small"{% endif %}>{{ p }}</p>
         {% endfor %}
-        {% if site.whatsapp_number and gf.button %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I would like to book this for a family member: '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa svc-days-btn"><span class="ms">chat</span> {{ gf.button }}</a>{% endif %}
+        {% if site.whatsapp_number and gf.button %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I would like to book this for a family member: '|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa svc-days-btn"><span class="ms" aria-hidden="true">chat</span> {{ gf.button }}</a>{% endif %}
       </div>
     </div>
     {% endif %}{% endwith %}
@@ -319,15 +319,15 @@
         <span class="svc-ribbon">{% if fq %}{{ fq.heading }}{% else %}{{ service.name }}{% endif %}</span>
         <div class="svc-faq-cols">
         <div class="faq-list">
-          {% for it in fq.items %}{% if it.column != "2" %}<details class="faq-item"{% if forloop.first %} open{% endif %}><summary><span class="faq-q">{{ it.title }}</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+          {% for it in fq.items %}{% if it.column != "2" %}<details class="faq-item"{% if forloop.first %} open{% endif %}><summary><span class="faq-q">{{ it.title }}</span><span class="faq-toggle"><span class="ms" aria-hidden="true">expand_more</span></span></summary>
             <div class="faq-a"><p>{{ it.text }}</p></div></details>
           {% endif %}{% endfor %}
         </div>
         <div class="faq-list">
-          {% for it in fq.items %}{% if it.column == "2" %}<details class="faq-item"><summary><span class="faq-q">{{ it.title }}</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+          {% for it in fq.items %}{% if it.column == "2" %}<details class="faq-item"><summary><span class="faq-q">{{ it.title }}</span><span class="faq-toggle"><span class="ms" aria-hidden="true">expand_more</span></span></summary>
             <div class="faq-a"><p>{{ it.text }}</p></div></details>
           {% endif %}{% endfor %}
-          {% for q, a in service.faq_extra %}<details class="faq-item"><summary><span class="faq-q">{{ q }}</span><span class="faq-toggle"><span class="ms">expand_more</span></span></summary>
+          {% for q, a in service.faq_extra %}<details class="faq-item"><summary><span class="faq-q">{{ q }}</span><span class="faq-toggle"><span class="ms" aria-hidden="true">expand_more</span></span></summary>
             <div class="faq-a"><p>{{ a }}</p></div></details>{% endfor %}
         </div>
         </div>
@@ -352,7 +352,7 @@
         <h2>{% fill_words L.wa_heading name=service.name %}</h2>
         <p>{{ L.wa_text }}{% if service.online_enabled %}{{ L.wa_text_online }}{% endif %}.</p>
       </div>
-      <a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_book|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms">chat</span> {{ L.book_wa }}</a>
+      <a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_book|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms" aria-hidden="true">chat</span> {{ L.book_wa }}</a>
     </div>
     {% endif %}
     {% if posts %}
@@ -380,7 +380,7 @@
     <div class="svc-sticky" id="svcSticky" aria-hidden="true">
       <div><strong>{{ service.name }}</strong><span>{% if service.price_hidden %}{% if service.price_on_call %}{{ L.on_call }}{% else %}{{ L.on_request }}{% endif %}{% else %}{{ L.from_word }} {{ service.min_price|money }}{% endif %}</span></div>
       <a href="#productPrice" class="btn-book-now" tabindex="-1">{% if service.price_hidden %}{{ L.ask_price }}{% else %}{{ L.book_now }}{% endif %}</a>
-      {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_book|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="svc-sticky-wa" tabindex="-1" aria-label="{{ L.wa_aria }}"><span class="ms">chat</span></a>{% endif %}
+      {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_book|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="svc-sticky-wa" tabindex="-1" aria-label="{{ L.wa_aria }}"><span class="ms" aria-hidden="true">chat</span></a>{% endif %}
     </div>
   </section>
   {% endwith %}

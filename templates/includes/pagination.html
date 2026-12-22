@@ -1,11 +1,11 @@
 {% load site_tags %}{% if page_obj.has_other_pages %}{% section_words "services" "sv_results" as pw %}
 <nav class="pagination" aria-label="Pages">
-  {% if page_obj.has_previous %}<a class="pg-step" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}"><span class="ms">chevron_left</span>{{ pw.prev|default:"Prev" }}</a>{% endif %}
+  {% if page_obj.has_previous %}<a class="pg-step" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}"><span class="ms" aria-hidden="true">chevron_left</span>{{ pw.prev|default:"Prev" }}</a>{% endif %}
   {% for n in page_range|default:page_obj.paginator.page_range %}
     {% if n == page_obj.number %}<span class="current">{{ n }}</span>
     {% elif n == page_obj.paginator.ELLIPSIS %}<span class="dots">…</span>
     {% else %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ n }}">{{ n }}</a>{% endif %}
   {% endfor %}
-  {% if page_obj.has_next %}<a class="pg-step" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">{{ pw.next|default:"Next" }}<span class="ms">chevron_right</span></a>{% endif %}
+  {% if page_obj.has_next %}<a class="pg-step" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">{{ pw.next|default:"Next" }}<span class="ms" aria-hidden="true">chevron_right</span></a>{% endif %}
 </nav>
 {% endif %}

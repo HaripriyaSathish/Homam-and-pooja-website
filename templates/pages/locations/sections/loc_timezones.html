@@ -27,7 +27,7 @@
           <span class="tz-label"><i class="loc-dot"></i>{{ section.w.live }}</span>
           <ul>{% for country in countries %}{% for city in country.active_cities %}{% if forloop.first and city.time_zone %}<li><b>{{ country.name }}</b><time data-clock-tz="{{ city.time_zone }}">--:--</time></li>{% endif %}{% endfor %}{% endfor %}</ul>
         </div>
-        {% if section.sub_heading %}<p class="loc-tz-note"><span class="ms">info</span>{{ section.sub_heading }}</p>{% endif %}
+        {% if section.sub_heading %}<p class="loc-tz-note"><span class="ms" aria-hidden="true">info</span>{{ section.sub_heading }}</p>{% endif %}
       </div>
       {% if section.active_items %}
       <div class="loc-tz-table-wrap" data-anim="fade-right">
@@ -42,7 +42,7 @@
   </div>
   <div class="loc-ticker" aria-hidden="true">
     <div class="loc-ticker-track">
-      {% for pass in "12" %}{% for country in countries %}{% for city in country.active_cities %}{% if city.time_zone and forloop.counter <= 2 %}<span><i class="ms">schedule</i><b>{{ city.name }}</b><time data-clock-tz="{{ city.time_zone }}">--:--</time></span>{% endif %}{% endfor %}{% endfor %}{% endfor %}
+      {% for pass in "12" %}{% for country in countries %}{% for city in country.active_cities %}{% if city.time_zone and forloop.counter <= 2 %}<span><i class="ms" aria-hidden="true">schedule</i><b>{{ city.name }}</b><time data-clock-tz="{{ city.time_zone }}">--:--</time></span>{% endif %}{% endfor %}{% endfor %}{% endfor %}
     </div>
   </div>
 </section>

@@ -9,21 +9,21 @@
       <ul class="opr-list">
         {% for item in section.active_items %}
         <li class="opr-row" data-anim="fade-right" data-delay="{% widthratio forloop.counter0 1 110 %}">
-          <span class="opr-ic"><span class="ms">{{ item.icon|default:'check_circle' }}</span></span>
+          <span class="opr-ic"><span class="ms" aria-hidden="true">{{ item.icon|default:'check_circle' }}</span></span>
           <div><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div>
-          <span class="opr-tick" aria-hidden="true"><span class="ms">check</span></span>
+          <span class="opr-tick" aria-hidden="true"><span class="ms" aria-hidden="true">check</span></span>
         </li>
         {% endfor %}
       </ul>
       {% if section.extra_text or section.description %}
       <aside class="opr-abroad" data-anim="fade-left" data-delay="150">
-        <span class="opr-globe" aria-hidden="true"><span class="ms">public</span></span>
+        <span class="opr-globe" aria-hidden="true"><span class="ms" aria-hidden="true">public</span></span>
         {% if section.extra_text %}<h3>{{ section.extra_text }}</h3>{% endif %}
         <ul>
-          {% for line in section.description.splitlines %}{% if line.strip %}<li><span class="ms">check_circle</span>{{ line }}</li>{% endif %}{% endfor %}
-          {% if site.prasadam_abroad_text %}<li><span class="ms">volunteer_activism</span>{{ site.prasadam_abroad_text }}</li>{% endif %}
+          {% for line in section.description.splitlines %}{% if line.strip %}<li><span class="ms" aria-hidden="true">check_circle</span>{{ line }}</li>{% endif %}{% endfor %}
+          {% if site.prasadam_abroad_text %}<li><span class="ms" aria-hidden="true">volunteer_activism</span>{{ site.prasadam_abroad_text }}</li>{% endif %}
         </ul>
-        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-gold btn-sm magnetic"><span class="ms">chat</span>{{ section.w.wa }}</a>{% endif %}
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-gold btn-sm magnetic"><span class="ms" aria-hidden="true">chat</span>{{ section.w.wa }}</a>{% endif %}
       </aside>
       {% endif %}
     </div>

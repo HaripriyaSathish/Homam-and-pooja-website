@@ -6,7 +6,7 @@
     <div class="opw-row">
       {% for item in section.active_items %}
       <article class="opw-card seo-tilt" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 140 %}">
-        <span class="opw-flame"><span class="ms">{{ item.icon|default:'spa' }}</span></span>
+        <span class="opw-flame"><span class="ms" aria-hidden="true">{{ item.icon|default:'spa' }}</span></span>
         <h3>{{ item.title }}</h3>
         <p>{{ item.description }}</p>
         <span class="opw-arch" aria-hidden="true"></span>

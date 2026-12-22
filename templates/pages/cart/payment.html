@@ -2,27 +2,27 @@
 {# PAYMENT – opens Cashfree Checkout automatically #}
 {% load static site_tags %}
 {% block title %}Payment | {{ site.site_name }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6">
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6.2">
 <link rel="preconnect" href="https://sdk.cashfree.com"><link rel="preload" href="https://sdk.cashfree.com/js/v3/cashfree.js" as="script">
 <link rel="preconnect" href="{% if test_mode %}https://sandbox.cashfree.com{% else %}https://api.cashfree.com{% endif %}">{% endblock %}
 {% block content %}
-  <section class="cart-hero"><div class="container text-center"><h1>Complete Your Payment</h1><div class="ornament"><span class="ms">spa</span></div>
-    <div class="steps"><span class="done"><span class="ms">shopping_cart</span>Cart</span><i></i><span class="done"><span class="ms">edit_note</span>Details</span><i></i><span class="now"><span class="ms">payments</span>Payment</span></div></div></section>
+  <section class="cart-hero"><div class="container text-center"><h1>Complete Your Payment</h1><div class="ornament"><span class="ms" aria-hidden="true">spa</span></div>
+    <div class="steps"><span class="done"><span class="ms" aria-hidden="true">shopping_cart</span>Cart</span><i></i><span class="done"><span class="ms" aria-hidden="true">edit_note</span>Details</span><i></i><span class="now"><span class="ms" aria-hidden="true">payments</span>Payment</span></div></div></section>
   <section class="section">
     <div class="container narrow">
       <div class="pay-card" data-anim="zoom-in">
-        {% if test_mode %}<div class="test-badge"><span class="ms">science</span>Cashfree TEST mode (sandbox) – no real money is charged</div>{% endif %}
-        <span class="pay-icon"><span class="ms">account_balance_wallet</span></span>
+        {% if test_mode %}<div class="test-badge"><span class="ms" aria-hidden="true">science</span>Cashfree TEST mode (sandbox) – no real money is charged</div>{% endif %}
+        <span class="pay-icon"><span class="ms" aria-hidden="true">account_balance_wallet</span></span>
         <h2>Booking #{{ booking.booking_id }}</h2>
         <p>{{ booking.full_name }} · {{ booking.email }}</p>
         <div class="pay-amount">{{ booking.total|money }}</div>
-          <p class="inr-note" hidden><span class="ms">info</span>Prices shown in <b class="cur-name"></b> are approximate. Payment is charged in Indian Rupees: <span class="inr-amt">₹{{ booking.total|inr }}</span>.</p>
-        <button id="payBtn" class="btn btn-red"><span class="ms">lock</span>Pay {{ booking.total|money }} Securely</button>
-        <p class="secure-note"><span class="ms">verified_user</span>UPI · Cards · Net Banking · Wallets</p>
-        <a href="{% url 'bookings:checkout' %}" class="link-btn"><span class="ms">chevron_left</span>Edit details</a>
+          <p class="inr-note" hidden><span class="ms" aria-hidden="true">info</span>Prices shown in <b class="cur-name"></b> are approximate. Payment is charged in Indian Rupees: <span class="inr-amt">₹{{ booking.total|inr }}</span>.</p>
+        <button id="payBtn" class="btn btn-red"><span class="ms" aria-hidden="true">lock</span>Pay {{ booking.total|money }} Securely</button>
+        <p class="secure-note"><span class="ms" aria-hidden="true">verified_user</span>UPI · Cards · Net Banking · Wallets</p>
+        <a href="{% url 'bookings:checkout' %}" class="link-btn"><span class="ms" aria-hidden="true">chevron_left</span>Edit details</a>
         {% if test_mode %}
         <div class="test-help">
-          <strong><span class="ms">info</span>How to pay in TEST mode</strong>
+          <strong><span class="ms" aria-hidden="true">info</span>How to pay in TEST mode</strong>
           <ul>
             <li><b>Net Banking (easiest):</b> choose <b>TEST Bank</b> → Proceed to Pay. On the Cashfree Simulator page enter OTP <code>111000</code>, pick <b>SUCCESS</b> (or <b>FAILED</b> to test a failed payment) and press Submit.</li>
           </ul>

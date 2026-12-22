@@ -354,7 +354,7 @@
 .svc-online-steps strong { display: block; color: var(--red); font-weight: 600; margin-bottom: 2px; }
 .svc-online-steps span { font-size: .9rem; line-height: 1.55; }
 .svc-wa-strip { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 60px; padding: 28px 36px; border-radius: 12px;
-  background: linear-gradient(135deg, #0f7a3d, #1f9e55); color: #fff; }
+  background: linear-gradient(135deg, #0f7a3d, #15803d); color: #fff; }
 .svc-wa-strip h2 { font: 600 1.35rem var(--head); margin: 0 0 6px; color: #fff; }
 .svc-wa-strip p { margin: 0; font-size: .92rem; opacity: .95; }
 .svc-wa-strip .btn-book-now { flex-shrink: 0; background: #fff; color: #0f7a3d; text-decoration: none; }
@@ -799,16 +799,16 @@
 .svc-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .svc-day { background: #fff; border: 1px solid #efd9b3; border-radius: 10px; padding: 12px 14px; transition: transform .3s, box-shadow .3s; }
 .svc-day:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(155,14,7,.1); }
-.svc-day small { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #a0753a; font-weight: 600; margin-bottom: 4px; }
+.svc-day small { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gold-text); font-weight: 600; margin-bottom: 4px; }
 .svc-day strong { font: 600 1rem var(--head); color: var(--red); line-height: 1.35; }
-.svc-days-btn { margin-top: 20px; width: auto; padding: 0 24px; text-decoration: none; color: #fff; background: #1f9e55; }
+.svc-days-btn { margin-top: 20px; width: auto; padding: 0 24px; text-decoration: none; color: #fff; background: #15803d; }
 
 .svc-deity { display: grid; grid-template-columns: 170px 1fr; gap: 22px; align-items: start; }
 .svc-deity p { font-size: .92rem; line-height: 1.75; margin: 0 0 12px; }
 .svc-deity-img { border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 5; border: 3px solid #f6dca8; box-shadow: 0 10px 24px rgba(155,14,7,.15); }
 .svc-deity-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.16,.84,.24,1); }
 .svc-deity-box:hover .svc-deity-img img { transform: scale(1.07); }
-.svc-names-label { margin: 18px 0 10px; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: #a0753a; }
+.svc-names-label { margin: 18px 0 10px; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--gold-text); }
 .svc-names { display: flex; flex-wrap: wrap; gap: 8px; }
 .svc-name { padding: 5px 14px; border-radius: 20px; background: #fdebc8; border: 1px solid #f0cf8f; color: var(--red); font-size: .85rem; font-weight: 600; transition: background .3s, color .3s, transform .3s; }
 .svc-name:hover { background: var(--red); color: #fff; transform: translateY(-2px); }

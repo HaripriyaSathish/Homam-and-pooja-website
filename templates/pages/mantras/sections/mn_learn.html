@@ -6,7 +6,7 @@
       {% for item in section.active_items %}
       <article class="mnlr-pillar" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 130 %}">
         <span class="mnlr-top" aria-hidden="true"></span>
-        <span class="mnlr-ic"><span class="ms">{{ item.icon|default:'temple_hindu' }}</span></span>
+        <span class="mnlr-ic"><span class="ms" aria-hidden="true">{{ item.icon|default:'temple_hindu' }}</span></span>
         <h3>{{ item.title }}</h3><p>{{ item.description }}</p>
         <span class="mnlr-base" aria-hidden="true"></span>
       </article>

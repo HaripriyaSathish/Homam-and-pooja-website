@@ -16,7 +16,7 @@
     <div class="stats-grid">
       {% for item in items %}
       <div class="stat" data-anim="flip-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
-        <span class="stat-icon"><span class="ms">{{ item.icon|default:'star' }}</span></span>
+        <span class="stat-icon"><span class="ms" aria-hidden="true">{{ item.icon|default:'star' }}</span></span>
         {# the real number is in the page; the script only animates it up when it scrolls into view #}
         <strong class="counter" data-target="{{ item.value }}">{{ item.value }}</strong>
         <span class="stat-label">{{ item.title }}</span>
@@ -24,7 +24,7 @@
       {% endfor %}
     </div>
     {% if section.sub_heading %}<p class="stats-note" data-anim="fade-up">{{ section.sub_heading }}</p>{% endif %}
-    <div class="stats-orn" data-anim="zoom-in"><i></i><span class="ms">spa</span><i></i></div>
+    <div class="stats-orn" data-anim="zoom-in"><i></i><span class="ms" aria-hidden="true">spa</span><i></i></div>
   </div>
 </section>
 {% endif %}{% endwith %}

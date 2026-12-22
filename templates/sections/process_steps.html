@@ -2,7 +2,7 @@
 {# SHARED – centred heading + numbered step cards (Figma: Basic Process of Kumbabhishekam) #}
 <section class="tp tp-steps">
   <div class="tp-center-head" data-anim="fade-up">
-    <h2 class="tp-h2"><span class="ms tp-flower">spa</span>{{ section.heading }}</h2>
+    <h2 class="tp-h2"><span class="ms tp-flower" aria-hidden="true">spa</span>{{ section.heading }}</h2>
     {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
   </div>
   <ol class="tp-step-grid">{% for item in section.active_items %}

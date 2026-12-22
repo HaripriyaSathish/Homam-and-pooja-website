@@ -2,6 +2,6 @@
 <div class="loc-head{% if light %} light{% endif %}" data-anim="fade-up">
   {% if section.tag_line %}<span class="loc-eyebrow"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}
   {% if section.heading or section.highlight %}<h2>{{ section.heading }}{% if section.highlight %} <span class="hl">{{ section.highlight }}</span>{% endif %}</h2>{% endif %}
-  <div class="loc-head-orn" aria-hidden="true"><i></i><span class="ms">spa</span><i></i></div>
+  <div class="loc-head-orn" aria-hidden="true"><i></i><span class="ms" aria-hidden="true">spa</span><i></i></div>
   {% if section.description %}<div class="loc-head-text">{{ section.description|linebreaks }}</div>{% endif %}
 </div>

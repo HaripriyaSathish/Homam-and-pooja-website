@@ -2,7 +2,7 @@
 {# SHARED – centred heading + 2-column cards with photo, text & More Info (Figma: Types of Kumbabhishekam) #}
 <section class="tp tp-types">
   <div class="tp-center-head" data-anim="fade-up">
-    <h2 class="tp-h2"><span class="ms tp-flower">spa</span>{{ section.heading }}</h2>
+    <h2 class="tp-h2"><span class="ms tp-flower" aria-hidden="true">spa</span>{{ section.heading }}</h2>
     {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
   </div>
   <div class="tp-type-grid">{% for item in section.active_items %}
@@ -11,7 +11,7 @@
       <div>
         <h3>{{ item.title }}</h3>
         {% if item.description %}<p>{{ item.description }}</p>{% endif %}
-        {% if item.link %}<a href="{{ item.link }}" class="tp-more">{{ item.button_text|default:"More Info" }} <span class="ms">arrow_forward</span></a>{% endif %}
+        {% if item.link %}<a href="{{ item.link }}" class="tp-more">{{ item.button_text|default:"More Info" }} <span class="ms" aria-hidden="true">arrow_forward</span></a>{% endif %}
       </div>
     </article>
   {% endfor %}</div>

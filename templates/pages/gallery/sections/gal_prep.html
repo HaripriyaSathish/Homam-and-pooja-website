@@ -9,7 +9,7 @@
       {% for item in items %}
       <figure class="prep-card" data-anim="fade-up" data-delay="{% widthratio forloop.counter0 1 120 %}">
         <div class="prep-arch"><img src="{{ item.image.url }}" alt="{{ item.image_alt|default:item.title }}" loading="lazy"></div>
-        <figcaption><span class="ms">local_fire_department</span>{{ item.title }}</figcaption>
+        <figcaption><span class="ms" aria-hidden="true">local_fire_department</span>{{ item.title }}</figcaption>
       </figure>
       {% endfor %}
     </div>

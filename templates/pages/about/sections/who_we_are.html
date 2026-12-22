@@ -10,7 +10,7 @@
 
       <div class="who2-panel">
         <img class="who2-mandala" src="{% deco "stats-mandala" %}" alt="" aria-hidden="true">
-        <span class="who2-badge"><span class="ms">spa</span></span>
+        <span class="who2-badge"><span class="ms" aria-hidden="true">spa</span></span>
         <h2>{{ section.heading }}</h2>
         <div class="who2-orn"><i></i><b></b><i></i></div>
         {% if section.sub_heading %}<p class="who2-tag">{{ section.sub_heading }}</p>{% elif site.tagline %}<p class="who2-tag">{{ site.tagline }}</p>{% endif %}
@@ -24,7 +24,7 @@
         {% with chips=section.active_items %}{% if chips %}
         <ul class="who2-chips">
           {% for item in chips %}
-          <li style="--i:{{ forloop.counter0 }}"><span class="ms">{{ item.icon|default:'spa' }}</span>{{ item.title }}</li>
+          <li style="--i:{{ forloop.counter0 }}"><span class="ms" aria-hidden="true">{{ item.icon|default:'spa' }}</span>{{ item.title }}</li>
           {% endfor %}
         </ul>
         {% endif %}{% endwith %}

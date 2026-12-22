@@ -2,9 +2,9 @@
 <header class="site-header" id="siteHeader">
   {% if top_offer %}
   <a class="offer-strip" href="{{ top_offer.link }}">
-    <span class="ms">celebration</span>
+    <span class="ms" aria-hidden="true">celebration</span>
     <span class="offer-strip-text">{% if top_offer.festival %}<b>{{ top_offer.festival }}:</b> {% endif %}{{ top_offer.title }}</span>
-    <span class="offer-strip-btn">{{ top_offer.button_text|default:"View offer" }} <span class="ms">arrow_forward</span></span>
+    <span class="offer-strip-btn">{{ top_offer.button_text|default:"View offer" }} <span class="ms" aria-hidden="true">arrow_forward</span></span>
   </a>
   {% endif %}
   {% if site.show_clock or currency_config %}
@@ -13,13 +13,13 @@
     <div class="container top-bar-inner">
       {% if site.show_clock %}
       <div class="tb-clocks">
-        <span class="tb-clock" title="{{ site.word_ist_hint }}"><span class="ms">schedule</span><b>{{ site.word_ist }}</b> <span class="tb-date" id="clockISTDate"></span> <span id="clockIST">--:--</span></span>
-        <span class="tb-clock" id="clockLocalWrap" title="{{ site.word_local_hint }}"><span class="ms">public</span><b class="tb-local-label" id="clockLocalLabel" data-label="{{ site.word_local }}">{{ site.word_local }}</b> <span id="clockLocal">--:--</span></span>
+        <span class="tb-clock" title="{{ site.word_ist_hint }}"><span class="ms" aria-hidden="true">schedule</span><b>{{ site.word_ist }}</b> <span class="tb-date" id="clockISTDate"></span> <span id="clockIST">--:--</span></span>
+        <span class="tb-clock" id="clockLocalWrap" title="{{ site.word_local_hint }}"><span class="ms" aria-hidden="true">public</span><b class="tb-local-label" id="clockLocalLabel" data-label="{{ site.word_local }}">{{ site.word_local }}</b> <span id="clockLocal">--:--</span></span>
       </div>
       {% endif %}
       {% if currency_config %}
       <label class="tb-currency" title="{{ site.word_currency }}">
-        <span class="ms">currency_exchange</span>
+        <span class="ms" aria-hidden="true">currency_exchange</span>
         <select id="currencySelect" class="js-dropdown" aria-label="{{ site.word_currency }}">
           {% for c in currency_config.currencies %}<option value="{{ c.code }}">{% if c.code != "INR" %}≈ {% endif %}{{ c.symbol }} {{ c.code }}</option>{% endfor %}
         </select>
@@ -28,7 +28,7 @@
     </div>
   </div>
   {% endif %}
-  {% if currency_config %}<p class="inr-note fx-bar" hidden><span class="ms">info</span><span>{{ site.fx_note_parts.0 }}<b class="cur-name"></b>{{ site.fx_note_parts.1 }}{% if site.pay_international_cards %}{{ site.word_fx_cards }}{% endif %}.</span></p>{% endif %}
+  {% if currency_config %}<p class="inr-note fx-bar" hidden><span class="ms" aria-hidden="true">info</span><span>{{ site.fx_note_parts.0 }}<b class="cur-name"></b>{{ site.fx_note_parts.1 }}{% if site.pay_international_cards %}{{ site.word_fx_cards }}{% endif %}.</span></p>{% endif %}
   <div class="container header-inner">
     <a href="{% url 'core:home' %}" class="brand" aria-label="{{ site.site_name }}">
       {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.logo_alt|default:site.site_name }}">{% else %}<span class="brand-text">{{ site.site_name }}</span>{% endif %}
@@ -59,16 +59,16 @@
           {% endwith %}
         {% endfor %}
         <li class="{% if '/cart/' in request.path or '/checkout/' in request.path %}active{% endif %}">
-          <a href="{% url 'bookings:cart' %}" class="nav-link cart-link"><span class="ms">shopping_cart</span>{{ site.word_cart }}<span class="cart-badge {% if not cart_count %}hide{% endif %}" id="cartBadge">{{ cart_count }}</span></a>
+          <a href="{% url 'bookings:cart' %}" class="nav-link cart-link"><span class="ms" aria-hidden="true">shopping_cart</span>{{ site.word_cart }}<span class="cart-badge {% if not cart_count %}hide{% endif %}" id="cartBadge">{{ cart_count }}</span></a>
         </li>
       </ul>
       {# phone menu only: blessing line + quick contact #}
       <div class="nav-extra">
-        <div class="nav-extra-orn"><i></i><span class="ms">spa</span><i></i></div>
+        <div class="nav-extra-orn"><i></i><span class="ms" aria-hidden="true">spa</span><i></i></div>
         {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
         <div class="nav-extra-btns">
-          {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="nx-call"><span class="ms">call</span>{{ site.word_call }}</a>{% endif %}
-          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="nx-wa"><span class="ms">chat</span>{{ site.word_whatsapp }}</a>{% endif %}
+          {% if site.phone_primary %}<a href="tel:{{ site.phone_primary|cut:' ' }}" class="nx-call"><span class="ms" aria-hidden="true">call</span>{{ site.word_call }}</a>{% endif %}
+          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="nx-wa"><span class="ms" aria-hidden="true">chat</span>{{ site.word_whatsapp }}</a>{% endif %}
         </div>
       </div>
     </nav>

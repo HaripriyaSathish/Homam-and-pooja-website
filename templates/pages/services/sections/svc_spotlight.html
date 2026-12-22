@@ -4,7 +4,7 @@
     <div class="spot-photo" data-anim="fade-right">
       <span class="spot-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
       {% if section.image %}<img src="{{ section.image.url }}" alt="{{ section.image_alt|default:section.heading }}" loading="lazy">{% endif %}
-      <span class="spot-badge"><span class="ms">calendar_month</span>12×</span>
+      <span class="spot-badge"><span class="ms" aria-hidden="true">calendar_month</span>12×</span>
     </div>
     <div class="spot-text">
       {% if section.tag_line %}<span class="seo-tag" data-anim="fade-up"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}

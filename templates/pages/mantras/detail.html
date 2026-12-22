@@ -3,7 +3,7 @@
 {% block title %}{{ mantra.name }} | {{ site.site_name }}{% endblock %}
 {% block body_class %}page-mantras page-mantra-detail{% endblock %}
 {% block meta_description %}{{ mantra.short_description|truncatechars:160 }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/mantras.css' %}?v=1">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6.2"><link rel="stylesheet" href="{% static 'css/pages/mantras.css' %}?v=1">{% endblock %}
 {% block content %}
   {% include "includes/page_banner.html" with title=mantra.name %}
 
@@ -29,7 +29,7 @@
           {% for key, label, icon, lines in tabs %}
             <button type="button" class="verse-tab {% if forloop.first %}active{% endif %}" role="tab" data-lang="{{ key }}"
                     aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
-              {% if key == "hindi" %}<span class="tab-om">ॐ</span>{% else %}<span class="ms">{{ icon }}</span>{% endif %}{{ label }}
+              {% if key == "hindi" %}<span class="tab-om">ॐ</span>{% else %}<span class="ms" aria-hidden="true">{{ icon }}</span>{% endif %}{{ label }}
             </button>
           {% endfor %}
         </div>

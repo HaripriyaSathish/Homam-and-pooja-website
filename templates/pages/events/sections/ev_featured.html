@@ -11,16 +11,16 @@
         <span class="evf-glow" aria-hidden="true"></span>
       </a>
       <div class="evf-body">
-        <span class="evf-label"><span class="ms">live_tv</span>{{ event.event_type|default:"Online Pooja Event" }}</span>
+        <span class="evf-label"><span class="ms" aria-hidden="true">live_tv</span>{{ event.event_type|default:"Online Pooja Event" }}</span>
         <h3><a href="{% url 'core:event_detail' event.slug %}">{{ event.title }}</a></h3>
         <div class="evf-meta">
-          {% if event.start_date %}<span><span class="ms">calendar_month</span>{{ event.start_date|date:"d M Y" }}{% if event.end_date %} – {{ event.end_date|date:"d M Y" }}{% endif %}</span>{% endif %}
-          {% if event.venue %}<span><span class="ms">videocam</span>{{ event.venue }}</span>{% endif %}
+          {% if event.start_date %}<span><span class="ms" aria-hidden="true">calendar_month</span>{{ event.start_date|date:"d M Y" }}{% if event.end_date %} – {{ event.end_date|date:"d M Y" }}{% endif %}</span>{% endif %}
+          {% if event.venue %}<span><span class="ms" aria-hidden="true">videocam</span>{{ event.venue }}</span>{% endif %}
         </div>
         <p>{% if event.card_text %}{{ event.card_text }}{% else %}{{ event.description|truncatewords:40 }}{% endif %}</p>
         {% if event.service and not event.service.price_hidden %}<div class="evf-price"><small>{{ section.extra_text|default:"Price" }}</small>{{ event.service.min_price|money }}</div>{% endif %}
         <div class="evf-actions">
-          <a href="{{ event.book_url }}" class="btn btn-red magnetic">{{ event.button_text|default:"Book Now" }} <span class="ms">arrow_forward</span></a>
+          <a href="{{ event.book_url }}" class="btn btn-red magnetic">{{ event.button_text|default:"Book Now" }} <span class="ms" aria-hidden="true">arrow_forward</span></a>
           <a href="{% url 'core:event_detail' event.slug %}" class="btn btn-outline">{{ section.button_text|default:"View Details" }}</a>
         </div>
       </div>

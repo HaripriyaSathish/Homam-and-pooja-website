@@ -5,7 +5,7 @@
   <div class="contact-hero-text">
     {% if page.banner_tag %}<div class="ch-tag" data-anim="fade-down"><i></i><span>{{ page.banner_tag }}</span><i></i></div>{% endif %}
     <h1 data-anim="fade-up">{{ page.banner_title|fancy_amp }}{% if page.banner_highlight %} <span class="hl">{{ page.banner_highlight }}</span>{% endif %}</h1>
-    <div class="ch-orn" data-anim="zoom-in"><i></i><span class="ms">spa</span><i></i></div>
+    <div class="ch-orn" data-anim="zoom-in"><i></i><span class="ms" aria-hidden="true">spa</span><i></i></div>
     {% if page.banner_subtitle %}<p data-anim="fade-up" data-delay="120">{{ page.banner_subtitle }}</p>{% endif %}
   </div>
   <div class="hero-sparks" aria-hidden="true">{% for i in "123456789012" %}<i></i>{% endfor %}</div>

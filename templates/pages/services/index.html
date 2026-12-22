@@ -4,7 +4,7 @@
 {% block body_class %}page-services{% endblock %}
 {% block title %}{% if city %}{% if city.heading %}{{ city.heading }}{% elif city.in_person_available %}Homam & Pooja Services in {{ city.name }}{% else %}Online Homam & Pooja for Devotees in {{ city.name }}{% endif %} | {{ site.site_name }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block meta_description %}{% if city %}{% if city.in_person_available %}Book Vedic Homam and Pooja in {{ city.name }}, {{ city.country.name }} – in person or online live with experienced Shastrigal.{% else %}Online Vedic Homam and Pooja for devotees in {{ city.name }}, {{ city.country.name }} – performed by our priests in India and streamed live to you, with Sankalpam in your family's name.{% endif %}{% else %}{{ block.super }}{% endif %}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6">{% if not city %}<link rel="stylesheet" href="{% static 'css/pages/seo.css' %}?v=42">{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6.2">{% if not city %}<link rel="stylesheet" href="{% static 'css/pages/seo.css' %}?v=42.1">{% endif %}{% endblock %}
 {% block content %}{% section_words "services" "sv_search" as sw %}{% section_words "services" "sv_filters" as fw %}{% section_words "services" "sv_results" as rw %}
   {% if city %}
     {% include "includes/page_banner.html" with title=banner_title crumbs=banner_crumbs show_crumbs=True subtitle=banner_subtitle %}
@@ -16,12 +16,12 @@
           {% for p in city.content|paragraphs %}<p>{{ p }}</p>{% endfor %}
         </div>
         <aside class="city-info-note" data-anim="fade-up" data-delay="100">
-          {% for it in parts.cp_city_note.items %}{% if it.key == "tz" %}<p class="city-tz-note"><span class="ms">{{ it.icon }}</span><span>{{ it.title }} <b>{{ city_tz.local_start }}</b> {{ it.text }}</span></p>
-          {% elif it.key == "note" %}<p class="city-tz-note"><span class="ms">{{ it.icon }}</span><span>{{ it.title }}</span></p>
-          {% else %}<h2><span class="ms">{{ it.icon }}</span>{{ it.title }}</h2>
+          {% for it in parts.cp_city_note.items %}{% if it.key == "tz" %}<p class="city-tz-note"><span class="ms" aria-hidden="true">{{ it.icon }}</span><span>{{ it.title }} <b>{{ city_tz.local_start }}</b> {{ it.text }}</span></p>
+          {% elif it.key == "note" %}<p class="city-tz-note"><span class="ms" aria-hidden="true">{{ it.icon }}</span><span>{{ it.title }}</span></p>
+          {% else %}<h2><span class="ms" aria-hidden="true">{{ it.icon }}</span>{{ it.title }}</h2>
           {% for p in it.paras %}<p>{{ p }}</p>
           {% endfor %}{% endif %}{% endfor %}
-          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I am in '|urlencode }}{{ city.name|urlencode }}{{ ' and would like to book a Homam / Pooja.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-red btn-sm"><span class="ms">chat</span>{{ parts.cp_city_note.button }}</a>{% endif %}
+          {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}?text={{ 'Hello Shastrigal, I am in '|urlencode }}{{ city.name|urlencode }}{{ ' and would like to book a Homam / Pooja.'|urlencode }}" target="_blank" rel="noopener" class="btn btn-red btn-sm"><span class="ms" aria-hidden="true">chat</span>{{ parts.cp_city_note.button }}</a>{% endif %}
         </aside>
       </div>
     </section>
@@ -31,14 +31,14 @@
     <div class="container svc-finder-wrap">
       <form class="svc-finder" method="get" action="{% url 'services:list' %}#all-services" role="search" data-anim="fade-up">
         <span class="sf-glow" aria-hidden="true"></span>
-        <label for="sfQ" class="sf-label"><span class="ms">search</span>{{ sw.label|default:"Search rituals" }}</label>
+        <label for="sfQ" class="sf-label"><span class="ms" aria-hidden="true">search</span>{{ sw.label|default:"Search rituals" }}</label>
         <div class="sf-row">
           <input type="search" id="sfQ" name="q" value="{{ q }}" placeholder="{{ sw.placeholder|default:'Try Ganapathi, Navagraha, Griha Pravesam' }}">
           <button type="submit" class="btn btn-red">{{ sw.button|default:"Search" }}</button>
         </div>
         <div class="sf-btns">
-          {% if page.banner_button_text %}<a href="{% btn_href page.banner_button_link %}" class="btn btn-gold btn-sm">{{ page.banner_button_text }} <span class="ms">south</span></a>{% endif %}
-          {% if page.banner_button2_text %}<a href="{% btn_href page.banner_button2_link %}" class="btn btn-outline btn-sm"{% if page.banner_button2_link|is_external %} target="_blank" rel="noopener"{% endif %}>{% if page.banner_button2_link == 'whatsapp' %}<span class="ms">chat</span>{% endif %}{{ page.banner_button2_text }}</a>{% endif %}
+          {% if page.banner_button_text %}<a href="{% btn_href page.banner_button_link %}" class="btn btn-gold btn-sm">{{ page.banner_button_text }} <span class="ms" aria-hidden="true">south</span></a>{% endif %}
+          {% if page.banner_button2_text %}<a href="{% btn_href page.banner_button2_link %}" class="btn btn-outline btn-sm"{% if page.banner_button2_link|is_external %} target="_blank" rel="noopener"{% endif %}>{% if page.banner_button2_link == 'whatsapp' %}<span class="ms" aria-hidden="true">chat</span>{% endif %}{{ page.banner_button2_text }}</a>{% endif %}
         </div>
       </form>
     </div>
@@ -48,16 +48,16 @@
     <div class="container container-wide shop-layout">
       <aside class="filters" data-anim="fade-left">
         <form method="get" id="filterForm">
-          <div class="filter-head" id="filterHead"><span class="ms">filter_alt</span>{{ fw.heading|default:"Filter Services" }}<span class="ms filter-caret">expand_more</span></div>
+          <div class="filter-head" id="filterHead"><span class="ms" aria-hidden="true">filter_alt</span>{{ fw.heading|default:"Filter Services" }}<span class="ms filter-caret" aria-hidden="true">expand_more</span></div>
           <div class="filter-body">
-            <div class="search-box"><input type="search" name="q" value="{{ q }}" placeholder="{{ fw.search|default:'Search services…' }}"><button type="submit" aria-label="{{ sw.button|default:'Search' }}"><span class="ms">search</span></button></div>
+            <div class="search-box"><input type="search" name="q" value="{{ q }}" placeholder="{{ fw.search|default:'Search services…' }}"><button type="submit" aria-label="{{ sw.button|default:'Search' }}"><span class="ms" aria-hidden="true">search</span></button></div>
 
             <h4>{{ fw.mode|default:"Service Mode" }}</h4>
             <p class="filter-help">{{ fw.mode_help|default:"Choose how you would like to take part." }}</p>
             <div class="mode-toggle mode-3">
-              <label class="{% if mode == 'online' %}on{% endif %}"><input type="radio" name="mode" value="online" {% if mode == 'online' %}checked{% endif %}><span class="ms">laptop_mac</span>{{ fw.online|default:"Online" }}</label>
-              <label class="{% if mode == 'offline' %}on{% endif %}"><input type="radio" name="mode" value="offline" {% if mode == 'offline' %}checked{% endif %}><span class="ms">temple_hindu</span>{{ fw.in_person|default:"In person" }}</label>
-              <label class="{% if mode != 'online' and mode != 'offline' %}on{% endif %}"><input type="radio" name="mode" value="" {% if mode != 'online' and mode != 'offline' %}checked{% endif %}><span class="ms">join</span>{{ fw.both|default:"Both" }}</label>
+              <label class="{% if mode == 'online' %}on{% endif %}"><input type="radio" name="mode" value="online" {% if mode == 'online' %}checked{% endif %}><span class="ms" aria-hidden="true">laptop_mac</span>{{ fw.online|default:"Online" }}</label>
+              <label class="{% if mode == 'offline' %}on{% endif %}"><input type="radio" name="mode" value="offline" {% if mode == 'offline' %}checked{% endif %}><span class="ms" aria-hidden="true">temple_hindu</span>{{ fw.in_person|default:"In person" }}</label>
+              <label class="{% if mode != 'online' and mode != 'offline' %}on{% endif %}"><input type="radio" name="mode" value="" {% if mode != 'online' and mode != 'offline' %}checked{% endif %}><span class="ms" aria-hidden="true">join</span>{{ fw.both|default:"Both" }}</label>
             </div>
 
             <h4>{{ fw.categories|default:"Service Categories" }}</h4>
@@ -71,8 +71,8 @@
             <input type="range" name="max_price" min="{{ price_floor }}" max="{{ price_ceiling }}" step="500" value="{{ max_price }}" class="price-range" id="priceRange">
             <div class="price-out">{{ price_floor|money }} – <span id="priceOut">{{ max_price|money }}</span></div>
             <p class="filter-help">{{ fw.price_help|default:"Prices depend on the ritual and the number of pandits." }}</p>
-            <button type="submit" class="btn btn-red btn-block btn-sm"><span class="ms">tune</span>{{ fw.apply|default:"Apply Filters" }}</button>
-            <a href="{% url 'services:list' %}" class="btn btn-outline btn-block btn-sm mt-10"><span class="ms">close</span>{{ fw.clear|default:"Clear All Filters" }}</a>
+            <button type="submit" class="btn btn-red btn-block btn-sm"><span class="ms" aria-hidden="true">tune</span>{{ fw.apply|default:"Apply Filters" }}</button>
+            <a href="{% url 'services:list' %}" class="btn btn-outline btn-block btn-sm mt-10"><span class="ms" aria-hidden="true">close</span>{{ fw.clear|default:"Clear All Filters" }}</a>
           </div>
         </form>
       </aside>
@@ -90,7 +90,7 @@
           {% for service in page_obj %}
             {% include "includes/service_card.html" with delay=forloop.counter0 full=True %}
           {% empty %}
-            <div class="empty-state full"><span class="ms">search_off</span><h3>{{ rw.empty_heading|default:"No rituals match your filters" }}</h3><p>{{ rw.empty_text|default:"Try a wider price range, or tell us what you need and we will help." }}</p><div class="seo-btns center"><a href="{% url 'services:list' %}" class="btn btn-red btn-sm">{{ rw.clear|default:"Clear filters" }}</a>{% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><span class="ms">chat</span>{{ rw.whatsapp|default:"Tell us what you need" }}</a>{% endif %}</div></div>
+            <div class="empty-state full"><span class="ms" aria-hidden="true">search_off</span><h3>{{ rw.empty_heading|default:"No rituals match your filters" }}</h3><p>{{ rw.empty_text|default:"Try a wider price range, or tell us what you need and we will help." }}</p><div class="seo-btns center"><a href="{% url 'services:list' %}" class="btn btn-red btn-sm">{{ rw.clear|default:"Clear filters" }}</a>{% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><span class="ms" aria-hidden="true">chat</span>{{ rw.whatsapp|default:"Tell us what you need" }}</a>{% endif %}</div></div>
           {% endfor %}
         </div>
         {% if total %}<p class="shop-showing">{% fill_words rw.showing|default:"Showing {start}–{end} of {count} rituals" start=page_obj.start_index end=page_obj.end_index count=total %}</p>{% endif %}
@@ -108,9 +108,9 @@
       <div class="container">
         {% include "includes/section_title.html" with heading=parts.cp_city_others.heading %}
         <div class="city-grid">
-          {% for c in nearby %}<a href="{{ c.get_absolute_url }}" class="city-card" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 60 %}"><span class="city-badge">{{ c.code|default:c.name|slice:':2'|upper }}</span><b>{{ c.name }}</b><span class="ms arrow">arrow_forward</span></a>{% endfor %}
+          {% for c in nearby %}<a href="{{ c.get_absolute_url }}" class="city-card" data-anim="zoom-in" data-delay="{% widthratio forloop.counter0 1 60 %}"><span class="city-badge">{{ c.code|default:c.name|slice:':2'|upper }}</span><b>{{ c.name }}</b><span class="ms arrow" aria-hidden="true">arrow_forward</span></a>{% endfor %}
         </div>
-        {% if city.country.slug %}<div class="text-center mt-30"><a href="{{ city.country.get_absolute_url }}" class="btn btn-gold">{{ parts.cp_city_others.button }} <span class="ms">arrow_forward</span></a></div>{% endif %}
+        {% if city.country.slug %}<div class="text-center mt-30"><a href="{{ city.country.get_absolute_url }}" class="btn btn-gold">{{ parts.cp_city_others.button }} <span class="ms" aria-hidden="true">arrow_forward</span></a></div>{% endif %}
       </div>
     </section>
     {% endif %}

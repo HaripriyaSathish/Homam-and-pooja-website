@@ -75,10 +75,10 @@ def blog_body(text):
         else:
             items = "".join(
                 f'<details class="faq-item"{" open" if n == 0 else ""}><summary><span class="faq-q">{escape(q)}</span>'
-                f'<span class="faq-toggle"><span class="ms">expand_more</span></span></summary>'
+                f'<span class="faq-toggle"><span class="ms" aria-hidden="true">expand_more</span></span></summary>'
                 f'<div class="faq-a">{"".join(_block_html(b) for b in answer)}</div></details>'
                 for n, (q, answer) in enumerate(part[2]))
-            out.append(f'<section class="blog-faq"><h2><span class="ms">quiz</span>{escape(part[1])}</h2>'
+            out.append(f'<section class="blog-faq"><h2><span class="ms" aria-hidden="true">quiz</span>{escape(part[1])}</h2>'
                        f'<div class="faq-list">{items}</div></section>')
     return mark_safe("\n".join(out))
 

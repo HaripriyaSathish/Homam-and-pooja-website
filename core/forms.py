@@ -57,6 +57,7 @@ class ContactForm(forms.ModelForm):
         names = [n for _, n, _, _ in phone_codes.COUNTRIES]
         self.fields["country"].choices = [("", w["country"])] + [(n, n) for n in names] + [(w["other_country"], w["other_country"])]
         self.fields["phone_code"].widget.attrs["aria-label"] = w["phone_code"]
+        self.fields["country"].widget.attrs["aria-label"] = w["country"]
         for name, field in self.fields.items():
             field.required = True
             if name != "phone_code":

@@ -11,11 +11,11 @@
         <span class="mnd-ab">{{ day|slice:":3" }}</span>
         <span class="mnd-diya">{% if it %}{% include "includes/clay_diya.html" with tone=forloop.counter lit=True %}{% else %}{% include "includes/clay_diya.html" with tone=forloop.counter %}{% endif %}</span>
         <span class="mnd-full">{{ day }}</span>
-        {% if it %}{% if it.link %}<a href="{{ it.link }}" class="mnd-god">{{ it.description }}<span class="ms">arrow_forward</span></a>{% else %}<span class="mnd-god">{{ it.description }}</span>{% endif %}{% endif %}
+        {% if it %}{% if it.link %}<a href="{{ it.link }}" class="mnd-god">{{ it.description }}<span class="ms" aria-hidden="true">arrow_forward</span></a>{% else %}<span class="mnd-god">{{ it.description }}</span>{% endif %}{% endif %}
       </div>
       {% endwith %}{% endfor %}
     </div>
     {% endwith %}
-    {% if section.extra_text %}<p class="mnd-note" data-anim="fade-up"><span class="ms">family_restroom</span>{{ section.extra_text }}</p>{% endif %}
+    {% if section.extra_text %}<p class="mnd-note" data-anim="fade-up"><span class="ms" aria-hidden="true">family_restroom</span>{{ section.extra_text }}</p>{% endif %}
   </div>
 </section>

@@ -10,7 +10,7 @@
     <div class="page-banner-bg"></div>
     <div class="container container-wide page-banner-inner">
       <nav class="crumbs" data-anim="fade-up" aria-label="{{ site.word_breadcrumb|default:'Breadcrumb' }}">
-        <a href="{% url 'core:home' %}"><span class="ms">home</span>{{ site.word_home|default:"Home" }}</a><span class="ms sep">chevron_right</span><b>{{ policy.title }}</b>
+        <a href="{% url 'core:home' %}"><span class="ms" aria-hidden="true">home</span>{{ site.word_home|default:"Home" }}</a><span class="ms sep" aria-hidden="true">chevron_right</span><b>{{ policy.title }}</b>
       </nav>
       <h1 data-anim="fade-up">{{ policy.title }}</h1>
       {% if policy.intro %}<p data-anim="fade-up" data-delay="150">{{ policy.intro }}</p>{% endif %}
@@ -21,7 +21,7 @@
   <section class="section policy-section">
     <div class="container">
       <article class="policy-article">
-        {% if policy.last_updated %}<p class="policy-updated"><span class="ms">event</span>{{ site.word_last_updated }} {{ policy.last_updated|date:"F Y" }}</p>{% endif %}
+        {% if policy.last_updated %}<p class="policy-updated"><span class="ms" aria-hidden="true">event</span>{{ site.word_last_updated }} {{ policy.last_updated|date:"F Y" }}</p>{% endif %}
         {{ policy.content|policy_text }}
       </article>
     </div>

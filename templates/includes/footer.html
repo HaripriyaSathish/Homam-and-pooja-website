@@ -11,7 +11,7 @@
       {% if site.translate_enabled %}
       {# language switcher – admin → Site Settings → Language Switcher. Google translates the page live, new content included. #}
       <div class="footer-lang notranslate">
-        <span class="footer-lang-label"><span class="ms">translate</span>{{ site.word_language }}</span>
+        <span class="footer-lang-label"><span class="ms" aria-hidden="true">translate</span>{{ site.word_language }}</span>
         <div class="gtranslate_wrapper"></div>
       </div>
       {% endif %}
@@ -36,9 +36,9 @@
     <div data-anim="fade-up" data-delay="300">
       <h4>{{ site.word_contact }}</h4>
       <ul class="footer-contact">
-        {% if site.phone_primary %}<li><span class="ms">call</span><a href="tel:{{ site.phone_primary|cut:' ' }}">{{ site.phone_primary }}</a></li>{% endif %}
-        {% if site.phone_secondary %}<li><span class="ms">call</span><a href="tel:{{ site.phone_secondary|cut:' ' }}">{{ site.phone_secondary }}</a></li>{% endif %}
-        {% if site.email %}<li><span class="ms">mail</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+        {% if site.phone_primary %}<li><span class="ms" aria-hidden="true">call</span><a href="tel:{{ site.phone_primary|cut:' ' }}">{{ site.phone_primary }}</a></li>{% endif %}
+        {% if site.phone_secondary %}<li><span class="ms" aria-hidden="true">call</span><a href="tel:{{ site.phone_secondary|cut:' ' }}">{{ site.phone_secondary }}</a></li>{% endif %}
+        {% if site.email %}<li><span class="ms" aria-hidden="true">mail</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
       </ul>
       {# social icons: admin → Site Settings → Social Media Links. An icon shows only when its link is filled in. #}
       <div class="social-row">

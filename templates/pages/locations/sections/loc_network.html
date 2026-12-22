@@ -11,7 +11,7 @@
       <div class="loc-counter" data-anim="zoom-in" style="--i:{{ forloop.counter0 }}">
         <div class="loc-counter-in">
         <span class="loc-counter-fill" aria-hidden="true"></span>
-        <span class="loc-counter-icon"><span class="ms">{{ item.icon|default:'star' }}</span></span>
+        <span class="loc-counter-icon"><span class="ms" aria-hidden="true">{{ item.icon|default:'star' }}</span></span>
         {% if item.value == "{ist}" %}<b class="loc-live" data-ist-clock>--:--</b>
         {% else %}{% with v=item.value|loc_count:loc_counts %}<b class="counter" data-target="{{ v }}">{{ v }}</b>{% endwith %}{% endif %}
         <span class="loc-counter-label">{{ item.title }}</span>
@@ -24,13 +24,13 @@
     {% if regions %}
     <div class="loc-globe-stage" data-anim="fade-up">
       <div class="loc-globe-side">
-        <p class="loc-globe-hint"><span class="ms">touch_app</span>{{ section.w.hint }}</p>
+        <p class="loc-globe-hint"><span class="ms" aria-hidden="true">touch_app</span>{{ section.w.hint }}</p>
         <div class="loc-globe-list" role="group" aria-label="{{ section.w.regions }}">
           {% for country in regions %}
           <button type="button" class="loc-globe-item" aria-pressed="false">
             <span class="code">{{ country.code|default:country.name|slice:':3' }}</span>
             <span class="txt"><b>{{ country.name }}</b><small>{% for c in country.active_cities|slice:":3" %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if country.active_cities|length > 3 %} +{{ country.active_cities|length|add:"-3" }}{% endif %}</small></span>
-            <span class="ms go">arrow_forward</span>
+            <span class="ms go" aria-hidden="true">arrow_forward</span>
           </button>
           {% endfor %}
         </div>
@@ -41,7 +41,7 @@
         <span class="loc-globe-big-halo" aria-hidden="true"></span>
         <span class="loc-globe-ring r1" aria-hidden="true"></span><span class="loc-globe-ring r2" aria-hidden="true"><i></i></span>
         <canvas id="locGlobeBig" role="img" aria-label="{{ section.image_alt|default:'Globe with gold pins marking the regions we serve' }}"></canvas>
-        <div class="loc-globe-card" aria-live="polite"><em></em><b></b><span></span><a href="#where-we-serve">{{ section.w.see_cities }} <span class="ms">arrow_forward</span></a></div>
+        <div class="loc-globe-card" aria-live="polite"><em></em><b></b><span></span><a href="#where-we-serve">{{ section.w.see_cities }} <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
       </div>
     </div>
     {% endif %}

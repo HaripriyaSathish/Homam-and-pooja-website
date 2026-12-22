@@ -17,10 +17,10 @@
       {% for photo in photos %}
       <a href="{{ photo.image.url }}" class="gallery-item {% if photo.is_large %}large{% endif %}" data-cat="{{ photo.category }}" data-caption="{{ photo.title }}" data-anim="zoom-in">
         <img src="{{ photo.image.url }}" alt="{{ photo.alt_text|default:photo.title }}" loading="lazy">
-        <span class="gi-overlay"><span class="ms">zoom_in</span>{% if photo.title %}<small>{{ photo.title }}</small>{% endif %}</span>
+        <span class="gi-overlay"><span class="ms" aria-hidden="true">zoom_in</span>{% if photo.title %}<small>{{ photo.title }}</small>{% endif %}</span>
       </a>
       {% endfor %}
     </div>
-    {% if photos|length > 10 %}<div class="text-center mt-30"><button type="button" class="btn btn-gold gal-more">{{ section.button_text|default:"Load More Photos" }} <span class="ms">expand_more</span></button></div>{% endif %}
+    {% if photos|length > 10 %}<div class="text-center mt-30"><button type="button" class="btn btn-gold gal-more">{{ section.button_text|default:"Load More Photos" }} <span class="ms" aria-hidden="true">expand_more</span></button></div>{% endif %}
   </div>
 </section>

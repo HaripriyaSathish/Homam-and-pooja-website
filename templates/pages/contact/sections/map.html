@@ -4,11 +4,11 @@
   <img class="map-gopuram" src="{% deco "gopuram-side-cut" %}" alt="" aria-hidden="true" width="360" height="914">
   <div class="container map-grid">
     <div class="map-text" data-anim="fade-left">
-      <div class="map-orn"><i></i><span class="ms">temple_hindu</span><i></i></div>
+      <div class="map-orn"><i></i><span class="ms" aria-hidden="true">temple_hindu</span><i></i></div>
       <h2>{{ section.heading|default:"Visit Our Location" }}</h2>
       <address class="map-address"><p>{{ site.address|linebreaksbr }}</p></address>
       {% if section.description %}<p class="map-note">{{ section.description }}</p>{% endif %}
-      {% if site.directions_url %}<a href="{{ site.directions_url }}" target="_blank" rel="noopener" class="btn map-btn"{% if section.sub_heading %} aria-label="{{ section.sub_heading }}"{% endif %}><span class="ms">location_on</span>{{ section.button_text|default:"Get Directions" }} <span class="ms">arrow_forward</span></a>{% endif %}
+      {% if site.directions_url %}<a href="{{ site.directions_url }}" target="_blank" rel="noopener" class="btn map-btn"{% if section.sub_heading %} aria-label="{{ section.sub_heading }}"{% endif %}><span class="ms" aria-hidden="true">location_on</span>{{ section.button_text|default:"Get Directions" }} <span class="ms" aria-hidden="true">arrow_forward</span></a>{% endif %}
     </div>
     <div class="map-frame" data-anim="fade-right">
       {% if site.map_embed_url %}<iframe src="{{ site.map_embed_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="{{ section.image_alt|default:'Map' }}"></iframe>{% else %}<div class="map-empty">Add the Google Map link in Website Settings</div>{% endif %}

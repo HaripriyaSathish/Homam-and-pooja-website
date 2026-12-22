@@ -6,11 +6,11 @@
   <div class="container container-wide page-banner-inner">
     {% if show_crumbs %}
     <nav class="crumbs" data-anim="fade-up" aria-label="{{ site.word_breadcrumb|default:'Breadcrumb' }}">
-      <a href="{% url 'core:home' %}"><span class="ms">home</span>{{ site.word_home|default:"Home" }}</a>
+      <a href="{% url 'core:home' %}"><span class="ms" aria-hidden="true">home</span>{{ site.word_home|default:"Home" }}</a>
       {% if crumbs %}
-        {% for label, link in crumbs %}<span class="ms sep">chevron_right</span>{% if link %}<a href="{{ link }}">{{ label }}</a>{% else %}<b>{{ label }}</b>{% endif %}{% endfor %}
+        {% for label, link in crumbs %}<span class="ms sep" aria-hidden="true">chevron_right</span>{% if link %}<a href="{{ link }}">{{ label }}</a>{% else %}<b>{{ label }}</b>{% endif %}{% endfor %}
       {% else %}
-        <span class="ms sep">chevron_right</span><b>{% firstof crumb page.menu_title page.title title %}</b>
+        <span class="ms sep" aria-hidden="true">chevron_right</span><b>{% firstof crumb page.menu_title page.title title %}</b>
       {% endif %}
     </nav>
     {% endif %}
@@ -20,7 +20,7 @@
       {% if subtitle or page.banner_subtitle %}<p data-anim="fade-up" data-delay="150">{{ subtitle|default:page.banner_subtitle }}</p>{% endif %}
       <div class="banner-om" data-anim="zoom-in" data-delay="250"><i></i><span>ॐ</span><i></i></div>
       {% if banner_buttons %}{% include "includes/seo_buttons.html" with t1=page.banner_button_text l1=page.banner_button_link t2=page.banner_button2_text l2=page.banner_button2_link light=True %}{% endif %}
-      {% if banner_countries %}<div class="op-world" data-anim="fade-up" data-delay="320"><span class="op-world-label"><span class="ms">public</span>{{ site.word_join_live }}</span>{% for c in banner_countries %}{% with u=c.get_absolute_url %}{% if u %}<a href="{{ u }}">{{ c.name }}</a>{% else %}<span>{{ c.name }}</span>{% endif %}{% endwith %}{% endfor %}</div>{% endif %}
+      {% if banner_countries %}<div class="op-world" data-anim="fade-up" data-delay="320"><span class="op-world-label"><span class="ms" aria-hidden="true">public</span>{{ site.word_join_live }}</span>{% for c in banner_countries %}{% with u=c.get_absolute_url %}{% if u %}<a href="{{ u }}">{{ c.name }}</a>{% else %}<span>{{ c.name }}</span>{% endif %}{% endwith %}{% endfor %}</div>{% endif %}
     {% else %}
       <div class="banner-om" data-anim="zoom-in" data-delay="150"><i></i><span>ॐ</span><i></i></div>
       {% if subtitle or page.banner_subtitle %}<p class="banner-sub-italic" data-anim="fade-up" data-delay="250">{{ subtitle|default:page.banner_subtitle }}</p>{% endif %}

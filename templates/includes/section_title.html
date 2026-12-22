@@ -3,5 +3,5 @@
   {% if tag %}<div class="title-tag-row"><i></i><span class="title-tag">{{ tag }}</span><i></i></div>{% endif %}
   <h2>{% if not tag %}<span class="line"></span>{% endif %}{{ heading }}{% if not tag %}<span class="line"></span>{% endif %}</h2>
   {% if sub %}<p>{{ sub }}</p>{% endif %}
-  <div class="ornament">{% if page.slug == "gallery" %}<span class="om-mark">ॐ</span>{% else %}<span class="ms">spa</span>{% endif %}</div>
+  <div class="ornament">{% if page.slug == "gallery" %}<span class="om-mark">ॐ</span>{% else %}<span class="ms" aria-hidden="true">spa</span>{% endif %}</div>
 </div>

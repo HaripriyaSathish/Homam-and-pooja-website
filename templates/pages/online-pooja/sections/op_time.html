@@ -13,11 +13,11 @@
           {% for item in section.active_items %}<li><span>{{ item.title }}</span><b>{{ item.description }}</b></li>{% endfor %}
         </ul>
         {% endif %}
-        {% if section.extra_text %}<p class="opt-small"><span class="ms">info</span>{{ section.extra_text }}</p>{% endif %}
+        {% if section.extra_text %}<p class="opt-small"><span class="ms" aria-hidden="true">info</span>{{ section.extra_text }}</p>{% endif %}
         {% include "includes/seo_buttons.html" with t1=section.button_text l1=section.button_link light=True %}
       </div>
       <div class="opt-clock" id="opTime" data-ist-hour="7">
-        <label class="opt-pick"><span class="ms">location_on</span>
+        <label class="opt-pick"><span class="ms" aria-hidden="true">location_on</span>
           <select id="opTimeCity" aria-label="{{ section.w.pick }}">
             <option value="">{{ section.w.pick }}</option>
             {% regroup tz_cities by country__name as by_country %}

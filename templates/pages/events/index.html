@@ -3,7 +3,7 @@
    admin → Website Pages → Events. The event cards appear where the “Events – featured / open” sections sit. {% endcomment %}
 {% load static site_tags %}
 {% block body_class %}page-events page-seo{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6"><link rel="stylesheet" href="{% static 'css/pages/seo.css' %}?v=42">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/inner.css' %}?v=8.6.2"><link rel="stylesheet" href="{% static 'css/pages/seo.css' %}?v=42.1">{% endblock %}
 {% block content %}
   {% include "includes/page_banner.html" with show_crumbs=True banner_buttons=True %}
   {% for section in page.active_sections %}

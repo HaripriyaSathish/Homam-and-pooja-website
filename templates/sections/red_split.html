@@ -4,7 +4,7 @@
   <div class="tp-red-box" data-anim="fade-up">
     {% if section.image %}<div class="tp-red-img tp-frame"><img src="{{ section.image.url }}" alt="{{ section.heading }}" loading="lazy"></div>{% endif %}
     <div class="tp-red-text">
-      <h2 class="tp-h2"><span class="ms tp-flower">spa</span>{{ section.heading }}</h2>
+      <h2 class="tp-h2"><span class="ms tp-flower" aria-hidden="true">spa</span>{{ section.heading }}</h2>
       {% for p in section.paragraphs %}<p>{{ p|rich }}</p>{% endfor %}
     </div>
   </div>

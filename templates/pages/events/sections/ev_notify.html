@@ -6,7 +6,7 @@
       <span class="evn-corner tl" aria-hidden="true"></span><span class="evn-corner tr" aria-hidden="true"></span><span class="evn-corner bl" aria-hidden="true"></span><span class="evn-corner br" aria-hidden="true"></span>
       <div class="evn-text">
         {% if section.tag_line %}<span class="seo-tag"><i></i>{{ section.tag_line }}<i></i></span>{% endif %}
-        <span class="evn-bell" aria-hidden="true"><span class="ms">notifications_active</span></span>
+        <span class="evn-bell" aria-hidden="true"><span class="ms" aria-hidden="true">notifications_active</span></span>
         <h2>{{ section.heading }}</h2>
         <p>{{ section.description }}</p>
       </div>
@@ -19,8 +19,8 @@
           <small class="field-error" role="alert">{% if field.errors %}{{ field.errors.0 }}{% endif %}</small>
         </div>
         {% endfor %}
-        {% if section.extra_text %}<p class="evn-privacy"><span class="ms">lock</span>{{ section.extra_text }}</p>{% endif %}
-        <button type="submit" class="btn btn-gold magnetic"><span class="ms">notifications</span>{{ section.button_text|default:"Notify Me About New Events" }}</button>
+        {% if section.extra_text %}<p class="evn-privacy"><span class="ms" aria-hidden="true">lock</span>{{ section.extra_text }}</p>{% endif %}
+        <button type="submit" class="btn btn-gold magnetic"><span class="ms" aria-hidden="true">notifications</span>{{ section.button_text|default:"Notify Me About New Events" }}</button>
       </form>
     </div>
   </div>

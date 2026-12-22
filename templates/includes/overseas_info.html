@@ -8,7 +8,7 @@
     {% include "includes/section_title.html" with heading=on.heading sub=on.sub %}
     <ol class="ovs-steps"><span class="ovs-steps-line" aria-hidden="true"><i></i></span>
       {% for it in on.items %}
-      <li data-anim="flip-up" data-delay="{% widthratio it.pos 1 110 %}"><span class="ovs-step-ic"><span class="ms">{{ it.icon }}</span></span><b>{{ it.title }}</b><p>{{ it.text }}</p></li>
+      <li data-anim="flip-up" data-delay="{% widthratio it.pos 1 110 %}"><span class="ovs-step-ic"><span class="ms" aria-hidden="true">{{ it.icon }}</span></span><b>{{ it.title }}</b><p>{{ it.text }}</p></li>
       {% endfor %}
     </ol>
     {% endif %}{% endwith %}
@@ -16,32 +16,32 @@
     <div class="ovs-boxes">
       {% with sk=parts.cp_sankalpam %}{% if sk %}
       <div class="ovs-box" data-anim="fade-up" data-delay="100">
-        <h3><span class="ms">edit_note</span>{{ sk.heading }}</h3>
-        <ul class="ovs-list">{% for it in sk.items %}<li><span class="ms">{{ it.icon }}</span>{{ it.title }}</li>{% endfor %}</ul>
+        <h3><span class="ms" aria-hidden="true">edit_note</span>{{ sk.heading }}</h3>
+        <ul class="ovs-list">{% for it in sk.items %}<li><span class="ms" aria-hidden="true">{{ it.icon }}</span>{{ it.title }}</li>{% endfor %}</ul>
         {% for p in sk.paragraphs %}<p class="ovs-small">{{ p }}</p>{% endfor %}
       </div>
       {% endif %}{% endwith %}
 
       <div class="ovs-box" data-anim="fade-up" data-delay="220">
-        <h3><span class="ms">payments</span>{{ parts.cp_payment.heading|default:"Payment Methods" }}</h3>
+        <h3><span class="ms" aria-hidden="true">payments</span>{{ parts.cp_payment.heading|default:"Payment Methods" }}</h3>
         {% with methods=site.payment_methods %}
-        {% if methods %}<ul class="ovs-list">{% for icon, label in methods %}<li><span class="ms">{{ icon }}</span>{{ label }}</li>{% endfor %}</ul>{% endif %}
+        {% if methods %}<ul class="ovs-list">{% for icon, label in methods %}<li><span class="ms" aria-hidden="true">{{ icon }}</span>{{ label }}</li>{% endfor %}</ul>{% endif %}
         {% endwith %}
-        {% if site.payment_note %}<p class="ovs-small"><span class="ms">info</span>{{ site.payment_note }}</p>{% endif %}
+        {% if site.payment_note %}<p class="ovs-small"><span class="ms" aria-hidden="true">info</span>{{ site.payment_note }}</p>{% endif %}
       </div>
 
       {% if ships_prasadam %}
       <div class="ovs-box" data-anim="fade-up" data-delay="340">
-        <h3><span class="ms">local_shipping</span>{{ parts.cp_prasadam.heading }}</h3>
+        <h3><span class="ms" aria-hidden="true">local_shipping</span>{{ parts.cp_prasadam.heading }}</h3>
         <ul class="ovs-facts">
           {% for it in parts.cp_prasadam.items %}<li><b>{{ it.title }}</b><span>{{ it.text }}</span></li>
           {% endfor %}
         </ul>
-        {% if site.prasadam_note %}<p class="ovs-small"><span class="ms">info</span>{{ site.prasadam_note }}</p>{% endif %}
+        {% if site.prasadam_note %}<p class="ovs-small"><span class="ms" aria-hidden="true">info</span>{{ site.prasadam_note }}</p>{% endif %}
       </div>
       {% elif site.prasadam_abroad_text %}
       <div class="ovs-box" data-anim="fade-up" data-delay="340">
-        <h3><span class="ms">volunteer_activism</span>{{ parts.cp_prasadam.sub }}</h3>
+        <h3><span class="ms" aria-hidden="true">volunteer_activism</span>{{ parts.cp_prasadam.sub }}</h3>
         <p>{{ site.prasadam_abroad_text }}</p>
       </div>
       {% endif %}

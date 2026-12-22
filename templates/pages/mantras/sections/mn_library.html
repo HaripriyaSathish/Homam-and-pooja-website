@@ -15,17 +15,17 @@
           {% if m.deity %}<span class="mnl-deity">{{ m.deity }}</span>{% endif %}
           <h3><a href="{{ m.get_absolute_url }}">{{ m.name|cut:" Mantra" }}</a></h3>
           <ul class="mnl-badges">
-            {% if m.content %}<li><span class="ms">format_list_numbered</span>{{ section.w.names }}</li>{% endif %}
-            {% if m.meaning %}<li><span class="ms">auto_stories</span>{{ section.w.meaning }}</li>{% endif %}
-            {% if m.content_tamil or m.content_hindi %}<li><span class="ms">translate</span>{{ section.w.langs }}</li>{% endif %}
-            {% if m.audio_file %}<li><span class="ms">headphones</span>{{ section.w.audio }}</li>{% endif %}
+            {% if m.content %}<li><span class="ms" aria-hidden="true">format_list_numbered</span>{{ section.w.names }}</li>{% endif %}
+            {% if m.meaning %}<li><span class="ms" aria-hidden="true">auto_stories</span>{{ section.w.meaning }}</li>{% endif %}
+            {% if m.content_tamil or m.content_hindi %}<li><span class="ms" aria-hidden="true">translate</span>{{ section.w.langs }}</li>{% endif %}
+            {% if m.audio_file %}<li><span class="ms" aria-hidden="true">headphones</span>{{ section.w.audio }}</li>{% endif %}
           </ul>
           <p>{% if m.card_text %}{{ m.card_text }}{% else %}{{ m.short_description|truncatewords:24 }}{% endif %}</p>
-          <a href="{{ m.get_absolute_url }}" class="btn btn-red btn-sm mnl-btn"><span class="ms">{% if m.audio_file %}headphones{% else %}menu_book{% endif %}</span>{% if m.audio_file %}{{ section.w.read_listen }}{% else %}{{ section.w.read }}{% endif %} <span class="ms">chevron_right</span></a>
+          <a href="{{ m.get_absolute_url }}" class="btn btn-red btn-sm mnl-btn"><span class="ms" aria-hidden="true">{% if m.audio_file %}headphones{% else %}menu_book{% endif %}</span>{% if m.audio_file %}{{ section.w.read_listen }}{% else %}{{ section.w.read }}{% endif %} <span class="ms" aria-hidden="true">chevron_right</span></a>
         </div>
       </article>
       {% endfor %}
     </div>
-    {% if section.extra_text %}<p class="mnl-note" data-anim="fade-up"><span class="ms">add_circle</span>{{ section.extra_text }}</p>{% endif %}
+    {% if section.extra_text %}<p class="mnl-note" data-anim="fade-up"><span class="ms" aria-hidden="true">add_circle</span>{{ section.extra_text }}</p>{% endif %}
   </div>
 </section>

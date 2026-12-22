@@ -12,9 +12,9 @@
           </svg>
         </div>
         <div class="info-card-body">
-          {% if item.icon %}<span class="info-card-icon"><span class="ms">{{ item.icon }}</span></span>{% endif %}
+          {% if item.icon %}<span class="info-card-icon"><span class="ms" aria-hidden="true">{{ item.icon }}</span></span>{% endif %}
           <h3>{{ item.title }}</h3>
-          <div class="leaf-line"><i></i><span class="ms">spa</span><i></i></div>
+          <div class="leaf-line"><i></i><span class="ms" aria-hidden="true">spa</span><i></i></div>
           {% if item.description %}<p>{{ item.description }}</p>{% endif %}
         </div>
       </article>
