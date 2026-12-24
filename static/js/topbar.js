@@ -63,6 +63,10 @@
     if (/^Asia\/(Kolkata|Calcutta)$/.test(tz)) return "INR";
     if (/^Europe\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)$/.test(tz)) return "GBP";
     if (tz === "Asia/Singapore") return "SGD";
+    if (/^Australia\//.test(tz)) return "AUD";
+    if (/^Canada\/|^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Calgary|Moncton|Whitehorse|Yellowknife|Iqaluit)$/.test(tz)) return "CAD";
+    if (tz === "Asia/Dubai") return "AED";
+    if (/^Asia\/(Kuala_Lumpur|Kuching)$/.test(tz)) return "MYR";
     if (/^(America|US|Canada)\//.test(tz) || tz === "Pacific/Honolulu") return "USD";
     if (/^(Australia|Asia|Europe|Africa|Pacific)\//.test(tz)) return "USD";   /* other countries: US dollar as the common reference */
     return "INR";

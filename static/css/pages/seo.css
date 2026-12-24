@@ -1066,7 +1066,7 @@ body [data-anim]:is(.album-card, .video-card, .ticket, .faq-item, .opw-card, .op
 .mns-step:hover .mns-card > .ms { transform: scale(1.2); color: #8B0F08; }
 
 /* ---------- MANTRAS · Chant by day: the whole week as a strip of lamps ---------- */
-.mnd-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 1100px; margin: 0 auto; border-radius: 22px; overflow: hidden;
+.mnd-week { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 1100px; margin: 0 auto; border-radius: 22px; overflow: hidden;
   border: 1px solid #f0d8a6; background: #fffaf2; box-shadow: var(--deep); }
 .mnd-cell { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 8px 20px; text-align: center; border-right: 1px solid #f3e2bf;
   transition: background-color .5s ease, transform .5s cubic-bezier(.16,.84,.24,1); }
@@ -1087,7 +1087,7 @@ a.mnd-god:hover { color: var(--red, #8B0F08); } a.mnd-god:hover .ms { transform:
 .mnd-note { display: flex; gap: 8px; justify-content: center; align-items: center; text-align: center; margin: 24px auto 0; max-width: 720px; color: #7a6650; font-style: italic; }
 .mnd-note .ms { color: #b8862e; }
 @media (max-width: 760px) {
-  .mnd-week { grid-template-columns: 1fr; }
+  .mnd-week { grid-auto-flow: row; grid-template-columns: 1fr; }
   .mnd-cell { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 12px 18px; border-right: 0; border-bottom: 1px solid #f3e2bf; text-align: left; }
   .mnd-cell:not(.on) { display: none; }
   .mnd-diya { margin-top: 12px; order: -1; } .mnd-full { display: none; } .mnd-ab { width: 56px; }

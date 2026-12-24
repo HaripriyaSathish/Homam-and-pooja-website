@@ -15,9 +15,13 @@ CURRENCIES = [  # code, symbol, label
     ("USD", "$", "US Dollar"),
     ("GBP", "£", "British Pound"),
     ("SGD", "S$", "Singapore Dollar"),
+    ("AUD", "A$", "Australian Dollar"),
+    ("CAD", "C$", "Canadian Dollar"),
+    ("AED", "Dh ", "UAE Dirham"),
+    ("MYR", "RM ", "Malaysian Ringgit"),
 ]
 RATES_URL = "https://open.er-api.com/v6/latest/INR"
-CACHE_KEY = "fx_rates_inr_v1"
+CACHE_KEY = "fx_rates_inr_v2"
 
 
 def _fetch():
@@ -37,7 +41,9 @@ def _fetch():
 def get_rates(site):
     """{"INR": 1, "USD": 0.0113, …} – value of 1 ₹ in each currency."""
     fallback = {"INR": 1.0, "USD": 1 / float(site.rate_usd or 88), "GBP": 1 / float(site.rate_gbp or 117),
-                "SGD": 1 / float(site.rate_sgd or 68)}
+                "SGD": 1 / float(site.rate_sgd or 68), "AUD": 1 / float(site.rate_aud or 60),
+                "CAD": 1 / float(site.rate_cad or 65), "AED": 1 / float(site.rate_aed or 25),
+                "MYR": 1 / float(site.rate_myr or 22)}
     if not site.currency_auto_rates:
         return fallback
     cached = cache.get(CACHE_KEY)

@@ -186,7 +186,7 @@
         <ul class="svc-includes">
           {% for item in service.samagri_list %}<li><span class="ms" aria-hidden="true">spa</span>{{ item }}</li>{% endfor %}
         </ul>
-        <p class="svc-small">{{ L.samagri_note }}</p>
+        <p class="svc-small">{% if service.offline_enabled %}{{ L.samagri_note }}{% else %}{{ L.samagri_note_online }}{% endif %}</p>
       </div>
       <div class="svc-box svc-facts-box" data-anim="fade-up" data-delay="120">
         <span class="svc-ribbon">{{ L.glance }}</span>
@@ -202,7 +202,7 @@
 
     <div class="svc-wrap svc-pricing svc-anchor" id="plan">
       <div class="svc-pricing-head" data-anim="fade-up">
-        <h2>{{ L.pandit_heading }}</h2>
+        <h2>{% if service.one_package %}{{ L.package_heading }}{% else %}{{ L.pandit_heading }}{% endif %}</h2>
         <div class="svc-divider" aria-hidden="true"><i></i><span>✦</span><i></i></div>
         <p>{{ service.price_note|default:L.price_note }}</p>
       </div>
@@ -350,7 +350,7 @@
     <div class="svc-wrap svc-wa-strip" data-anim="fade-up">
       <div>
         <h2>{% fill_words L.wa_heading name=service.name %}</h2>
-        <p>{{ L.wa_text }}{% if service.online_enabled %}{{ L.wa_text_online }}{% endif %}.</p>
+        <p>{% if service.one_package %}{{ L.wa_text_one }}{% else %}{{ L.wa_text }}{% endif %}{% if service.online_enabled %}{{ L.wa_text_online }}{% endif %}.</p>
       </div>
       <a href="https://wa.me/{{ site.whatsapp_number }}?text={{ L.wa_book|urlencode }}{{ service.name|urlencode }}" target="_blank" rel="noopener" class="btn-book-now btn-wa"><span class="ms" aria-hidden="true">chat</span> {{ L.book_wa }}</a>
     </div>

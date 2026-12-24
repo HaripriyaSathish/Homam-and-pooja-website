@@ -49,7 +49,7 @@
           <a href="{{ service.get_absolute_url }}" class="op-cart"><span class="ms" aria-hidden="true">call</span>{{ section.w.contact_price }}</a>
         </div>
         {% else %}
-        <div class="op-price">{{ service.min_price|money2 }}{% if service.has_range %} - {{ service.top_price|money2 }}{% endif %}</div>
+        <div class="op-price">{{ service.min_price|money }}{% if service.has_range %} – {{ service.top_price|money }}{% endif %}</div>
         <div class="op-actions">
           <a href="{{ service.get_absolute_url }}" class="op-know">{{ section.w.know_more }}</a>
           <form method="post" action="{% url 'bookings:cart_add' service.id %}" class="js-add-cart">

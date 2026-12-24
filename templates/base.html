@@ -51,7 +51,7 @@
   <button class="back-to-top" id="backToTop" aria-label="{{ site.word_back_top }}"><span class="ms" aria-hidden="true">arrow_upward</span></button>
 
   {% if currency_config %}{{ currency_config|json_script:"currencyConfig" }}{% endif %}
-  <script src="{% static 'js/topbar.js' %}?v=6"></script>
+  <script src="{% static 'js/topbar.js' %}?v=7"></script>
   <script src="{% static 'js/main.js' %}?v=9.8" defer></script>
   {% block extra_js %}{% endblock %}
 </body>

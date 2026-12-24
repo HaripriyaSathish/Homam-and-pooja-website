@@ -4,15 +4,16 @@ Each box is a Section of that page; its items are filled in for the service bein
     {service_name} {kind} {Kind} {deity} {deity_names} {duration} {priests} {price} {best_days}
     {payment_methods} {payment_note}
 An item that uses a word with no value is hidden. [text with {word}] is shown only when the words inside have a value;
-[online: text] only for online services. An item's “Number / value” limits it to: online, in person only,
-price shown, price on request.
+[online: text] only for online services. An item's “Number / value” limits it to: online, in person only, in person offered,
+price shown, price on request, one package (a single fixed package), package choice (everything else).
 """
 from django.utils.html import conditional_escape
 from django.utils.safestring import mark_safe
 
 OPTIONAL_WORDS = {"payment_note"}       # may be empty without hiding the item
 CONDITIONS = {"online": "online", "in person only": "in_person_only", "price shown": "price_shown",
-              "price on request": "price_hidden"}
+              "price on request": "price_hidden", "in person offered": "in_person", "one package": "one_package",
+              "package choice": "package_choice"}
 
 
 def _money(value):
@@ -43,6 +44,7 @@ def service_values(service, site, words=None):
         # conditions
         "online": service.online_enabled, "in_person_only": not service.online_enabled,
         "price_shown": not service.price_hidden, "price_hidden": service.price_hidden,
+        "in_person": service.offline_enabled, "one_package": service.one_package, "package_choice": not service.one_package,
     }
 
 

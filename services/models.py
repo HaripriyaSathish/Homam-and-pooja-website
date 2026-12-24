@@ -338,6 +338,11 @@ class Service(models.Model):
         return [p for p in self.packages.all() if p.is_active]
 
     @property
+    def one_package(self):
+        """One fixed package with nothing to choose, e.g. the 48-day Mandala Pooja (not “2 Pandits”)."""
+        return len(self.active_packages) == 1 and not self.pandit_summary
+
+    @property
     def package_rows(self):
         return self.package_rows_with({})
 

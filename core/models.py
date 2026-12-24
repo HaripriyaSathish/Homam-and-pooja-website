@@ -233,16 +233,20 @@ class SiteSettings(models.Model):
                                                  "Leave empty to use the SMTP username.")
 
     # Currency switcher (top bar) – prices are stored in ₹ and converted in the visitor's browser
-    currency_switcher_enabled = models.BooleanField("Show currency switcher (₹ / $ / £ / S$)", default=True)
+    currency_switcher_enabled = models.BooleanField("Show currency switcher (₹ / $ / £ / S$ / A$ / C$ / Dh / RM)", default=True)
     currency_auto_rates = models.BooleanField("Update exchange rates automatically", default=True,
                                               help_text="Fetches today's rates a few times a day. If that fails, the rates below are used.")
     rate_usd = models.DecimalField("₹ for 1 US Dollar ($)", max_digits=8, decimal_places=2, default=Decimal("88.00"))
     rate_gbp = models.DecimalField("₹ for 1 British Pound (£)", max_digits=8, decimal_places=2, default=Decimal("117.00"))
     rate_sgd = models.DecimalField("₹ for 1 Singapore Dollar (S$)", max_digits=8, decimal_places=2, default=Decimal("68.00"))
+    rate_aud = models.DecimalField("₹ for 1 Australian Dollar (A$)", max_digits=8, decimal_places=2, default=Decimal("60.00"))
+    rate_cad = models.DecimalField("₹ for 1 Canadian Dollar (C$)", max_digits=8, decimal_places=2, default=Decimal("65.00"))
+    rate_aed = models.DecimalField("₹ for 1 UAE Dirham (AED)", max_digits=8, decimal_places=2, default=Decimal("25.00"))
+    rate_myr = models.DecimalField("₹ for 1 Malaysian Ringgit (RM)", max_digits=8, decimal_places=2, default=Decimal("22.00"))
     show_clock = models.BooleanField("Show IST & local time clock in the top bar", default=True)
     currency_auto_pick = models.BooleanField(
         "Pick the currency from the visitor's location", default=False,
-        help_text="Off = every visitor first sees ₹ (what Cashfree really charges) and can choose $ / £ / S$ themselves. "
+        help_text="Off = every visitor first sees ₹ (what Cashfree really charges) and can choose another currency themselves. "
                   "Foreign prices are always marked “≈” and a note says payment is in ₹.")
 
     # Overseas customers – shown on country, city, Online Pooja and service pages
